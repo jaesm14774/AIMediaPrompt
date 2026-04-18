@@ -1,3 +1,9 @@
+---
+name: generate-prompt
+description: 生成高創意、可複用的 AI 圖像 Prompt Template，強調強烈印象 × 可渲染性
+version: "1.0.0"
+---
+
 # Generate Creative Prompt Template
 
 生成高創意、可複用的 AI 圖像 Prompt Template

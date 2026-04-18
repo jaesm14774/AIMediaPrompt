@@ -1,3 +1,9 @@
+---
+name: imagine-prompt
+description: 接收 Prompt Template，只替換佔位符：圖片流程產 4 個 Prompt，影片流程產 2 個
+version: "1.0.0"
+---
+
 # Imagine Prompt - Template 想像力引擎
 
 ## TL;DR — 給 LLM 的一句話指令

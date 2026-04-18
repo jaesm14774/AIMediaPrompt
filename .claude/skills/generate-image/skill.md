@@ -1,3 +1,9 @@
+---
+name: generate-image
+description: 呼叫 Gemini API 生成圖片，或以 reference 圖生影片，存入 Local_Media/
+version: "1.0.0"
+---
+
 # Generate Image / Video
 
 使用 Gemini API 生成圖片，或以已生成圖片作為 reference 生成影片，存入 `Local_Media/<TemplateName>/`。

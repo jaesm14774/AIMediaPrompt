@@ -1,3 +1,9 @@
+---
+name: create-tutorial
+description: S 級通過後，將 Prompt Template 轉成雙語教學文（繁中 + 英），輸出到 Post/Test/
+version: "1.0.0"
+---
+
 # Create Tutorial Post
 
 將 AI Prompt Template 轉換為雙語教學文，搭配三語 SEO Discovery Block，最大化 Instagram 內部搜尋與 Google 外部索引的雙平台可發現性。

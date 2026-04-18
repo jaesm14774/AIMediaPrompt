@@ -1,3 +1,9 @@
+---
+name: research-keyword
+description: 在生成 Prompt 前深度研究關鍵字（IP 角色、概念、主題），確保準確性
+version: "1.0.0"
+---
+
 # Research Keyword
 
 深入研究關鍵字背後的含義、特徵和能力，避免誤判和表面理解。

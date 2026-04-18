@@ -1,3 +1,9 @@
+---
+name: viral-score
+description: 評估 Post 成品的病毒傳播潛力，S 級（9.0+）才可進入上傳／發布流程
+version: "1.0.0"
+---
+
 # Viral Score
 
 評估 **Post 成品**的病毒傳播潛力。聚焦於文案、視覺、平台策略——與 `/evaluate-prompt`（評估 Prompt Template 品質）互補，不重複。

@@ -1,3 +1,9 @@
+---
+name: evaluate-prompt
+description: 對 Prompt Template 做 S 級衝擊力評估（9.0+ 硬門檻），未達標給出具體改進建議
+version: "1.0.0"
+---
+
 # Evaluate Prompt Template
 
 評估生成的 Prompt Template 是否真的具備 **S 級衝擊力**，而不只是「技術完整、畫面好看、勉強有趣」。

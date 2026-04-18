@@ -1,7 +1,6 @@
 ---
 name: full-pipeline
-description: 一鍵完成從關鍵字到媒體上傳的完整流程。Phase 1 由 /auto-produce-prompt 處理；Phase 2 的 imagine-prompt 依類型輸出，圖片流程產生 4 個衍生 Prompt 並生成 4 張圖，影片流程產生 2 個衍生 Prompt，且必須先生 2 張 reference 圖，再用圖生 2 支影片。Phase 3 只有通過統一 S 級硬門檻的內容才能上傳媒體。發布需由使用者手動執行 publish_to_social.py。
-disable-model-invocation: true
+description: 一鍵執行完整 pipeline：研究 → Prompt → 媒體生成 → 上傳（圖片 ×4 / 影片 ×2），不含自動發布
 ---
 
 # Full Pipeline - End-to-End Automation

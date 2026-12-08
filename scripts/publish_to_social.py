@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 一鍵上傳 Post/.md + Local_Media 圖檔到 Facebook、Twitter
-上傳完成後將 Post/.md 與 Prompt/Image 或 Prompt/Video 的 .md 移到對應 shared/
+上傳完成後將 Post/.md 與 Prompt/Image 或 Prompt/Video 的 .md 移到對應 shared/（由 prompt_lifecycle.py 處理；退回請用 prompt_lifecycle.py reject → abandon/）
 """
 
 import argparse
@@ -476,26 +476,9 @@ def publish_twitter(caption: str, hashtags: str, media_paths: List[Path], config
 
 
 def move_to_shared(post_path: Path, prompt_path: Optional[Path], media_type: Optional[str]) -> None:
-    """上傳成功後移動檔案到 shared/"""
-    shared_post = PROJECT_ROOT / "Post" / "shared"
-    shared_post.mkdir(parents=True, exist_ok=True)
-    target_post = shared_post / post_path.name
-    if target_post.exists():
-        target_post.unlink()
-    shutil.move(str(post_path), str(target_post))
-    print(f"[OK] Post moved to {target_post.relative_to(PROJECT_ROOT)}")
-
-    if prompt_path and prompt_path.exists() and media_type:
-        if media_type == 'image':
-            shared_prompt = PROJECT_ROOT / "Prompt" / "Image" / "shared"
-        else:
-            shared_prompt = PROJECT_ROOT / "Prompt" / "Video" / "shared"
-        shared_prompt.mkdir(parents=True, exist_ok=True)
-        target_prompt = shared_prompt / prompt_path.name
-        if target_prompt.exists():
-            target_prompt.unlink()
-        shutil.move(str(prompt_path), str(target_prompt))
-        print(f"[OK] Prompt moved to {target_prompt.relative_to(PROJECT_ROOT)}")
+    """發布成功後移到 shared/（統一由 prompt_lifecycle 處理並寫入 data/review_log.jsonl）"""
+    from prompt_lifecycle import move_to_shared as lifecycle_move_to_shared
+    lifecycle_move_to_shared(post_path, prompt_path, media_type)
 
 
 def main():

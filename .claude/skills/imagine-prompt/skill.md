@@ -48,7 +48,7 @@ version: "1.0.0"
 ### Step 1 — 找到並讀取 Template
 
 **搜尋路徑（依序）：**
-`Test/` → `Prompt/Image/` → `Prompt/Video/` → `Prompt/Image/shared/` → `Prompt/Video/shared/`
+`Prompt/Image/` → `Prompt/Video/` → `Prompt/Image/shared/` → `Prompt/Video/shared/`（`abandon/` 為被退回內容，不作為來源；舊流程的 `Test/` 僅作相容）
 
 讀取 `## Prompt Template` 區塊（若無此標記則取整個 prompt 正文）。
 

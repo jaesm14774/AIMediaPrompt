@@ -34,7 +34,8 @@ See @.claude/skills/WORKFLOW.md for the complete pipeline and quick reference co
 
 - **Post files**: `YYYY-MM-DD-[Name].md` (e.g., `2026-01-07-Kirby-Office.md`)
 - **Post filename language must match Prompt filename language** (no translation)
-- **Prompt templates**: `[TemplateName].md` saved to `Test/`
+- **Prompt templates**: `[TemplateName].md` saved directly to `Prompt/Image/` or `Prompt/Video/` (pending). Every output MUST have a matching Prompt file there (verify with `python scripts/prompt_lifecycle.py ensure "<name>"`).
+- **Prompt lifecycle**: pending (`Prompt/<Type>/`) → Discord review → approved & published: `shared/` (`prompt_lifecycle.py approve`, also done by `publish_to_social.py`); rejected: `abandon/` (`prompt_lifecycle.py reject "<name>" --reason "..."`). Matching `Post/` file moves with it; decisions are logged in `data/review_log.jsonl`.
 
 ## Quality Gates
 

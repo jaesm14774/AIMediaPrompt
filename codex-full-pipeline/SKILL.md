@@ -33,7 +33,7 @@ Do not publish to social media automatically. End by reporting generated files, 
 Produce two distinct S-grade prompt concepts.
 
 1. Research or infer the strongest content angle from the user request.
-2. Generate prompt templates under `Prompt/Image/`, `Prompt/Video/`, or `Test/` according to project conventions.
+2. Generate prompt templates directly under `Prompt/Image/` or `Prompt/Video/` (pending state; never `Test/`), then run `python scripts/prompt_lifecycle.py ensure "<name>" --type image|video`. Approved+published → `shared/`, rejected → `abandon/`.
 3. Evaluate each template with the project S-grade rubric. Use non-API/manual rubric scoring unless the user explicitly allows an API evaluator.
 4. If a template is below S-grade, optimize and re-evaluate up to 3 times.
 5. For each S-grade template, create the tutorial/post file under `Post/Test/`.

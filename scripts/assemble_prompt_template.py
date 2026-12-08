@@ -164,7 +164,7 @@ def main() -> int:
         research_note=args.research_note,
     )
 
-    output_dir = PROJECT_ROOT / "Test"
+    output_dir = PROJECT_ROOT / "Prompt" / ("Video" if args.media_type == "video" else "Image")
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / f"{args.name}.md"
     output_path.write_text(content, encoding="utf-8")

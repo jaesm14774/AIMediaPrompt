@@ -478,7 +478,10 @@ def publish_twitter(caption: str, hashtags: str, media_paths: List[Path], config
 def move_to_shared(post_path: Path, prompt_path: Optional[Path], media_type: Optional[str]) -> None:
     """發布成功後移到 shared/（統一由 prompt_lifecycle 處理並寫入 data/review_log.jsonl）"""
     from prompt_lifecycle import move_to_shared as lifecycle_move_to_shared
-    lifecycle_move_to_shared(post_path, prompt_path, media_type)
+    try:
+        lifecycle_move_to_shared(post_path, prompt_path, media_type)
+    except SystemExit as exc:  # 找不到待審 Prompt／目標已存在等：貼文已發出，不能因為搬檔失敗中斷後續清理
+        print(f"[Warn] 搬移到 shared/ 失敗，請手動執行 prompt_lifecycle.py approve：{exc}")
 
 
 def main():

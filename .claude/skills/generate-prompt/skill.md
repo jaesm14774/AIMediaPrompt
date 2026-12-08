@@ -85,7 +85,7 @@ python scripts/assemble_prompt_template.py \
   --research-note "Tiny companion moment, warm domestic light, one gesture of comfort, no clutter."
 ```
 
-**輸出**：模板自動寫入 `Test/<模板名稱>.md`，格式與路線 A 相同，可直接進入 `/evaluate-prompt`
+**輸出**：模板自動寫入 `Prompt/Image/<模板名稱>.md`（影片為 `Prompt/Video/`），格式與路線 A 相同，可直接進入 `/evaluate-prompt`
 
 ## 生成規則
 
@@ -365,7 +365,9 @@ python scripts/assemble_prompt_template.py \
 ### Step 4：保存檔案
 
 - 檔名：`[Template名稱].md`
-- 位置：`Test/` 資料夾
+- 位置：`Prompt/Image/`（圖片）或 `Prompt/Video/`（影片）——**產出當下就必須落在此處（待審 pending 狀態）**，不再使用 `Test/`
+- 存檔後立刻執行 `python scripts/prompt_lifecycle.py ensure "<Template名稱>" --type image|video` 確認對應檔案存在
+- 審核通過並發布 → 自動進 `shared/`；被退回 → `abandon/`（見 `scripts/prompt_lifecycle.py`）
 - 編碼：UTF-8
 - **檔案內容僅包含：Template 名稱、一句話說明、Prompt Template、Example**
 
@@ -416,7 +418,7 @@ Type 混搭：Tiny Epic × Temporal Displacement
 固定文字比例：72%
 風格：War movie cinematography × 三國志遊戲美術
 與現有 template 差異：現有未使用「微型史詩 × 時空錯位」組合；古代戰術 vs. 現代物品角度全新
-檔案：Test/蚊蟲三國-空城計對決電蚊拍.md
+檔案：Prompt/Image/蚊蟲三國-空城計對決電蚊拍.md
 ```
 
 ### 不良範例（格式混亂）

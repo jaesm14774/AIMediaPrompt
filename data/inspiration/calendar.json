@@ -1,0 +1,34 @@
+{
+  "_note": "時節日曆。fixed=每年固定；nth_weekday=某月第 n 個星期幾(wd: 0=週一…6=週日)；dates=農曆/節氣等逐年列出(農曆日期請每年校對)。lead=提前幾天開始準備。",
+  "events": [
+    {"zh": "冬至（吃湯圓）", "en": "Winter Solstice", "rule": {"type": "dates", "dates": ["2026-12-22"]}, "lead": 10, "hooks": ["一碗湯圓裡的宇宙", "最長的夜晚", "圍爐暖光"]},
+    {"zh": "聖誕節", "en": "Christmas", "rule": {"type": "fixed", "m": 12, "d": 25}, "lead": 21, "hooks": ["拆禮物的瞬間", "聖誕樹下的小世界", "交換禮物的社死"]},
+    {"zh": "跨年倒數", "en": "New Year's Eve", "rule": {"type": "fixed", "m": 12, "d": 31}, "lead": 14, "hooks": ["年度願望崩壞清單", "101 煙火視角", "年終結算"]},
+    {"zh": "尾牙/年終", "en": "Year-end party", "rule": {"type": "fixed", "m": 1, "d": 15}, "lead": 21, "hooks": ["抽獎前的靈魂拷問", "紅包厚度", "職場眾生相"]},
+    {"zh": "元旦", "en": "New Year's Day", "rule": {"type": "fixed", "m": 1, "d": 1}, "lead": 7, "hooks": ["新年新計畫三天後", "日出儀式"]},
+    {"zh": "春節（農曆初一）", "en": "Lunar New Year", "rule": {"type": "dates", "dates": ["2027-02-06"]}, "lead": 28, "hooks": ["年夜飯桌的小宇宙", "紅包的重量", "親戚連環問"]},
+    {"zh": "情人節", "en": "Valentine's Day", "rule": {"type": "fixed", "m": 2, "d": 14}, "lead": 21, "hooks": ["情書", "巧克力工廠", "單身反擊"]},
+    {"zh": "元宵節", "en": "Lantern Festival", "rule": {"type": "dates", "dates": ["2027-02-20"]}, "lead": 14, "hooks": ["燈籠裡的世界", "湯圓"]},
+    {"zh": "白色情人節", "en": "White Day", "rule": {"type": "fixed", "m": 3, "d": 14}, "lead": 10, "hooks": ["回禮的心機"]},
+    {"zh": "愚人節", "en": "April Fools", "rule": {"type": "fixed", "m": 4, "d": 1}, "lead": 10, "hooks": ["假的比真的還真"]},
+    {"zh": "清明", "en": "Tomb-sweeping", "rule": {"type": "dates", "dates": ["2027-04-05"]}, "lead": 10, "hooks": ["春雨", "山水", "追思"]},
+    {"zh": "母親節", "en": "Mother's Day", "rule": {"type": "nth_weekday", "m": 5, "n": 2, "wd": 6}, "lead": 21, "hooks": ["媽媽的口頭禪視覺化", "媽媽的包包宇宙"]},
+    {"zh": "畢業季", "en": "Graduation season", "rule": {"type": "fixed", "m": 6, "d": 10}, "lead": 21, "hooks": ["學士帽拋向天空", "校園最後一天"]},
+    {"zh": "端午節", "en": "Dragon Boat Festival", "rule": {"type": "dates", "dates": ["2027-06-09"]}, "lead": 14, "hooks": ["粽子", "龍舟"]},
+    {"zh": "七夕", "en": "Qixi", "rule": {"type": "dates", "dates": ["2027-08-08"]}, "lead": 14, "hooks": ["鵲橋", "牛郎織女的遠距離"]},
+    {"zh": "父親節", "en": "Father's Day", "rule": {"type": "fixed", "m": 8, "d": 8}, "lead": 21, "hooks": ["爸爸的沉默", "爸爸的後車廂宇宙"]},
+    {"zh": "開學日", "en": "Back to school", "rule": {"type": "fixed", "m": 9, "d": 1}, "lead": 10, "hooks": ["暑假作業最後一晚"]},
+    {"zh": "中秋節", "en": "Mid-Autumn", "rule": {"type": "dates", "dates": ["2027-09-15"]}, "lead": 21, "hooks": ["烤肉煙霧", "月餅", "月亮上的人"]},
+    {"zh": "雙十國慶", "en": "National Day", "rule": {"type": "fixed", "m": 10, "d": 10}, "lead": 7, "hooks": ["煙火"]},
+    {"zh": "萬聖節", "en": "Halloween", "rule": {"type": "fixed", "m": 10, "d": 31}, "lead": 21, "hooks": ["變裝", "糖果交易所"]},
+    {"zh": "雙11 購物節", "en": "Singles' Day", "rule": {"type": "fixed", "m": 11, "d": 11}, "lead": 14, "hooks": ["購物車的靈魂拷問", "拆箱"]},
+    {"zh": "黑色星期五", "en": "Black Friday", "rule": {"type": "nth_weekday", "m": 11, "n": 4, "wd": 4}, "lead": 10, "hooks": ["搶購戰場"]},
+    {"zh": "雙12", "en": "12.12", "rule": {"type": "fixed", "m": 12, "d": 12}, "lead": 5, "hooks": ["第二次剁手"]}
+  ],
+  "seasonal_moods": {
+    "1": ["寒流", "暖被窩", "新年新計畫"], "2": ["春雨", "年後症候群"], "3": ["花粉", "櫻花", "春睏"],
+    "4": ["梅雨前夕", "連假出遊"], "5": ["悶熱", "畢業", "母親節"], "6": ["梅雨", "颱風前夕", "冷氣癱"],
+    "7": ["酷暑", "鬼月", "冰品"], "8": ["颱風", "暑假尾聲"], "9": ["開學", "秋老虎", "中秋"],
+    "10": ["涼秋", "萬聖", "楓紅"], "11": ["轉涼", "購物節", "火鍋季"], "12": ["寒流", "聖誕", "年末崩潰", "跨年"]
+  }
+}

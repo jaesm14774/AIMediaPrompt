@@ -36,3 +36,6 @@ package-lock.json
 # Config secrets
 config/*.json
 config/social_media/credentials/
+Post/abandon/
+Prompt/Image/abandon/
+Prompt/Video/abandon/

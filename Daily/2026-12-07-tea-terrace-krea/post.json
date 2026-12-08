@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "title": "玻璃杯裡的阿里山茶園（Krea2）",
+  "created": "2026-12-07T14:56:05+00:00",
+  "budget": {
+    "max_images": 12,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 6,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Ultra-detailed macro photograph of one straight-sided clear glass tumbler, no lid, on a dark wooden table at sunrise. Sealed inside the glass like a cross-section is a miniature Alishan mountain: emerald tea terraces touch the glass wall on both sides with no gap, their contour lines bending along the curved glass, rising to a flat-bottomed sea of low stratus cloud spanning the inner width with a few green ridge tops poking through. A winding stone path, a tiny wooden hut with a bright warm glowing window, and clearly readable tiny dark silhouettes of tea pickers with conical hats and bamboo baskets. Bright golden backlight lights the landscape and cloud, vivid saturated emerald greens, thin rim light on the glass edge, condensation droplets, shallow depth of field, 85mm macro lens, photorealistic, vertical 3:4, glass centered and fully visible. LOCK: exactly one glass, no lid, no straw, no hands, no steam, no smoke, no mist outside the glass, no readable text, no logos.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T14:58:43+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.png",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.0,
+              "subject_integrity": 8.0,
+              "composition_light": 8.3,
+              "prompt_fidelity": 8.0,
+              "replicability": 8.0
+            },
+            "hard_fails": [],
+            "mean": 8.06,
+            "verdict": "reject",
+            "reasons": [
+              "mean 8.06 < 9.0"
+            ],
+            "notes": "小錐形杯非直壁;場景無折射像貼圖;無水珠",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T14:59:43+00:00"
+          }
+        },
+        {
+          "file": "media/r01_2.png",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.5,
+              "subject_integrity": 8.0,
+              "composition_light": 8.5,
+              "prompt_fidelity": 7.3,
+              "replicability": 8.0
+            },
+            "hard_fails": [],
+            "mean": 8.06,
+            "verdict": "reject",
+            "reasons": [
+              "mean 8.06 < 9.0",
+              "prompt_fidelity 7.3 < 7.5"
+            ],
+            "notes": "弧形無腳酒杯違反直壁杯;左側缺梯田;無水珠",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T14:59:43+00:00"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Macro photograph of one plain straight-sided clear glass tumbler with perfectly vertical walls and a flat thick base, like a simple drinking glass, on a dark wooden table at sunrise. Sealed inside the glass like a cross-section is a miniature Alishan mountain: emerald tea terraces fill the full inner width and touch the glass wall on both sides, their contour lines bending along the curved glass and magnified by it, rising to a sea of low stratus cloud with a distinct flat lower edge and a few green ridge tops poking through. A winding stone path, a tiny wooden hut with a bright warm glowing window, tiny tea pickers in conical hats carrying bamboo baskets. Strong golden backlight, vivid emerald greens, water droplets running down the outer glass surface, sharp in the foreground, thin rim light on the glass edge, shallow depth of field, 85mm lens, photorealistic, vertical 3:4, the glass centered and fully visible, empty open top, clean background without any text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T15:00:36+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.png",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.3,
+              "subject_integrity": 8.0,
+              "composition_light": 8.2,
+              "prompt_fidelity": 7.5,
+              "replicability": 8.2
+            },
+            "hard_fails": [],
+            "mean": 8.04,
+            "verdict": "reject",
+            "reasons": [
+              "mean 8.04 < 9.0"
+            ],
+            "notes": "錐形杯;逆光未進杯內;採茶人黏成一團",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:01:57+00:00"
+          }
+        },
+        {
+          "file": "media/r02_2.png",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.5,
+              "subject_integrity": 8.0,
+              "composition_light": 8.5,
+              "prompt_fidelity": 7.6,
+              "replicability": 8.2
+            },
+            "hard_fails": [],
+            "mean": 8.16,
+            "verdict": "reject",
+            "reasons": [
+              "mean 8.16 < 9.0"
+            ],
+            "notes": "錐形杯;左上髒斑;水珠過密",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:01:58+00:00"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Macro photograph of one straight cylindrical highball glass, rim and base exactly the same diameter, walls parallel, flat thick base, on a dark wooden table at sunrise. Sealed inside the glass like a cross-section is a miniature Alishan mountain at a single miniature scale: emerald tea terraces fill the full inner width wall to wall, their contour lines curving and stretching near the glass edges like a lens, climbing to a sea of low stratus cloud whose lower edge lies in one horizontal line across the whole glass, with a few green ridge tops poking through. A winding stone path, a tiny wooden hut with a bright warm glowing window, and a few tiny tea pickers well separated along the path, each with a conical hat and a bamboo basket on the back. Strong golden sunrise backlight shining through the glass, rim-lighting the tea leaves, cloud tops and hut roof with a thin glowing edge, vivid emerald greens. A few clean water droplets on the outer surface, sharp in the foreground, clear glass interior, thin rim light on the glass edge, shallow depth of field, 85mm lens, photorealistic, vertical 3:4, the glass centered and fully visible, empty open top, clean background without any text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T15:06:18+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.png",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.3,
+              "subject_integrity": 7.8,
+              "composition_light": 8.4,
+              "prompt_fidelity": 7.5,
+              "replicability": 8.0
+            },
+            "hard_fails": [],
+            "mean": 8.0,
+            "verdict": "reject",
+            "reasons": [
+              "mean 8.0 < 9.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:08:35+00:00"
+          }
+        },
+        {
+          "file": "media/r03_2.png",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.2,
+              "subject_integrity": 7.7,
+              "composition_light": 8.3,
+              "prompt_fidelity": 7.6,
+              "replicability": 8.0
+            },
+            "hard_fails": [],
+            "mean": 7.96,
+            "verdict": "reject",
+            "reasons": [
+              "mean 7.96 < 9.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:08:36+00:00"
+          }
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "master_prompt": "",
+  "approved": [],
+  "copy": {},
+  "publish": []
+}

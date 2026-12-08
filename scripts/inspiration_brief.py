@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""
+每日靈感簡報 / Daily inspiration brief（離線、可重現；外部即時來源由 /daily-inspiration skill 用 WebSearch 補）
+
+輸入（全部在 repo 內，不需網路）:
+  - data/inspiration/calendar.json   時節日曆
+  - data/inspiration/axes.json       靈感碰撞軸（題材世界 × 反差機制 × 媒材 × 情緒 × 模仿格）
+  - Prompt/**                        已用過的題材（pending / shared / abandon 全部算）
+  - data/review_log.jsonl            Discord 審核紀錄（退回原因 = 雷區）
+  - research/inbox/*.md              你隨手丟進來的觀察（連結、截圖描述、靈感）
+
+輸出: 印出並寫入 research/daily/<日期>-brief.md
+
+用法:
+    python scripts/inspiration_brief.py
+    python scripts/inspiration_brief.py --date 2026-12-08 --seeds 6 --lookahead 28
+"""
+
+import argparse
+import calendar as cal
+import json
+import random
+import sys
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from typing import Dict, List, Optional
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATA = PROJECT_ROOT / "data" / "inspiration"
+
+
+def load(name: str) -> Dict:
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
+
+
+def event_dates(rule: Dict, year: int) -> List[date]:
+    t = rule["type"]
+    if t == "fixed":
+        return [date(year, rule["m"], rule["d"])]
+    if t == "dates":
+        return [date.fromisoformat(d) for d in rule["dates"] if d.startswith(str(year))]
+    if t == "nth_weekday":
+        first_wd, days = cal.monthrange(year, rule["m"])
+        day = 1 + (rule["wd"] - first_wd) % 7 + 7 * (rule["n"] - 1)
+        return [date(year, rule["m"], day)] if day <= days else []
+    return []
+
+
+def upcoming(today: date, lookahead: int) -> List[Dict]:
+    out = []
+    for ev in load("calendar.json")["events"]:
+        for year in (today.year, today.year + 1):
+            for d in event_dates(ev["rule"], year):
+                delta = (d - today).days
+                if 0 <= delta <= lookahead:
+                    out.append({**ev, "date": d, "in_days": delta, "in_window": delta <= ev["lead"]})
+    return sorted(out, key=lambda e: e["in_days"])
+
+
+def prompt_corpus() -> List[Dict]:
+    """所有 Prompt（含 shared / abandon）的名稱 + 開頭文字，用來統計題材使用度。"""
+    corpus = []
+    for kind in ("Image", "Video"):
+        for p in (PROJECT_ROOT / "Prompt" / kind).rglob("*.md"):
+            try:
+                head = p.read_text(encoding="utf-8")[:400]
+            except OSError:
+                head = ""
+            corpus.append({"name": p.stem, "text": p.stem + " " + head,
+                           "abandon": "abandon" in [x.lower() for x in p.parts]})
+    for post in _daily_posts():  # 每日流程的貼文也算已用過的題材
+        corpus.append({"name": post["dir"], "text": f"{post['dir']} {post.get('title', '')}", "abandon": False})
+    return corpus
+
+
+def _daily_posts() -> List[Dict]:
+    """Daily/<日期-slug>/post.json（每日變現流程）；壞檔直接略過。"""
+    out = []
+    for f in sorted((PROJECT_ROOT / "Daily").glob("*/post.json")):
+        try:
+            data = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(data, dict):
+            out.append({**data, "dir": f.parent.name})
+    return out
+
+
+def usage(item: Dict, corpus: List[Dict]) -> int:
+    kws = item.get("kw", [])
+    return sum(1 for c in corpus if any(k.lower() in c["text"].lower() for k in kws))
+
+
+def rejected_reasons(limit: int = 12) -> List[Dict]:
+    """舊流程（data/review_log.jsonl）與每日流程（Daily/*/post.json 的 review）的退回紀錄，依時間排序。"""
+    rows = []
+    log = PROJECT_ROOT / "data" / "review_log.jsonl"
+    if log.exists():
+        for line in log.read_text(encoding="utf-8").splitlines():
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if r.get("action") == "reject":
+                rows.append(r)
+    for post in _daily_posts():
+        review = post.get("review")
+        if isinstance(review, dict) and review.get("status") == "rejected":
+            rows.append({"name": post["dir"], "reason": review.get("reason", ""), "ts": review.get("at", "")})
+    rows.sort(key=lambda r: str(r.get("ts", "")))
+    return rows[-limit:]
+
+
+def inbox_items(today: date, days: int = 14) -> List[str]:
+    inbox = PROJECT_ROOT / "research" / "inbox"
+    if not inbox.exists():
+        return []
+    cutoff = datetime.combine(today - timedelta(days=days), datetime.min.time()).timestamp()
+    items = []
+    for p in sorted(inbox.glob("*.md")):
+        if p.stat().st_mtime >= cutoff:
+            first = next((l.strip("# ").strip() for l in p.read_text(encoding="utf-8").splitlines() if l.strip()), p.stem)
+            items.append(f"{p.name}: {first}")
+    return items
+
+
+def pick_least_used(items: List[Dict], corpus: List[Dict], rng: random.Random, k: int) -> List[Dict]:
+    """使用度越低權重越高；同一天用同一個 seed 結果固定。"""
+    scored = [(usage(i, corpus), i) for i in items]
+    weights = [1.0 / (1 + u) ** 1.5 for u, _ in scored]
+    chosen, pool = [], list(zip(scored, weights))
+    for _ in range(min(k, len(pool))):
+        total = sum(w for _, w in pool)
+        r, acc = rng.uniform(0, total), 0.0
+        for idx, (si, w) in enumerate(pool):
+            acc += w
+            if r <= acc:
+                chosen.append({**si[1], "_used": si[0]})
+                pool.pop(idx)
+                break
+    return chosen
+
+
+def build(today: date, seeds: int, lookahead: int) -> str:
+    axes = load("axes.json")
+    corpus = prompt_corpus()
+    rng = random.Random(today.toordinal())
+
+    events = upcoming(today, lookahead)
+    moods = load("calendar.json")["seasonal_moods"].get(str(today.month), [])
+
+    worlds = pick_least_used(axes["worlds"], corpus, rng, seeds)
+    mechs = pick_least_used(axes["mechanisms"], corpus, rng, seeds)
+    mediums = pick_least_used(axes["mediums"], corpus, rng, seeds)
+    emotions = pick_least_used(axes["emotions"], corpus, rng, seeds)
+    slots = rng.sample(axes["imitation_slots"], min(seeds, len(axes["imitation_slots"])))
+
+    saturated = sorted(
+        ((usage(i, corpus), i["zh"]) for ax in ("worlds", "mechanisms", "mediums") for i in axes[ax]),
+        reverse=True)[:6]
+
+    L = [f"# 每日靈感簡報 / Daily Inspiration Brief — {today.isoformat()}", "",
+         f"> Repo 現有 Prompt {len(corpus)} 筆（含 shared / abandon）。以下由離線資料產生；外部即時趨勢請接著執行 `/daily-inspiration` 的 Step 2。", ""]
+
+    L += ["## 1. 時節雷達 / Calendar radar", ""]
+    if events:
+        for e in events:
+            flag = "🔥 現在就該做" if e["in_window"] else "⏳ 預備"
+            L.append(f"- **{e['zh']}**（{e['en']}）{e['date']}，還有 {e['in_days']} 天 {flag}｜切入點：{'、'.join(e['hooks'])}")
+    else:
+        L.append(f"- 未來 {lookahead} 天內無節慶，改走時節氛圍。")
+    L.append(f"- 本月氛圍：{'、'.join(moods)}")
+    L.append("")
+
+    L += ["## 2. 避雷 / Avoid", "", "**最常被用的題材（請刻意避開）：**"]
+    L += [f"- {zh}（已用 {n} 次）" for n, zh in saturated if n]
+    rej = rejected_reasons()
+    L += ["", "**Discord 審核被退回的原因（abandon 教訓）：**"]
+    L += [f"- {r['name']}：{r.get('reason') or '（未填）'}" for r in rej] or ["- 尚無退回紀錄（之後 `prompt_lifecycle.py reject --reason` 會累積在這裡）"]
+    L.append("")
+
+    L += [f"## 3. 碰撞種子 / Collision seeds（偏好 repo 內用得最少的組合）", ""]
+    for i in range(len(worlds)):
+        parts = [
+            f"**題材** {worlds[i]['zh']}（用過 {worlds[i]['_used']}）",
+            f"**機制** {mechs[i % len(mechs)]['zh']}",
+            f"**媒材** {mediums[i % len(mediums)]['zh']}",
+            f"**情緒** {emotions[i % len(emotions)]['zh']}",
+            f"**模仿格** {slots[i % len(slots)]}",
+        ]
+        L.append(f"{i + 1}. " + " × ".join(parts))
+    L.append("")
+    L.append("> 種子只是起手式：每組要再追問「第二層是什麼」，並通過 skill 內的 Imitation Bait Test。")
+    L.append("")
+
+    L += ["## 4. 你的收件匣 / Inbox（research/inbox/，近 14 天）", ""]
+    L += [f"- {x}" for x in inbox_items(today)] or ["- 空。看到有感的 Reel/貼文/新聞，丟一個 .md 到 `research/inbox/`（一行連結＋一句為什麼有感）即可。"]
+    L.append("")
+
+    d = today.isoformat()
+    L += ["## 5. 外部偵察查詢 / Scout queries（交給 WebSearch）", "",
+          f"- 台灣今日熱門話題 {d}", f"- 台灣 Threads / Dcard / PTT 熱門 本週",
+          f"- Instagram Reels viral AI trend this week", f"- TikTok AI image video trend template {d[:7]}",
+          f"- r/midjourney r/aiArt top this week prompt", f"- Civitai / Hugging Face trending this week",
+          f"- {events[0]['zh'] if events else moods[0]} 創意 視覺 梗" if (events or moods) else "- 本週 創意 視覺 梗",
+          "- 非 AI 圈：本週話題設計 / 電影預告 / 科普 / 美食 / 歷史冷知識（跨界才有新鮮感）", ""]
+    return "\n".join(L)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="每日靈感簡報（離線）")
+    ap.add_argument("--date", help="YYYY-MM-DD，預設今天")
+    ap.add_argument("--seeds", type=int, default=5)
+    ap.add_argument("--lookahead", type=int, default=28)
+    ap.add_argument("--no-write", action="store_true")
+    args = ap.parse_args()
+
+    today = date.fromisoformat(args.date) if args.date else date.today()
+    text = build(today, args.seeds, args.lookahead)
+    print(text)
+    if not args.no_write:
+        out = PROJECT_ROOT / "research" / "daily" / f"{today.isoformat()}-brief.md"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8")
+        print(f"\n[OK] 已寫入 {out.relative_to(PROJECT_ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

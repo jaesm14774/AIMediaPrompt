@@ -1,0 +1,43 @@
+{
+  "hook": "你家的電鍋裡，其實藏著一座山城寺廟 🏯",
+  "intro": "同一個模板，四個日常物品：電鍋、抽屜、冰箱、行李箱，打開之後各藏著一個縮小的古文明世界。複製下面的模板、換掉 5 個空格，你也能讓家裡任何東西「打開就是另一個世界」。（圖片皆為 AI 生成）",
+  "slot_hints": {
+    "object": "主角日常物品，要有一個能打開的口（電鍋、抽屜、冰箱、行李箱）；寫出材質與一點使用痕跡更真實",
+    "opening": "它怎麼被打開、從什麼角度看進去（掀蓋、拉開一半、門全開）",
+    "world": "藏在裡面的古文明或奇幻場景，最好與容器的形狀吻合（鍋形配山城、長方抽屜配港口）",
+    "light": "世界裡的光源與色溫，決定整張圖的氣氛",
+    "backdrop": "物品外面的背景，保持柔焦、單純"
+  },
+  "why_it_works": [
+    {
+      "clause": "Hidden inside, filling the whole interior from edge to edge, is <world>",
+      "why": "「填滿整個內部、邊到邊」是公式的支點：世界必須長滿容器，才像「藏在裡面」，而不是在物品旁邊多放一個擺飾。"
+    },
+    {
+      "clause": "built at tiny scale to fit the space exactly",
+      "why": "「縮小到剛好塞滿」讓讀者的大腦自動補上尺度反差，尺度反差就是驚奇本身。"
+    },
+    {
+      "clause": "The outside of the object is ordinary and realistic with everyday wear, so the hidden world is a surprise.",
+      "why": "外面越平凡、有使用痕跡，裡面越讓人意外。我們發現容器形狀和世界吻合時最強（鍋形配山城、抽屜配港口），開口太小的物品（例如洗衣機的圓窗）世界會被框成小圓洞，所以這一輯換掉了。"
+    },
+    {
+      "clause": "A few minuscule glowing lanterns hint at the scale.",
+      "why": "幾盞微小的燈籠是比例尺：看到燈籠才知道神殿真的只有手掌大。"
+    },
+    {
+      "clause": "Shallow depth of field, 50mm macro lens, photorealistic",
+      "why": "微距加淺景深讓材質（皮革、金屬、水氣）全部可信，寫實外殼才撐得起奇幻內容。"
+    }
+  ],
+  "variations": [
+    "把 <object> 換成一台烤箱，<world> 換成燃著火光的火山神殿",
+    "把 <object> 換成一個書包，<world> 換成雲上的空中花園城市",
+    "把 <light> 換成夜晚月光與螢火蟲，同一個世界變成另一種氣氛",
+    "挑戰：<object> 選開口大、內部空間清楚的物品（鞋盒、便當盒、音響），世界最容易填滿"
+  ],
+  "english": "One template, four everyday objects: a rice cooker, a drawer, a fridge and a suitcase each open onto a hidden miniature ancient world. Copy the template, swap the 5 slots, and turn any object in your home into a doorway. All images are AI generated.",
+  "cta": "你最想打開哪個東西？\nA) 書包裡的雲上城市\nB) 烤箱裡的火山神殿\nC) 鞋盒裡的地下古城\nD) 留言你家的物品，我挑一個做下一篇！\n收藏起來，換成你家的東西試試。",
+  "hashtags": ["#Krea2", "#AI繪圖", "#Prompt教學", "#微縮世界", "#PromptTemplate"],
+  "x_text": "一個模板，四個日常物品打開都是另一個世界 🏯 電鍋、抽屜、冰箱、行李箱，各藏著一座縮小的古文明。模板與 5 個空格都在最後一張圖，複製後換成你家的東西。圖片為 AI 生成。"
+}

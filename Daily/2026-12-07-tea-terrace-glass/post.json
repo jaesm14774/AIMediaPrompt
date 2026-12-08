@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "title": "玻璃杯裡的阿里山茶園",
+  "created": "2026-12-07T14:43:53+00:00",
+  "budget": {
+    "max_images": 12,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 6,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Ultra-detailed macro photograph of one clear glass tumbler with no lid on a dark wooden table at dawn. Inside the glass lives a complete miniature Alishan mountain: layered emerald tea terraces climb the glass from the bottom to the rim, a winding stone path, a tiny wooden tea hut with a warm glowing window, small silhouettes of tea pickers carrying bamboo baskets, and a sea of white cloud filling the top of the glass and spilling gently over the rim as soft mist. Golden sunrise light enters from behind the glass, a thin rim light along the glass edge, a few condensation droplets, shallow depth of field, 85mm macro lens, soft teal and gold color grading, photorealistic, vertical 3:4 composition, the glass centered and fully visible. LOCK: exactly one glass, no lid, no straw, no hands, no readable text or letters anywhere, no logos.",
+      "model": "nano2",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T14:44:37+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.0,
+              "subject_integrity": 7.5,
+              "composition_light": 8.0,
+              "prompt_fidelity": 7.5,
+              "replicability": 7.8
+            },
+            "hard_fails": [],
+            "mean": 7.76,
+            "verdict": "reject",
+            "reasons": [
+              "mean 7.76 < 9.0"
+            ],
+            "notes": "杯口右側煙柱垂到桌面像熱飲蒸氣;梯田偏右下像貼圖無折射",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T14:45:51+00:00"
+          }
+        },
+        {
+          "file": "media/r01_2.jpg",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.5,
+              "subject_integrity": 8.0,
+              "composition_light": 8.5,
+              "prompt_fidelity": 8.5,
+              "replicability": 7.8
+            },
+            "hard_fails": [],
+            "mean": 8.26,
+            "verdict": "reject",
+            "reasons": [
+              "mean 8.26 < 9.0"
+            ],
+            "notes": "杯左煙簾貼杯壁;前景茶樹過銳;杯上段約1/5純白霧",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T14:45:51+00:00"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Ultra-detailed macro photograph of one clear glass tumbler with no lid on a dark wooden table at dawn. Inside the glass lives a miniature Alishan mountain: layered emerald tea terraces fill the full width of the glass and rise as stepped slopes from the base up to a flat-bottomed sea of white stratus cloud sitting inside the upper part of the glass, a winding stone path, a tiny wooden tea hut with a warm glowing window, small silhouettes of tea pickers carrying bamboo baskets. The whole landscape is visibly refracted and slightly magnified by the curved glass wall, with reflections and condensation droplets crossing over it. Golden sunrise light from behind the glass, thin rim light on the glass edge, shallow depth of field, 85mm macro lens, soft teal and gold color grading, photorealistic, vertical 3:4 composition, the glass centered and fully visible. LOCK: exactly one glass, no lid, no straw, no hands, no steam, no smoke, no mist outside the glass, no readable text or letters anywhere, no logos.",
+      "model": "nano2",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T14:46:35+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.0,
+              "subject_integrity": 7.6,
+              "composition_light": 8.3,
+              "prompt_fidelity": 7.5,
+              "replicability": 7.8
+            },
+            "hard_fails": [],
+            "mean": 7.84,
+            "verdict": "reject",
+            "reasons": [
+              "mean 7.84 < 9.0"
+            ],
+            "notes": "梯田左右有空隙像貼圖無折射;雲是積雲團非平底層雲",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T14:47:50+00:00"
+          }
+        },
+        {
+          "file": "media/r02_2.jpg",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.3,
+              "subject_integrity": 8.2,
+              "composition_light": 8.2,
+              "prompt_fidelity": 8.2,
+              "replicability": 7.8
+            },
+            "hard_fails": [],
+            "mean": 8.14,
+            "verdict": "reject",
+            "reasons": [
+              "mean 8.14 < 9.0"
+            ],
+            "notes": "採茶人退化成褐點;整體偏暗偏灰;折射與層雲較佳",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T14:47:51+00:00"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Ultra-detailed macro photograph of one straight-sided clear glass tumbler, no lid, on a dark wooden table at sunrise. Sealed inside the glass like a cross-section is a miniature Alishan mountain: emerald tea terraces touch the glass wall on both sides with no gap, their contour lines bending along the curved glass, rising to a flat-bottomed sea of low stratus cloud spanning the inner width with a few green ridge tops poking through. A winding stone path, a tiny wooden hut with a bright warm glowing window, and clearly readable tiny dark silhouettes of tea pickers with conical hats and bamboo baskets. Bright golden backlight lights the landscape and cloud, vivid saturated emerald greens, thin rim light on the glass edge, condensation droplets, shallow depth of field, 85mm macro lens, photorealistic, vertical 3:4, glass centered and fully visible. LOCK: exactly one glass, no lid, no straw, no hands, no steam, no smoke, no mist outside the glass, no readable text, no logos.",
+      "model": "nano2",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T14:49:44+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.3,
+              "subject_integrity": 7.8,
+              "composition_light": 8.3,
+              "prompt_fidelity": 7.8,
+              "replicability": 7.6
+            },
+            "hard_fails": [],
+            "mean": 7.96,
+            "verdict": "reject",
+            "reasons": [
+              "mean 7.96 < 9.0"
+            ],
+            "notes": "錐形杯非直筒;景觀矩形剪貼有縫;逆光不金;採茶人偏小",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T14:51:02+00:00"
+          }
+        },
+        {
+          "file": "media/r03_2.jpg",
+          "review": {
+            "scores": {
+              "stop_scroll": 7.7,
+              "subject_integrity": 7.8,
+              "composition_light": 7.5,
+              "prompt_fidelity": 7.1,
+              "replicability": 7.6
+            },
+            "hard_fails": [],
+            "mean": 7.54,
+            "verdict": "reject",
+            "reasons": [
+              "mean 7.54 < 9.0",
+              "prompt_fidelity 7.1 < 7.5"
+            ],
+            "notes": "背景灰白霧;錐形杯;採茶人更少更小",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T14:51:03+00:00"
+          }
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "master_prompt": "",
+  "approved": [],
+  "copy": {},
+  "publish": []
+}

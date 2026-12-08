@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "title": "蛋黃日出",
+  "created": "2026-12-07T15:10:11+00:00",
+  "budget": {
+    "max_images": 12,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 6,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Macro photograph of a soft-boiled egg in a white ceramic egg cup on a rustic breakfast table, the top of the shell cracked open and lifted away. Inside, the glowing orange yolk is a huge low sun rising over a calm sea of glossy white, the egg white acting as a still ocean that reflects the sun in a long golden path. A few tiny fishing boats with warm lantern lights sail on the white sea, a tiny lighthouse stands on a broken shell-fragment island, soft pink and orange morning haze rises like steam, and the jagged cracked shell edge forms a dark rocky coastline in the foreground. Cinematic miniature scene, warm sunrise glow lighting the inside of the shell, shallow depth of field, 85mm lens, photorealistic, vertical 3:4, egg cup centered, clean background without any text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T15:10:52+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 7.0,
+              "craft": 6.5,
+              "prompt_fidelity": 6.0
+            },
+            "hard_fails": [],
+            "mean": 6.5,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.5 < 8.5",
+              "want_to_try 7.0 < 8.0",
+              "craft 6.5 < 7.5",
+              "prompt_fidelity 6.0 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:11:51+00:00"
+          }
+        },
+        {
+          "file": "media/r01_2.png",
+          "review": {
+            "scores": {
+              "wow": 5.0,
+              "want_to_try": 6.0,
+              "craft": 6.5,
+              "prompt_fidelity": 3.5
+            },
+            "hard_fails": [],
+            "mean": 5.25,
+            "verdict": "reject",
+            "reasons": [
+              "wow 5.0 < 8.5",
+              "want_to_try 6.0 < 8.0",
+              "craft 6.5 < 7.5",
+              "prompt_fidelity 3.5 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:11:52+00:00"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Extreme close-up macro photograph of a soft-boiled egg standing in a small white egg cup, the top third of the shell removed and resting beside the cup. The egg fills most of the frame. Inside the shell the cut egg is a tiny seaside world: the glossy translucent egg white is a calm still ocean, and one single round glossy orange yolk sits half-sunk at the horizon of that ocean like a rising sun, its golden reflection stretching across the egg white toward the viewer. A tiny lighthouse and a couple of small wooden fishing boats with warm lanterns sit on the egg-white sea, the broken shell rim forming a rocky coastline. The yolk is the only sun, all sky and soft pink haze stay inside the shell opening, and the background outside the egg is plain pale linen. Warm sunrise glow from within, shallow depth of field, 85mm lens, photorealistic, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T15:12:29+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.4,
+              "want_to_try": 8.3,
+              "craft": 7.5,
+              "prompt_fidelity": 8.5
+            },
+            "hard_fails": [],
+            "mean": 7.93,
+            "verdict": "reject",
+            "reasons": [
+              "wow 7.4 < 8.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:13:35+00:00"
+          }
+        },
+        {
+          "file": "media/r02_2.png",
+          "review": {
+            "scores": {
+              "wow": 6.3,
+              "want_to_try": 8.0,
+              "craft": 6.5,
+              "prompt_fidelity": 6.0
+            },
+            "hard_fails": [],
+            "mean": 6.7,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.3 < 8.5",
+              "craft 6.5 < 7.5",
+              "prompt_fidelity 6.0 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:13:35+00:00"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Extreme close-up macro photograph of a soft-boiled egg in a small white egg cup on pale linen, the top third of the shell removed, the whole removed shell piece resting fully in frame beside the cup. Inside the shell the cut egg is a tiny seaside world: the glossy translucent egg white is a calm mirror-still ocean, and one single round glossy orange yolk sits at the far end of the opening touching the horizon like a rising sun, with a bright golden light path on the water leading from the yolk toward the viewer, the nearest water empty and clear. A tiny lighthouse and a couple of small wooden fishing boats sit far from the viewer, their lanterns and beam lit only by the yolk's glow, the broken shell rim forming a rocky coastline. All sky and soft pink haze stay inside the shell opening. Warm sunrise glow from within, shallow depth of field, 85mm lens, photorealistic, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T15:15:10+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.png",
+          "review": {
+            "scores": {
+              "wow": 5.5,
+              "want_to_try": 6.5,
+              "craft": 6.0,
+              "prompt_fidelity": 4.5
+            },
+            "hard_fails": [],
+            "mean": 5.62,
+            "verdict": "reject",
+            "reasons": [
+              "wow 5.5 < 8.5",
+              "want_to_try 6.5 < 8.0",
+              "craft 6.0 < 7.5",
+              "prompt_fidelity 4.5 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:16:12+00:00"
+          }
+        },
+        {
+          "file": "media/r03_2.png",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 7.0,
+              "craft": 7.0,
+              "prompt_fidelity": 6.0
+            },
+            "hard_fails": [],
+            "mean": 6.62,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.5 < 8.5",
+              "want_to_try 7.0 < 8.0",
+              "craft 7.0 < 7.5",
+              "prompt_fidelity 6.0 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:16:12+00:00"
+          }
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "master_prompt": "",
+  "approved": [],
+  "copy": {},
+  "publish": []
+}

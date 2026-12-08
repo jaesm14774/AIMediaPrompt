@@ -1,0 +1,31 @@
+{
+  "hook": "一杯珍珠奶茶裡，住著一整座台灣夜市 🏮",
+  "intro": "AI 生成。同一段 Prompt 連出兩張，結構都穩，下面是完整 Prompt，複製就能用。這段 Prompt 我改了三版才過關，每個修改都寫在「設計巧思」裡。",
+  "why_it_works": [
+    {
+      "clause": "fills the whole cup interior from the tea surface all the way up to the open rim, with no empty air space",
+      "why": "寫「很多」模型只會在杯子中間畫一條窄帶；寫清楚佔比與位置，夜市才會真的長滿整個杯子。"
+    },
+    {
+      "clause": "no lid, no straw ... zero straws, zero lids",
+      "why": "吸管和杯蓋是最容易破壞構圖與物理的配件（前兩版吸管穿過蓋子、擋住主角）。與其叫它別擋住，不如直接拿掉。"
+    },
+    {
+      "clause": "pure blank glowing light panels ... zero strokes, zero characters, zero patterns",
+      "why": "背景招牌最容易生出亂碼偽字。把它定義成純光板，散景依然有夜市的暖光，卻不會出現假文字。"
+    },
+    {
+      "clause": "Exactly 6 large glossy translucent black tapioca pearls with sharp specular highlights ... stacked like boulders",
+      "why": "給數量、材質與高光，珍珠才有體積；下層只留幾顆失焦的，才能襯出「巨石」的尺度感。"
+    }
+  ],
+  "variations": [
+    "把「手搖杯」換成玻璃燈泡、玻璃罐或茶壺",
+    "把「台灣夜市」換成廟會、老街或漁港碼頭",
+    "把「夜晚濕潤街道」換成雨後黃昏，色調改成 warm gold and soft pink"
+  ],
+  "english": "A whole Taiwanese night market living inside a bubble tea cup. AI generated. The same prompt gave a consistent result on two separate runs, and it took three revisions to get there. Full prompt above, copy it and make your own.",
+  "cta": "收藏起來，下次直接貼上。想看下一個「容器裡的世界」留言告訴我。",
+  "hashtags": ["#AI繪圖", "#Prompt", "#NanoBanana", "#台灣夜市"],
+  "x_text": "一杯珍珠奶茶裡，住著一整座台灣夜市 🏮\n完整 Prompt 在第二張圖，收藏起來直接貼。"
+}

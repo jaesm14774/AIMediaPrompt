@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "title": "貓影成龍",
+  "created": "2026-12-07T15:21:18+00:00",
+  "budget": {
+    "max_images": 12,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 4,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Photograph of a small chubby orange tabby cat sitting calmly on a wooden floor in warm low evening sunlight, looking sleepy and unbothered. On the white wall behind it, the cat's long cast shadow is not a cat shadow: it is the giant dark silhouette of a roaring dragon with wings spread wide, matching the cat's sitting pose and outline, sharp-edged and dramatic, clearly cast by the same sunlight. Cozy living room, soft dust in the light, shallow depth of field, 50mm lens, photorealistic, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T15:21:53+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 8.0,
+              "craft": 6.5,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [
+              "anatomy_or_count"
+            ],
+            "mean": 7.0,
+            "verdict": "reject",
+            "reasons": [
+              "anatomy_or_count",
+              "wow 6.5 < 8.5",
+              "craft 6.5 < 7.5",
+              "prompt_fidelity 7.0 < 7.5"
+            ],
+            "notes": "第二個貓形影子與龍影並存",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:22:49+00:00"
+          }
+        },
+        {
+          "file": "media/r01_2.png",
+          "review": {
+            "scores": {
+              "wow": 6.0,
+              "want_to_try": 8.0,
+              "craft": 5.5,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [
+              "anatomy_or_count"
+            ],
+            "mean": 6.5,
+            "verdict": "reject",
+            "reasons": [
+              "anatomy_or_count",
+              "wow 6.0 < 8.5",
+              "craft 5.5 < 7.5",
+              "prompt_fidelity 6.5 < 7.5"
+            ],
+            "notes": "第二個貓形影子與龍影並存",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:22:49+00:00"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Photograph of a small chubby orange tabby cat sitting calmly and sleepily on a wooden floor in warm low evening sunlight, in front of a large clean flat white wall. The cat's cast shadow on the wall is the only shadow, and it is a huge, sharp, solid black dragon silhouette: the cat's round chubby sitting body is the dragon's body, the cat's two ears become the dragon's two horns, the cat's tail becomes the dragon's long tail, and giant wings spread wide above, with its mouth open in a roar. The dragon silhouette is fully intact and unbroken, with no bright spots inside it, and there is no separate cat-shaped shadow. Cozy living room, shallow depth of field, 50mm lens, photorealistic, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T15:23:24+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 7.5,
+              "craft": 7.5,
+              "prompt_fidelity": 4.5
+            },
+            "hard_fails": [],
+            "mean": 6.5,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.5 < 8.5",
+              "want_to_try 7.5 < 8.0",
+              "prompt_fidelity 4.5 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:24:18+00:00"
+          }
+        },
+        {
+          "file": "media/r02_2.png",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.5,
+              "craft": 7.8,
+              "prompt_fidelity": 4.5
+            },
+            "hard_fails": [],
+            "mean": 6.7,
+            "verdict": "reject",
+            "reasons": [
+              "wow 7.0 < 8.5",
+              "want_to_try 7.5 < 8.0",
+              "prompt_fidelity 4.5 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:24:18+00:00"
+          }
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "master_prompt": "",
+  "approved": [],
+  "copy": {},
+  "publish": []
+}

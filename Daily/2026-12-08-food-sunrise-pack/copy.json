@@ -1,0 +1,52 @@
+{
+  "hook": "你的早餐裡，其實住著一整個日出 🌅",
+  "intro": "同一個模板，四碗食物：蛋黃、冰淇淋球、檸檬片、芒果球，各自變成太陽或月亮，升在蛋白、仙草、愛玉與豆花做的海上。複製下面的模板、換掉 7 個空格，你也能把任何一碗食物變成一片天空。（圖片皆為 AI 生成）",
+  "slot_hints": {
+    "vessel": "主角容器與食物，要有一個平整的液面或開口（蛋杯、淺碗、玻璃碗）",
+    "sea": "當成海的液體或膏狀食物（蛋白、仙草凍、愛玉、豆花）；要選有平整液面的",
+    "sun": "當成太陽或月亮的圓形食物（蛋黃、冰淇淋球、檸檬片、芒果球）；能被背光透亮的更像太陽",
+    "landmarks": "海上的小船與燈塔，用同一碗食物裡的食材取代更有趣",
+    "coast": "當成岩岸的食材（碎蛋殼、花生碎、芋圓、黑糖結晶、紅豆）",
+    "backdrop": "碗外的桌面或背景，保持單純",
+    "mood": "光的氣氛：日出、日落、月光、破曉，決定整張圖的色溫"
+  },
+  "why_it_works": [
+    {
+      "clause": "<sun> sits half-sunk at the horizon of that ocean",
+      "why": "「半沉在地平線」是整個公式的支點：圓形食物只要卡在液面邊緣，大腦立刻讀成日出或月出，完全不用寫「日出」兩個字。"
+    },
+    {
+      "clause": "That glowing round food is the sun itself, and the sky above it is an empty soft gradient with nothing else shining",
+      "why": "我們試過寫「它是天上唯一的光」，有幾張反而多畫出第二顆太陽或月亮。改成「這顆食物『就是』太陽、天空是空的漸層」之後，這種情況明顯變少：用正面描述，不要用否定句。"
+    },
+    {
+      "clause": "its bright reflection stretching across the surface toward the viewer",
+      "why": "倒影把視線從太陽拉到觀眾面前，液面瞬間變成海。這是「食物變風景」最便宜也最有效的一句。原本寫 warm，月亮那張光線會偏暖，所以改成 bright。"
+    },
+    {
+      "clause": "all sky and soft haze stay inside the opening",
+      "why": "把天空鎖在容器開口裡面，畫面才是「碗裡的世界」，而不是食物旁邊多了一張風景照。"
+    },
+    {
+      "clause": "Extreme close-up macro photograph ... shallow depth of field, 85mm lens",
+      "why": "微距加淺景深讓小船與燈塔真的「小」，尺度反差就是驚奇本身；食材質感也因此全部看得清楚。"
+    }
+  ],
+  "variations": [
+    "把 <vessel> 換成一杯拿鐵，<sun> 換成焦糖球當日落，<coast> 換成可可粉岩岸",
+    "把 <mood> 換成 Blue hour twilight，<sun> 換成一塊月餅做滿月，<sea> 換成藍色汽水",
+    "把 <landmarks> 換成小火車與小車站，<sea> 換成一大片糖漿平原",
+    "挑戰：<sun> 選半透明、能被背光的食物（橘子片、蜜餞、果凍球），最像真的太陽"
+  ],
+  "english": "One template, four bowls: an egg yolk, an ice-cream scoop, a backlit lemon slice and a mango ball each rise as a sun or moon over a sea made of egg white, grass jelly, aiyu jelly and tofu pudding. Copy the template, swap the 7 slots, and turn any bowl of food into a sky. All images are AI generated.",
+  "cta": "你最想看哪一碗的天空？\nA) 珍珠奶茶的星空\nB) 滷肉飯的沙漠日落\nC) 麻辣鍋的火山日出\nD) 留言你的早餐，我挑一碗做下一篇！\n收藏起來，換成你的食物試試。",
+  "hashtags": [
+    "#Krea2",
+    "#AI繪圖",
+    "#Prompt教學",
+    "#微縮世界",
+    "#食物攝影",
+    "#PromptTemplate"
+  ],
+  "x_text": "一個模板，四碗食物都變成日出 🌅 蛋黃、冰淇淋球、檸檬片、芒果球，各自升在自己的海上。模板與 7 個空格都在最後一張圖，複製後換成你的早餐。圖片為 AI 生成。"
+}

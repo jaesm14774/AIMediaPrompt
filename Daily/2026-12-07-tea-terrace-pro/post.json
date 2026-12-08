@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "title": "玻璃杯裡的阿里山茶園（nano-pro）",
+  "created": "2026-12-07T15:02:55+00:00",
+  "budget": {
+    "max_images": 12,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 2,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Macro photograph of one plain straight-sided clear glass tumbler with perfectly vertical walls and a flat thick base, like a simple drinking glass, on a dark wooden table at sunrise. Sealed inside the glass like a cross-section is a miniature Alishan mountain: emerald tea terraces fill the full inner width and touch the glass wall on both sides, their contour lines bending along the curved glass and magnified by it, rising to a sea of low stratus cloud with a distinct flat lower edge and a few green ridge tops poking through. A winding stone path, a tiny wooden hut with a bright warm glowing window, tiny tea pickers in conical hats carrying bamboo baskets. Strong golden backlight, vivid emerald greens, water droplets running down the outer glass surface, sharp in the foreground, thin rim light on the glass edge, shallow depth of field, 85mm lens, photorealistic, vertical 3:4, the glass centered and fully visible, empty open top, clean background without any text.",
+      "model": "nano-pro",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T15:03:33+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.0,
+              "subject_integrity": 8.0,
+              "composition_light": 8.3,
+              "prompt_fidelity": 7.4,
+              "replicability": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.74,
+            "verdict": "reject",
+            "reasons": [
+              "mean 7.74 < 9.0",
+              "replicability 7.0 < 7.5"
+            ],
+            "notes": "梯田未貼滿杯壁;無曲面折射;雲底緣不清",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:04:50+00:00"
+          }
+        },
+        {
+          "file": "media/r01_2.jpg",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.3,
+              "subject_integrity": 7.0,
+              "composition_light": 8.3,
+              "prompt_fidelity": 6.6,
+              "replicability": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.44,
+            "verdict": "reject",
+            "reasons": [
+              "mean 7.44 < 9.0",
+              "prompt_fidelity 6.6 < 7.5"
+            ],
+            "notes": "上下雙尺度堆疊;雲海順序顛倒",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:04:50+00:00"
+          }
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "master_prompt": "",
+  "approved": [],
+  "copy": {},
+  "publish": []
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "title": "塗鴉變真",
+  "created": "2026-12-07T15:13:36+00:00",
+  "budget": {
+    "max_images": 12,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 2,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Photograph on a kitchen table in warm morning window light: a child's crayon drawing on paper of a round orange blob creature with one huge eye, a wobbly smile and thin stick legs, propped up against a jar. Standing right next to the drawing is the exact same creature brought to life as a real animal, photoreal: a perfectly round fuzzy orange ball body, one huge glossy wet eye, a crooked happy mouth, and thin stick legs, matching the drawing's proportions faithfully even though it looks impossible. Soft fur texture, a small shadow under its feet, a few crayons scattered on the table, shallow depth of field, 50mm lens, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T15:14:15+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.png",
+          "review": null
+        },
+        {
+          "file": "media/r01_2.png",
+          "review": null
+        }
+      ],
+      "passed": null
+    }
+  ],
+  "master_prompt": "",
+  "approved": [],
+  "copy": {},
+  "publish": []
+}

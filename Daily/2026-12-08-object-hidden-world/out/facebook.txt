@@ -1,0 +1,70 @@
+你家的電鍋裡，其實藏著一座山城寺廟 🏯
+
+同一個模板，四個日常物品：電鍋、抽屜、冰箱、行李箱，打開之後各藏著一個縮小的古文明世界。複製下面的模板、換掉 5 個空格，你也能讓家裡任何東西「打開就是另一個世界」。（圖片皆為 AI 生成）
+
+👇 Prompt 模板｜Template（把 <空格> 換成你的題材）
+━━━━━━━━━━━━━━
+Macro photograph of <object>, <opening>. Hidden inside, filling the whole interior from edge to edge, is <world>, built at tiny scale to fit the space exactly and lit by <light>. The outside of the object is ordinary and realistic with everyday wear, so the hidden world is a surprise. A few minuscule glowing lanterns hint at the scale. Shallow depth of field, 50mm macro lens, photorealistic, background of <backdrop>, vertical 3:4, no text.
+━━━━━━━━━━━━━━
+
+🧩 空格說明｜Slots
+• <object>：主角日常物品，要有一個能打開的口（電鍋、抽屜、冰箱、行李箱）；寫出材質與一點使用痕跡更真實
+• <opening>：它怎麼被打開、從什麼角度看進去（掀蓋、拉開一半、門全開）
+• <world>：藏在裡面的古文明或奇幻場景，最好與容器的形狀吻合（鍋形配山城、長方抽屜配港口）
+• <light>：世界裡的光源與色溫，決定整張圖的氣氛
+• <backdrop>：物品外面的背景，保持柔焦、單純
+
+📝 填空範例｜Example fills（每組都是上面同一個模板）
+
+【電鍋裡的山城神殿】
+<object> = a vintage cream-colored Taiwanese electric rice cooker with a red switch, on a kitchen counter
+<opening> = its lid lifted open with a little steam curling up
+<world> = a terraced mountain temple city of weathered grey stone, with winding staircases and pagoda roofs stacked down the walls of the inner pot
+<light> = warm golden light glowing up from the bottom of the pot
+<backdrop> = a softly blurred old Taiwanese kitchen
+
+【抽屜裡的羅馬港口】
+<object> = an old wooden desk drawer in a cluttered study, with pens, rubber bands and paper clips scattered around it
+<opening> = pulled halfway open towards the viewer, with the whole harbor contained inside the drawer's wooden walls and the water surface level with the drawer's rim
+<world> = an ancient Roman harbor with marble colonnades, stone quays, a lighthouse and small wooden sailing ships floating on shimmering water that fills the drawer
+<light> = soft amber lantern light and a pale dawn glow reflected on the water inside the drawer
+<backdrop> = a softly blurred wooden desk and bookshelf
+
+【行李箱裡的叢林神殿】
+<object> = an old brown leather travel suitcase with brass latches, lying open on a bed with a rumpled white duvet
+<opening> = its lid propped fully open, seen from slightly above so the whole inside of the case is visible
+<world> = an overgrown stone jungle temple whose tallest carved tower rises above the top edge of the open lid, with a tiny waterfall tumbling over the front brass-edged rim of the case and down its leather side, and a thick river of mist flowing over the rim and pooling on the white duvet in the foreground, the jungle growing as one continuous 3D landscape that climbs up out of the base, with real tree branches, hanging vines and drifting mist physically crossing the hinge line, and the inside of the lid lined with the same living canopy as sculpted foliage
+<light> = warm shafts of morning sunlight and drifting mist
+<backdrop> = a softly blurred cozy bedroom
+
+【冰箱裡的霜凍金字塔】
+<object> = a white household refrigerator in a dark kitchen at night
+<opening> = its door standing wide open
+<world> = a stepped Mayan pyramid with a torch-lit staircase rising across the frosted shelves, surrounded by jungle ferns made of ice crystals
+<light> = icy blue fridge light mixed with tiny orange torch flames
+<backdrop> = a dark kitchen with a faint streetlight glow from a window
+
+🎯 設計巧思｜Why it works
+1. Hidden inside, filling the whole interior from edge to edge, is <world> — 「填滿整個內部、邊到邊」是公式的支點：世界必須長滿容器，才像「藏在裡面」，而不是在物品旁邊多放一個擺飾。
+2. built at tiny scale to fit the space exactly — 「縮小到剛好塞滿」讓讀者的大腦自動補上尺度反差，尺度反差就是驚奇本身。
+3. The outside of the object is ordinary and realistic with everyday wear, so the hidden world is a surprise. — 外面越平凡、有使用痕跡，裡面越讓人意外。我們發現容器形狀和世界吻合時最強（鍋形配山城、抽屜配港口），開口太小的物品（例如洗衣機的圓窗）世界會被框成小圓洞，所以這一輯換掉了。
+4. A few minuscule glowing lanterns hint at the scale. — 幾盞微小的燈籠是比例尺：看到燈籠才知道神殿真的只有手掌大。
+5. Shallow depth of field, 50mm macro lens, photorealistic — 微距加淺景深讓材質（皮革、金屬、水氣）全部可信，寫實外殼才撐得起奇幻內容。
+
+🔁 變化玩法｜Variations
+• 把 <object> 換成一台烤箱，<world> 換成燃著火光的火山神殿
+• 把 <object> 換成一個書包，<world> 換成雲上的空中花園城市
+• 把 <light> 換成夜晚月光與螢火蟲，同一個世界變成另一種氣氛
+• 挑戰：<object> 選開口大、內部空間清楚的物品（鞋盒、便當盒、音響），世界最容易填滿
+
+🇬🇧 English
+One template, four everyday objects: a rice cooker, a drawer, a fridge and a suitcase each open onto a hidden miniature ancient world. Copy the template, swap the 5 slots, and turn any object in your home into a doorway. All images are AI generated.
+
+你最想打開哪個東西？
+A) 書包裡的雲上城市
+B) 烤箱裡的火山神殿
+C) 鞋盒裡的地下古城
+D) 留言你家的物品，我挑一個做下一篇！
+收藏起來，換成你家的東西試試。
+
+#Krea2 #AI繪圖 #Prompt教學 #微縮世界 #PromptTemplate

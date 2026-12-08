@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "title": "手搖杯裡的夜市宇宙",
+  "created": "2026-12-07T14:32:25+00:00",
+  "budget": {
+    "max_images": 12,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 6,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Ultra-detailed macro photograph of one transparent plastic bubble tea cup standing on a wet street at night, and inside the cup lives a complete miniature Taiwanese night market: the layers of milk tea form a glowing amber ground, giant glossy black tapioca pearls lie like boulders between tiny food stalls, strings of tiny red paper lanterns hang across the inside of the cup, steam rises from miniature pots, hundreds of tiny silhouettes of visitors fill the lanes, a warm lantern glow lights the cup from within. Behind the cup the real night market street is a soft blur of warm tungsten bokeh. Condensation droplets on the cup wall, a thin rim light along the straw and the cup edge, tilt-shift miniature feel, shallow depth of field, 85mm macro lens, cinematic teal and amber color grading, photorealistic, vertical 3:4 composition, the cup centered and fully visible. LOCK: exactly one cup and exactly one straw, no readable text or letters anywhere, blank unlabeled lanterns and signs, no logos, no brand names, no hands, no close-up faces.",
+      "model": "nano2",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T14:33:14+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.3,
+              "subject_integrity": 7.6,
+              "composition_light": 8.3,
+              "prompt_fidelity": 7.3,
+              "replicability": 7.5
+            },
+            "hard_fails": [],
+            "mean": 7.8,
+            "verdict": "reject",
+            "reasons": [
+              "mean 7.8 < 9.0",
+              "prompt_fidelity 7.3 < 7.5"
+            ],
+            "notes": "夜市僅佔15-20%;吸管遮核心;杯底珍珠平面波點;杯壁貼紙狀直招牌",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T14:34:38+00:00"
+          }
+        },
+        {
+          "file": "media/r01_2.jpg",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.8,
+              "subject_integrity": 8.2,
+              "composition_light": 8.7,
+              "prompt_fidelity": 8.2,
+              "replicability": 7.8
+            },
+            "hard_fails": [],
+            "mean": 8.34,
+            "verdict": "reject",
+            "reasons": [
+              "mean 8.34 < 9.0"
+            ],
+            "notes": "夜市佔25-30%;吸管仍遮左半;背景紅招牌疑似偽字形(風險)",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T14:34:39+00:00"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Ultra-detailed macro photograph of one transparent plastic bubble tea cup standing on a wet street at night. Inside the cup lives a complete miniature Taiwanese night market that fills at least 60% of the cup's interior height, from the amber milk-tea ground up to just below the lid, with no empty air space inside the cup: a stepped alley with multi-level stalls, colorful tiled stall roofs, steaming pots, strings of tiny red paper lanterns rising up to the upper cup wall, and a dense crowd of about 200 tiny silhouettes packed along the alley, most of them in the middle third of the cup. Bottom layer of the drink is deep brown tea, the layer above is glowing amber milk tea that forms the market ground; 5 to 8 large glossy translucent black tapioca pearls with sharp specular highlights are stacked like boulders at the tea surface, and the lower tea holds only a few soft out-of-focus pearls, not evenly spaced dots. Any vertical signs inside the cup hang from small poles above the stalls, are blank glowing light boxes, and never touch the cup wall. A single straw is tilted hard to the far right edge of the cup and passes through a clearly visible round hole in the dome lid; it does not cross or cover the central market scene. The cup is lit from within by warm lantern glow. Behind the cup the real night market street is a soft blur of warm tungsten bokeh made of heavily blurred light panels with no stroke patterns or glyph-like shapes. Condensation droplets on the cup wall, a thin rim light along the cup edge, tilt-shift miniature feel, shallow depth of field, 85mm macro lens, cinematic teal and amber color grading, photorealistic, vertical 3:4 composition, the cup centered and fully visible. LOCK: exactly one cup and exactly one straw, no readable text or letters anywhere, no logos, no brand names, no hands, no close-up faces.",
+      "model": "nano2",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T14:35:25+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "stop_scroll": 7.8,
+              "subject_integrity": 6.0,
+              "composition_light": 8.3,
+              "prompt_fidelity": 6.0,
+              "replicability": 6.5
+            },
+            "hard_fails": [
+              "off_prompt",
+              "garbled_text"
+            ],
+            "mean": 6.92,
+            "verdict": "reject",
+            "reasons": [
+              "off_prompt",
+              "garbled_text",
+              "mean 6.92 < 9.0",
+              "subject_integrity 6.0 < 7.5"
+            ],
+            "notes": "吸管穿蓋邏輯錯;夜市51%;左上招牌疑字形;下層珍珠過多",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T14:36:51+00:00"
+          }
+        },
+        {
+          "file": "media/r02_2.jpg",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.5,
+              "subject_integrity": 7.2,
+              "composition_light": 8.6,
+              "prompt_fidelity": 7.2,
+              "replicability": 6.5
+            },
+            "hard_fails": [
+              "off_prompt"
+            ],
+            "mean": 7.6,
+            "verdict": "reject",
+            "reasons": [
+              "off_prompt",
+              "mean 7.6 < 9.0",
+              "replicability 6.5 < 7.5"
+            ],
+            "notes": "夜市約60%;圓頂下空氣;吸管穿塑膠蓋;小人約100非200",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T14:36:52+00:00"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Ultra-detailed macro photograph of one transparent plastic bubble tea cup with an open top, no lid, no straw, standing on a wet street at night. The miniature Taiwanese night market inside the cup fills the whole cup interior from the tea surface all the way up to the open rim, with no empty air space: a stepped alley climbing upward in tiers, multi-level stalls with colorful tiled roofs, steaming pots, strings of tiny red paper lanterns hung from the lowest tier to the rim, and at least 200 tiny silhouettes in dense rows, with more than 30 of them in the upper tiers. A few thin wisps of steam from the market drift above the open rim. The drink has two clear layers: a deep brown tea layer at the bottom and a glowing amber milk tea layer above it that forms the market ground. Exactly 6 large glossy translucent black tapioca pearls with sharp specular highlights are stacked like boulders at the tea surface, and the lower brown layer holds only 2 or 3 dark, heavily defocused pearls. Vertical signs inside the cup hang from small poles above the stalls, are blank glowing light boxes, and never touch the cup wall. The cup is lit from within by warm lantern glow. Behind the cup the real night market street is a soft blur of warm tungsten bokeh made only of pure blank glowing light panels, completely out of focus, with zero strokes, zero characters, zero patterns and no red or dark marks on any panel. Condensation droplets on the cup wall, a thin rim light along the cup edge, tilt-shift miniature feel, shallow depth of field, 85mm macro lens, cinematic teal and amber color grading, photorealistic, vertical 3:4 composition, the cup centered and fully visible. LOCK: exactly one cup, zero straws, zero lids, no readable text or letters anywhere, no logos, no brand names, no hands, no close-up faces.",
+      "model": "nano2",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T14:37:40+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.0,
+              "subject_integrity": 7.5,
+              "composition_light": 8.0,
+              "prompt_fidelity": 6.5,
+              "replicability": 7.0
+            },
+            "hard_fails": [
+              "anatomy_or_count"
+            ],
+            "mean": 7.4,
+            "verdict": "reject",
+            "reasons": [
+              "anatomy_or_count",
+              "mean 7.4 < 9.0",
+              "prompt_fidelity 6.5 < 7.5"
+            ],
+            "notes": "夜市未填滿杯緣;珍珠4顆偏不透明;小人60-80",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T14:40:33+00:00"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "Ultra-detailed macro photograph of one transparent plastic bubble tea cup with an open top, no lid, no straw, standing on a wet street at night. The miniature Taiwanese night market inside the cup fills the whole cup interior from the tea surface all the way up to the open rim, with no empty air space: a stepped alley climbing upward in tiers, multi-level stalls with colorful tiled roofs, steaming pots, strings of tiny red paper lanterns hung from the lowest tier to the rim, and at least 200 tiny silhouettes in dense rows, with more than 30 of them in the upper tiers. A few thin wisps of steam from the market drift above the open rim. The drink has two clear layers: a deep brown tea layer at the bottom and a glowing amber milk tea layer above it that forms the market ground. Exactly 6 large glossy translucent black tapioca pearls with sharp specular highlights are stacked like boulders at the tea surface, and the lower brown layer holds only 2 or 3 dark, heavily defocused pearls. Vertical signs inside the cup hang from small poles above the stalls, are blank glowing light boxes, and never touch the cup wall. The cup is lit from within by warm lantern glow. Behind the cup the real night market street is a soft blur of warm tungsten bokeh made only of pure blank glowing light panels, completely out of focus, with zero strokes, zero characters, zero patterns and no red or dark marks on any panel. Condensation droplets on the cup wall, a thin rim light along the cup edge, tilt-shift miniature feel, shallow depth of field, 85mm macro lens, cinematic teal and amber color grading, photorealistic, vertical 3:4 composition, the cup centered and fully visible. LOCK: exactly one cup, zero straws, zero lids, no readable text or letters anywhere, no logos, no brand names, no hands, no close-up faces.",
+      "model": "nano2",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T14:39:13+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": {
+            "scores": {
+              "stop_scroll": 8.7,
+              "subject_integrity": 8.3,
+              "composition_light": 8.5,
+              "prompt_fidelity": 7.8,
+              "replicability": 7.5
+            },
+            "hard_fails": [],
+            "mean": 8.16,
+            "verdict": "reject",
+            "reasons": [
+              "mean 8.16 < 9.0"
+            ],
+            "notes": "較滿;杯壁貼燈箱立柱;小人約100非200;與r03背景/珍珠不一致",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T14:40:34+00:00"
+          }
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "master_prompt": "",
+  "approved": [],
+  "copy": {},
+  "publish": []
+}

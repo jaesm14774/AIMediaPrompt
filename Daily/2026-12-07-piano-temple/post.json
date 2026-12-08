@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "title": "鋼琴神殿",
+  "created": "2026-12-07T15:17:03+00:00",
+  "budget": {
+    "max_images": 12,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 4,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Photograph looking along the keyboard of an old open grand piano, scaled like an ancient temple: a tiny explorer with a backpack and a glowing lantern stands on the ivory keys, which are as large as stone steps and slabs. The steel strings rise overhead like giant golden harp columns, the felt hammers are towering soft pillars, and dust drifts in the air. Dramatic shafts of golden sunlight pour in through the gap under the lid, lighting the dust and the lantern glow, deep warm shadows, epic sense of scale, the explorer small in the lower third of the frame. Cinematic realism, shallow depth of field, 35mm lens, photorealistic, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T15:17:40+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 8.5,
+              "craft": 7.0,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.25,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.5 < 8.5",
+              "craft 7.0 < 7.5",
+              "prompt_fidelity 7.0 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:18:39+00:00"
+          }
+        },
+        {
+          "file": "media/r01_2.png",
+          "review": {
+            "scores": {
+              "wow": 6.2,
+              "want_to_try": 8.5,
+              "craft": 6.5,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [],
+            "mean": 6.92,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.2 < 8.5",
+              "craft 6.5 < 7.5",
+              "prompt_fidelity 6.5 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:18:40+00:00"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Ultra-low camera at keyboard level inside an old grand piano, the lid cropped out of the frame. A tiny explorer with a backpack and a glowing lantern stands on a cracked ivory key that is as large as a stone slab, tiny in the lower part of the frame and looking up. Ahead, rows of felt hammers recede into the distance like a colonnade, and the steel strings rise vertically from the foreground to the top of the frame as colossal golden pillars, each catching a sharp line of light. Golden dust hangs in sunbeams streaming from above, deep warm shadows, a sense of an ancient lost temple. Cinematic realism, shallow depth of field, 24mm lens, photorealistic, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-07T15:19:15+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.8,
+              "want_to_try": 8.5,
+              "craft": 7.0,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [],
+            "mean": 7.2,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.8 < 8.5",
+              "craft 7.0 < 7.5",
+              "prompt_fidelity 6.5 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:20:09+00:00"
+          }
+        },
+        {
+          "file": "media/r02_2.png",
+          "review": {
+            "scores": {
+              "wow": 7.3,
+              "want_to_try": 8.5,
+              "craft": 8.0,
+              "prompt_fidelity": 7.5
+            },
+            "hard_fails": [],
+            "mean": 7.83,
+            "verdict": "reject",
+            "reasons": [
+              "wow 7.3 < 8.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-07T15:20:09+00:00"
+          }
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "master_prompt": "",
+  "approved": [],
+  "copy": {},
+  "publish": []
+}

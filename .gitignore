@@ -41,3 +41,8 @@ logs/
 Local_Media/
 research/
 config/tmp/
+
+# Daily post workspaces: keep post.json/copy/out, ignore heavy media
+Daily/*/media/
+Daily/*/card/
+Daily/.discord_listener.json

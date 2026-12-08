@@ -1,0 +1,14 @@
+{
+  "hook": "第一行就要讓人停下來：一個反差或承諾（繁體中文，≤ 30 字）",
+  "intro": "一句話說清楚這篇能帶走什麼",
+  "why_it_works": [
+    {"clause": "prompt 裡的某一句（英文原文）", "why": "這句為什麼有效（繁體中文）"},
+    {"clause": "…", "why": "…"},
+    {"clause": "…", "why": "…"}
+  ],
+  "variations": ["把 [容器] 換成 …", "把 [世界] 換成 …"],
+  "english": "2-3 sentence English version of the hook and the takeaway.",
+  "cta": "收藏起來，下次直接貼上。想看下一個題材留言告訴我。",
+  "hashtags": ["#AI繪圖", "#Prompt", "#NanoBanana"],
+  "x_text": "X 專用短文案：鉤子 + 一句價值。中文字算 2 加權，總長含 3 個 hashtag 要 ≤ 280。"
+}

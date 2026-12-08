@@ -92,7 +92,8 @@ Step 0C: 將偵測結果傳給 Phase 1
 ```
 執行 /auto-produce-prompt "[主題]"
 固定生成 2 個不同創意類型的 S 級 Prompt + 教學文
-輸出到 Post/Test/
+輸出到 Post/Test/；Prompt Template 直接存於 Prompt/Image|Video/（待審）
+回報前必跑：python scripts/prompt_lifecycle.py ensure "<TemplateName>" --type image|video（無對應 Prompt 檔視為失敗）
 回報：{成功數量, S 級 Template 清單（含 Template 名稱）, 需人工介入清單}
 ```
 

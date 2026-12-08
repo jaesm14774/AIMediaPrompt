@@ -340,7 +340,7 @@ def main():
     parser.add_argument('--env', choices=['dev', 'stg', 'test', 'prod'],
                        default='prod', help='環境（預設：prod）')
     parser.add_argument('--type', choices=['image', 'video'],
-                       help='Prompt 類型（image/video），從 Test/ 移到 Prompt/ 時必填')
+                       help='Prompt 類型（image/video），僅舊流程從 Test/ 移到 Prompt/ 時必填（新流程 Prompt 已直接在 Prompt/ 內）')
     parser.add_argument('--folder', help=(
         'Local_Media 子資料夾名稱（即 Prompt Template 名稱）。'
         '指定後只上傳 Local_Media/<folder>/ 內的媒體，避免不同 Template 互相干擾。'

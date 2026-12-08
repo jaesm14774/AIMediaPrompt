@@ -70,6 +70,11 @@ def strip_date(stem: str) -> str:
     return m.group(1) if m else stem
 
 
+def is_comedy_output(folder: Path) -> bool:
+    """comedy-video skill 的成品（comedy/ 子資料夾或 final_comedy*.mp4）由劇本逐幕生成，本來就沒有 Prompt Template。"""
+    return (folder / "comedy").is_dir() or any(folder.glob("final_comedy*.mp4"))
+
+
 def list_md(folder: Path) -> List[Path]:
     if not folder.exists():
         return []
@@ -226,7 +231,7 @@ def cmd_audit(args) -> int:
     # 2. Local_Media 資料夾要有 Prompt
     if LOCAL_MEDIA.exists():
         for d in sorted(p for p in LOCAL_MEDIA.iterdir() if p.is_dir()):
-            if strip_date(d.name) not in by_stem:
+            if strip_date(d.name) not in by_stem and not is_comedy_output(d):
                 issues.append(f"Local_Media 沒有對應 Prompt / media without prompt: {d.relative_to(PROJECT_ROOT)}")
 
     # 3. 同類型、同名 Prompt 出現在多個狀態（image 與 video 同名是合法的）

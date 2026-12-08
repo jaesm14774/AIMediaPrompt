@@ -61,6 +61,7 @@ python scripts/daily_post.py discord send --send <post>      # 送審後結束�
 - 按 ✅：重算指紋 → 搶占狀態 → `publish.run(mode="submit", confirm=指紋)` → 回覆收據。按 ❌：跳出視窗填原因，記進 `post.json`，下一版依原因改。
 - 重啟後 `discord serve` 會把 `post.json` 裡 `review.status=pending` 的貼文按鈕重新掛上，晚按也有效。
 - 收據寫入 `post.json` 與 `Daily/ledger.jsonl`；`unconfirmed` 要人工到帳號確認，絕不重發。
+- **社團（2026-12-08 起）**：`compose` 會一併產出社團版（`out/group.txt`）。只有個人專頁用 FB 長文；X 與社團都用 X 風格短文，社團的 **Prompt 卡放第一張**（之後是同 X 的最強 3 張），文案裡「最後一張」自動改成「第一張」，hashtag 與 X 相同。社團清單與 id 在 `publish.GROUPS`（檔名安全的平台鍵 `fbgroup_<id>`，各自獨立收據）；舊貼文沒有社團版時只發個人頁與 X，要補發用 `compose-groups <post>`。社團之間隔 `GROUP_GAP_SECONDS`（5 分鐘），每個社團一天最多 2 則。**不得在文案放連結或宣傳**（AI咒語公社、小小詠唱師都禁止；compose 會擋網址）。社團發文橋接在 mediaoverload（`facebook_group` + 數字 group_id），改了橋接要重啟。
 - 影片與 YouTube 尚未接上（需 `mediaoverload/utils/generate_youtube_token.py`）。
 
 ### 6. 回饋（每週）

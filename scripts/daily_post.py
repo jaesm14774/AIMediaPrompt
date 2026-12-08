@@ -102,14 +102,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--round")
     p.add_argument("--pack", action="store_true", help="核准模板包（4 個變體都過關）")
 
-    for name in ("compose", "status"):
+    for name in ("compose", "compose-groups", "status"):
         sub.add_parser(name).add_argument("post")
 
     p = sub.add_parser("publish")
     p.add_argument("post")
     p.add_argument("--mode", choices=["preview", "check", "submit"], default="preview")
     p.add_argument("--confirm", default="")
-    p.add_argument("--platform", action="append", choices=list(publish.PLATFORMS))
+    p.add_argument("--platform", action="append", choices=list(publish.ALL_PLATFORMS))
 
     args = parser.parse_args(argv)
     try:
@@ -177,8 +177,10 @@ def main(argv: list[str] | None = None) -> int:
         elif args.cmd == "compose":
             result = compose.compose(directory)
             print(json.dumps(result, ensure_ascii=False, indent=2))
+        elif args.cmd == "compose-groups":
+            print(json.dumps(compose.compose_groups(directory), ensure_ascii=False, indent=2))
         elif args.cmd == "publish":
-            platforms = tuple(args.platform) if args.platform else publish.PLATFORMS
+            platforms = tuple(args.platform) if args.platform else None
             print(json.dumps(publish.run(directory, mode=args.mode, confirm=args.confirm, platforms=platforms),
                              ensure_ascii=False, indent=2))
         elif args.cmd == "status":

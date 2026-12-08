@@ -71,8 +71,8 @@ def parse_custom_id(cid: str) -> tuple[str, str, str]:
 
 def mark_sent(directory: Path, *, digest: str, message_id: int, channel_id: int) -> None:
     data = manifest.load(directory)
-    if any(r.get("status") in {"published", "unconfirmed"} for r in data.get("publish", [])):
-        raise ReviewError("這則貼文已有發布收據，不能再送審。")
+    if not publish.remaining_platforms(data):
+        raise ReviewError("這則貼文所有平台都已有發布收據，不能再送審。")
     data["review"] = {"status": "pending", "digest": digest, "message_id": message_id,
                       "channel_id": channel_id, "sent_at": _now()}
     manifest.save(directory, data)
@@ -142,21 +142,39 @@ def decide(directory: Path, *, action: str, user_id: str, allowed: set[str], but
 def review_message(directory: Path) -> dict[str, Any]:
     """送審訊息的內容：文字 + 要附的檔案（依發布順序）。"""
     data = manifest.load(directory)
-    if any(r.get("status") in {"published", "unconfirmed"} for r in data.get("publish", [])):
-        raise ReviewError("這則貼文已有發布收據，不能再送審。")
+    todo = publish.remaining_platforms(data)
+    if not todo:
+        raise ReviewError("這則貼文所有平台都已有發布收據，不能再送審。")
     built = publish.plan(directory)
     digest = built["digest"]
+    already = [p for p in built["platforms"] if p not in todo]
     fb, x = built["platforms"]["facebook_profile"], built["platforms"]["twitter"]
     order = [Path(p) for p in fb["media"]]
     x_names = [Path(p).name.replace("twitter_", "", 1) for p in x["media"]]
-    content = (
+    groups = {k: v for k, v in built["platforms"].items() if k in publish.GROUPS}
+    group_lines = ""
+    if groups:
+        sample = next(iter(groups.values()))
+        names = "、".join(publish.GROUPS[k]["short"] for k in groups)
+        g_names = [Path(p).name.split("_", 2)[-1] for p in sample["media"]]
+        group_lines = (f"社團（{names}）：X 風格短文 + {len(sample['media'])} 張（{', '.join(g_names)}，"
+                       f"**Prompt 卡在第一張**），社團之間隔 {publish.GROUP_GAP_SECONDS // 60} 分鐘送出；全文見 `group.txt`。\n")
+    names_of = {"facebook_profile": "個人 FB", "twitter": "X", **{k: v["short"] for k, v in publish.GROUPS.items()}}
+    targets = "、".join(names_of[p] for p in built["platforms"] if p in todo)
+    skip_line = f"（已發過、會略過：{'、'.join(names_of[p] for p in already)}）\n" if already else ""
+    head = (
         f"**待審｜{data['title']}**　指紋 `{digest}`\n"
         f"FB 會發 {len(fb['media'])} 張圖（依附圖順序，最後一張是 Prompt Card）；"
         f"X 會發 {len(x['media'])} 張（{', '.join(x_names)}）。\n"
-        f"FB 全文與 X 全文見附檔 `facebook.txt`、`x.txt`（就是將要發出的原文）。\n\n"
-        f"**X 文案預覽**\n```\n{x['caption'][:900]}\n```\n"
-        f"按 ✅ 會立刻發到個人 FB 與 X；按 ❌ 退回並填原因。內容若在這之後被改過，按鈕會自動失效。")
+        f"{group_lines}{skip_line}"
+        f"FB 全文與 X 全文見附檔 `facebook.txt`、`x.txt`（就是將要發出的原文）。\n\n")
+    tail = f"按 ✅ 會立刻發到：{targets}；按 ❌ 退回並填原因。內容若在這之後被改過，按鈕會自動失效。"
+    preview = f"**X 文案預覽**\n```\n{x['caption'][:700]}\n```\n"
+    room = 1990 - len(head) - len(tail)
+    content = head + (preview if len(preview) <= room else "") + tail  # 超長就丟預覽，絕不截掉按鈕說明
     texts = [directory / "out" / "facebook.txt", directory / "out" / "x.txt"]
+    if groups:
+        texts.append(directory / "out" / "group.txt")
     return {"digest": digest, "content": content[:1990], "images": order, "texts": texts}
 
 

@@ -1,6 +1,7 @@
 """每日貼文流程的行為測試：只驗證使用者看得到的規則（品質閘門、預算、發布守門），不碰實作細節。"""
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -517,7 +518,7 @@ def test_post_text_must_contain_the_template_and_every_fill_verbatim(post, tmp_p
 def test_a_published_post_can_never_be_recomposed_or_resent_for_review(post, tmp_path, monkeypatch):
     _sent_pack(post, tmp_path, monkeypatch)
     data = manifest.load(post)
-    data["publish"] = [{"platform": "twitter", "status": "published"}]
+    data["publish"] = [{"platform": k, "status": "published"} for k in publish.default_platforms(data)]
     manifest.save(post, data)
     with pytest.raises(manifest.ManifestError, match="已經發布"):
         compose.compose(post)
@@ -525,3 +526,211 @@ def test_a_published_post_can_never_be_recomposed_or_resent_for_review(post, tmp
         dr.mark_sent(post, digest="abc", message_id=1, channel_id=2)
     with pytest.raises(dr.ReviewError):
         dr.review_message(post)
+
+
+# ---- 社團發文（AI咒語公社等）：X 風格短文、Prompt 卡第一張、每個社團獨立收據 ----
+
+def test_group_post_is_the_x_text_with_the_prompt_card_first(post, tmp_path, monkeypatch):
+    _sent_pack(post, tmp_path, monkeypatch)
+    data = manifest.load(post)
+    for key in publish.GROUPS:
+        media = data["composed"][key]["media"]
+        assert media[0] == "card/prompt_card.png" and len(media) == 4 and "card/prompt_card.png" not in media[1:]
+    # 個人頁（卡片最後）與 X 維持原樣
+    assert data["composed"]["facebook_profile"]["media"][-1] == "card/prompt_card.png"
+    assert data["composed"]["twitter"]["media"][-1] == "card/prompt_card.png"
+    group = (post / "out" / "group.txt").read_text(encoding="utf-8")
+    assert group.endswith("#Krea2 #AIArt #Prompt") and group.splitlines()[0] == _pack_copy()["x_text"]
+
+
+def test_group_caption_rewrites_last_image_to_first_and_rejects_links_or_unclear_order():
+    copy = dict(_copy(), x_text="模板與空格都在最後一張圖，複製後換成你的題材。")
+    text = compose.render_group(copy)
+    assert "第一張圖" in text and "最後" not in text
+    with pytest.raises(manifest.ManifestError, match="連結"):
+        compose.render_group(dict(_copy(), x_text="看更多 https://example.com"))
+    with pytest.raises(manifest.ManifestError, match="連結"):
+        compose.render_group(dict(_copy(), x_text="更多在 mysite.com 喔"))
+    with pytest.raises(manifest.ManifestError, match="group_text"):
+        compose.render_group(dict(_copy(), x_text="看完最後那幾張圖再試"))
+    assert compose.render_group(dict(copy, group_text="模板在第一張。")).startswith("模板在第一張。")
+
+
+def test_each_group_has_its_own_filename_safe_key_and_is_part_of_the_digest(post, tmp_path, monkeypatch):
+    _sent_pack(post, tmp_path, monkeypatch)
+    built = publish.plan(post)
+    for key, group in publish.GROUPS.items():
+        assert ":" not in key and key in built["platforms"]
+        assert built["platforms"][key]["group_id"] == group["id"] and group["id"].isdigit()
+        assert Path(built["platforms"][key]["media"][0]).name == f"{key}_prompt_card.png"
+    before = built["digest"]
+    g = post / "out" / "group.txt"
+    g.write_text(g.read_text(encoding="utf-8") + "!", encoding="utf-8")
+    assert publish.plan(post)["digest"] != before
+
+
+def test_a_post_composed_before_groups_existed_still_publishes_to_profile_and_x_only(post, tmp_path, monkeypatch):
+    _sent_pack(post, tmp_path, monkeypatch)
+    data = manifest.load(post)
+    for key in publish.GROUPS:
+        del data["composed"][key]
+    manifest.save(post, data)
+    assert set(publish.plan(post)["platforms"]) == {"facebook_profile", "twitter"}
+    with pytest.raises(manifest.ManifestError, match="compose"):
+        publish.plan(post, ("fbgroup_3208727879422567",))
+    compose.compose_groups(post)  # 可以只補社團版
+    assert set(publish.plan(post)["platforms"]) == {"facebook_profile", "twitter", *publish.GROUPS}
+
+
+def _fake_bridge(monkeypatch, calls, fail=()):
+    def fake_post(platform, item, submit):
+        calls.append((platform, item.get("group_id"), submit))
+        status = "unconfirmed" if platform in fail else "published"
+        return {"platform": platform, "status": status, "verified": status == "published"}
+    monkeypatch.setattr(publish, "_post", fake_post)
+
+
+def _approved_in_discord(post, digest):
+    """模擬按鈕回呼搶占後的狀態：只有這個狀態 submit 才會動。"""
+    data = manifest.load(post)
+    data["review"] = {"status": "publishing", "digest": digest}
+    manifest.save(post, data)
+
+
+def test_submit_is_refused_without_a_matching_discord_approval(post, tmp_path, monkeypatch):
+    _sent_pack(post, tmp_path, monkeypatch)
+    calls = []
+    _fake_bridge(monkeypatch, calls)
+    digest = publish.plan(post)["digest"]
+    for review in ({}, {"status": "pending", "digest": digest}, {"status": "publishing", "digest": "0" * 12}):
+        data = manifest.load(post)
+        data["review"] = review
+        manifest.save(post, data)
+        with pytest.raises(manifest.ManifestError, match="Discord"):
+            publish.run(post, mode="submit", confirm=digest)
+    assert calls == []
+
+
+def test_submit_spaces_groups_apart_and_keeps_group_receipts_independent(post, tmp_path, monkeypatch):
+    digest = _sent_pack(post, tmp_path, monkeypatch)
+    calls, naps = [], []
+    _fake_bridge(monkeypatch, calls)
+    monkeypatch.setattr(publish, "LEDGER", tmp_path / "ledger.jsonl")
+    _approved_in_discord(post, digest)
+    result = publish.run(post, mode="submit", confirm=digest, sleep=naps.append)
+    assert [c[0] for c in calls] == ["facebook_profile", "twitter", *publish.GROUPS]
+    assert [c[1] for c in calls[2:]] == [g["id"] for g in publish.GROUPS.values()]  # 各社團拿到自己的 id
+    assert len(naps) == 1 and publish.GROUP_GAP_SECONDS - 5 <= naps[0] <= publish.GROUP_GAP_SECONDS
+    assert {r["platform"] for r in result["receipts"]} == {"facebook_profile", "twitter", *publish.GROUPS}
+    data = manifest.load(post)  # 其中一個社團有收據，不會擋另一個社團
+    assert publish._prior_blocks(data, "fbgroup_3208727879422567") == "published"
+    assert publish._prior_blocks({"publish": [data["publish"][2]]}, "fbgroup_592850912909945") is None
+
+
+def test_group_gap_also_applies_across_posts(post, tmp_path, monkeypatch):
+    digest = _sent_pack(post, tmp_path, monkeypatch)
+    calls, naps = [], []
+    _fake_bridge(monkeypatch, calls)
+    ledger = tmp_path / "ledger.jsonl"
+    monkeypatch.setattr(publish, "LEDGER", ledger)
+    ledger.write_text(json.dumps({"post": "earlier", "platform": "fbgroup_592850912909945", "status": "published",
+                                  "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}) + "\n", encoding="utf-8")
+    _approved_in_discord(post, digest)
+    publish.run(post, mode="submit", confirm=digest, sleep=naps.append)
+    assert naps and naps[0] > publish.GROUP_GAP_SECONDS - 5  # 另一則貼文剛發過社團：第一個社團也要等
+
+
+def test_an_unconfirmed_group_post_is_never_retried(post, tmp_path, monkeypatch):
+    digest = _sent_pack(post, tmp_path, monkeypatch)
+    calls = []
+    _fake_bridge(monkeypatch, calls, fail={"fbgroup_3208727879422567"})
+    monkeypatch.setattr(publish, "LEDGER", tmp_path / "ledger.jsonl")
+    _approved_in_discord(post, digest)
+    publish.run(post, mode="submit", confirm=digest, sleep=lambda s: None)
+    again = publish.run(post, mode="submit", confirm=digest, sleep=lambda s: None)
+    assert all(r["status"] == "skipped" for r in again["receipts"])  # 全部已有收據，一個都不重發
+    assert len(calls) == 4
+
+
+def test_the_daily_group_cap_stops_a_group_and_is_reported_as_not_posted(post, tmp_path, monkeypatch):
+    digest = _sent_pack(post, tmp_path, monkeypatch)
+    calls = []
+    _fake_bridge(monkeypatch, calls)
+    ledger = tmp_path / "ledger.jsonl"
+    monkeypatch.setattr(publish, "LEDGER", ledger)
+    old = datetime(2020, 1, 1, tzinfo=timezone.utc).isoformat(timespec="seconds")
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    rows = [{"post": "x", "platform": "fbgroup_592850912909945", "status": "published", "at": now}] * publish.GROUP_DAILY_LIMIT
+    rows.append({"post": "x", "platform": "fbgroup_3208727879422567", "status": "published", "at": old})
+    ledger.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+    _approved_in_discord(post, digest)
+    result = publish.run(post, mode="submit", confirm=digest, sleep=lambda s: None)
+    by = {r["platform"]: r["status"] for r in result["receipts"]}
+    assert by["fbgroup_592850912909945"] == "deferred" and by["fbgroup_3208727879422567"] == "published"
+    assert "fbgroup_592850912909945" not in [c[0] for c in calls]
+    assert not [r for r in manifest.load(post)["publish"] if r["platform"] == "fbgroup_592850912909945"]
+
+
+def test_the_bridge_payload_names_the_group_and_unreadable_replies_become_unconfirmed(monkeypatch):
+    sent = []
+
+    class Resp:
+        def __init__(self, status, body, text=""):
+            self.status_code, self._body, self.text = status, body, text or str(body)
+
+        def json(self):
+            if isinstance(self._body, Exception):
+                raise self._body
+            return self._body
+
+    monkeypatch.setattr(publish.requests, "get", lambda *a, **k: Resp(200, {"ok": True}))
+    replies = iter([Resp(200, {"ok": True, "receipt": {"platform": "facebook_group", "status": "published"}}),
+                    Resp(200, ValueError("not json"), "<html>"), Resp(200, {"ok": True}),
+                    Resp(500, {"ok": False, "error": "boom"}), Resp(400, {"ok": False, "error": "bad"})])
+    monkeypatch.setattr(publish.requests, "post", lambda url, **k: (sent.append(k["json"]), next(replies))[1])
+    item = {"caption": "c", "media": ["m.png"], "group_id": "3208727879422567"}
+    receipt = publish._post("fbgroup_3208727879422567", item, submit=True)
+    assert sent[0]["platform"] == "facebook_group" and sent[0]["group_id"] == "3208727879422567"
+    assert receipt["platform"] == "fbgroup_3208727879422567"  # 收據用我們的鍵
+    assert publish._post("fbgroup_3208727879422567", item, submit=True)["status"] == "unconfirmed"  # 非 JSON
+    assert publish._post("fbgroup_3208727879422567", item, submit=True)["status"] == "unconfirmed"  # 缺 receipt
+    assert publish._post("fbgroup_3208727879422567", item, submit=True)["status"] == "unconfirmed"  # 500 可能已發
+    assert publish._post("fbgroup_3208727879422567", item, submit=True)["status"] == "failed"  # 400 明確失敗
+
+
+def test_a_post_already_on_profile_and_x_can_still_go_to_review_for_the_groups_only(post, tmp_path, monkeypatch):
+    digest = _sent_pack(post, tmp_path, monkeypatch)
+    data = manifest.load(post)
+    data["publish"] = [{"platform": "facebook_profile", "status": "published"},
+                       {"platform": "twitter", "status": "published"}]
+    manifest.save(post, data)
+    assert publish.remaining_platforms(data) == tuple(publish.GROUPS)
+    msg = dr.review_message(post)
+    assert "已發過、會略過" in msg["content"] and "按 ✅ 會立刻發到：AI咒語公社" in msg["content"]
+    dr.mark_sent(post, digest=msg["digest"], message_id=3, channel_id=4)  # 不再因為有個人頁收據就拒絕
+    data = manifest.load(post)
+    data["publish"] = data["publish"] + [{"platform": k, "status": "published"} for k in publish.GROUPS]
+    manifest.save(post, data)
+    with pytest.raises(dr.ReviewError, match="所有平台"):
+        dr.review_message(post)
+
+
+def test_a_group_rule_problem_never_breaks_profile_and_x_compose(post, tmp_path, monkeypatch):
+    _sent_pack(post, tmp_path, monkeypatch)
+    bad = _pack_copy()
+    bad["x_text"] = "詳見 https://example.com 喔"
+    (post / "copy.json").write_text(json.dumps(bad, ensure_ascii=False), encoding="utf-8")
+    result = compose.compose(post)
+    assert "連結" in result["group_warning"]
+    data = manifest.load(post)
+    assert not [k for k in data["composed"] if k.startswith("fbgroup_")] and not (post / "out" / "group.txt").exists()
+    assert (post / "out" / "x.txt").is_file() and set(publish.plan(post)["platforms"]) == {"facebook_profile", "twitter"}
+
+
+def test_discord_review_message_shows_the_group_variant_and_attaches_group_text(post, tmp_path, monkeypatch):
+    _sent_pack(post, tmp_path, monkeypatch)
+    msg = dr.review_message(post)
+    assert "Prompt 卡在第一張" in msg["content"] and "group.txt" in msg["content"] and "小小詠唱師" in msg["content"]
+    assert [p.name for p in msg["texts"]] == ["facebook.txt", "x.txt", "group.txt"]
+    assert len(msg["images"]) + len(msg["texts"]) <= 10  # Discord 一則訊息最多 10 個附件
+    assert len(msg["content"]) <= 1990 and "按 ✅" in msg["content"]

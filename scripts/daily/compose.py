@@ -4,6 +4,7 @@ copy.json 由 Claude 依 daily-post skill 撰寫；這裡只負責「格式化 +
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -95,6 +96,26 @@ def render_x(copy: dict[str, Any]) -> str:
     text = f"{copy['x_text'].strip()}\n\n{' '.join(copy['hashtags'][:3])}"
     if twitter_weight(text) > TWITTER_WEIGHTED_LIMIT:
         raise manifest.ManifestError(f"X 文案加權 {twitter_weight(text)} > {TWITTER_WEIGHTED_LIMIT}；請縮短 x_text。")
+    return text
+
+
+_LINK_RE = re.compile(r"https?://|www\.|\b[\w-]+\.(?:com|net|org|io|tw|co)\b", re.I)
+_LAST_IMAGE_RE = re.compile(r"最後(?:一)?(張|頁)")
+
+
+def render_group(copy: dict[str, Any]) -> str:
+    """社團貼文：X 風格短文，Prompt 卡改放第一張，所以文案裡「最後一張」要改成「第一張」。
+
+    社團規則：禁止連結與宣傳（AI咒語公社、小小詠唱師都是）、hashtag 要含 AI 工具。這裡只做機械檢查，
+    不替創意把關；copy.json 可用 group_text 完全覆寫（例如文案提到的順序不是單純的「最後一張」）。
+    """
+    body = str(copy.get("group_text") or copy["x_text"]).strip()
+    body = _LAST_IMAGE_RE.sub(lambda m: f"第一{m.group(1)}", body)
+    if _LAST_IMAGE_RE.search(body) or ("最後" in body and "圖" in body):
+        raise manifest.ManifestError("社團文案提到圖片順序：Prompt 卡在第一張，請在 copy.json 用 group_text 改寫。")
+    text = f"{body}\n\n{' '.join(copy['hashtags'][:3])}"
+    if _LINK_RE.search(text):
+        raise manifest.ManifestError("社團禁止連結／網址（AI咒語公社規則）：請移除文案中的連結。")
     return text
 
 
@@ -217,6 +238,41 @@ def render_prompt_card(master_prompt: str, out_path: Path, *, title: str = "COPY
     return out_path
 
 
+def group_media(data: dict[str, Any]) -> list[str]:
+    """社團圖序：Prompt 卡第一張，其後是與 X 相同的最強 3 張（模板包）或主圖（單圖）。"""
+    approved = data["approved"]
+    return ["card/prompt_card.png"] + (list(approved[:3]) if data.get("pack") else [approved[0]])
+
+
+def _apply_groups(directory: Path, data: dict[str, Any], copy: dict[str, Any]) -> str:
+    from . import publish
+    if not (directory / "card" / "prompt_card.png").is_file():
+        raise manifest.ManifestError("缺少 Prompt 卡：請先 compose。")
+    text = render_group(copy)
+    (directory / "out").mkdir(exist_ok=True)
+    (directory / "out" / "group.txt").write_text(text, encoding="utf-8")
+    composed = data.setdefault("composed", {})
+    for key in publish.GROUPS:
+        composed[key] = {"media": group_media(data), "weight": None}
+    return text
+
+
+def compose_groups(directory: Path) -> dict[str, Any]:
+    """只加／更新社團版，不碰個人頁與 X 的檔案；已發布過個人頁的貼文也能補發社團。"""
+    data = manifest.load(directory)
+    manifest.assert_publishable(data)
+    copy = data.get("copy")
+    if not copy:
+        raise manifest.ManifestError("這則貼文還沒有 compose 過（沒有 copy）；請先執行 compose。")
+    prior = [r for r in data.get("publish", []) if str(r.get("platform", "")).startswith("fbgroup_")
+             and r.get("status") in {"published", "unconfirmed"}]
+    if prior:
+        raise manifest.ManifestError("社團已有發布（或待確認）收據：不能再改社團文案。")
+    text = _apply_groups(directory, data, copy)
+    manifest.save(directory, data)
+    return {"caption": text, "media": group_media(data)}
+
+
 def compose(directory: Path) -> dict[str, Any]:
     data = manifest.load(directory)
     manifest.assert_publishable(data)
@@ -258,5 +314,14 @@ def compose(directory: Path) -> dict[str, Any]:
     data["composed"] = {k: {"media": v["media"], "weight": twitter_weight(v["caption"]) if k == "twitter" else None}
                         for k, v in out.items()}
     data["copy"] = copy
+    warning = ""
+    try:
+        _apply_groups(directory, data, copy)
+    except manifest.ManifestError as exc:  # 社團規則不合只影響社團版：個人頁與 X 照常，並清掉過期的社團版
+        warning = f"社團版沒有產生：{exc}"
+        for key in list(data.get("composed", {})):
+            if key.startswith("fbgroup_"):
+                del data["composed"][key]
+        (directory / "out" / "group.txt").unlink(missing_ok=True)
     manifest.save(directory, data)
-    return {"card": str(card), **out}
+    return {"card": str(card), **out, **({"group_warning": warning} if warning else {})}

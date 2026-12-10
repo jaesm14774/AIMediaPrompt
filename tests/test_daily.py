@@ -735,21 +735,36 @@ def test_the_bridge_payload_names_the_group_and_unreadable_replies_become_unconf
     assert publish._post("fbgroup_3208727879422567", item, submit=True)["status"] == "failed"  # 400 明確失敗
 
 
-def test_a_post_already_on_profile_and_x_can_still_go_to_review_for_the_groups_only(post, tmp_path, monkeypatch):
+def test_a_post_already_on_profile_and_x_is_never_backfilled_to_groups(post, tmp_path, monkeypatch):
     digest = _sent_pack(post, tmp_path, monkeypatch)
     data = manifest.load(post)
     data["publish"] = [{"platform": "facebook_profile", "status": "published"},
                        {"platform": "twitter", "status": "published"}]
     manifest.save(post, data)
-    assert publish.remaining_platforms(data) == tuple(publish.GROUPS)
-    msg = dr.review_message(post)
-    assert "已發過、會略過" in msg["content"] and "按 ✅ 會立刻發到：AI咒語公社" in msg["content"]
-    dr.mark_sent(post, digest=msg["digest"], message_id=3, channel_id=4)  # 不再因為有個人頁收據就拒絕
-    data = manifest.load(post)
-    data["publish"] = data["publish"] + [{"platform": k, "status": "published"} for k in publish.GROUPS]
-    manifest.save(post, data)
-    with pytest.raises(dr.ReviewError, match="所有平台"):
+    assert publish.default_platforms(data) == publish.PLATFORMS  # 社團版有 compose 也不補發
+    assert publish.remaining_platforms(data) == ()
+    assert set(publish.plan(post)["platforms"]) == set(publish.PLATFORMS)
+    with pytest.raises(dr.ReviewError, match="不補發"):
         dr.review_message(post)
+    with pytest.raises(dr.ReviewError, match="不補發"):
+        dr.mark_sent(post, digest=digest, message_id=3, channel_id=4)
+
+
+def test_after_a_post_is_out_only_the_groups_it_already_tried_can_be_retried(post, tmp_path, monkeypatch):
+    _sent_pack(post, tmp_path, monkeypatch)
+    done, failed, *never_tried = publish.GROUPS
+    data = manifest.load(post)
+    data["publish"] = [{"platform": "facebook_profile", "status": "published"},
+                       {"platform": "twitter", "status": "published"},
+                       {"platform": done, "status": "published"},
+                       {"platform": failed, "status": "failed"}]
+    manifest.save(post, data)
+    assert never_tried
+    assert publish.default_platforms(data) == (*publish.PLATFORMS, done, failed)
+    assert publish.remaining_platforms(data) == (failed,)
+    msg = dr.review_message(post)
+    assert "已發過、會略過" in msg["content"]
+    assert f"按 ✅ 會立刻發到：{publish.GROUPS[failed]['short']}；" in msg["content"]
 
 
 def test_a_group_rule_problem_never_breaks_profile_and_x_compose(post, tmp_path, monkeypatch):

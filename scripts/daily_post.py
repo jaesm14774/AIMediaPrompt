@@ -3,13 +3,16 @@
 
   new      建立貼文工作區
   image    用 gflow 生成一個 round（同一 prompt × N 張）
-  video    用已核准圖片當 start frame 生成影片
+  video    用已核准圖片當 start frame 生成影片（模板包用 --variant，prompt 由動作模板+填空產生）
+  frames   抽影片影格給審核者看（不花點數）
+  compile  把核准的片段接成發布用 mp4（不花點數）
   review   登記審核分數與硬傷（由審核者逐張看圖後呼叫）
   approve  核准全數通過的 round，鎖定 master_prompt
   compose  產生 FB / X 文案與 Prompt Card
   publish  preview / check / submit（submit 必須帶 preview 印出的 --confirm 指紋）
   status   看工作區現況
   pack-init / pack-version / pack-fill / pack-status   模板包：一個模板 + 4 個填空
+  pack-motion  登記／改版影片動作模板（有登記就是影片包）
   discord  ensure | send --send POST | serve：常駐監聽 Discord 按鈕；按「通過並發布」才會真的發出
 """
 from __future__ import annotations
@@ -23,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-from daily import compose, discord_review, flow, manifest, pack, publish  # noqa: E402
+from daily import compose, discord_review, flow, manifest, pack, publish, video  # noqa: E402
 
 
 def _prompt(args: argparse.Namespace) -> str:
@@ -57,9 +60,23 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--ref")
             p.add_argument("--variant", help="模板包的變體名稱：prompt 由模板+填空產生，不接受手寫")
         else:
-            p.add_argument("--start-frame", required=True)
+            p.add_argument("--start-frame")
+            p.add_argument("--variant", help="模板包的變體名稱：起始圖與 prompt 由工作區決定")
             p.add_argument("--seconds", type=int, default=8)
-            p.add_argument("--resolution", default="360p")
+            p.add_argument("--resolution", help="只有 omni 有效；模板包預設 720p，其他 360p")
+
+    p = sub.add_parser("pack-motion")
+    p.add_argument("post")
+    p.add_argument("--template-file")
+    p.add_argument("--fills-file", help="JSON：{變體名:{影片專屬空格:值}}")
+    p.add_argument("--drop", action="store_true", help="放棄影片，照圖片包發")
+
+    p = sub.add_parser("frames")
+    p.add_argument("post")
+    p.add_argument("--round", required=True)
+    p.add_argument("--out", required=True, help="影格輸出資料夾（檔名 1.jpg..，不透露題材）")
+
+    sub.add_parser("compile").add_argument("post")
 
     p = sub.add_parser("pack-init")
     p.add_argument("post")
@@ -73,12 +90,19 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("pack-fill")
     p.add_argument("post")
     p.add_argument("name")
-    p.add_argument("--values", required=True, help="JSON：只列要改的空格")
+    p.add_argument("--values", required=True, help="JSON：只列要改的空格（影片專屬空格也在這裡改）")
 
     p = sub.add_parser("pack-swap")
     p.add_argument("post")
     p.add_argument("old")
     p.add_argument("--fill-file", required=True, help="JSON：{name,label,values}")
+
+    p = sub.add_parser("pack-override", help="使用者指名放行一張被 AI 審核退回的樣本（需附原因，送審時會公開）")
+    p.add_argument("post")
+    p.add_argument("variant")
+    p.add_argument("--round", required=True)
+    p.add_argument("--sample", type=int, default=1)
+    p.add_argument("--reason", required=True)
 
     sub.add_parser("pack-status").add_argument("post")
     sub.add_parser("pack-verify").add_argument("post")
@@ -101,6 +125,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("post")
     p.add_argument("--round")
     p.add_argument("--pack", action="store_true", help="核准模板包（4 個變體都過關）")
+    p.add_argument("--video", action="store_true", help="核准影片（每一組填空的片段都過關）")
 
     for name in ("compose", "compose-groups", "status"):
         sub.add_parser(name).add_argument("post")
@@ -142,6 +167,10 @@ def main(argv: list[str] | None = None) -> int:
             pack.edit_fill(data, args.name, json.loads(args.values))
             manifest.save(directory, data)
             print(pack.variant_prompt(data, args.name))
+        elif args.cmd == "pack-override":
+            print(json.dumps(pack.override(data, args.variant, args.round, args.sample, args.reason),
+                             ensure_ascii=False, indent=2))
+            manifest.save(directory, data)
         elif args.cmd == "pack-swap":
             pack.swap_variant(data, args.old, json.loads(Path(args.fill_file).read_text(encoding="utf-8")))
             manifest.save(directory, data)
@@ -156,22 +185,48 @@ def main(argv: list[str] | None = None) -> int:
             if args.variant:
                 args.prompt = args.prompt_file = None
             rnd = flow.generate_image(
-                directory, "" if args.variant else _prompt(args), model=args.model or "nano2", aspect=args.aspect or flow.DEFAULT_ASPECT,
+                directory, "" if args.variant else _prompt(args), model=args.model or "nano3", aspect=args.aspect or flow.DEFAULT_ASPECT,
                 count=1 if args.variant and args.count == manifest.SAMPLES_PER_ROUND else args.count,
                 reference=args.ref, project=args.project, backend=args.backend, variant=args.variant)
             print(json.dumps(rnd, ensure_ascii=False, indent=2))
         elif args.cmd == "video":
-            rnd = flow.generate_video(
-                directory, _prompt(args), start_frame=args.start_frame, model=args.model or "omni-1.2",
-                seconds=args.seconds, aspect=args.aspect or "9:16", resolution=args.resolution, project=args.project)
+            if args.variant:
+                rnd = flow.generate_clip(
+                    directory, args.variant, model=args.model or flow.PACK_VIDEO_MODEL, seconds=args.seconds,
+                    resolution=args.resolution or "720p", project=args.project)
+            else:
+                if not args.start_frame:
+                    raise manifest.ManifestError("需要 --variant（模板包）或 --start-frame")
+                rnd = flow.generate_video(
+                    directory, _prompt(args), start_frame=args.start_frame, model=args.model or "omni-1.2",
+                    seconds=args.seconds, aspect=args.aspect or "9:16", resolution=args.resolution or "360p",
+                    project=args.project)
             print(json.dumps(rnd, ensure_ascii=False, indent=2))
+        elif args.cmd == "pack-motion":
+            if args.drop:
+                pack.drop_motion(data)
+                version = "dropped"
+            elif not args.template_file:
+                raise manifest.ManifestError("需要 --template-file（或 --drop）")
+            else:
+                fills = json.loads(Path(args.fills_file).read_text(encoding="utf-8")) if args.fills_file else None
+                version = pack.set_motion(data, Path(args.template_file).read_text(encoding="utf-8").strip(), fills)
+            manifest.save(directory, data)
+            print(version)
+        elif args.cmd == "frames":
+            print(json.dumps(video.round_frames(directory, args.round, Path(args.out)), ensure_ascii=False, indent=2))
+        elif args.cmd == "compile":
+            print(json.dumps(video.compile_post(directory), ensure_ascii=False, indent=2))
         elif args.cmd == "review":
             review = manifest.record_review(data, args.round, args.sample, json.loads(args.scores), args.hard_fail,
                                             args.notes, args.reviewer, json.loads(args.fixes))
             manifest.save(directory, data)
             print(json.dumps(review, ensure_ascii=False, indent=2))
         elif args.cmd == "approve":
-            files = pack.approve(data) if args.pack else manifest.approve_round(data, args.round)
+            if args.video:
+                files = pack.approve_video(data)
+            else:
+                files = pack.approve(data) if args.pack else manifest.approve_round(data, args.round)
             manifest.save(directory, data)
             print(json.dumps({"approved": files, "master_prompt": data["master_prompt"]}, ensure_ascii=False, indent=2))
         elif args.cmd == "compose":

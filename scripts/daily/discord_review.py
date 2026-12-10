@@ -18,11 +18,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from . import manifest, publish
+from . import manifest, pack, publish
 
 ENV_FILE = Path(os.getenv(
     "MEDIAOVERLOAD_ENV", r"C:\Users\jaesm14774\Desktop\self_project\mediaoverload\media_overload.env"))
 ACCEPT, REJECT = "a", "r"
+DISCORD_FILE_LIMIT = 10_000_000
 
 
 class ReviewError(RuntimeError):
@@ -151,22 +152,30 @@ def review_message(directory: Path) -> dict[str, Any]:
     fb, x = built["platforms"]["facebook_profile"], built["platforms"]["twitter"]
     order = [Path(p) for p in fb["media"]]
     x_names = [Path(p).name.replace("twitter_", "", 1) for p in x["media"]]
+    big = [p.name for p in order if p.stat().st_size > DISCORD_FILE_LIMIT]
+    if big:
+        raise ReviewError(f"附件超過 Discord 上限 {DISCORD_FILE_LIMIT} bytes：{big}")
+    unit = "個檔案" if pack.is_video(data) else "張圖"
     groups = {k: v for k, v in built["platforms"].items() if k in publish.GROUPS}
     group_lines = ""
     if groups:
         sample = next(iter(groups.values()))
         names = "、".join(publish.GROUPS[k]["short"] for k in groups)
-        g_names = [Path(p).name.split("_", 2)[-1] for p in sample["media"]]
-        group_lines = (f"社團（{names}）：X 風格短文 + {len(sample['media'])} 張（{', '.join(g_names)}，"
-                       f"**Prompt 卡在第一張**），社團之間隔 {publish.GROUP_GAP_SECONDS // 60} 分鐘送出；全文見 `group.txt`。\n")
+        group_lines = (f"社團（{names}）：與個人 FB 相同的全文（含模板）+ {len(sample['media'])} {unit}，"
+                       f"社團之間隔 {publish.GROUP_GAP_SECONDS // 60} 分鐘送出；全文見 `group.txt`。\n")
     names_of = {"facebook_profile": "個人 FB", "twitter": "X", **{k: v["short"] for k, v in publish.GROUPS.items()}}
     targets = "、".join(names_of[p] for p in built["platforms"] if p in todo)
+    warn_line = f"⚠️ {data['group_warning']}\n" if data.get("group_warning") else ""
+    override_line = "".join(
+        f"⚠️ {r['name']}：AI 審核退回，由使用者指名放行（原因：{r['reason'][:120]}）\n"
+        for r in (pack.overridden(data) if data.get("pack") else []))
     skip_line = f"（已發過、會略過：{'、'.join(names_of[p] for p in already)}）\n" if already else ""
+    media_line = (f"FB 會發 1 支影片（{len(data['approved_clips'])} 段接成，請開聲音看過）；" if pack.is_video(data)
+                  else f"FB 會發 {len(fb['media'])} 張圖（依附圖順序，最後一張是 Prompt Card）；")
     head = (
         f"**待審｜{data['title']}**　指紋 `{digest}`\n"
-        f"FB 會發 {len(fb['media'])} 張圖（依附圖順序，最後一張是 Prompt Card）；"
-        f"X 會發 {len(x['media'])} 張（{', '.join(x_names)}）。\n"
-        f"{group_lines}{skip_line}"
+        f"{media_line}X 會發 {len(x['media'])} {unit}（{', '.join(x_names)}）。\n"
+        f"{group_lines}{override_line}{warn_line}{skip_line}"
         f"FB 全文與 X 全文見附檔 `facebook.txt`、`x.txt`（就是將要發出的原文）。\n\n")
     tail = f"按 ✅ 會立刻發到：{targets}；按 ❌ 退回並填原因。內容若在這之後被改過，按鈕會自動失效。"
     preview = f"**X 文案預覽**\n```\n{x['caption'][:700]}\n```\n"
@@ -199,6 +208,18 @@ def listener_running() -> int | None:
     return None
 
 
+def listener_stale(pid: int) -> str:
+    """監聽程式啟動之後，scripts/daily 的程式碼有被改過就回傳說明（舊程式碼會算出不同指紋或不認得新規則）。"""
+    import psutil
+    started = psutil.Process(pid).create_time()
+    code = Path(__file__).resolve().parent
+    newest = max(f.stat().st_mtime for f in list(code.glob("*.py")) + [code.parent / "daily_post.py"])
+    if newest > started + 1:
+        return ("監聽程式比程式碼舊，按鈕可能算出不同指紋而失效；請先結束 pid "
+                f"{pid}（Stop-Process -Id {pid} -Force）再執行 discord ensure。")
+    return ""
+
+
 def ensure_listener() -> dict[str, Any]:
     """確保有且只有一個常駐監聽程式（脫離目前的 shell，關掉終端機也會繼續跑）。"""
     import subprocess
@@ -206,6 +227,9 @@ def ensure_listener() -> dict[str, Any]:
     import time
     pid = listener_running()
     if pid:
+        stale = listener_stale(pid)
+        if stale:  # 2026-12-09：舊程式碼的監聽程式算出不同指紋，按鈕全數失效；不自動砍行程，交給人重啟
+            return {"status": "stale", "pid": pid, "hint": stale}
         return {"status": "running", "pid": pid}
     script = Path(__file__).resolve().parents[1] / "daily_post.py"
     LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -251,6 +275,11 @@ def serve(send: Path | None = None, listen: bool = True) -> None:  # pragma: no 
                 await interaction.response.send_message("你不在允許的審核者名單內。", ephemeral=True)
                 return
             await interaction.response.defer()
+            try:
+                await interaction.channel.send(
+                    "⏳ 發布中：個人 FB → X → 各社團（社團之間會等幾分鐘，避免被當洗版），結果會回報在這裡。")
+            except Exception:  # noqa: BLE001
+                pass
             loop = asyncio.get_running_loop()
             result = await loop.run_in_executor(None, lambda: decide(
                 self.directory, action=ACCEPT, user_id=str(interaction.user.id), allowed=config["allowed"],
@@ -291,7 +320,10 @@ def serve(send: Path | None = None, listen: bool = True) -> None:  # pragma: no 
                 text = "\n".join(lines)
             else:
                 text = f"⛔ {result.get('message', result['status'])}"
-            await interaction.followup.send(text[:1900])
+            try:
+                await interaction.followup.send(text[:1900])
+            except Exception:  # noqa: BLE001 — 社團間隔讓整段發布可能超過 15 分鐘，followup 權杖已過期：改直接發到頻道
+                await interaction.channel.send(text[:1900])
 
     state = {"started": False}
 

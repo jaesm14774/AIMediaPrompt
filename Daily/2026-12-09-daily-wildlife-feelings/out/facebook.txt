@@ -1,0 +1,80 @@
+凌晨兩點，十年前的黑歷史集體遷徙回來了 🎥
+
+野生動物紀錄片，這次拍的是「人類的小感覺」。同一個模板，四種你一定有過的瞬間：
+🎬 半夜躺著突然清醒：「凌晨兩點，黑歷史集體遷徙。」
+🎬 走進房間忘記要幹嘛：「牠剛剛想做的事，已經離家出走了。」
+🎬 群組通知 99+：「面對未讀訊息，牠選擇最古老的求生本能：裝死。」
+🎬 剪完頭髮沒人發現：「新髮型，同類無一注意，只有一隻鴿子。」
+主角是原創吉祥物糰子。複製下面的模板，把「感覺」換成你的，再配一個「動物行為」去演它。（圖片皆為 AI 生成）
+
+👇 Prompt 模板｜Template（把 <空格> 換成你的題材）
+━━━━━━━━━━━━━━
+A wildlife-documentary still drawn as a hand-drawn chibi illustration, shot from far away through blurred foreground leaves with a dark circular lens vignette: <character> in its natural habitat, <habitat>. Rare behavior caught on camera: <behavior>. <twist>. Hidden in a corner of the frame: <egg>. Thick ink outlines, flat colors, limited palette of <palette>, the character always in the middle of the frame with its face and scarf clearly visible and its white body kept clearly white, vertical 3:4, no text anywhere except words spelled out above.
+━━━━━━━━━━━━━━
+
+🧩 空格說明｜Slots
+• <character>：固定主角：寫清楚外型與一個一眼認得的標記（例：紅圍巾），整個系列都用同一隻
+• <habitat>：棲息地：你每天都在的地方（廚房、床、沙發），加上時間點更有感
+• <behavior>：罕見行為：把你的小感覺寫成動物行為，越具體越好笑（站著不動、裝死、僵住）
+• <twist>：轉彎：讓感覺變成一個看得見的東西（一群鳥＝黑歷史、離家出走的小生物＝忘記的事）
+• <egg>：角落的小彩蛋：讓人放大找（穿國中制服的小鳥、搖頭的貓）
+• <palette>：配色：夜晚用深藍、深青，白天用暖黃，主角永遠保持白色才醒目
+
+📝 填空範例｜Example fills（每組都是上面同一個模板）
+
+【剪完頭髮沒人發現】
+<character> = a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet
+<habitat> = a busy sidewalk at a crossing in the afternoon
+<behavior> = standing proudly in the middle of the crowd, chest out, showing off a sprout trimmed into a perfectly even, blunt flat top, with a few tiny green clippings scattered around its feet, and waiting for anyone to notice
+<twist> = A herd of same-species creatures with no scarves, each with a long shaggy overgrown sprout drooping over its eyes, marches past in a line, every one staring at a tiny phone and none looking at it, while a single pigeon perched on a low railing right beside it has noticed and tilts its head, staring straight at the freshly trimmed sprout
+<egg> = a tiny comb and a pair of scissors lying forgotten on the pavement
+<palette> = soft pink and warm gray
+
+【走進房間忘記要幹嘛】
+<character> = a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet
+<habitat> = the middle of a tiny bedroom in daylight
+<behavior> = standing frozen with both arms raised, eyes wide and mouth open, having completely forgotten why it came in
+<twist> = The thing it came to do has become a much smaller same-species creature with no scarf, dragging a little suitcase and waving goodbye while climbing out of the window
+<egg> = a floating question mark made of dust motes
+<palette> = warm yellow and sky blue
+
+【群組通知 99+ 裝死】
+<character> = a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet
+<habitat> = a living room rug at dusk
+<behavior> = lying flat on its back pretending to be dead with one eye cracked open
+<twist> = A phone lies on the rug showing a glowing orange round badge with the characters 99+, and the badge has grown tiny legs and sniffs around the mascot like a predator
+<egg> = a cat watching from the sofa and shaking its head
+<palette> = dusky purple and bright orange
+
+【半夜躺著突然清醒】
+<character> = a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet
+<habitat> = a bed under a moonlit window at 2 AM
+<behavior> = lying on its back with eyes wide open, unable to sleep
+<twist> = A huge flock of tiny birds swirls out of its head over the bed, each bird an embarrassing memory, one wearing a tiny dunce cap and one holding a tiny microphone
+<egg> = a tiny bird sitting on the pillow still wearing a middle-school uniform
+<palette> = midnight blue and warm gold
+
+🎯 設計巧思｜Why it works
+1. A wildlife-documentary still drawn as a hand-drawn chibi illustration — 借用大家熟悉的「紀錄片偷拍」外殼：把人類的小毛病當成珍稀動物行為，一本正經的框架讓荒謬變成會心一笑。旁白那一行字幕放在貼文裡，是整個梗的另一半。
+2. Rare behavior caught on camera: <behavior> — 先寫「大家都有過的感覺」，再用動物行為的口吻講它。讀者會想說：對，我就是這樣。
+3. <twist> — 光有共鳴只是可愛，要再加一個看得見的轉彎，例如黑歷史變成一群鳥、忘記的事變成離家出走的小生物。實測有轉彎的兩張評分最高。
+4. the character always in the middle of the frame with its face and scarf clearly visible — 固定主角加一個標記（圍巾），整個系列才有追蹤理由，縮圖也認得出是同一隻。
+5. Hidden in a corner of the frame: <egg> — 角落的小彩蛋讓人放大找，留言區也會有人說「我找到了」。
+
+🔁 變化玩法｜Variations
+• 把 <behavior> 換成「發薪日戶頭＝候鳥遷徙」
+• 把 <habitat> 換成你的辦公室，<behavior> 換成「鬧鐘響第三次的冬眠被迫出洞」
+• 把 <character> 換成你家的寵物或你自己做的吉祥物
+• 進階：同一個感覺做兩張，一張是「當下」、一張是「十分鐘後」
+
+🇬🇧 English
+A wildlife documentary, but the rare creature is a human feeling. One template, four moments you know: forgetting why you walked into a room, hiding from 99+ notifications, lying awake while old embarrassments flock out of your head, and a fresh haircut nobody notices except one pigeon. The mascot is original. Copy the template, swap the feeling for yours and pair it with an animal behavior. All images are AI generated.
+
+你最想看哪個感覺被拍成紀錄片？
+A) 發薪日戶頭
+B) 週日晚上七點
+C) 凌晨站在冰箱前
+D) 留言你的感覺，我挑一個做下一篇！
+收藏起來，換成你的小感覺試試。
+
+#NanoBanana3 #AI繪圖 #Prompt教學 #會心一笑 #PromptTemplate

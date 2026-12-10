@@ -1,0 +1,75 @@
+雙十二的快遞箱把客廳吞了，只剩兩隻腳露出來，貓還在最上面看我 📦
+
+同一個模板，四個台灣日常的「淹沒現場」：雙十二包裹、寒流泡麵、換季冬衣、手搖店粉圓。每張都有被埋住或背對鏡頭搶救的人、一隻唯一看著你的寵物，角落還藏一個小彩蛋。複製下面的模板、換掉 6 個空格，做出你家的現場。（圖片皆為 AI 生成）
+
+👇 Prompt 模板｜Template（把 <空格> 換成你的題材）
+━━━━━━━━━━━━━━
+Candid <view>, tilted at a noticeable angle with visible motion blur and a touch of phone flash glare, like a panicked snapshot, inside <place>: <flood> has completely taken over the room, heaped in chaotic mounds that climb the walls. <victim>. Sitting calmly on top of the highest pile is <pet>, the only living thing looking at the camera. Hidden in a corner of the frame: <egg>. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text anywhere, all packaging shown with colorful abstract patterns only.
+━━━━━━━━━━━━━━
+
+🧩 空格說明｜Slots
+• <view>：拍攝視角：站在門口手機隨手拍、躺在床上拍、鏡頭邊緣沾到指紋，視角決定真實感
+• <place>：場景：挑一個有節日或季節話題、大家都懂的空間
+• <flood>：淹沒房間的東西：寫清楚是什麼、從哪裡爆出來；包裝請寫「彩色抽象花紋」，避免整片純白或亂碼文字
+• <victim>：受害者：背對鏡頭、抱頭、只露出手腳，比正對鏡頭微笑更像真的抓拍
+• <pet>：坐在最高處的寵物：品種加上姿勢與神情，是畫面裡唯一看著鏡頭的活物
+• <egg>：角落的小彩蛋：探頭的倉鼠、窗台的貓尾巴、燈上的襪子，讓人放大找
+
+📝 填空範例｜Example fills（每組都是上面同一個模板）
+
+【雙12 × 包裹山 × 只剩腳和手】
+<view> = phone snapshot taken from the apartment doorway at chest height
+<place> = a small Taipei apartment living room on the evening of Double Twelve shopping day
+<flood> = hundreds of brown cardboard delivery boxes of every size with plain unmarked sides, avalanching across the sofa and pouring through the doorway
+<victim> = Only two socked feet kicking in the air and one hand gripping a utility knife stick out from under the boxes, the rest of the person buried and out of sight
+<pet> = a fat orange tabby cat in a loaf pose, looking down at the camera with cold disdain
+<egg> = a tiny hamster peeking out of one half-opened box near the floor
+
+【手搖店 × 粉圓海 × 柯基坐櫃台】
+<view> = phone snapshot taken from the shop entrance, a smear of fingerprint on the lens edge
+<place> = a small Taiwanese bubble tea shop at the evening rush
+<flood> = a flood of black tapioca pearls and clear plastic cups with colorful abstract patterned lids, pouring out of a toppled giant tub and drifting across the counter and floor, heaped in deep chaotic mounds that climb the shelves
+<victim> = A shop clerk in a striped apron seen from behind with her back fully to the camera, one hand gripping the counter edge and the other holding a scoop high in the air, shoulders raised in panic
+<pet> = a corgi sitting on the counter with one black pearl stuck to its nose, looking guilty
+<egg> = a single black pearl balanced on the button of the cash register
+
+【寒流 × 彩色泡麵杯 × 抱頭背影】
+<view> = phone snapshot taken from the bed with a blanket edge in the frame
+<place> = a tiny studio apartment during a cold snap
+<flood> = thousands of instant noodle cups with red, green and yellow abstract patterns and shiny foil lids, with torn seasoning sachets scattered everywhere, sliding off every shelf
+<victim> = A messy-haired student seen from behind, both hands clutching his head, standing waist-deep in the noodle cups facing the mountain
+<pet> = a fluffy samoyed lying on the pile like a king with its tongue out
+<egg> = only the tip of a cat's tail sticking out from behind a tower of cups on the windowsill
+
+【換季 × 冬衣雪崩 × 只剩雙腿】
+<view> = phone snapshot taken from the bedroom doorway, hand shaking
+<place> = a cramped Taiwanese bedroom on the first cold morning of winter
+<flood> = a tide of colorful puffer jackets, wool sweaters and scarves erupting from an overstuffed wardrobe, sleeves tangled across the bed and floor
+<victim> = A dad seen from behind, buried head-first in the clothes with only his legs in checkered pajama pants kicking in the air
+<pet> = a white cat curled up on the highest heap of sweaters, staring at the camera with half-closed eyes
+<egg> = a single striped sock hanging from the ceiling lamp
+
+🎯 設計巧思｜Why it works
+1. Candid <view>, tilted at a noticeable angle with visible motion blur — 歪斜和動態模糊會讓大腦直接當成真的有人拍到。實測模型對模糊和傾斜常常不夠力，想更有抓拍感可以再把這句加重。
+2. <victim> … seen from behind — 人物背對鏡頭、抱頭或只露出腿，是真正災難現場的反應；人人都對鏡頭微笑就變成擺拍。這是第 3 次退回後加進來的規則。
+3. the only living thing looking at the camera — 全場只有寵物看鏡頭，反差就是笑點，讀者會自然替牠配台詞。
+4. Hidden in a corner of the frame: — 彩蛋放在角落，讀者會放大找，停留時間變長，也有東西可以留言討論。
+5. all packaging shown with colorful abstract patterns only — 商品包裝只用彩色抽象花紋，避開純白像假貨和亂碼文字兩個最常見的破綻。
+
+🔁 變化玩法｜Variations
+• 把 <flood> 換成年貨或手搖飲杯，<place> 換成你家客廳
+• 把 <pet> 換成你家的寵物品種
+• 把 <victim> 換成「全家人排排被埋，只露出一排腳」
+• 進階：在 <egg> 裡加一個角落的時鐘或日曆，讓人猜是哪一天
+
+🇬🇧 English
+One template, four everyday Taiwanese flood scenes: Double Twelve parcels, cold-snap instant noodles, winter clothes and a bubble tea shop full of tapioca pearls. Each has a buried or turned-away person, one pet calmly staring at the camera and a tiny easter egg in a corner. Copy the template, swap the 6 slots and stage your own flood. All images are AI generated.
+
+你家下一個被淹沒的是什麼？
+A) 年菜和年貨
+B) 手搖飲杯
+C) 換季的棉被
+D) 留言你的題材和寵物，我挑一個做下一篇！
+收藏起來，換成你家的現場試試。
+
+#NanoBanana3 #AI繪圖 #Prompt教學 #台灣日常 #PromptTemplate

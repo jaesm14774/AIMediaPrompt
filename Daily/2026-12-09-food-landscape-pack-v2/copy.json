@@ -1,0 +1,48 @@
+{
+  "hook": "這不是風景照，是一整片「食物地形」🏜️",
+  "intro": "同一個模板，四種食物：鹽酥雞、提拉米蘇、壽司、鬆餅，各自長成一整片遼闊地形，連地平線和天空都有。複製下面的模板、換掉 4 個空格，你也能讓任何食物變成一片大地。（圖片皆為 AI 生成）",
+  "slot_hints": {
+    "food": "整片地形的材料：挑質地天然像地形的食物（酥脆塊像岩石、粉末像沙丘、層層疊像梯田）",
+    "terrain": "地貌清單：寫出每種食材各自扮演的地形（山、河、峽谷、瀑布、湖）",
+    "sky": "地平線上的天空與光線（夕陽琥珀、日出粉紅、晴朗藍天）",
+    "tree_food": "當作玩具尺寸小樹的食材，越小越有尺度感（香草碎、迷迭香、薄荷）"
+  },
+  "why_it_works": [
+    {
+      "clause": "Epic wide landscape photograph of a vast terrain made entirely of <food>",
+      "why": "主體直接寫成「整片地形」而不是「一盤食物」，模型才不會畫出餐盤、桌面，畫面就是一片大地。"
+    },
+    {
+      "clause": "The camera sits low inside the landscape so the terrain fills the frame edge to edge",
+      "why": "鏡頭放低、地形填滿畫面，讀者看不到盤緣，尺度感立刻從「一盤菜」變成「一座山谷」。"
+    },
+    {
+      "clause": "a hazy horizon with <sky> rises at the top, like a real faraway land",
+      "why": "地平線與天空是「這是風景」的關鍵線索，加上遠方的霧氣，才有縱深。"
+    },
+    {
+      "clause": "Every feature keeps the visible texture of real food",
+      "why": "要求每個地貌保留食物質感，讀者才認得出這是食物而不是普通風景；實測有些題材仍偏像一般沙漠或峽谷，所以要在 <terrain> 裡寫清楚每種食材的樣子。"
+    },
+    {
+      "clause": "tiny toy-scale trees made of <tree_food>",
+      "why": "小樹是比例尺，樹比地形小很多，大腦才會把食物放大成巨大地景。實測小樹常被畫成通用的綠色針葉樹。"
+    }
+  ],
+  "variations": [
+    "把 <food> 換成牛肉麵，<terrain> 寫成麵條河谷與滷牛肉岩壁",
+    "把 <sky> 換成夜晚星空與月光，同一片地形變成另一種氣氛",
+    "把 <food> 換成起司火鍋，<terrain> 寫成融化起司瀑布與麵包山脈",
+    "挑戰：選質地一眼像地形的食物（酥脆、粉末、層疊），成功率最高"
+  ],
+  "english": "One template, four foods: Taiwanese popcorn chicken, tiramisu, sushi and pancakes each become a vast landscape with a horizon and sky. Copy the template, swap the 4 slots, and turn any food into a faraway land. All images are AI generated.",
+  "cta": "你最想把哪道菜變成大地？\nA) 牛肉麵的麵條河谷\nB) 起司火鍋的融化瀑布\nC) 蛋糕的奶油雪山\nD) 留言你的菜，我挑一道做下一篇！\n收藏起來，換成你的菜試試。",
+  "hashtags": [
+    "#Krea2",
+    "#AI繪圖",
+    "#Prompt教學",
+    "#食物地景",
+    "#PromptTemplate"
+  ],
+  "x_text": "一個模板，四種食物都長成一整片大地 🏜️ 鹽酥雞、提拉米蘇、壽司、鬆餅，有地平線也有天空。模板與 4 個空格都在最後一張圖，複製後換成你的菜。圖片為 AI 生成。"
+}

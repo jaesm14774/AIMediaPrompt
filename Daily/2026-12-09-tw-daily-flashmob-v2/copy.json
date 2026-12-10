@@ -1,0 +1,44 @@
+{
+ "hook": "整排柴犬在捷運上像骨牌一樣倒下，最底下那隻死魚眼看著你 🐕",
+ "intro": "同一個模板，四個台灣日常場景：捷運、超商監視器、電梯、夜市。每個畫面都有一個「崩壞瞬間」和一個要放大才看到的彩蛋。複製下面的模板、換掉 6 個空格，做出你自己的現場。（圖片皆為 AI 生成）",
+ "slot_hints": {
+  "view": "拍攝視角：路人手機隨手拍、超商監視器俯拍、通勤時站在對面的人，視角決定「真實感」",
+  "place": "場景：挑一個大家天天經過、而且很擠的地方",
+  "animal": "整群主角與統一服裝：寫清楚是哪種動物、穿什麼，全員同款",
+  "action": "整群在做的事：要有共同的目標或方向（排隊盯微波爐、整排往右倒、一起伸脖子）",
+  "climax": "最好笑的那一個瞬間：一隻被壓扁的臉、唯一一個窒息的人類、一個愣住的攤販",
+  "egg": "角落的小彩蛋：滑落的手機、偷香腸的小貓、吃橘子的水豚，讓人放大找"
+ },
+ "why_it_works": [
+  {
+   "clause": "Candid <view>, slightly motion-blurred at the edges",
+   "why": "手機偷拍或監視器的視角，加上邊緣微微動態模糊，大腦會直接把它當成「真的有人拍到」，防備心就降低了。"
+  },
+  {
+   "clause": "all dressed in the same outfit with full animal bodies and long clothing covering their legs",
+   "why": "全員同款服裝加上「長衣蓋住腿」，避開動物穿衣最常見的恐怖谷（半人半獸的腿）。實測仍有少數個體會露出毛腿，所以要挑本來就直立的動物。"
+  },
+  {
+   "clause": "Hidden in a corner of the frame:",
+   "why": "把彩蛋放在角落，讀者會放大找，停留時間變長，也有東西可以留言討論。實測被點名的物件會畫得比想像中顯眼。"
+  },
+  {
+   "clause": "expressive faces",
+   "why": "表情是笑點的來源：被壓扁的臉、死魚眼、愣住的人類。沒有這句，動物會變成整齊的擺拍。"
+  },
+  {
+   "clause": "no readable text except words spelled out above",
+   "why": "只允許你在空格裡明寫的字（例如 02:47 AM、OVERLOAD）出現，其他招牌與包裝就不會變成亂碼。"
+  }
+ ],
+ "variations": [
+  "把 <view> 換成行車記錄器畫面，<place> 換成公車站，<animal> 換成企鵝",
+  "把 <climax> 換成「全場只有一隻在滑手機」",
+  "把 <animal> 換成你家的寵物品種，<place> 換成你每天通勤的那一站",
+  "進階：在 <egg> 裡加一行畫面角落的時間戳或警示燈文字"
+ ],
+ "english": "One template, four everyday Taiwanese scenes: an MRT carriage, a convenience-store security camera, an office elevator and a night market lane. Each has one meltdown moment and one tiny easter egg in a corner. Copy the template, swap the 6 slots and stage your own scene. All images are AI generated.",
+ "cta": "你最想看哪個場景的崩壞現場？\nA) 公車站牌下一起伸脖子\nB) 茶水間一起盯咖啡機\nC) 電影院散場一起伸懶腰\nD) 留言你的場景和動物，我挑一個做下一篇！\n收藏起來，換成你的通勤現場試試。",
+ "hashtags": ["#NanoBanana3", "#AI繪圖", "#Prompt教學", "#台灣日常", "#PromptTemplate"],
+ "x_text": "捷運整排柴犬骨牌式睡倒、超商監視器拍到貓搶微波爐、電梯水豚夾住唯一的人類、夜市企鵝嚇傻攤販。模板與 6 個空格都在最後一張圖，換成你的現場。圖片為 AI 生成。"
+}

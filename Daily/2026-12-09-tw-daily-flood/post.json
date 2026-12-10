@@ -1,0 +1,445 @@
+{
+  "version": 1,
+  "title": "家被淹沒的瞬間（第3次）",
+  "created": "2026-12-09T13:30:19+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 6,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Candid phone snapshot taken from the apartment doorway at chest height, slightly tilted and a little blurred like a panicked snapshot, inside a small Taipei apartment living room on the evening of Double Twelve shopping day: hundreds of plain brown cardboard delivery boxes of every size, stacked in leaning towers and spilling across the sofa and floor has completely overtaken the room, piled and spilling everywhere up to the ceiling. A tired office worker is buried up to the chin among the boxes, one hand weakly waving a utility knife. Sitting calmly on top of the highest pile is a fat orange tabby cat in a perfect loaf pose, staring straight at the camera with total calm. Hidden in a corner of the frame: a tiny hamster peeking out of one half-opened box near the floor. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T13:31:16+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.5,
+              "craft": 7.3,
+              "prompt_fidelity": 7.5
+            },
+            "hard_fails": [
+              "garbled_text"
+            ],
+            "mean": 7.33,
+            "verdict": "reject",
+            "reasons": [
+              "garbled_text"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T13:36:17+00:00",
+            "fixes": [
+              {
+                "target": "fill:double12_parcels",
+                "replace": "hundreds of plain brown cardboard delivery boxes of every size, stacked in leaning towers and spilling across the sofa and floor",
+                "with": "hundreds of plain brown cardboard delivery boxes of every size with blank taped sides, avalanching in a sliding wave across the sofa and floor"
+              },
+              {
+                "target": "fill:double12_parcels",
+                "replace": "A tired office worker is buried up to the chin among the boxes, one hand weakly waving a utility knife",
+                "with": "A tired office worker in a rumpled shirt is buried up to the chin among the boxes, staring at the camera with dead eyes while one hand weakly waves a utility knife"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "double12_parcels",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Candid phone snapshot taken from the kitchen doorway, steam fogging the lens edge, slightly tilted and a little blurred like a panicked snapshot, inside a Taiwanese family kitchen on Winter Solstice night: a tidal wave of white and pink glutinous tangyuan balls bursting out of an oversized steaming pot and rolling across the counters and floor has completely overtaken the room, piled and spilling everywhere up to the ceiling. A grandmother in a floral apron is buried up to the waist in tangyuan, still holding a ladle with a calm, resigned smile. Sitting calmly on top of the highest pile is a shiba inu sitting on the pot lid with one tangyuan stuck on its nose, looking guilty. Hidden in a corner of the frame: a single tangyuan balanced on top of the kitchen light switch. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T13:32:08+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.0,
+              "want_to_try": 8.0,
+              "craft": 7.8,
+              "prompt_fidelity": 7.8
+            },
+            "hard_fails": [],
+            "mean": 7.9,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T13:36:17+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "solstice_tangyuan",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Candid phone snapshot taken from the hallway, tilted a few degrees, slightly tilted and a little blurred like a panicked snapshot, inside a cramped Taiwanese apartment living room on Christmas morning: a mountain of gift-wrapped boxes in red, gold and green paper with big ribbons, covering the sofa, the table and the floor has completely overtaken the room, piled and spilling everywhere up to the ceiling. A dad in a Santa hat is buried up to the neck with wide eyes, one arm lifting a ribbon-wrapped box above the pile. Sitting calmly on top of the highest pile is a fluffy white rabbit chewing a gold ribbon, ears upright. Hidden in a corner of the frame: a small Christmas tree knocked sideways in the corner with its lights still blinking. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T13:32:57+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.5,
+              "craft": 7.4,
+              "prompt_fidelity": 7.2
+            },
+            "hard_fails": [],
+            "mean": 7.28,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T13:36:19+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "christmas_gifts",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "Candid phone snapshot taken from the bed with a blanket edge in the frame, slightly tilted and a little blurred like a panicked snapshot, inside a tiny studio apartment during a cold snap: thousands of plain unmarked instant noodle cups and packs, stacked in towers and sliding off every shelf has completely overtaken the room, piled and spilling everywhere up to the ceiling. A messy-haired university student is buried up to the shoulders in noodle cups, holding chopsticks over a steaming cup with a tired smile. Sitting calmly on top of the highest pile is a fluffy samoyed lying on the pile like a king with its tongue out. Hidden in a corner of the frame: a cat's tail disappearing behind a tower of noodle cups on the windowsill. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T13:33:48+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.5,
+              "craft": 7.8,
+              "prompt_fidelity": 7.3
+            },
+            "hard_fails": [],
+            "mean": 7.4,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T13:36:19+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "coldsnap_noodles",
+      "template_version": "v1"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "Candid phone snapshot taken from the apartment doorway at chest height, slightly tilted and a little blurred like a panicked snapshot, inside a small Taipei apartment living room on the evening of Double Twelve shopping day: hundreds of plain brown cardboard delivery boxes of every size with blank taped sides, avalanching in a sliding wave across the sofa and floor has completely overtaken the room, piled and spilling everywhere up to the ceiling. A tired office worker in a rumpled shirt is buried up to the chin among the boxes, staring at the camera with dead eyes while one hand weakly waves a utility knife. Sitting calmly on top of the highest pile is a fat orange tabby cat in a perfect loaf pose, staring straight at the camera with total calm. Hidden in a corner of the frame: a tiny hamster peeking out of one half-opened box near the floor. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T13:37:09+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 7.5,
+              "craft": 8.0,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [
+              "garbled_text"
+            ],
+            "mean": 7.25,
+            "verdict": "reject",
+            "reasons": [
+              "garbled_text",
+              "wow 6.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T13:38:15+00:00",
+            "fixes": [
+              {
+                "target": "fill:double12_parcels",
+                "replace": "with blank taped sides",
+                "with": "with completely plain unmarked brown sides, only strips of clear tape and no stickers or labels of any kind"
+              },
+              {
+                "target": "fill:double12_parcels",
+                "replace": "avalanching in a sliding wave across the sofa and floor",
+                "with": "avalanching in a sliding wave that has swallowed the sofa and is pushing through the doorway toward the camera"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "double12_parcels",
+      "template_version": "v1"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "Candid phone snapshot taken from the apartment doorway at chest height, slightly tilted and a little blurred like a panicked snapshot, inside a small Taipei apartment living room on the evening of Double Twelve shopping day: hundreds of plain brown cardboard delivery boxes of every size with completely plain unmarked brown sides, only strips of clear tape and no stickers or labels of any kind, avalanching in a sliding wave that has swallowed the sofa and is pushing through the doorway toward the camera has completely overtaken the room, piled and spilling everywhere up to the ceiling. A tired office worker in a rumpled shirt is buried up to the chin among the boxes, staring at the camera with dead eyes while one hand weakly waves a utility knife. Sitting calmly on top of the highest pile is a fat orange tabby cat in a perfect loaf pose, staring straight at the camera with total calm. Hidden in a corner of the frame: a tiny hamster peeking out of one half-opened box near the floor. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T13:38:56+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.5,
+              "craft": 8.0,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.38,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T13:40:00+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "double12_parcels",
+      "template_version": "v1"
+    }
+  ],
+  "master_prompt": "Candid <view>, slightly tilted and a little blurred like a panicked snapshot, inside <place>: <flood> has completely overtaken the room, piled and spilling everywhere up to the ceiling. <victim>. Sitting calmly on top of the highest pile is <pet>. Hidden in a corner of the frame: <egg>. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text except words spelled out above.",
+  "approved": [
+    "media/r02_1.jpg",
+    "media/r06_1.jpg",
+    "media/r03_1.jpg",
+    "media/r04_1.jpg"
+  ],
+  "copy": {
+    "hook": "雙十二的快遞箱把我家吞了，貓還坐在最上面看我 📦",
+    "intro": "同一個模板，四個台灣節氣場景：雙十二包裹、冬至湯圓、聖誕禮物、寒流泡麵。每個畫面都是「東西多到淹沒房間」的崩壞瞬間，有人被埋、有寵物端坐山頂、角落還藏一個小彩蛋。複製下面的模板、換掉 6 個空格，做出你家的現場。（圖片皆為 AI 生成）",
+    "slot_hints": {
+      "view": "拍攝視角：站在門口手機隨手拍、廚房門口蒸氣糊鏡、躺在床上拍，視角決定真實感",
+      "place": "場景：挑一個有節日或季節話題的家裡空間",
+      "flood": "淹沒房間的東西：會流動、會滾動的（湯圓、粉圓）比硬質堆疊更有淹沒感",
+      "victim": "被埋住的人：寫清楚是誰、被埋到哪裡、手上拿著什麼，一個表情就有故事",
+      "pet": "坐在最高處的寵物：品種加上姿勢與神情，越淡定越好笑",
+      "egg": "角落的小彩蛋：探頭的倉鼠、開關上的一顆湯圓，讓人放大找"
+    },
+    "why_it_works": [
+      {
+        "clause": "Candid <view>, slightly tilted and a little blurred like a panicked snapshot",
+        "why": "手機倉促亂拍的歪斜與微模糊，大腦會直接當成真的有人拍到，防備心就降低了。"
+      },
+      {
+        "clause": "has completely overtaken the room",
+        "why": "一句話交代「房間被佔領」的規模，後面的人與寵物只要負責反差。實測會流動的題材（湯圓）最像被淹沒，硬質箱子容易變成整齊的塔。"
+      },
+      {
+        "clause": "Sitting calmly on top of the highest pile is <pet>",
+        "why": "人慌張、寵物淡定的反差就是笑點，讀者會自然留言幫寵物配台詞。"
+      },
+      {
+        "clause": "Hidden in a corner of the frame:",
+        "why": "把彩蛋放在角落，讀者會放大找，停留時間變長，也有東西可以留言討論。"
+      },
+      {
+        "clause": "every pet a real animal with a natural animal body and no clothing",
+        "why": "寵物不穿衣服、保持自然動物身體，避開動物擬人最常見的恐怖谷。"
+      }
+    ],
+    "variations": [
+      "把 <flood> 換成粉圓或珍珠奶茶，<place> 換成手搖飲料店",
+      "把 <pet> 換成你家的寵物品種，<place> 換成你家客廳",
+      "把 <victim> 換成「全家人排排被埋，只露出一排頭」",
+      "進階：在 <egg> 裡加一個角落的時鐘或日曆，讓人猜是哪一天"
+    ],
+    "english": "One template, four Taiwanese seasonal scenes: Double Twelve parcels, Winter Solstice tangyuan, Christmas gifts and cold-snap instant noodles. Each shows a room swallowed by stuff, a buried person, a calm pet on the summit and a tiny easter egg in a corner. Copy the template, swap the 6 slots and stage your own flood. All images are AI generated.",
+    "cta": "你家下一個被淹沒的是什麼？\nA) 年菜和年貨\nB) 手搖飲杯\nC) 換季的衣服\nD) 留言你的題材和寵物，我挑一個做下一篇！\n收藏起來，換成你家的現場試試。",
+    "hashtags": [
+      "#NanoBanana3",
+      "#AI繪圖",
+      "#Prompt教學",
+      "#台灣日常",
+      "#PromptTemplate"
+    ],
+    "x_text": "雙十二包裹山、冬至湯圓海嘯、聖誕禮物山、寒流泡麵囤貨，一個模板四種淹沒。模板與 6 個空格都在最後一張圖，換成你家的現場。圖片為 AI 生成。"
+  },
+  "publish": [],
+  "pack": {
+    "slots": [
+      "view",
+      "place",
+      "flood",
+      "victim",
+      "pet",
+      "egg"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "Candid <view>, slightly tilted and a little blurred like a panicked snapshot, inside <place>: <flood> has completely overtaken the room, piled and spilling everywhere up to the ceiling. <victim>. Sitting calmly on top of the highest pile is <pet>. Hidden in a corner of the frame: <egg>. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text except words spelled out above."
+      }
+    ],
+    "fills": [
+      {
+        "name": "double12_parcels",
+        "label": "雙12 × 包裹山 × 橘貓坐頂",
+        "values": {
+          "view": "phone snapshot taken from the apartment doorway at chest height",
+          "place": "a small Taipei apartment living room on the evening of Double Twelve shopping day",
+          "flood": "hundreds of plain brown cardboard delivery boxes of every size with completely plain unmarked brown sides, only strips of clear tape and no stickers or labels of any kind, avalanching in a sliding wave that has swallowed the sofa and is pushing through the doorway toward the camera",
+          "victim": "A tired office worker in a rumpled shirt is buried up to the chin among the boxes, staring at the camera with dead eyes while one hand weakly waves a utility knife",
+          "pet": "a fat orange tabby cat in a perfect loaf pose, staring straight at the camera with total calm",
+          "egg": "a tiny hamster peeking out of one half-opened box near the floor"
+        },
+        "edits": [
+          {
+            "view": "phone snapshot taken from the apartment doorway at chest height",
+            "place": "a small Taipei apartment living room on the evening of Double Twelve shopping day",
+            "flood": "hundreds of plain brown cardboard delivery boxes of every size, stacked in leaning towers and spilling across the sofa and floor",
+            "victim": "A tired office worker is buried up to the chin among the boxes, one hand weakly waving a utility knife",
+            "pet": "a fat orange tabby cat in a perfect loaf pose, staring straight at the camera with total calm",
+            "egg": "a tiny hamster peeking out of one half-opened box near the floor"
+          },
+          {
+            "view": "phone snapshot taken from the apartment doorway at chest height",
+            "place": "a small Taipei apartment living room on the evening of Double Twelve shopping day",
+            "flood": "hundreds of plain brown cardboard delivery boxes of every size with blank taped sides, avalanching in a sliding wave across the sofa and floor",
+            "victim": "A tired office worker in a rumpled shirt is buried up to the chin among the boxes, staring at the camera with dead eyes while one hand weakly waves a utility knife",
+            "pet": "a fat orange tabby cat in a perfect loaf pose, staring straight at the camera with total calm",
+            "egg": "a tiny hamster peeking out of one half-opened box near the floor"
+          }
+        ]
+      },
+      {
+        "name": "solstice_tangyuan",
+        "label": "冬至 × 湯圓海嘯 × 柴犬坐鍋蓋",
+        "values": {
+          "view": "phone snapshot taken from the kitchen doorway, steam fogging the lens edge",
+          "place": "a Taiwanese family kitchen on Winter Solstice night",
+          "flood": "a tidal wave of white and pink glutinous tangyuan balls bursting out of an oversized steaming pot and rolling across the counters and floor",
+          "victim": "A grandmother in a floral apron is buried up to the waist in tangyuan, still holding a ladle with a calm, resigned smile",
+          "pet": "a shiba inu sitting on the pot lid with one tangyuan stuck on its nose, looking guilty",
+          "egg": "a single tangyuan balanced on top of the kitchen light switch"
+        },
+        "edits": []
+      },
+      {
+        "name": "christmas_gifts",
+        "label": "聖誕早晨 × 禮物山 × 兔子啃緞帶",
+        "values": {
+          "view": "phone snapshot taken from the hallway, tilted a few degrees",
+          "place": "a cramped Taiwanese apartment living room on Christmas morning",
+          "flood": "a mountain of gift-wrapped boxes in red, gold and green paper with big ribbons, covering the sofa, the table and the floor",
+          "victim": "A dad in a Santa hat is buried up to the neck with wide eyes, one arm lifting a ribbon-wrapped box above the pile",
+          "pet": "a fluffy white rabbit chewing a gold ribbon, ears upright",
+          "egg": "a small Christmas tree knocked sideways in the corner with its lights still blinking"
+        },
+        "edits": []
+      },
+      {
+        "name": "coldsnap_noodles",
+        "label": "寒流 × 泡麵囤貨 × 薩摩耶稱王",
+        "values": {
+          "view": "phone snapshot taken from the bed with a blanket edge in the frame",
+          "place": "a tiny studio apartment during a cold snap",
+          "flood": "thousands of plain unmarked instant noodle cups and packs, stacked in towers and sliding off every shelf",
+          "victim": "A messy-haired university student is buried up to the shoulders in noodle cups, holding chopsticks over a steaming cup with a tired smile",
+          "pet": "a fluffy samoyed lying on the pile like a king with its tongue out",
+          "egg": "a cat's tail disappearing behind a tower of noodle cups on the windowsill"
+        },
+        "edits": []
+      }
+    ]
+  },
+  "approved_round": "pack:v1",
+  "approved_variants": [
+    "solstice_tangyuan",
+    "double12_parcels",
+    "christmas_gifts",
+    "coldsnap_noodles"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r02_1.jpg",
+        "media/r06_1.jpg",
+        "media/r03_1.jpg",
+        "media/r04_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r02_1.jpg",
+        "media/r06_1.jpg",
+        "media/r03_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": 169
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r02_1.jpg",
+        "media/r06_1.jpg",
+        "media/r03_1.jpg"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r02_1.jpg",
+        "media/r06_1.jpg",
+        "media/r03_1.jpg"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "rejected",
+    "digest": "3329b843009e",
+    "message_id": 1580217689027256400,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-09T13:40:51+00:00",
+    "by": "844044658216271904",
+    "reason": "致命破綻（不改會扣分）光影與物理邏輯穿幫：湯圓圖： 阿嬤半身埋在剛起鍋、還在冒煙的滾燙湯圓海裡，卻面帶慈祥微笑完全沒被燙死？大腦瞬間出戲。   泡麵圖： 滿屋子泡麵杯是「純白無字紙杯」，一眼假。真實泡麵必須有紅紅綠綠的品牌花紋、塑膠封膜反光、散落的調味粉包才夠接地氣。   「擺拍感」還是太重：提示詞寫了 panicked snapshot（驚慌抓拍），但阿嬤、網購男、泡麵女全部正對鏡頭看、表情平靜甚至在微笑。真正的突發災難抓拍，人物應該是背對鏡頭在搶救、雙手抱頭崩潰，或只露出一隻求救的手，看鏡頭就變成「你們先站好我拍一張」的擺拍。  精準升級方案（改完直接能發）修掉物理 Bug： 湯圓改「還沒下鍋的生湯圓粉海（麵粉飛揚＋滿地生湯圓）」，阿嬤滿臉麵粉、無奈舉著漏勺，合理度與喜感瞬間拉滿。消滅看鏡頭擺拍： 網購紙箱那張，不要讓男生看鏡頭，改成「只剩兩隻穿著襪子的腳和一隻拿著美工刀的手伸出紙箱堆」，橘貓冷眼踩在他頭頂的箱子上，戲劇張力暴增十倍",
+    "at": "2026-12-09T13:45:04+00:00"
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "version": 1,
+  "title": "台灣日常的同步現場（第1次）",
+  "created": "2026-12-09T12:08:46+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 6,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Wide candid documentary photograph inside a brightly lit Taiwanese convenience store at 2 AM, packed with tabby cat dressed and posed like ordinary commuters, and every single one of them is standing in a tight line facing the microwave with ears pricked forward, watching the countdown timer, identical posture and identical expression, like a flash mob nobody announced. Shelves of blurred unreadable packaging behind them, a cold white light from the ceiling, steam fogging the microwave door. Eye-level 24mm lens, harsh realistic ambient light, photorealistic fur and fabric texture, the whole crowd sharp from front to back, vertical 3:4, no text.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T12:09:44+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 8.0,
+              "craft": 7.0,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.25,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T12:16:29+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "conbini_cats_microwave",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Wide candid documentary photograph inside a Taipei MRT carriage at 8:40 on a weekday morning, packed with shiba inu dressed and posed like ordinary commuters, and every single one of them is fast asleep with their heads drooping to the left at exactly the same angle, identical posture and identical expression, like a flash mob nobody announced. Blue-grey bench seats, yellow handrails, sunlight flickering through the windows, one empty seat in the middle that nobody dares to take. Eye-level 24mm lens, harsh realistic ambient light, photorealistic fur and fabric texture, the whole crowd sharp from front to back, vertical 3:4, no text.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T12:12:49+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 7.5,
+              "craft": 6.0,
+              "prompt_fidelity": 6.0
+            },
+            "hard_fails": [
+              "off_prompt"
+            ],
+            "mean": 6.5,
+            "verdict": "reject",
+            "reasons": [
+              "off_prompt",
+              "wow 6.5 < 7.0",
+              "craft 6.0 < 7.0",
+              "prompt_fidelity 6.0 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T12:16:31+00:00",
+            "fixes": [
+              {
+                "target": "fill:mrt_shiba_nap",
+                "replace": "shiba inu",
+                "with": "shiba inus with full dog bodies, fur-covered paws and furry legs, wearing trench coats and lanyards, sitting upright on the benches"
+              },
+              {
+                "target": "fill:mrt_shiba_nap",
+                "replace": "one empty seat in the middle that nobody dares to take",
+                "with": "one empty blue seat in the middle of the bench, with every sleeping shiba leaning away from it at the same angle"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "mrt_shiba_nap",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Wide candid documentary photograph inside a narrow Taiwanese night market lane just after rain, packed with king penguin dressed and posed like ordinary commuters, and every single one of them is leaning forward on tiptoe with necks stretched toward the same steaming food stall, identical posture and identical expression, like a flash mob nobody announced. Wet pavement reflecting red and yellow lanterns, tarp awnings dripping, clouds of steam drifting between them. Eye-level 24mm lens, harsh realistic ambient light, photorealistic fur and fabric texture, the whole crowd sharp from front to back, vertical 3:4, no text.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T12:13:40+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.0,
+              "want_to_try": 8.0,
+              "craft": 7.5,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.62,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T12:16:30+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "night_market_penguins",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "Wide candid documentary photograph inside a crowded glass office elevator at 6 PM on Friday, packed with capybara dressed and posed like ordinary commuters, and every single one of them is staring up at the floor-number display with the same tired half-closed eyes, identical posture and identical expression, like a flash mob nobody announced. Brushed steel walls, a cold LED panel overhead, tote bags and lanyards squeezed shoulder to shoulder. Eye-level 24mm lens, harsh realistic ambient light, photorealistic fur and fabric texture, the whole crowd sharp from front to back, vertical 3:4, no text.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T12:14:29+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.0,
+              "want_to_try": 8.0,
+              "craft": 8.0,
+              "prompt_fidelity": 7.5
+            },
+            "hard_fails": [],
+            "mean": 7.88,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T12:16:31+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "elevator_capybaras",
+      "template_version": "v1"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "Wide candid documentary photograph inside a Taipei MRT carriage at 8:40 on a weekday morning, packed with shiba inus with full dog bodies, fur-covered paws and furry legs, wearing trench coats and lanyards, sitting upright on the benches dressed and posed like ordinary commuters, and every single one of them is fast asleep with their heads drooping to the left at exactly the same angle, identical posture and identical expression, like a flash mob nobody announced. Blue-grey bench seats, yellow handrails, sunlight flickering through the windows, one empty blue seat in the middle of the bench, with every sleeping shiba leaning away from it at the same angle. Eye-level 24mm lens, harsh realistic ambient light, photorealistic fur and fabric texture, the whole crowd sharp from front to back, vertical 3:4, no text.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T12:17:34+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 8.5,
+              "craft": 6.5,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [
+              "anatomy_or_count"
+            ],
+            "mean": 7.12,
+            "verdict": "reject",
+            "reasons": [
+              "anatomy_or_count",
+              "craft 6.5 < 7.0",
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T12:18:37+00:00",
+            "fixes": [
+              {
+                "target": "fill:mrt_shiba_nap",
+                "replace": "fast asleep with their heads drooping to the left at exactly the same angle",
+                "with": "fast asleep with every head tipped sideways onto the left shoulder in one identical diagonal line, eyes shut, chins pointing the same direction"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "mrt_shiba_nap",
+      "template_version": "v1"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "Wide candid documentary photograph inside a Taipei MRT carriage at 8:40 on a weekday morning, packed with shiba inus with real shiba bodies, furry forelegs and paws resting on their laps or gripping bag handles, wearing trench coats and lanyards, sitting upright shoulder to shoulder along the benches so the whole carriage is filled by seated shibas dressed and posed like ordinary commuters, and every single one of them is fast asleep with every head tipped sideways onto the left shoulder in one identical diagonal line, eyes shut, chins pointing the same direction, identical posture and identical expression, like a flash mob nobody announced. Blue-grey bench seats, yellow handrails, sunlight flickering through the windows, one empty blue seat at the far right end of the bench, with every sleeping shiba tilting left, away from the empty seat, so the whole row slopes in one direction. Eye-level 24mm lens, harsh realistic ambient light, photorealistic fur and fabric texture, the whole crowd sharp from front to back, vertical 3:4, no text.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T12:19:57+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.4,
+              "want_to_try": 8.5,
+              "craft": 7.2,
+              "prompt_fidelity": 7.5
+            },
+            "hard_fails": [],
+            "mean": 7.65,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "left 4 seated dogs have human legs; far-left standing figure + one seated human",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T12:20:58+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "mrt_shiba_nap",
+      "template_version": "v1"
+    }
+  ],
+  "master_prompt": "Wide candid documentary photograph inside <place>, packed with <animal> dressed and posed like ordinary commuters, and every single one of them is <action>, identical posture and identical expression, like a flash mob nobody announced. <detail>. Eye-level 24mm lens, harsh realistic ambient light, photorealistic fur and fabric texture, the whole crowd sharp from front to back, vertical 3:4, no text.",
+  "approved": [
+    "media/r03_1.jpg",
+    "media/r04_1.jpg",
+    "media/r06_1.jpg",
+    "media/r01_1.jpg"
+  ],
+  "copy": {
+    "hook": "捷運上全是柴犬，而且全都在同一秒睡著 🐕",
+    "intro": "同一個模板，四個台灣日常場景：捷運、超商、夜市、電梯。每一群動物都在做「同一個動作」，像沒人通知的快閃。複製下面的模板、換掉 4 個空格，你也能做出自己城市的集體現場。（圖片皆為 AI 生成）",
+    "slot_hints": {
+      "place": "場景：挑一個大家天天經過、而且很擠的地方（捷運、超商、夜市、電梯、公車站）",
+      "animal": "整群主角：挑一種動物，並寫清楚牠有「真正的動物身體」，不然會變成人身動物頭",
+      "action": "全員同一個動作：一定要有一個大家共同朝向的目標（盯微波爐、擠向攤位、看樓層），沒有目標的動作快閃感會變弱",
+      "detail": "場景細節與光線：兩三樣具體的東西，加上一個彩蛋（例如沒人敢坐的空位）"
+    },
+    "why_it_works": [
+      {
+        "clause": "and every single one of them is <action>",
+        "why": "「每一個」都在做同一件事，才是這個梗的核心；只要有目標（微波爐、攤位、樓層），整群的視線就自然排成一條線。"
+      },
+      {
+        "clause": "identical posture and identical expression",
+        "why": "把姿勢和表情都鎖成「一樣」，讀者會一眼看到複製貼上的荒謬感，而不是一群各自亂動的動物。"
+      },
+      {
+        "clause": "like a flash mob nobody announced",
+        "why": "給模型一個語氣：沒人通知、卻默契十足。這句讓畫面像抓拍，不像擺拍。"
+      },
+      {
+        "clause": "Wide candid documentary photograph",
+        "why": "用紀錄攝影的語氣，荒謬的內容配上最正經的畫面，反差才會出來。"
+      },
+      {
+        "clause": "the whole crowd sharp from front to back",
+        "why": "整群從前到後都清楚，才看得出每一隻都在做同一個動作，而不是只有前排在演。"
+      }
+    ],
+    "variations": [
+      "把 <place> 換成公車站牌下，<animal> 換成企鵝，<action> 換成同時看向公車來的方向",
+      "把 <place> 換成辦公室茶水間，<animal> 換成水豚，<action> 換成同時盯著咖啡機",
+      "把 <animal> 換成你家的寵物品種，<place> 換成你每天通勤的那一站",
+      "進階：在 <detail> 裡加一個彩蛋，例如全場只有一隻在滑手機"
+    ],
+    "english": "One template, four everyday Taiwanese scenes: an MRT carriage, a convenience store, a night market lane and an office elevator. In each, a whole crowd of animals does the exact same thing, like a flash mob nobody announced. Copy the template, swap the 4 slots, and stage your own city's crowd. All images are AI generated.",
+    "cta": "你最想看哪個場景的集體快閃？\nA) 公車站牌下一起伸脖子\nB) 茶水間一起盯咖啡機\nC) 電影院散場一起伸懶腰\nD) 留言你的場景和動物，我挑一個做下一篇！\n收藏起來，換成你的通勤現場試試。",
+    "hashtags": [
+      "#NanoBanana3",
+      "#AI繪圖",
+      "#Prompt教學",
+      "#台灣日常",
+      "#PromptTemplate"
+    ],
+    "x_text": "捷運上所有柴犬同一秒睡著 🐕 超商一排貓一起盯微波爐、夜市企鵝一起伸脖子、電梯水豚一起看樓層。模板與 4 個空格都在最後一張圖，換成你的通勤現場。圖片為 AI 生成。"
+  },
+  "publish": [],
+  "pack": {
+    "slots": [
+      "place",
+      "animal",
+      "action",
+      "detail"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "Wide candid documentary photograph inside <place>, packed with <animal> dressed and posed like ordinary commuters, and every single one of them is <action>, identical posture and identical expression, like a flash mob nobody announced. <detail>. Eye-level 24mm lens, harsh realistic ambient light, photorealistic fur and fabric texture, the whole crowd sharp from front to back, vertical 3:4, no text."
+      }
+    ],
+    "fills": [
+      {
+        "name": "mrt_shiba_nap",
+        "label": "台北捷運 × 柴犬 × 同步打瞌睡",
+        "values": {
+          "place": "a Taipei MRT carriage at 8:40 on a weekday morning",
+          "animal": "shiba inus with real shiba bodies, furry forelegs and paws resting on their laps or gripping bag handles, wearing trench coats and lanyards, sitting upright shoulder to shoulder along the benches so the whole carriage is filled by seated shibas",
+          "action": "fast asleep with every head tipped sideways onto the left shoulder in one identical diagonal line, eyes shut, chins pointing the same direction",
+          "detail": "Blue-grey bench seats, yellow handrails, sunlight flickering through the windows, one empty blue seat at the far right end of the bench, with every sleeping shiba tilting left, away from the empty seat, so the whole row slopes in one direction"
+        },
+        "edits": [
+          {
+            "place": "a Taipei MRT carriage at 8:40 on a weekday morning",
+            "animal": "shiba inu",
+            "action": "fast asleep with their heads drooping to the left at exactly the same angle",
+            "detail": "Blue-grey bench seats, yellow handrails, sunlight flickering through the windows, one empty seat in the middle that nobody dares to take"
+          },
+          {
+            "place": "a Taipei MRT carriage at 8:40 on a weekday morning",
+            "animal": "shiba inus with full dog bodies, fur-covered paws and furry legs, wearing trench coats and lanyards, sitting upright on the benches",
+            "action": "fast asleep with their heads drooping to the left at exactly the same angle",
+            "detail": "Blue-grey bench seats, yellow handrails, sunlight flickering through the windows, one empty blue seat in the middle of the bench, with every sleeping shiba leaning away from it at the same angle"
+          }
+        ]
+      },
+      {
+        "name": "conbini_cats_microwave",
+        "label": "凌晨便利商店 × 虎斑貓 × 一起盯微波爐",
+        "values": {
+          "place": "a brightly lit Taiwanese convenience store at 2 AM",
+          "animal": "tabby cat",
+          "action": "standing in a tight line facing the microwave with ears pricked forward, watching the countdown timer",
+          "detail": "Shelves of blurred unreadable packaging behind them, a cold white light from the ceiling, steam fogging the microwave door"
+        },
+        "edits": []
+      },
+      {
+        "name": "night_market_penguins",
+        "label": "雨後夜市 × 國王企鵝 × 一起探頭看同一個攤位",
+        "values": {
+          "place": "a narrow Taiwanese night market lane just after rain",
+          "animal": "king penguin",
+          "action": "leaning forward on tiptoe with necks stretched toward the same steaming food stall",
+          "detail": "Wet pavement reflecting red and yellow lanterns, tarp awnings dripping, clouds of steam drifting between them"
+        },
+        "edits": []
+      },
+      {
+        "name": "elevator_capybaras",
+        "label": "週五傍晚電梯 × 水豚 × 同款疲憊表情盯樓層",
+        "values": {
+          "place": "a crowded glass office elevator at 6 PM on Friday",
+          "animal": "capybara",
+          "action": "staring up at the floor-number display with the same tired half-closed eyes",
+          "detail": "Brushed steel walls, a cold LED panel overhead, tote bags and lanyards squeezed shoulder to shoulder"
+        },
+        "edits": []
+      }
+    ]
+  },
+  "approved_round": "pack:v1",
+  "approved_variants": [
+    "night_market_penguins",
+    "elevator_capybaras",
+    "mrt_shiba_nap",
+    "conbini_cats_microwave"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r03_1.jpg",
+        "media/r04_1.jpg",
+        "media/r06_1.jpg",
+        "media/r01_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r03_1.jpg",
+        "media/r04_1.jpg",
+        "media/r06_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": 191
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r03_1.jpg",
+        "media/r04_1.jpg",
+        "media/r06_1.jpg"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r03_1.jpg",
+        "media/r04_1.jpg",
+        "media/r06_1.jpg"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "rejected",
+    "digest": "8663b53b6d0d",
+    "message_id": 1580197856281624668,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-09T12:22:03+00:00",
+    "by": "844044658216271904",
+    "reason": "1. 超商排隊微波的貓 ➔ 改造成「大型犯罪現場／集體催眠」\n不要讓貓「呆呆排隊」，要把「貓的本能」跟「人類超商規則」硬撞出火花。\n\n爆眼球改造招式（視覺鉤子）：\n\n改變視角與氛圍： 改成「超商監視器（CCTV）俯拍視角」或「路人拿手機隔著玻璃偷拍」，加上右下角綠色的監視器時間戳記（例如 02:47 AM）。一秒從「AI 假圖」變成「凌晨三點超商發生的靈異事件」。\n\n製造衝突與細節： 微波爐裡正在轉的不是便當，而是一整條「發光的生秋刀魚」或「正在爆開的貓罐頭」。第一隻穿西裝的貓不是站著，而是兩隻前爪死死貼在微波爐玻璃上、鼻子壓扁、瞳孔放大到極致；後面排隊的貓全部不耐煩地用尾巴狂甩地面，甚至有兩隻在後面偷偷互相哈氣打架。\n\n為什麼觀眾會買單： 監視器視角欺騙了大腦的「防備心」，貼玻璃壓扁鼻子是所有養貓人都懂的真實神態，兩者結合會讓觀眾瘋狂轉發並 tag 朋友：「靠北這根本我家貓」。\n\n2. 捷運上睡著的柴犬 ➔ 改造成「大型社畜崩壞連鎖反應」\n不要拍「整排安詳睡覺」，捷運爆紅圖靠的是「骨牌效應的狼狽感」。\n\n爆眼球改造招式（視覺鉤子）：\n\n骨牌效應構圖： 整排柴犬不再是各自坐好，而是像骨牌一樣全部往右邊傾倒！最左邊那隻頭靠在下一隻肩膀上、嘴巴張開流出一條長長的口水牽絲；中間那隻睡到手機從手裡滑落、螢幕還停留在「老闆傳來的未讀訊息（LINE 紅字）」，正要砸在地上；最右邊被壓在最底下的那隻柴犬，臉被擠到變形（經典柴犬擠臉肉），睜著一隻死魚眼絕望地看著鏡頭。\n\n解決人腿恐怖谷： 全部穿上寬鬆的西裝褲或風衣蓋住腿部，只露出穿著皮鞋的腳（或乾脆讓牠們把腳縮在椅子上），徹底消滅「半人半狗」的廉價感。\n\n為什麼觀眾會買單： 「手機螢幕上的老闆訊息」是隱藏彩蛋（增加停留時間與留言討論度），「被擠到變形的柴犬臉」自帶最強迷因（Meme）屬性，完全打中社畜下班的崩潰共鳴。\n\n3. 電梯裡的水豚",
+    "at": "2026-12-09T12:34:37+00:00"
+  }
+}

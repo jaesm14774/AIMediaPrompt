@@ -1,0 +1,50 @@
+{
+ "hook": "凌晨兩點，十年前的黑歷史集體遷徙回來了 🎥",
+ "intro": "野生動物紀錄片，這次拍的是「人類的小感覺」。同一個模板，四種你一定有過的瞬間：\n🎬 半夜躺著突然清醒：「凌晨兩點，黑歷史集體遷徙。」\n🎬 走進房間忘記要幹嘛：「牠剛剛想做的事，已經離家出走了。」\n🎬 群組通知 99+：「面對未讀訊息，牠選擇最古老的求生本能：裝死。」\n🎬 剪完頭髮沒人發現：「新髮型，同類無一注意，只有一隻鴿子。」\n主角是原創吉祥物糰子。複製下面的模板，把「感覺」換成你的，再配一個「動物行為」去演它。（圖片皆為 AI 生成）",
+ "slot_hints": {
+  "character": "固定主角：寫清楚外型與一個一眼認得的標記（例：紅圍巾），整個系列都用同一隻",
+  "habitat": "棲息地：你每天都在的地方（廚房、床、沙發），加上時間點更有感",
+  "behavior": "罕見行為：把你的小感覺寫成動物行為，越具體越好笑（站著不動、裝死、僵住）",
+  "twist": "轉彎：讓感覺變成一個看得見的東西（一群鳥＝黑歷史、離家出走的小生物＝忘記的事）",
+  "egg": "角落的小彩蛋：讓人放大找（穿國中制服的小鳥、搖頭的貓）",
+  "palette": "配色：夜晚用深藍、深青，白天用暖黃，主角永遠保持白色才醒目"
+ },
+ "why_it_works": [
+  {
+   "clause": "A wildlife-documentary still drawn as a hand-drawn chibi illustration",
+   "why": "借用大家熟悉的「紀錄片偷拍」外殼：把人類的小毛病當成珍稀動物行為，一本正經的框架讓荒謬變成會心一笑。旁白那一行字幕放在貼文裡，是整個梗的另一半。"
+  },
+  {
+   "clause": "Rare behavior caught on camera: <behavior>",
+   "why": "先寫「大家都有過的感覺」，再用動物行為的口吻講它。讀者會想說：對，我就是這樣。"
+  },
+  {
+   "clause": "<twist>",
+   "why": "光有共鳴只是可愛，要再加一個看得見的轉彎，例如黑歷史變成一群鳥、忘記的事變成離家出走的小生物。實測有轉彎的兩張評分最高。"
+  },
+  {
+   "clause": "the character always in the middle of the frame with its face and scarf clearly visible",
+   "why": "固定主角加一個標記（圍巾），整個系列才有追蹤理由，縮圖也認得出是同一隻。"
+  },
+  {
+   "clause": "Hidden in a corner of the frame: <egg>",
+   "why": "角落的小彩蛋讓人放大找，留言區也會有人說「我找到了」。"
+  }
+ ],
+ "variations": [
+  "把 <behavior> 換成「發薪日戶頭＝候鳥遷徙」",
+  "把 <habitat> 換成你的辦公室，<behavior> 換成「鬧鐘響第三次的冬眠被迫出洞」",
+  "把 <character> 換成你家的寵物或你自己做的吉祥物",
+  "進階：同一個感覺做兩張，一張是「當下」、一張是「十分鐘後」"
+ ],
+ "english": "A wildlife documentary, but the rare creature is a human feeling. One template, four moments you know: forgetting why you walked into a room, hiding from 99+ notifications, lying awake while old embarrassments flock out of your head, and a fresh haircut nobody notices except one pigeon. The mascot is original. Copy the template, swap the feeling for yours and pair it with an animal behavior. All images are AI generated.",
+ "cta": "你最想看哪個感覺被拍成紀錄片？\nA) 發薪日戶頭\nB) 週日晚上七點\nC) 凌晨站在冰箱前\nD) 留言你的感覺，我挑一個做下一篇！\n收藏起來，換成你的小感覺試試。",
+ "hashtags": [
+  "#NanoBanana3",
+  "#AI繪圖",
+  "#Prompt教學",
+  "#會心一笑",
+  "#PromptTemplate"
+ ],
+ "x_text": "野生動物紀錄片拍人類的小感覺：半夜清醒黑歷史遷徙、忘記進房間要幹嘛、99+ 裝死。模板與 6 個空格都在最後一張圖，換成你的感覺。圖片為 AI 生成。"
+}

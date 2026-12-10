@@ -1,0 +1,46 @@
+{
+ "hook": "牠睡著了，背上的小鎮才敢熄燈 🌙",
+ "intro": "只填兩個詞，就能生出「睡成一座山的巨獸，背上住著一個小鎮」。\n🐻 熊＋雪山小屋\n🦊 狐狸＋楓葉村\n🐰 兔子＋風車農場\n🐱 貓＋小鎮\n模板已經把畫面機關寫好了：閉眼、鼻息變成霧、小人晾衣服、點燈籠。你只要換「動物」和「地方」兩個詞，構圖幾乎一模一樣。（圖片皆為 AI 生成）",
+ "slot_hints": {
+  "animal": "動物（英文一個字）：有耳朵、毛茸茸的最穩，例如 bear、dog、sheep、pig、elephant。不建議：蛇、魚、烏龜、長頸鹿",
+  "place": "地方（英文 1–3 個字）：這個詞會決定季節與風景，例如 snowy hamlet、windmill farm、maple village、seaside town"
+ },
+ "why_it_works": [
+  {
+   "clause": "A gigantic <animal> lying fast asleep ... so enormous it looks like a green hill",
+   "why": "「巨大」和「睡著」放在同一句：巨獸是山，反差一次到位，換什麼動物都成立。"
+  },
+  {
+   "clause": "hundreds of times larger than the tiny <place> built on its back",
+   "why": "明寫倍數關係，AI 才會把小鎮畫得夠小，小人才有『住在動物身上』的感覺。"
+  },
+  {
+   "clause": "tiny people hang laundry, light paper lanterns ... and tiptoe past its ear",
+   "why": "三個生活小動作：晾衣、點燈、躡手躡腳，讓畫面有故事，也給人放大找的理由。"
+  },
+  {
+   "clause": "A thin wisp of mist drifts from its nose over the rooftops",
+   "why": "用一縷鼻息證明牠真的在睡，這是第一眼看懂畫面的線索。"
+  },
+  {
+   "clause": "Wide low aerial view, soft golden morning light, storybook hand-painted style",
+   "why": "固定鏡頭、光線與畫風，所以只換兩個詞，四張圖效果也幾乎一樣。"
+  }
+ ],
+ "variations": [
+  "動物換成 dog，地方換成 harbor town",
+  "動物換成 elephant，地方換成 desert oasis village",
+  "動物換成 panda，地方換成 bamboo village",
+  "動物換成 sheep，地方換成 tea plantation village"
+ ],
+ "english": "Fill in just two short words and get a gigantic sleeping animal with a tiny town living on its back: bear + snowy hamlet, fox + maple village, rabbit + windmill farm, cat + town. The template locks the whole scene (closed eyes, breath turned to mist, laundry, lanterns), so swapping the animal and the place gives nearly the same composition. All images are AI generated.",
+ "cta": "你想看哪種動物的背上長出哪種小鎮？\nA) 大象＋沙漠綠洲\nB) 熊貓＋竹林村\nC) 柴犬＋溫泉鄉\nD) 留言你的組合，我挑一個做下一張！\n收藏起來，換成你的兩個詞試試。",
+ "hashtags": [
+  "#NanoBanana3",
+  "#AI繪圖",
+  "#Prompt教學",
+  "#巨獸小鎮",
+  "#PromptTemplate"
+ ],
+ "x_text": "只填兩個詞：動物＋地方，就能生出睡成一座山的巨獸、背上住著小鎮。熊＋雪山小屋、狐狸＋楓葉村、兔子＋風車農場。模板在最後一張圖。圖片為 AI 生成。"
+}

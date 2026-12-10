@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "title": "每日 11：滑壘接住（拯救的瞬間 修正版）",
+  "created": "2026-12-10T04:46:56+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 8,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Hollywood sports-save movie still in extreme slow motion on a calm sunny Taiwanese breakfast-shop street: a grilled fish has just slipped off the edge of a tipping folding table and is falling, and the orange cat has slid underneath it on their back along the ground, both arms reaching straight up with hands cupped wide open directly below the grilled fish, only a finger's width from catching it, eyes locked upward on it with desperate hope. The oversized grilled fish hangs in the centre of the picture, glowing in golden light. The tipping table is right above, still mid-fall, and a bystander freezes with a cup of soy milk halfway to the mouth. Low side camera angle, warm rim light, dust trail behind the slide, photorealistic, plain blank shop signs and clean unmarked surfaces, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T04:47:48+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.8,
+              "want_to_try": 8.2,
+              "craft": 7.8,
+              "prompt_fidelity": 8.2
+            },
+            "hard_fails": [],
+            "mean": 8.0,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T05:00:45+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "cat_fish",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Hollywood sports-save movie still in extreme slow motion on a calm sunny Taiwanese breakfast-shop street: a bubble tea has just slipped off the edge of a tipping folding table and is falling, and the office worker has slid underneath it on their back along the ground, both arms reaching straight up with hands cupped wide open directly below the bubble tea, only a finger's width from catching it, eyes locked upward on it with desperate hope. The oversized bubble tea hangs in the centre of the picture, glowing in golden light. The tipping table is right above, still mid-fall, and a bystander freezes with a cup of soy milk halfway to the mouth. Low side camera angle, warm rim light, dust trail behind the slide, photorealistic, plain blank shop signs and clean unmarked surfaces, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T04:48:34+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.6,
+              "craft": 8.2,
+              "prompt_fidelity": 7.8
+            },
+            "hard_fails": [],
+            "mean": 7.65,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T05:00:46+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "and a bystander freezes with a cup of soy milk halfway to the mouth",
+                "with": "and a row of breakfast-shop customers leap up from their stools like a stadium crowd, each holding a cup of soy milk frozen at chest height with mouths wide open"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "worker_boba",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Hollywood sports-save movie still in extreme slow motion on a calm sunny Taiwanese breakfast-shop street: a fried chicken cutlet has just slipped off the edge of a tipping folding table and is falling, and the grandma has slid underneath it on their back along the ground, both arms reaching straight up with hands cupped wide open directly below the fried chicken cutlet, only a finger's width from catching it, eyes locked upward on it with desperate hope. The oversized fried chicken cutlet hangs in the centre of the picture, glowing in golden light. The tipping table is right above, still mid-fall, and a bystander freezes with a cup of soy milk halfway to the mouth. Low side camera angle, warm rim light, dust trail behind the slide, photorealistic, plain blank shop signs and clean unmarked surfaces, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T04:49:20+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.2,
+              "want_to_try": 6.5,
+              "craft": 7.2,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [],
+            "mean": 6.6,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.2 < 7.0",
+              "want_to_try 6.5 < 7.5",
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T05:00:46+00:00",
+            "fixes": [
+              {
+                "target": "fill:grandma_chicken",
+                "replace": "grandma",
+                "with": "spry grandma wearing a sporty headband and volleyball knee pads, grinning with fierce competitive focus"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "grandma_chicken",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "Hollywood sports-save movie still in extreme slow motion on a calm sunny Taiwanese breakfast-shop street: a Taiwanese sausage has just slipped off the edge of a tipping folding table and is falling, and the corgi has slid underneath it on their back along the ground, both arms reaching straight up with hands cupped wide open directly below the Taiwanese sausage, only a finger's width from catching it, eyes locked upward on it with desperate hope. The oversized Taiwanese sausage hangs in the centre of the picture, glowing in golden light. The tipping table is right above, still mid-fall, and a bystander freezes with a cup of soy milk halfway to the mouth. Low side camera angle, warm rim light, dust trail behind the slide, photorealistic, plain blank shop signs and clean unmarked surfaces, vertical 3:4.",
+      "model": "nano21",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T04:55:59+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi_sausage",
+      "template_version": "v1"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "Hollywood sports-save movie still in extreme slow motion on a calm sunny Taiwanese breakfast-shop street: a ice cream cone has just slipped off the edge of a tipping folding table and is falling, and the student has slid underneath it on their back along the ground, both arms reaching straight up with hands cupped wide open directly below the ice cream cone, only a finger's width from catching it, eyes locked upward on it with desperate hope. The oversized ice cream cone hangs in the centre of the picture, glowing in golden light. The tipping table is right above, still mid-fall, and a bystander freezes with a cup of soy milk halfway to the mouth. Low side camera angle, warm rim light, dust trail behind the slide, photorealistic, plain blank shop signs and clean unmarked surfaces, vertical 3:4.",
+      "model": "nano21",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T04:57:15+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "student_icecream",
+      "template_version": "v1"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "Hollywood sports-save movie still in extreme slow motion on a calm sunny Taiwanese breakfast-shop street: a birthday cake has just slipped off the edge of a tipping folding table and is falling, and the student has slid underneath it on their back along the ground, both arms reaching straight up with hands cupped wide open directly below the birthday cake, only a finger's width from catching it, eyes locked upward on it with desperate hope. The oversized birthday cake hangs in the centre of the picture, glowing in golden light. The tipping table is right above, still mid-fall, and a bystander freezes with a cup of soy milk halfway to the mouth. Low side camera angle, warm rim light, dust trail behind the slide, photorealistic, plain blank shop signs and clean unmarked surfaces, vertical 3:4.",
+      "model": "nano21",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T04:58:32+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.4,
+              "craft": 7.7,
+              "prompt_fidelity": 7.5
+            },
+            "hard_fails": [
+              "garbled_text"
+            ],
+            "mean": 7.4,
+            "verdict": "reject",
+            "reasons": [
+              "garbled_text",
+              "want_to_try 7.4 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T05:00:47+00:00",
+            "fixes": [
+              {
+                "target": "fill:student_cake",
+                "replace": "student",
+                "with": "student in a plain solid-colour uniform shirt with a smooth blank chest"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "student_cake",
+      "template_version": "v1"
+    },
+    {
+      "id": "r07",
+      "kind": "image",
+      "prompt": "Hollywood sports-save movie still in extreme slow motion on a calm sunny Taiwanese breakfast-shop street: a fried chicken cutlet has just slipped off the edge of a tipping folding table and is falling, and the grandma has slid underneath it on their back along the ground, both arms reaching straight up with hands cupped wide open directly below the fried chicken cutlet, only a finger's width from catching it, eyes locked upward on it with desperate hope. The oversized fried chicken cutlet hangs in the centre of the picture, glowing in golden light. The tipping table is right above, still mid-fall, and a bystander freezes with a cup of soy milk halfway to the mouth. Low side camera angle, warm rim light, dust trail behind the slide, photorealistic, plain blank shop signs and clean unmarked surfaces, vertical 3:4.",
+      "model": "nano21",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T05:01:41+00:00",
+      "samples": [
+        {
+          "file": "media/r07_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandma_chicken",
+      "template_version": "v1"
+    },
+    {
+      "id": "r08",
+      "kind": "image",
+      "prompt": "Hollywood sports-save movie still in extreme slow motion on a calm sunny Taiwanese breakfast-shop street: a birthday cake has just slipped off the edge of a tipping folding table and is falling, and the student has slid underneath it on their back along the ground, both arms reaching straight up with hands cupped wide open directly below the birthday cake, only a finger's width from catching it, eyes locked upward on it with desperate hope. The oversized birthday cake hangs in the centre of the picture, glowing in golden light. The tipping table is right above, still mid-fall, and a bystander freezes with a cup of soy milk halfway to the mouth. Low side camera angle, warm rim light, dust trail behind the slide, photorealistic, plain blank shop signs and clean unmarked surfaces, vertical 3:4.",
+      "model": "nano21",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T05:02:35+00:00",
+      "samples": [
+        {
+          "file": "media/r08_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "student_cake",
+      "template_version": "v1"
+    }
+  ],
+  "master_prompt": "",
+  "approved": [],
+  "copy": {},
+  "publish": [],
+  "pack": {
+    "slots": [
+      "treasure",
+      "hero"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "Hollywood sports-save movie still in extreme slow motion on a calm sunny Taiwanese breakfast-shop street: a <treasure> has just slipped off the edge of a tipping folding table and is falling, and the <hero> has slid underneath it on their back along the ground, both arms reaching straight up with hands cupped wide open directly below the <treasure>, only a finger's width from catching it, eyes locked upward on it with desperate hope. The oversized <treasure> hangs in the centre of the picture, glowing in golden light. The tipping table is right above, still mid-fall, and a bystander freezes with a cup of soy milk halfway to the mouth. Low side camera angle, warm rim light, dust trail behind the slide, photorealistic, plain blank shop signs and clean unmarked surfaces, vertical 3:4."
+      }
+    ],
+    "fills": [
+      {
+        "name": "cat_fish",
+        "label": "橘貓＋魚",
+        "values": {
+          "hero": "orange cat",
+          "treasure": "grilled fish"
+        },
+        "edits": []
+      },
+      {
+        "name": "worker_boba",
+        "label": "上班族＋珍奶",
+        "values": {
+          "hero": "office worker",
+          "treasure": "bubble tea"
+        },
+        "edits": []
+      },
+      {
+        "name": "grandma_chicken",
+        "label": "阿嬤＋雞排",
+        "values": {
+          "hero": "grandma",
+          "treasure": "fried chicken cutlet"
+        },
+        "edits": []
+      },
+      {
+        "name": "student_cake",
+        "label": "學生＋生日蛋糕",
+        "values": {
+          "hero": "student",
+          "treasure": "birthday cake"
+        },
+        "edits": []
+      }
+    ],
+    "swapped": [
+      {
+        "name": "student_phone",
+        "label": "學生＋手機",
+        "values": {
+          "hero": "student",
+          "treasure": "smartphone"
+        },
+        "replaced_by": "corgi_sausage"
+      },
+      {
+        "name": "corgi_sausage",
+        "label": "柯基＋香腸",
+        "values": {
+          "hero": "corgi",
+          "treasure": "Taiwanese sausage"
+        },
+        "replaced_by": "student_icecream"
+      },
+      {
+        "name": "student_icecream",
+        "label": "學生＋冰淇淋",
+        "values": {
+          "hero": "student",
+          "treasure": "ice cream cone"
+        },
+        "replaced_by": "student_cake"
+      }
+    ]
+  }
+}

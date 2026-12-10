@@ -1,0 +1,448 @@
+{
+  "version": 1,
+  "title": "野生動物紀錄片：小感覺具象化（第5次）",
+  "created": "2026-12-09T14:10:18+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 6,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "A wildlife-documentary still drawn as a hand-drawn chibi illustration, shot from far away through blurred foreground leaves with a dark circular lens vignette: a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet in its natural habitat, a dark kitchen at 3 AM with a wide-open refrigerator glowing like a cave. Rare behavior caught on camera: standing motionless in the fridge light holding nothing, neither taking food nor closing the door, staring blankly. A ring of small moths circles the glow above its head. Hidden in a corner of the frame: a single forgotten spring onion rolling out of the crisper drawer. Thick ink outlines, flat colors, limited palette of deep teal, cold white and a little warm yellow, the character always in the middle of the frame with its face and scarf clearly visible and its white body kept clearly white, vertical 3:4, no text anywhere except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T14:10:54+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.8,
+              "want_to_try": 8.0,
+              "craft": 8.3,
+              "prompt_fidelity": 7.6
+            },
+            "hard_fails": [],
+            "mean": 7.67,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.8 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T14:18:50+00:00",
+            "fixes": [
+              {
+                "target": "fill:fridge_stare",
+                "replace": "A ring of small moths circles the glow above its head.",
+                "with": "A ring of small moths circles the glow above its head, and one moth has landed on its sprout, staring into the open fridge with the same blank face."
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "fridge_stare",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "A wildlife-documentary still drawn as a hand-drawn chibi illustration, shot from far away through blurred foreground leaves with a dark circular lens vignette: a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet in its natural habitat, the middle of a tiny bedroom in daylight. Rare behavior caught on camera: standing frozen with both arms raised, eyes wide and mouth open, having completely forgotten why it came in. The thing it came to do has become a much smaller same-species creature with no scarf, dragging a little suitcase and waving goodbye while climbing out of the window. Hidden in a corner of the frame: a floating question mark made of dust motes. Thick ink outlines, flat colors, limited palette of warm yellow and sky blue, the character always in the middle of the frame with its face and scarf clearly visible and its white body kept clearly white, vertical 3:4, no text anywhere except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T14:11:40+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.8,
+              "want_to_try": 8.0,
+              "craft": 7.3,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [],
+            "mean": 7.78,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T14:15:10+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "forgot_why",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "A wildlife-documentary still drawn as a hand-drawn chibi illustration, shot from far away through blurred foreground leaves with a dark circular lens vignette: a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet in its natural habitat, a living room rug at dusk. Rare behavior caught on camera: lying flat on its back pretending to be dead with one eye cracked open. A phone lies on the rug showing a glowing orange round badge with the characters 99+, and the badge has grown tiny legs and sniffs around the mascot like a predator. Hidden in a corner of the frame: a cat watching from the sofa and shaking its head. Thick ink outlines, flat colors, limited palette of dusky purple and bright orange, the character always in the middle of the frame with its face and scarf clearly visible and its white body kept clearly white, vertical 3:4, no text anywhere except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T14:12:30+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.4,
+              "want_to_try": 8.2,
+              "craft": 7.6,
+              "prompt_fidelity": 7.2
+            },
+            "hard_fails": [],
+            "mean": 7.6,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T14:15:10+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "play_dead_99",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "A wildlife-documentary still drawn as a hand-drawn chibi illustration, shot from far away through blurred foreground leaves with a dark circular lens vignette: a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet in its natural habitat, a bed under a moonlit window at 2 AM. Rare behavior caught on camera: lying on its back with eyes wide open, unable to sleep. A huge flock of tiny birds swirls out of its head over the bed, each bird an embarrassing memory, one wearing a tiny dunce cap and one holding a tiny microphone. Hidden in a corner of the frame: a tiny bird sitting on the pillow still wearing a middle-school uniform. Thick ink outlines, flat colors, limited palette of midnight blue and warm gold, the character always in the middle of the frame with its face and scarf clearly visible and its white body kept clearly white, vertical 3:4, no text anywhere except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T14:13:04+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.3,
+              "want_to_try": 8.5,
+              "craft": 8.2,
+              "prompt_fidelity": 8.6
+            },
+            "hard_fails": [],
+            "mean": 8.4,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T14:15:12+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "awake_2am",
+      "template_version": "v1"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "A wildlife-documentary still drawn as a hand-drawn chibi illustration, shot from far away through blurred foreground leaves with a dark circular lens vignette: a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet in its natural habitat, a busy sidewalk at a crossing in the afternoon. Rare behavior caught on camera: standing proudly in the middle of the crowd, chest out, showing off a freshly trimmed neat sprout and waiting for anyone to notice. A herd of same-species creatures with no scarves marches past in a line, every one staring at a tiny phone and none looking at it, while a single pigeon on a lamp post has noticed and tilts its head. Hidden in a corner of the frame: a tiny comb and a pair of scissors lying forgotten on the pavement. Thick ink outlines, flat colors, limited palette of soft pink and warm gray, the character always in the middle of the frame with its face and scarf clearly visible and its white body kept clearly white, vertical 3:4, no text anywhere except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T14:19:32+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.3,
+              "want_to_try": 7.3,
+              "craft": 7.6,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.05,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.3 < 7.0",
+              "want_to_try 7.3 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T14:20:50+00:00",
+            "fixes": [
+              {
+                "target": "fill:new_haircut",
+                "replace": "showing off a freshly trimmed neat sprout and waiting for anyone to notice",
+                "with": "showing off a sprout trimmed into a perfectly even, blunt flat top, with a few tiny green clippings scattered around its feet, and waiting for anyone to notice"
+              },
+              {
+                "target": "fill:new_haircut",
+                "replace": "A herd of same-species creatures with no scarves marches past in a line",
+                "with": "A herd of same-species creatures with no scarves, each with a long shaggy overgrown sprout drooping over its eyes, marches past in a line"
+              },
+              {
+                "target": "fill:new_haircut",
+                "replace": "a single pigeon on a lamp post has noticed and tilts its head",
+                "with": "a single pigeon perched on a low railing right beside it has noticed and tilts its head, staring straight at the freshly trimmed sprout"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "new_haircut",
+      "template_version": "v1"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "A wildlife-documentary still drawn as a hand-drawn chibi illustration, shot from far away through blurred foreground leaves with a dark circular lens vignette: a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet in its natural habitat, a busy sidewalk at a crossing in the afternoon. Rare behavior caught on camera: standing proudly in the middle of the crowd, chest out, showing off a sprout trimmed into a perfectly even, blunt flat top, with a few tiny green clippings scattered around its feet, and waiting for anyone to notice. A herd of same-species creatures with no scarves, each with a long shaggy overgrown sprout drooping over its eyes, marches past in a line, every one staring at a tiny phone and none looking at it, while a single pigeon perched on a low railing right beside it has noticed and tilts its head, staring straight at the freshly trimmed sprout. Hidden in a corner of the frame: a tiny comb and a pair of scissors lying forgotten on the pavement. Thick ink outlines, flat colors, limited palette of soft pink and warm gray, the character always in the middle of the frame with its face and scarf clearly visible and its white body kept clearly white, vertical 3:4, no text anywhere except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T14:21:34+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.8,
+              "craft": 8.0,
+              "prompt_fidelity": 7.8
+            },
+            "hard_fails": [],
+            "mean": 7.65,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T14:22:49+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "new_haircut",
+      "template_version": "v1"
+    }
+  ],
+  "master_prompt": "A wildlife-documentary still drawn as a hand-drawn chibi illustration, shot from far away through blurred foreground leaves with a dark circular lens vignette: <character> in its natural habitat, <habitat>. Rare behavior caught on camera: <behavior>. <twist>. Hidden in a corner of the frame: <egg>. Thick ink outlines, flat colors, limited palette of <palette>, the character always in the middle of the frame with its face and scarf clearly visible and its white body kept clearly white, vertical 3:4, no text anywhere except words spelled out above.",
+  "approved": [
+    "media/r04_1.jpg",
+    "media/r02_1.jpg",
+    "media/r03_1.jpg",
+    "media/r06_1.jpg"
+  ],
+  "copy": {
+    "hook": "凌晨兩點，十年前的黑歷史集體遷徙回來了 🎥",
+    "intro": "野生動物紀錄片，這次拍的是「人類的小感覺」。同一個模板，四種你一定有過的瞬間：\n🎬 半夜躺著突然清醒：「凌晨兩點，黑歷史集體遷徙。」\n🎬 走進房間忘記要幹嘛：「牠剛剛想做的事，已經離家出走了。」\n🎬 群組通知 99+：「面對未讀訊息，牠選擇最古老的求生本能：裝死。」\n🎬 剪完頭髮沒人發現：「新髮型，同類無一注意，只有一隻鴿子。」\n主角是原創吉祥物糰子。複製下面的模板，把「感覺」換成你的，再配一個「動物行為」去演它。（圖片皆為 AI 生成）",
+    "slot_hints": {
+      "character": "固定主角：寫清楚外型與一個一眼認得的標記（例：紅圍巾），整個系列都用同一隻",
+      "habitat": "棲息地：你每天都在的地方（廚房、床、沙發），加上時間點更有感",
+      "behavior": "罕見行為：把你的小感覺寫成動物行為，越具體越好笑（站著不動、裝死、僵住）",
+      "twist": "轉彎：讓感覺變成一個看得見的東西（一群鳥＝黑歷史、離家出走的小生物＝忘記的事）",
+      "egg": "角落的小彩蛋：讓人放大找（穿國中制服的小鳥、搖頭的貓）",
+      "palette": "配色：夜晚用深藍、深青，白天用暖黃，主角永遠保持白色才醒目"
+    },
+    "why_it_works": [
+      {
+        "clause": "A wildlife-documentary still drawn as a hand-drawn chibi illustration",
+        "why": "借用大家熟悉的「紀錄片偷拍」外殼：把人類的小毛病當成珍稀動物行為，一本正經的框架讓荒謬變成會心一笑。旁白那一行字幕放在貼文裡，是整個梗的另一半。"
+      },
+      {
+        "clause": "Rare behavior caught on camera: <behavior>",
+        "why": "先寫「大家都有過的感覺」，再用動物行為的口吻講它。讀者會想說：對，我就是這樣。"
+      },
+      {
+        "clause": "<twist>",
+        "why": "光有共鳴只是可愛，要再加一個看得見的轉彎，例如黑歷史變成一群鳥、忘記的事變成離家出走的小生物。實測有轉彎的兩張評分最高。"
+      },
+      {
+        "clause": "the character always in the middle of the frame with its face and scarf clearly visible",
+        "why": "固定主角加一個標記（圍巾），整個系列才有追蹤理由，縮圖也認得出是同一隻。"
+      },
+      {
+        "clause": "Hidden in a corner of the frame: <egg>",
+        "why": "角落的小彩蛋讓人放大找，留言區也會有人說「我找到了」。"
+      }
+    ],
+    "variations": [
+      "把 <behavior> 換成「發薪日戶頭＝候鳥遷徙」",
+      "把 <habitat> 換成你的辦公室，<behavior> 換成「鬧鐘響第三次的冬眠被迫出洞」",
+      "把 <character> 換成你家的寵物或你自己做的吉祥物",
+      "進階：同一個感覺做兩張，一張是「當下」、一張是「十分鐘後」"
+    ],
+    "english": "A wildlife documentary, but the rare creature is a human feeling. One template, four moments you know: forgetting why you walked into a room, hiding from 99+ notifications, lying awake while old embarrassments flock out of your head, and a fresh haircut nobody notices except one pigeon. The mascot is original. Copy the template, swap the feeling for yours and pair it with an animal behavior. All images are AI generated.",
+    "cta": "你最想看哪個感覺被拍成紀錄片？\nA) 發薪日戶頭\nB) 週日晚上七點\nC) 凌晨站在冰箱前\nD) 留言你的感覺，我挑一個做下一篇！\n收藏起來，換成你的小感覺試試。",
+    "hashtags": [
+      "#NanoBanana3",
+      "#AI繪圖",
+      "#Prompt教學",
+      "#會心一笑",
+      "#PromptTemplate"
+    ],
+    "x_text": "野生動物紀錄片拍人類的小感覺：半夜清醒黑歷史遷徙、忘記進房間要幹嘛、99+ 裝死。模板與 6 個空格都在最後一張圖，換成你的感覺。圖片為 AI 生成。"
+  },
+  "publish": [],
+  "pack": {
+    "slots": [
+      "character",
+      "habitat",
+      "behavior",
+      "twist",
+      "egg",
+      "palette"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "A wildlife-documentary still drawn as a hand-drawn chibi illustration, shot from far away through blurred foreground leaves with a dark circular lens vignette: <character> in its natural habitat, <habitat>. Rare behavior caught on camera: <behavior>. <twist>. Hidden in a corner of the frame: <egg>. Thick ink outlines, flat colors, limited palette of <palette>, the character always in the middle of the frame with its face and scarf clearly visible and its white body kept clearly white, vertical 3:4, no text anywhere except words spelled out above."
+      }
+    ],
+    "fills": [
+      {
+        "name": "new_haircut",
+        "label": "剪完頭髮沒人發現",
+        "values": {
+          "character": "a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet",
+          "habitat": "a busy sidewalk at a crossing in the afternoon",
+          "behavior": "standing proudly in the middle of the crowd, chest out, showing off a sprout trimmed into a perfectly even, blunt flat top, with a few tiny green clippings scattered around its feet, and waiting for anyone to notice",
+          "twist": "A herd of same-species creatures with no scarves, each with a long shaggy overgrown sprout drooping over its eyes, marches past in a line, every one staring at a tiny phone and none looking at it, while a single pigeon perched on a low railing right beside it has noticed and tilts its head, staring straight at the freshly trimmed sprout",
+          "egg": "a tiny comb and a pair of scissors lying forgotten on the pavement",
+          "palette": "soft pink and warm gray"
+        },
+        "edits": [
+          {
+            "character": "a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet",
+            "habitat": "a busy sidewalk at a crossing in the afternoon",
+            "behavior": "standing proudly in the middle of the crowd, chest out, showing off a freshly trimmed neat sprout and waiting for anyone to notice",
+            "twist": "A herd of same-species creatures with no scarves marches past in a line, every one staring at a tiny phone and none looking at it, while a single pigeon on a lamp post has noticed and tilts its head",
+            "egg": "a tiny comb and a pair of scissors lying forgotten on the pavement",
+            "palette": "soft pink and warm gray"
+          }
+        ]
+      },
+      {
+        "name": "forgot_why",
+        "label": "走進房間忘記要幹嘛",
+        "values": {
+          "character": "a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet",
+          "habitat": "the middle of a tiny bedroom in daylight",
+          "behavior": "standing frozen with both arms raised, eyes wide and mouth open, having completely forgotten why it came in",
+          "twist": "The thing it came to do has become a much smaller same-species creature with no scarf, dragging a little suitcase and waving goodbye while climbing out of the window",
+          "egg": "a floating question mark made of dust motes",
+          "palette": "warm yellow and sky blue"
+        },
+        "edits": []
+      },
+      {
+        "name": "play_dead_99",
+        "label": "群組通知 99+ 裝死",
+        "values": {
+          "character": "a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet",
+          "habitat": "a living room rug at dusk",
+          "behavior": "lying flat on its back pretending to be dead with one eye cracked open",
+          "twist": "A phone lies on the rug showing a glowing orange round badge with the characters 99+, and the badge has grown tiny legs and sniffs around the mascot like a predator",
+          "egg": "a cat watching from the sofa and shaking its head",
+          "palette": "dusky purple and bright orange"
+        },
+        "edits": []
+      },
+      {
+        "name": "awake_2am",
+        "label": "半夜躺著突然清醒",
+        "values": {
+          "character": "a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet",
+          "habitat": "a bed under a moonlit window at 2 AM",
+          "behavior": "lying on its back with eyes wide open, unable to sleep",
+          "twist": "A huge flock of tiny birds swirls out of its head over the bed, each bird an embarrassing memory, one wearing a tiny dunce cap and one holding a tiny microphone",
+          "egg": "a tiny bird sitting on the pillow still wearing a middle-school uniform",
+          "palette": "midnight blue and warm gold"
+        },
+        "edits": []
+      }
+    ],
+    "swapped": [
+      {
+        "name": "fridge_stare",
+        "label": "凌晨站在開著的冰箱前發呆",
+        "values": {
+          "character": "a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet",
+          "habitat": "a dark kitchen at 3 AM with a wide-open refrigerator glowing like a cave",
+          "behavior": "standing motionless in the fridge light holding nothing, neither taking food nor closing the door, staring blankly",
+          "twist": "A ring of small moths circles the glow above its head",
+          "egg": "a single forgotten spring onion rolling out of the crisper drawer",
+          "palette": "deep teal, cold white and a little warm yellow"
+        },
+        "replaced_by": "new_haircut"
+      }
+    ]
+  },
+  "approved_round": "pack:v1",
+  "approved_variants": [
+    "awake_2am",
+    "forgot_why",
+    "play_dead_99",
+    "new_haircut"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r04_1.jpg",
+        "media/r02_1.jpg",
+        "media/r03_1.jpg",
+        "media/r06_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r04_1.jpg",
+        "media/r02_1.jpg",
+        "media/r03_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": 173
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r04_1.jpg",
+        "media/r02_1.jpg",
+        "media/r03_1.jpg"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r04_1.jpg",
+        "media/r02_1.jpg",
+        "media/r03_1.jpg"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "rejected",
+    "digest": "7948879fdd27",
+    "message_id": 1580229292263088180,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-09T14:26:57+00:00",
+    "by": "844044658216271904",
+    "reason": "可以，這次這個可以但今天已發布，記好這個有點繼續下一個創作",
+    "at": "2026-12-09T14:29:16+00:00"
+  }
+}

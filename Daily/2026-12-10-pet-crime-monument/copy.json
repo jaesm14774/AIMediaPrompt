@@ -1,0 +1,46 @@
+{
+ "hook": "我家那隻拆了東西，結果市中心幫牠立了銅像 🏛️",
+ "intro": "只要填兩個詞：寵物，加上牠弄壞的東西。銅像紀念牠的罪行，本尊在旁邊當場再犯，主人跪著獻上全新的一個。\n🐱 橘貓＋馬克杯\n🐶 柯基＋毛拖鞋\n🐺 哈士奇＋抱枕\n🐰 白兔＋衛生紙\n模板已經寫好廣場、坐姿銅像、現行犯和跪拜的主人。你只要換那兩個詞。（圖片皆為 AI 生成）",
+ "slot_hints": {
+  "pet": "寵物（英文 1–3 個字）：orange cat、corgi、husky dog、white rabbit",
+  "thing": "牠最常弄壞的東西（英文 1–4 個字）：coffee mug、toilet paper roll、sofa cushion、fluffy house slipper。挑壞掉一眼看得出來的；充電線這類細線在手機上看不出咬壞"
+ },
+ "why_it_works": [
+  {
+   "clause": "A towering solemn bronze monument honors a <pet>",
+   "why": "用最莊重的銅像紀念最丟臉的事，反差本身就是笑點。"
+  },
+  {
+   "clause": "the bronze <pet> sits upright like a proud guardian lion ... covering its whole underside",
+   "why": "坐姿像鎮守的石獅，氣派；也避免銅像腹部畫出不適合公開的細節（站姿時實際發生過）。"
+  },
+  {
+   "clause": "the real living <pet> is caught mid-act wrecking a real <thing> ... staring smugly straight into the camera",
+   "why": "紀念碑才剛立好，本尊當場再犯還看鏡頭，第二個笑點。"
+  },
+  {
+   "clause": "a dishevelled Taiwanese office worker ... lifts a matching brand new <thing>",
+   "why": "跪著獻上全新的受害物，養寵物的人一看就認出自己。"
+  },
+  {
+   "clause": "no text anywhere",
+   "why": "不讓 AI 生碑文，避免亂碼字。"
+  }
+ ],
+ "variations": [
+  "換成 black cat ＋ potted plant",
+  "換成 golden retriever ＋ sneaker",
+  "換成 hamster ＋ tissue box",
+  "換成 parrot ＋ pencil"
+ ],
+ "english": "Your pet's worst crime, honored with a bronze monument. Fill in two words: the pet and the thing it wrecks. The statue celebrates it, the real pet does it again, and the owner offers a new one. All images are AI generated.",
+ "cta": "你家那隻的「前科」是什麼？\n留言「寵物＋弄壞的東西」，我挑幾個幫牠立銅像！\n收藏起來，換成你的兩個詞試試。",
+ "hashtags": [
+  "#NanoBanana3",
+  "#AI繪圖",
+  "#Prompt教學",
+  "#寵物日常",
+  "#PromptTemplate"
+ ],
+ "x_text": "寵物弄壞東西，市中心幫牠立銅像。只填兩個詞：寵物＋弄壞的東西。橘貓馬克杯、柯基毛拖鞋、哈士奇抱枕。模板在最後一張圖。圖片為 AI 生成。"
+}

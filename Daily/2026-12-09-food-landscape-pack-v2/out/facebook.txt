@@ -1,0 +1,65 @@
+這不是風景照，是一整片「食物地形」🏜️
+
+同一個模板，四種食物：鹽酥雞、提拉米蘇、壽司、鬆餅，各自長成一整片遼闊地形，連地平線和天空都有。複製下面的模板、換掉 4 個空格，你也能讓任何食物變成一片大地。（圖片皆為 AI 生成）
+
+👇 Prompt 模板｜Template（把 <空格> 換成你的題材）
+━━━━━━━━━━━━━━
+Epic wide landscape photograph of a vast terrain made entirely of <food>: <terrain>. The camera sits low inside the landscape so the terrain fills the frame edge to edge and a hazy horizon with <sky> rises at the top, like a real faraway land. Every feature keeps the visible texture of real food, and tiny toy-scale trees made of <tree_food> give it enormous scale. Tilt-shift macro lens, razor-sharp texture, photorealistic, atmospheric haze toward the horizon, vertical 3:4, no text.
+━━━━━━━━━━━━━━
+
+🧩 空格說明｜Slots
+• <food>：整片地形的材料：挑質地天然像地形的食物（酥脆塊像岩石、粉末像沙丘、層層疊像梯田）
+• <terrain>：地貌清單：寫出每種食材各自扮演的地形（山、河、峽谷、瀑布、湖）
+• <sky>：地平線上的天空與光線（夕陽琥珀、日出粉紅、晴朗藍天）
+• <tree_food>：當作玩具尺寸小樹的食材，越小越有尺度感（香草碎、迷迭香、薄荷）
+
+📝 填空範例｜Example fills（每組都是上面同一個模板）
+
+【台灣鹽酥雞的酥脆岩原】
+<food> = crispy golden Taiwanese fried popcorn chicken
+<terrain> = craggy badlands built from stacked bubbly fried-batter nuggets, every mesa, ridge and canyon wall showing crunchy golden crust bumps and crisp pitted coating, white pepper powder resting on the peaks like snow, red chili powder staining the canyon floors like desert clay, and a river of dark soy sauce winding through the valley
+<sky> = a glowing amber dusk sky streaked with thin steam clouds
+<tree_food> = whole crisp fried basil leaves standing upright in clusters along the riverbank
+
+【提拉米蘇的可可沙漠】
+<food> = cocoa-dusted tiramisu
+<terrain> = sweeping dunes of cocoa-dusted mascarpone cream, towering canyon cliffs cut open like a tiramisu cross-section with each wall showing stacked bands of coffee-soaked porous ladyfinger sponge alternating with thick mascarpone cream under a cocoa-dusted top, a dark espresso oasis lake in the lowest valley, and layered tiramisu cliffs fading into haze along the far horizon
+<sky> = a pale golden afternoon sky with a faint haze of cocoa dust
+<tree_food> = minuscule mint leaf tufts, each only as tall as a dune ripple, scattered in small groups across the mid-distance dunes like tiny conifers
+
+【壽司的海岸梯田】
+<food> = sushi rice, salmon and seaweed
+<terrain> = terraced rice paddies of sushi rice stepping down to a calm sea of clear soy sauce, orange salmon sashimi cliffs, forests of nori-sheet pines, and mossy green wasabi hills
+<sky> = a soft peach-pink sunrise sky
+<tree_food> = fresh dill sprigs
+
+【鬆餅的糖漿瀑布山脈】
+<food> = fluffy pancakes
+<terrain> = mountain ranges folded from torn layers of pancake with powdered sugar snow on the peaks, a glossy deep-amber maple syrup waterfall cascading down a tall cliff of layered pancakes into a wide lake of crushed blueberries stretching far into the distance, and a vast rolling plain of golden pancake crumb and melted butter pools with pancake ridges repeating toward the horizon
+<sky> = a clear blue morning sky
+<tree_food> = tiny rosemary sprigs standing upright as conifers
+
+🎯 設計巧思｜Why it works
+1. Epic wide landscape photograph of a vast terrain made entirely of <food> — 主體直接寫成「整片地形」而不是「一盤食物」，模型才不會畫出餐盤、桌面，畫面就是一片大地。
+2. The camera sits low inside the landscape so the terrain fills the frame edge to edge — 鏡頭放低、地形填滿畫面，讀者看不到盤緣，尺度感立刻從「一盤菜」變成「一座山谷」。
+3. a hazy horizon with <sky> rises at the top, like a real faraway land — 地平線與天空是「這是風景」的關鍵線索，加上遠方的霧氣，才有縱深。
+4. Every feature keeps the visible texture of real food — 要求每個地貌保留食物質感，讀者才認得出這是食物而不是普通風景；實測有些題材仍偏像一般沙漠或峽谷，所以要在 <terrain> 裡寫清楚每種食材的樣子。
+5. tiny toy-scale trees made of <tree_food> — 小樹是比例尺，樹比地形小很多，大腦才會把食物放大成巨大地景。實測小樹常被畫成通用的綠色針葉樹。
+
+🔁 變化玩法｜Variations
+• 把 <food> 換成牛肉麵，<terrain> 寫成麵條河谷與滷牛肉岩壁
+• 把 <sky> 換成夜晚星空與月光，同一片地形變成另一種氣氛
+• 把 <food> 換成起司火鍋，<terrain> 寫成融化起司瀑布與麵包山脈
+• 挑戰：選質地一眼像地形的食物（酥脆、粉末、層疊），成功率最高
+
+🇬🇧 English
+One template, four foods: Taiwanese popcorn chicken, tiramisu, sushi and pancakes each become a vast landscape with a horizon and sky. Copy the template, swap the 4 slots, and turn any food into a faraway land. All images are AI generated.
+
+你最想把哪道菜變成大地？
+A) 牛肉麵的麵條河谷
+B) 起司火鍋的融化瀑布
+C) 蛋糕的奶油雪山
+D) 留言你的菜，我挑一道做下一篇！
+收藏起來，換成你的菜試試。
+
+#Krea2 #AI繪圖 #Prompt教學 #食物地景 #PromptTemplate

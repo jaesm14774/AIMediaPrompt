@@ -1,0 +1,25 @@
+{
+ "hook": "背後大爆炸？不重要，我的雞排要掉了 🔥",
+ "intro": "只要填兩個詞：主角，加上他死都不能讓它掉的東西。身後炸成一片，主角眼裡只有那一樣。\n👵 阿嬤＋雞排\n🧋 上班族＋珍奶\n🐱 橘貓＋烤魚\n📱 學生＋手機\n飛撲、爆炸、淡定喝飲料的路人，模板都寫好了。（圖片皆為 AI 生成）",
+ "slot_hints": {
+  "hero": "主角（英文 1–3 個字）：grandma、office worker、orange cat、student，也可以填你家的寵物",
+  "treasure": "死都不能掉的東西（英文 1–4 個字）：fried chicken cutlet、bubble tea、grilled fish、smartphone"
+ },
+ "why_it_works": [
+  {"clause": "Hollywood action movie still in extreme slow motion", "why": "用大片規格拍一件雞毛蒜皮的小事，落差就是笑點。"},
+  {"clause": "mouth wide open in a heroic scream, eyes bulging, tears streaming sideways", "why": "表情寫得越誇張，越像生死關頭。"},
+  {"clause": "oversized razor-sharp <treasure> ... filling the lower third of the frame", "why": "寶物放大到前景，手機上一眼就知道在救什麼。"},
+  {"clause": "a giant orange fireball blooms over a sunny Taiwanese breakfast-shop street", "why": "台灣街景加爆炸，熟悉的地方發生離譜的事。"},
+  {"clause": "while a bystander calmly sips soy milk", "why": "淡定路人是第二個笑點，看第二眼才發現。"}
+ ],
+ "variations": [
+  "換成 dad ＋ remote control",
+  "換成 corgi ＋ sausage",
+  "換成 office lady ＋ last slice of cake",
+  "換成 little boy ＋ ice cream cone"
+ ],
+ "english": "Explosion behind you? Irrelevant, the snack is falling. Fill in two words: the hero and the thing they refuse to drop. All images are AI generated.",
+ "cta": "你願意為了什麼飛撲？\n留言「主角＋寶物」，我挑幾個幫你拍成大片！\n收藏起來，換成你的兩個詞試試。",
+ "hashtags": ["#NanoBanana3", "#AI繪圖", "#Prompt教學", "#台灣日常", "#PromptTemplate"],
+ "x_text": "背後大爆炸？不重要，雞排要掉了。只填兩個詞：主角＋死都不能掉的東西。阿嬤雞排、上班族珍奶、橘貓烤魚。模板在最後一張圖。圖片為 AI 生成。"
+}

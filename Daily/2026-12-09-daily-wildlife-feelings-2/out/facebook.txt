@@ -1,0 +1,80 @@
+開會時，全辦公室的靈魂集體出去野餐了 🎥
+
+野生動物紀錄片第二集，拍的還是「人類的小感覺」。同一個模板，這次四種瞬間：
+🎬 減肥決心對上炸雞：「牠雙手抱胸，努力假裝沒事。守護意志力的騎士，正被香氣一片片融化。」
+🎬 開會神遊：「身體留在會議室點頭，全辦公室的靈魂，已集體出外野餐。」
+🎬 剛洗完澡不想動：「蛻變期的牠拒絕移動。羽化後的自己，也睡著了。」
+🎬 週日晚上七點：「牠緊握最後一塊夕陽。影子，正從腳邊逼近。」
+主角是原創吉祥物糰子。複製下面的模板，把「感覺」換成你的，再配一個「動物行為」去演它。（圖片皆為 AI 生成）
+
+👇 Prompt 模板｜Template（把 <空格> 換成你的題材）
+━━━━━━━━━━━━━━
+A wildlife-documentary still drawn as a hand-drawn chibi illustration, shot from a hidden spot at a distance through blurred foreground leaves, with the whole habitat visible around the small character and a soft dark circular lens vignette: <character> in its natural habitat, <habitat>. Rare behavior caught on camera: <behavior>. <twist>. Hidden in a corner of the frame: <egg>. Thick ink outlines, flat colors, limited palette of <palette>, the character always in the middle of the frame with its face and scarf clearly visible and its white body kept clearly white, vertical 3:4, no text anywhere except words spelled out above.
+━━━━━━━━━━━━━━
+
+🧩 空格說明｜Slots
+• <character>：固定主角：寫清楚外型與一個一眼認得的標記（例：紅圍巾），整個系列都用同一隻
+• <habitat>：棲息地：你每天都在的地方（廚房、床、沙發），加上時間點更有感
+• <behavior>：罕見行為：把你的小感覺寫成動物行為，越具體越好笑（站著不動、裝死、僵住）
+• <twist>：轉彎：讓感覺變成一個看得見的東西（一群鳥＝黑歷史、離家出走的小生物＝忘記的事）
+• <egg>：角落的小彩蛋：讓人放大找（穿國中制服的小鳥、搖頭的貓）
+• <palette>：配色：夜晚用深藍、深青，白天用暖黃，主角永遠保持白色才醒目
+
+📝 填空範例｜Example fills（每組都是上面同一個模板）
+
+【剛洗完澡不想動】
+<character> = a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet
+<habitat> = a steamy bathroom floor right outside the shower
+<behavior> = wrapped tightly in a pink bath towel like a chrysalis, lying completely motionless, only its face, scarf and sprout visible, refusing to move
+<twist> = A tiny butterfly with the same thick black eyebrows and a tiny green sprout on its head, its own next life stage, waits on the towel rack beside it and has fallen asleep with a small Zzz
+<egg> = a rubber duck on the edge of the tub looking disappointed
+<palette> = soft pink and steamy lavender
+
+【週日晚上七點】
+<character> = a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet
+<habitat> = a living room floor on a Sunday evening
+<behavior> = lying flat on its back in the last small patch of orange sunlight on the floor, inching along to stay inside it as the patch keeps shrinking
+<twist> = A huge creeping shadow shaped like a monster made of an alarm clock and a tall pile of work folders swallows the floor tile by tile toward it, while the fur-less same-species creature sleeping next to it has already been swallowed and is dreaming of nothing
+<egg> = a sleepy cat in the shrinking sun patch that does not care at all
+<palette> = warm orange and deep indigo
+
+【減肥決心對上炸雞】
+<character> = a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet
+<habitat> = a kitchen table late at night under a single lamp
+<behavior> = sitting with arms crossed trying to look unbothered
+<twist> = A miniature knight in a tiny helmet stands on the table holding a shield between it and a steaming plate of fried chicken, its armor plates melting off one by one in the wavy scent lines drifting from the chicken
+<egg> = a diet salad bowl in the corner with one wilted leaf waving a tiny white flag
+<palette> = warm orange and cool gray
+
+【開會神遊】
+<character> = a plump round white dumpling-shaped mascot with thick black eyebrows, pink cheeks, a tiny green sprout on its head, a wine-red knitted scarf and tiny nub arms and feet
+<habitat> = a meeting room with a long table and a window, in the afternoon
+<behavior> = sitting upright at the table nodding politely with glazed eyes while its soul has left
+<twist> = A translucent small copy of it floats out of its head and through the open window, where a row of other translucent souls of its same-species coworkers already sit on a cloud having a picnic, while all the coworkers' bodies keep nodding at the table
+<egg> = a projector screen showing only a pie chart that is entirely one color
+<palette> = office gray-blue and bright sky white
+
+🎯 設計巧思｜Why it works
+1. A wildlife-documentary still drawn as a hand-drawn chibi illustration — 借用大家熟悉的「紀錄片偷拍」外殼：把人類的小毛病當成珍稀動物行為，一本正經的框架讓荒謬變成會心一笑。旁白那一行字幕放在貼文裡，是整個梗的另一半。
+2. Rare behavior caught on camera: <behavior> — 先寫「大家都有過的感覺」，再用動物行為的口吻講它。讀者會想說：對，我就是這樣。
+3. <twist> — 光有共鳴只是可愛，要再加一個看得見的轉彎，例如黑歷史變成一群鳥、忘記的事變成離家出走的小生物。實測有轉彎的兩張評分最高。
+4. the character always in the middle of the frame with its face and scarf clearly visible — 固定主角加一個標記（圍巾），整個系列才有追蹤理由，縮圖也認得出是同一隻。
+5. Hidden in a corner of the frame: <egg> — 角落的小彩蛋讓人放大找，留言區也會有人說「我找到了」。
+
+🔁 變化玩法｜Variations
+• 把 <behavior> 換成「月底錢包空了＝進入冬眠」
+• 把 <twist> 換成「已讀不回的訊息變成一隻遲遲不來的候鳥」
+• 把 <habitat> 換成你的通勤捷運，<behavior> 換成「一站一站被推擠的遷徙」
+• 進階：同一個感覺做『忍耐前』與『破功後』兩張
+
+🇬🇧 English
+A wildlife documentary, episode two: the rare creature is still a human feeling. One template, four new moments: a diet knight melting in the smell of fried chicken, staying wrapped in a bath towel like a chrysalis while your next life stage falls asleep beside you, every coworker's soul leaving a meeting for a picnic, and the last patch of Sunday sunlight being swallowed by Monday's shadow. The mascot is original. Copy the template, swap the feeling for yours. All images are AI generated.
+
+下一集你想看哪個感覺被拍成紀錄片？
+A) 發薪日戶頭
+B) 已讀不回
+C) 手機剩 1% 電
+D) 留言你的感覺，我挑一個做下一篇！
+收藏起來，換成你的小感覺試試。
+
+#NanoBanana3 #AI繪圖 #Prompt教學 #會心一笑 #PromptTemplate

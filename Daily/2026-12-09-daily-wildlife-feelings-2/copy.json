@@ -1,0 +1,50 @@
+{
+ "hook": "開會時，全辦公室的靈魂集體出去野餐了 🎥",
+ "intro": "野生動物紀錄片第二集，拍的還是「人類的小感覺」。同一個模板，這次四種瞬間：\n🎬 減肥決心對上炸雞：「牠雙手抱胸，努力假裝沒事。守護意志力的騎士，正被香氣一片片融化。」\n🎬 開會神遊：「身體留在會議室點頭，全辦公室的靈魂，已集體出外野餐。」\n🎬 剛洗完澡不想動：「蛻變期的牠拒絕移動。羽化後的自己，也睡著了。」\n🎬 週日晚上七點：「牠緊握最後一塊夕陽。影子，正從腳邊逼近。」\n主角是原創吉祥物糰子。複製下面的模板，把「感覺」換成你的，再配一個「動物行為」去演它。（圖片皆為 AI 生成）",
+ "slot_hints": {
+  "character": "固定主角：寫清楚外型與一個一眼認得的標記（例：紅圍巾），整個系列都用同一隻",
+  "habitat": "棲息地：你每天都在的地方（廚房、床、沙發），加上時間點更有感",
+  "behavior": "罕見行為：把你的小感覺寫成動物行為，越具體越好笑（站著不動、裝死、僵住）",
+  "twist": "轉彎：讓感覺變成一個看得見的東西（一群鳥＝黑歷史、離家出走的小生物＝忘記的事）",
+  "egg": "角落的小彩蛋：讓人放大找（穿國中制服的小鳥、搖頭的貓）",
+  "palette": "配色：夜晚用深藍、深青，白天用暖黃，主角永遠保持白色才醒目"
+ },
+ "why_it_works": [
+  {
+   "clause": "A wildlife-documentary still drawn as a hand-drawn chibi illustration",
+   "why": "借用大家熟悉的「紀錄片偷拍」外殼：把人類的小毛病當成珍稀動物行為，一本正經的框架讓荒謬變成會心一笑。旁白那一行字幕放在貼文裡，是整個梗的另一半。"
+  },
+  {
+   "clause": "Rare behavior caught on camera: <behavior>",
+   "why": "先寫「大家都有過的感覺」，再用動物行為的口吻講它。讀者會想說：對，我就是這樣。"
+  },
+  {
+   "clause": "<twist>",
+   "why": "光有共鳴只是可愛，要再加一個看得見的轉彎，例如黑歷史變成一群鳥、忘記的事變成離家出走的小生物。實測有轉彎的兩張評分最高。"
+  },
+  {
+   "clause": "the character always in the middle of the frame with its face and scarf clearly visible",
+   "why": "固定主角加一個標記（圍巾），整個系列才有追蹤理由，縮圖也認得出是同一隻。"
+  },
+  {
+   "clause": "Hidden in a corner of the frame: <egg>",
+   "why": "角落的小彩蛋讓人放大找，留言區也會有人說「我找到了」。"
+  }
+ ],
+ "variations": [
+  "把 <behavior> 換成「月底錢包空了＝進入冬眠」",
+  "把 <twist> 換成「已讀不回的訊息變成一隻遲遲不來的候鳥」",
+  "把 <habitat> 換成你的通勤捷運，<behavior> 換成「一站一站被推擠的遷徙」",
+  "進階：同一個感覺做『忍耐前』與『破功後』兩張"
+ ],
+ "english": "A wildlife documentary, episode two: the rare creature is still a human feeling. One template, four new moments: a diet knight melting in the smell of fried chicken, staying wrapped in a bath towel like a chrysalis while your next life stage falls asleep beside you, every coworker's soul leaving a meeting for a picnic, and the last patch of Sunday sunlight being swallowed by Monday's shadow. The mascot is original. Copy the template, swap the feeling for yours. All images are AI generated.",
+ "cta": "下一集你想看哪個感覺被拍成紀錄片？\nA) 發薪日戶頭\nB) 已讀不回\nC) 手機剩 1% 電\nD) 留言你的感覺，我挑一個做下一篇！\n收藏起來，換成你的小感覺試試。",
+ "hashtags": [
+  "#NanoBanana3",
+  "#AI繪圖",
+  "#Prompt教學",
+  "#會心一笑",
+  "#PromptTemplate"
+ ],
+ "x_text": "野生動物紀錄片第二集：減肥決心融化、開會靈魂集體野餐、洗完澡化成蛹。模板與 6 個空格都在最後一張圖，換成你的感覺。圖片為 AI 生成。"
+}

@@ -1,0 +1,55 @@
+拉一下線，蛋糕就散開了 🧶
+
+今天這一招是「材質變身」：左半邊是真的食物，右半邊正被一條線拆成毛線。只要填一個詞。
+🍰 草莓蛋糕
+🍔 漢堡
+🍣 鮭魚壽司
+🍍 鳳梨
+模板已經寫好畫面：左真右織的分界、毛線跟著食材換色、一隻手從右邊拉線。你只要換「食物」一個詞。（圖片皆為 AI 生成）
+
+👇 Prompt 模板｜Template（把 <空格> 換成你的題材）
+━━━━━━━━━━━━━━
+Photorealistic macro food photo of one <food> on a wooden table, shot straight from the side. The left half is completely real and delicious. The right half is unraveling into chunky knitted yarn, row by row, with each yarn color matching the ingredient it came from, and a clear boundary in the middle where real food turns into knitting. A human hand enters from the right and pulls one single strand, stretched tight. Warm window light, soft background, vertical 3:4, no text anywhere.
+━━━━━━━━━━━━━━
+
+🧩 空格說明｜Slots
+• <food>：食物（英文 1–3 個字）：固體、一整顆或一整塊、有分層或明顯色塊的最穩，例如 donut、onigiri、swiss roll、gua bao。不建議：拉麵、湯、火鍋、飲料（麵條本來就像毛線，液體很難織）
+
+📝 填空範例｜Example fills（每組都是上面同一個模板）
+
+【漢堡】
+<food> = hamburger
+
+【鳳梨】
+<food> = pineapple
+
+【鮭魚壽司】
+<food> = salmon sushi
+
+【草莓蛋糕】
+<food> = strawberry cake slice
+
+🎯 設計巧思｜Why it works
+1. The left half is completely real and delicious. The right half is unraveling into chunky knitted yarn — 同一個食物放兩種材質，一眼就看到反差；先讓人以為是美食照，再發現不對勁。
+2. with each yarn color matching the ingredient it came from — 毛線顏色跟著食材走，才像同一顆食物變過去的，不是兩張圖硬拼。
+3. a clear boundary in the middle where real food turns into knitting — 指定中間要有清楚的交界，AI 才不會把整顆都織成毛線。
+4. A human hand enters from the right and pulls one single strand, stretched tight — 一隻手拉著線，靜態圖就有「正在發生」的感覺。
+5. shot straight from the side ... Warm window light — 鏡位和光線寫死，只換一個詞，整組看起來像同一個系列。
+
+🔁 變化玩法｜Variations
+• 換成 donut
+• 換成 onigiri
+• 換成 swiss roll
+• 換成 gua bao（刈包）
+
+🇬🇧 English
+Today's trick is material transformation. Fill in one word: the left half of the food stays completely real while the right half unravels into knitting, with a hand pulling one strand. Strawberry cake, hamburger, salmon sushi, pineapple. All images are AI generated.
+
+下一個想拆哪個食物？
+A) 刈包
+B) 甜甜圈
+C) 飯糰
+D) 留言你的食物，我挑一個做下一張！
+收藏起來，換成你的詞試試。
+
+#NanoBanana3 #AI繪圖 #Prompt教學 #材質變身 #PromptTemplate

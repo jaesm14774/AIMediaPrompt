@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "title": "每日 11：拯救的瞬間（慢動作飛撲）",
+  "created": "2026-12-10T02:07:37+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 4,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Hollywood action movie still in extreme slow motion: the orange cat flies horizontally through the air, body stretched flat, mouth wide open in a heroic scream, eyes bulging, tears streaming sideways, reaching desperately toward an oversized razor-sharp grilled fish that tumbles in the near foreground, a finger's width above the asphalt, glowing in golden light and filling the lower third of the frame. Far behind, a giant orange fireball blooms over a sunny Taiwanese breakfast-shop street, plastic stools and a scooter tumbling in the air, while a bystander calmly sips soy milk. Low camera angle, dramatic rim light, photorealistic, plain blank shop signs and clean unmarked surfaces, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T02:08:49+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.4,
+              "want_to_try": 7.7,
+              "craft": 7.7,
+              "prompt_fidelity": 7.8
+            },
+            "hard_fails": [],
+            "mean": 7.65,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T02:11:53+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "reaching desperately toward an oversized razor-sharp <treasure>",
+                "with": "eyes locked downward on an oversized, tack-sharp <treasure> and both front limbs stretched down to catch it"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "cat_fish",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Hollywood action movie still in extreme slow motion: the office worker flies horizontally through the air, body stretched flat, mouth wide open in a heroic scream, eyes bulging, tears streaming sideways, reaching desperately toward an oversized razor-sharp bubble tea that tumbles in the near foreground, a finger's width above the asphalt, glowing in golden light and filling the lower third of the frame. Far behind, a giant orange fireball blooms over a sunny Taiwanese breakfast-shop street, plastic stools and a scooter tumbling in the air, while a bystander calmly sips soy milk. Low camera angle, dramatic rim light, photorealistic, plain blank shop signs and clean unmarked surfaces, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T02:09:33+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.9,
+              "want_to_try": 8.1,
+              "craft": 8.2,
+              "prompt_fidelity": 8.7
+            },
+            "hard_fails": [],
+            "mean": 8.22,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T02:11:54+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "worker_boba",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Hollywood action movie still in extreme slow motion: the grandma flies horizontally through the air, body stretched flat, mouth wide open in a heroic scream, eyes bulging, tears streaming sideways, reaching desperately toward an oversized razor-sharp fried chicken cutlet that tumbles in the near foreground, a finger's width above the asphalt, glowing in golden light and filling the lower third of the frame. Far behind, a giant orange fireball blooms over a sunny Taiwanese breakfast-shop street, plastic stools and a scooter tumbling in the air, while a bystander calmly sips soy milk. Low camera angle, dramatic rim light, photorealistic, plain blank shop signs and clean unmarked surfaces, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T02:10:13+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.3,
+              "want_to_try": 8.4,
+              "craft": 8.4,
+              "prompt_fidelity": 8.7
+            },
+            "hard_fails": [],
+            "mean": 8.45,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T02:11:54+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "grandma_chicken",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "Hollywood action movie still in extreme slow motion: the student flies horizontally through the air, body stretched flat, mouth wide open in a heroic scream, eyes bulging, tears streaming sideways, reaching desperately toward an oversized razor-sharp smartphone that tumbles in the near foreground, a finger's width above the asphalt, glowing in golden light and filling the lower third of the frame. Far behind, a giant orange fireball blooms over a sunny Taiwanese breakfast-shop street, plastic stools and a scooter tumbling in the air, while a bystander calmly sips soy milk. Low camera angle, dramatic rim light, photorealistic, plain blank shop signs and clean unmarked surfaces, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T02:10:56+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.3,
+              "want_to_try": 7.6,
+              "craft": 8.2,
+              "prompt_fidelity": 8.6
+            },
+            "hard_fails": [],
+            "mean": 7.92,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T02:11:55+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "student_phone",
+      "template_version": "v1"
+    }
+  ],
+  "master_prompt": "Hollywood action movie still in extreme slow motion: the <hero> flies horizontally through the air, body stretched flat, mouth wide open in a heroic scream, eyes bulging, tears streaming sideways, reaching desperately toward an oversized razor-sharp <treasure> that tumbles in the near foreground, a finger's width above the asphalt, glowing in golden light and filling the lower third of the frame. Far behind, a giant orange fireball blooms over a sunny Taiwanese breakfast-shop street, plastic stools and a scooter tumbling in the air, while a bystander calmly sips soy milk. Low camera angle, dramatic rim light, photorealistic, plain blank shop signs and clean unmarked surfaces, vertical 3:4.",
+  "approved": [
+    "media/r03_1.jpg",
+    "media/r02_1.jpg",
+    "media/r01_1.jpg",
+    "media/r04_1.jpg"
+  ],
+  "copy": {
+    "hook": "背後大爆炸？不重要，我的雞排要掉了 🔥",
+    "intro": "只要填兩個詞：主角，加上他死都不能讓它掉的東西。身後炸成一片，主角眼裡只有那一樣。\n👵 阿嬤＋雞排\n🧋 上班族＋珍奶\n🐱 橘貓＋烤魚\n📱 學生＋手機\n飛撲、爆炸、淡定喝飲料的路人，模板都寫好了。（圖片皆為 AI 生成）",
+    "slot_hints": {
+      "hero": "主角（英文 1–3 個字）：grandma、office worker、orange cat、student，也可以填你家的寵物",
+      "treasure": "死都不能掉的東西（英文 1–4 個字）：fried chicken cutlet、bubble tea、grilled fish、smartphone"
+    },
+    "why_it_works": [
+      {
+        "clause": "Hollywood action movie still in extreme slow motion",
+        "why": "用大片規格拍一件雞毛蒜皮的小事，落差就是笑點。"
+      },
+      {
+        "clause": "mouth wide open in a heroic scream, eyes bulging, tears streaming sideways",
+        "why": "表情寫得越誇張，越像生死關頭。"
+      },
+      {
+        "clause": "oversized razor-sharp <treasure> ... filling the lower third of the frame",
+        "why": "寶物放大到前景，手機上一眼就知道在救什麼。"
+      },
+      {
+        "clause": "a giant orange fireball blooms over a sunny Taiwanese breakfast-shop street",
+        "why": "台灣街景加爆炸，熟悉的地方發生離譜的事。"
+      },
+      {
+        "clause": "while a bystander calmly sips soy milk",
+        "why": "淡定路人是第二個笑點，看第二眼才發現。"
+      }
+    ],
+    "variations": [
+      "換成 dad ＋ remote control",
+      "換成 corgi ＋ sausage",
+      "換成 office lady ＋ last slice of cake",
+      "換成 little boy ＋ ice cream cone"
+    ],
+    "english": "Explosion behind you? Irrelevant, the snack is falling. Fill in two words: the hero and the thing they refuse to drop. All images are AI generated.",
+    "cta": "你願意為了什麼飛撲？\n留言「主角＋寶物」，我挑幾個幫你拍成大片！\n收藏起來，換成你的兩個詞試試。",
+    "hashtags": [
+      "#NanoBanana3",
+      "#AI繪圖",
+      "#Prompt教學",
+      "#台灣日常",
+      "#PromptTemplate"
+    ],
+    "x_text": "背後大爆炸？不重要，雞排要掉了。只填兩個詞：主角＋死都不能掉的東西。阿嬤雞排、上班族珍奶、橘貓烤魚。模板在最後一張圖。圖片為 AI 生成。"
+  },
+  "publish": [],
+  "pack": {
+    "slots": [
+      "hero",
+      "treasure"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "Hollywood action movie still in extreme slow motion: the <hero> flies horizontally through the air, body stretched flat, mouth wide open in a heroic scream, eyes bulging, tears streaming sideways, reaching desperately toward an oversized razor-sharp <treasure> that tumbles in the near foreground, a finger's width above the asphalt, glowing in golden light and filling the lower third of the frame. Far behind, a giant orange fireball blooms over a sunny Taiwanese breakfast-shop street, plastic stools and a scooter tumbling in the air, while a bystander calmly sips soy milk. Low camera angle, dramatic rim light, photorealistic, plain blank shop signs and clean unmarked surfaces, vertical 3:4."
+      }
+    ],
+    "fills": [
+      {
+        "name": "cat_fish",
+        "label": "橘貓＋魚",
+        "values": {
+          "hero": "orange cat",
+          "treasure": "grilled fish"
+        },
+        "edits": []
+      },
+      {
+        "name": "worker_boba",
+        "label": "上班族＋珍奶",
+        "values": {
+          "hero": "office worker",
+          "treasure": "bubble tea"
+        },
+        "edits": []
+      },
+      {
+        "name": "grandma_chicken",
+        "label": "阿嬤＋雞排",
+        "values": {
+          "hero": "grandma",
+          "treasure": "fried chicken cutlet"
+        },
+        "edits": []
+      },
+      {
+        "name": "student_phone",
+        "label": "學生＋手機",
+        "values": {
+          "hero": "student",
+          "treasure": "smartphone"
+        },
+        "edits": []
+      }
+    ]
+  },
+  "approved_round": "pack:v1",
+  "approved_variants": [
+    "grandma_chicken",
+    "worker_boba",
+    "cat_fish",
+    "student_phone"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r03_1.jpg",
+        "media/r02_1.jpg",
+        "media/r01_1.jpg",
+        "media/r04_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r03_1.jpg",
+        "media/r02_1.jpg",
+        "media/r01_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": 168
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r03_1.jpg",
+        "media/r02_1.jpg",
+        "media/r01_1.jpg"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r03_1.jpg",
+        "media/r02_1.jpg",
+        "media/r01_1.jpg"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "rejected",
+    "digest": "6da8e0ab17d6",
+    "message_id": 1580406855157547019,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-10T02:12:30+00:00",
+    "by": "844044658216271904",
+    "reason": "還行，但為什麼要有這個爆炸？這樣是仆街還是為了拯救食物？就看不出來了",
+    "at": "2026-12-10T02:29:53+00:00"
+  }
+}

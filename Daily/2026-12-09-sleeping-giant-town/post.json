@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "title": "每日 7：巨獸沉睡小鎮",
+  "created": "2026-12-09T14:55:49+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 4,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "A gigantic cat lying fast asleep with its eyes gently closed and its belly softly rising, so enormous it looks like a green hill, hundreds of times larger than the tiny town built on its back, where tiny people hang laundry, light paper lanterns that glow brighter and dimmer with its breathing, and tiptoe past its ear. A thin wisp of mist drifts from its nose over the rooftops. Wide low aerial view, soft golden morning light, storybook hand-painted style, vertical 3:4, no text anywhere.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T14:56:30+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 8.0,
+              "craft": 8.0,
+              "prompt_fidelity": 7.5
+            },
+            "hard_fails": [],
+            "mean": 7.62,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T15:01:21+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "cat_town",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "A gigantic fox lying fast asleep with its eyes gently closed and its belly softly rising, so enormous it looks like a green hill, hundreds of times larger than the tiny maple village built on its back, where tiny people hang laundry, light paper lanterns that glow brighter and dimmer with its breathing, and tiptoe past its ear. A thin wisp of mist drifts from its nose over the rooftops. Wide low aerial view, soft golden morning light, storybook hand-painted style, vertical 3:4, no text anywhere.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T14:57:20+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.9,
+              "want_to_try": 8.0,
+              "craft": 8.0,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [],
+            "mean": 7.97,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T15:01:22+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "fox_maple",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "A gigantic bear lying fast asleep with its eyes gently closed and its belly softly rising, so enormous it looks like a green hill, hundreds of times larger than the tiny snowy hamlet built on its back, where tiny people hang laundry, light paper lanterns that glow brighter and dimmer with its breathing, and tiptoe past its ear. A thin wisp of mist drifts from its nose over the rooftops. Wide low aerial view, soft golden morning light, storybook hand-painted style, vertical 3:4, no text anywhere.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T14:58:08+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.3,
+              "want_to_try": 8.3,
+              "craft": 8.5,
+              "prompt_fidelity": 8.5
+            },
+            "hard_fails": [],
+            "mean": 8.4,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T15:01:23+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "bear_snow",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "A gigantic rabbit lying fast asleep with its eyes gently closed and its belly softly rising, so enormous it looks like a green hill, hundreds of times larger than the tiny windmill farm built on its back, where tiny people hang laundry, light paper lanterns that glow brighter and dimmer with its breathing, and tiptoe past its ear. A thin wisp of mist drifts from its nose over the rooftops. Wide low aerial view, soft golden morning light, storybook hand-painted style, vertical 3:4, no text anywhere.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T14:59:05+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.8,
+              "want_to_try": 8.0,
+              "craft": 8.0,
+              "prompt_fidelity": 7.8
+            },
+            "hard_fails": [],
+            "mean": 7.9,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T15:01:24+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "rabbit_windmill",
+      "template_version": "v1"
+    }
+  ],
+  "master_prompt": "A gigantic <animal> lying fast asleep with its eyes gently closed and its belly softly rising, so enormous it looks like a green hill, hundreds of times larger than the tiny <place> built on its back, where tiny people hang laundry, light paper lanterns that glow brighter and dimmer with its breathing, and tiptoe past its ear. A thin wisp of mist drifts from its nose over the rooftops. Wide low aerial view, soft golden morning light, storybook hand-painted style, vertical 3:4, no text anywhere.",
+  "approved": [
+    "media/r03_1.jpg",
+    "media/r02_1.jpg",
+    "media/r04_1.jpg",
+    "media/r01_1.jpg"
+  ],
+  "copy": {
+    "hook": "牠睡著了，背上的小鎮才敢熄燈 🌙",
+    "intro": "只填兩個詞，就能生出「睡成一座山的巨獸，背上住著一個小鎮」。\n🐻 熊＋雪山小屋\n🦊 狐狸＋楓葉村\n🐰 兔子＋風車農場\n🐱 貓＋小鎮\n模板已經把畫面機關寫好了：閉眼、鼻息變成霧、小人晾衣服、點燈籠。你只要換「動物」和「地方」兩個詞，構圖幾乎一模一樣。（圖片皆為 AI 生成）",
+    "slot_hints": {
+      "animal": "動物（英文一個字）：有耳朵、毛茸茸的最穩，例如 bear、dog、sheep、pig、elephant。不建議：蛇、魚、烏龜、長頸鹿",
+      "place": "地方（英文 1–3 個字）：這個詞會決定季節與風景，例如 snowy hamlet、windmill farm、maple village、seaside town"
+    },
+    "why_it_works": [
+      {
+        "clause": "A gigantic <animal> lying fast asleep ... so enormous it looks like a green hill",
+        "why": "「巨大」和「睡著」放在同一句：巨獸是山，反差一次到位，換什麼動物都成立。"
+      },
+      {
+        "clause": "hundreds of times larger than the tiny <place> built on its back",
+        "why": "明寫倍數關係，AI 才會把小鎮畫得夠小，小人才有『住在動物身上』的感覺。"
+      },
+      {
+        "clause": "tiny people hang laundry, light paper lanterns ... and tiptoe past its ear",
+        "why": "三個生活小動作：晾衣、點燈、躡手躡腳，讓畫面有故事，也給人放大找的理由。"
+      },
+      {
+        "clause": "A thin wisp of mist drifts from its nose over the rooftops",
+        "why": "用一縷鼻息證明牠真的在睡，這是第一眼看懂畫面的線索。"
+      },
+      {
+        "clause": "Wide low aerial view, soft golden morning light, storybook hand-painted style",
+        "why": "固定鏡頭、光線與畫風，所以只換兩個詞，四張圖效果也幾乎一樣。"
+      }
+    ],
+    "variations": [
+      "動物換成 dog，地方換成 harbor town",
+      "動物換成 elephant，地方換成 desert oasis village",
+      "動物換成 panda，地方換成 bamboo village",
+      "動物換成 sheep，地方換成 tea plantation village"
+    ],
+    "english": "Fill in just two short words and get a gigantic sleeping animal with a tiny town living on its back: bear + snowy hamlet, fox + maple village, rabbit + windmill farm, cat + town. The template locks the whole scene (closed eyes, breath turned to mist, laundry, lanterns), so swapping the animal and the place gives nearly the same composition. All images are AI generated.",
+    "cta": "你想看哪種動物的背上長出哪種小鎮？\nA) 大象＋沙漠綠洲\nB) 熊貓＋竹林村\nC) 柴犬＋溫泉鄉\nD) 留言你的組合，我挑一個做下一張！\n收藏起來，換成你的兩個詞試試。",
+    "hashtags": [
+      "#NanoBanana3",
+      "#AI繪圖",
+      "#Prompt教學",
+      "#巨獸小鎮",
+      "#PromptTemplate"
+    ],
+    "x_text": "只填兩個詞：動物＋地方，就能生出睡成一座山的巨獸、背上住著小鎮。熊＋雪山小屋、狐狸＋楓葉村、兔子＋風車農場。模板在最後一張圖。圖片為 AI 生成。"
+  },
+  "publish": [],
+  "pack": {
+    "slots": [
+      "animal",
+      "place"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "A gigantic <animal> lying fast asleep with its eyes gently closed and its belly softly rising, so enormous it looks like a green hill, hundreds of times larger than the tiny <place> built on its back, where tiny people hang laundry, light paper lanterns that glow brighter and dimmer with its breathing, and tiptoe past its ear. A thin wisp of mist drifts from its nose over the rooftops. Wide low aerial view, soft golden morning light, storybook hand-painted style, vertical 3:4, no text anywhere."
+      }
+    ],
+    "fills": [
+      {
+        "name": "cat_town",
+        "label": "貓＋小鎮",
+        "values": {
+          "animal": "cat",
+          "place": "town"
+        },
+        "edits": []
+      },
+      {
+        "name": "fox_maple",
+        "label": "狐狸＋楓葉村",
+        "values": {
+          "animal": "fox",
+          "place": "maple village"
+        },
+        "edits": []
+      },
+      {
+        "name": "bear_snow",
+        "label": "熊＋雪山小屋",
+        "values": {
+          "animal": "bear",
+          "place": "snowy hamlet"
+        },
+        "edits": []
+      },
+      {
+        "name": "rabbit_windmill",
+        "label": "兔子＋風車農場",
+        "values": {
+          "animal": "rabbit",
+          "place": "windmill farm"
+        },
+        "edits": []
+      }
+    ]
+  },
+  "approved_round": "pack:v1",
+  "approved_variants": [
+    "bear_snow",
+    "fox_maple",
+    "rabbit_windmill",
+    "cat_town"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r03_1.jpg",
+        "media/r02_1.jpg",
+        "media/r04_1.jpg",
+        "media/r01_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r03_1.jpg",
+        "media/r02_1.jpg",
+        "media/r04_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": 176
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r03_1.jpg",
+        "media/r02_1.jpg",
+        "media/r04_1.jpg"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r03_1.jpg",
+        "media/r02_1.jpg",
+        "media/r04_1.jpg"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "rejected",
+    "digest": "01106f2cc1f7",
+    "message_id": 1580238128030162954,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-09T15:02:04+00:00",
+    "by": "844044658216271904",
+    "reason": "完全就是我要的， 因為目前發過暫時不正式發布，繼續下一個daily測試，把好的優點學習進去",
+    "at": "2026-12-09T15:12:29+00:00"
+  }
+}

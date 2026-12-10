@@ -1,0 +1,712 @@
+{
+  "version": 1,
+  "title": "台灣日常的同步現場 v2（骨牌崩壞／監視器／唯一人類）",
+  "created": "2026-12-09T12:38:58+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 9,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Candid security-camera frame from a high ceiling corner, wide and slightly fisheye, slightly motion-blurred at the edges, inside a 24-hour Taiwanese convenience store at 2 AM: a crowd of tabby cats in identical dark suit jackets, all dressed in the same outfit with full animal bodies and long clothing covering their legs, queued in a line at the microwave, tails lashing the floor impatiently while two cats at the back hiss at each other. The first cat has both front paws pressed flat against the microwave glass with its nose squashed flat, pupils hugely dilated, drooling. Hidden in a corner of the frame: a whole glowing raw fish slowly spinning inside the microwave, and a green timestamp reading 02:47 AM in the bottom right corner. Photorealistic fur and fabric, mixed warm and cold ambient light, expressive faces, vertical 3:4, no readable text except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T12:39:59+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.5,
+              "craft": 7.0,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.12,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T12:44:38+00:00",
+            "fixes": [
+              {
+                "target": "fill:conbini_cctv_cats",
+                "replace": "queued in a line at the microwave, tails lashing the floor impatiently while two cats at the back hiss at each other",
+                "with": "queued in a line at the microwave, tails lashing the floor impatiently, one cat at the back rearing up on its hind legs to shove into the cat ahead while two others hiss at each other"
+              },
+              {
+                "target": "fill:conbini_cctv_cats",
+                "replace": "and a green timestamp reading 02:47 AM in the bottom right corner",
+                "with": "a kitten in a tiny matching suit jacket sneaking away behind the chip shelf with a stolen sausage, and a green timestamp reading 02:47 AM in the bottom right corner"
+              },
+              {
+                "target": "fill:conbini_cctv_cats",
+                "replace": "security-camera frame from a high ceiling corner, wide and slightly fisheye",
+                "with": "grainy low-resolution security-camera frame from a high ceiling corner, wide and slightly fisheye with a faint green-grey tint"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "conbini_cctv_cats",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Candid phone snapshot taken by a standing passenger across the aisle, slightly motion-blurred at the edges, inside a Taipei MRT carriage at 8:40 on a weekday morning: a crowd of shiba inus in identical beige trench coats and long trousers, all dressed in the same outfit with full animal bodies and long clothing covering their legs, fast asleep in a domino slope, the whole row tipping to the right, each head resting on the next shoulder, one with a long string of drool hanging onto the neighbour's sleeve. The shiba at the very bottom of the pile has its cheeks squashed out of shape and one dead-fish eye open, staring straight into the camera in despair. Hidden in a corner of the frame: a phone slipping out of a sleeping paw, its screen glowing with a chat message from the boss and a red unread badge. Photorealistic fur and fabric, mixed warm and cold ambient light, expressive faces, vertical 3:4, no readable text except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T12:40:36+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.0,
+              "want_to_try": 8.0,
+              "craft": 7.5,
+              "prompt_fidelity": 7.5
+            },
+            "hard_fails": [],
+            "mean": 7.75,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T12:44:38+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "mrt_domino_shibas",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Candid phone snapshot taken from the back corner at chest height, slightly motion-blurred at the edges, inside a packed glass office elevator at 6 PM on Friday: a crowd of capybaras in identical beige trench coats and blue lanyards, all dressed in the same outfit with full animal bodies and long clothing covering their legs, standing shoulder to shoulder with serene half-closed eyes, completely unbothered. In the exact middle, the only human, a sweating office worker, is pinned between two huge capybara backsides with a briefcase shoved up under his chin, gasping for air. Hidden in a corner of the frame: a red warning light above the door with the word OVERLOAD, and one capybara quietly eating a tangerine. Photorealistic fur and fabric, mixed warm and cold ambient light, expressive faces, vertical 3:4, no readable text except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T12:41:16+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.5,
+              "want_to_try": 7.5,
+              "craft": 5.5,
+              "prompt_fidelity": 6.0
+            },
+            "hard_fails": [
+              "anatomy_or_count"
+            ],
+            "mean": 6.62,
+            "verdict": "reject",
+            "reasons": [
+              "anatomy_or_count",
+              "craft 5.5 < 7.0",
+              "prompt_fidelity 6.0 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T12:44:39+00:00",
+            "fixes": [
+              {
+                "target": "fill:elevator_overload_capybaras",
+                "replace": "standing shoulder to shoulder with serene half-closed eyes, completely unbothered",
+                "with": "standing shoulder to shoulder on their round barrel-shaped capybara bodies, furry forepaws poking out of the coat sleeves, serene half-closed eyes, completely unbothered"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "elevator_overload_capybaras",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "Candid phone snapshot taken at shoulder height through drifting steam, slightly motion-blurred at the edges, inside a narrow Taiwanese night market lane just after rain: a crowd of king penguins in identical clear plastic rain ponchos, all dressed in the same outfit with full animal bodies and long clothing covering their legs, all leaning toward the same sizzling fried-chicken stall in one diagonal line, necks stretched and beaks open, each pressing into the back of the penguin ahead. The stall owner, the only human, is frozen mid-flip with a spatula raised high, staring at the crowd in disbelief. Hidden in a corner of the frame: one small penguin hiding under a bigger penguin's poncho, quietly holding a fried chicken skewer. Photorealistic fur and fabric, mixed warm and cold ambient light, expressive faces, vertical 3:4, no readable text except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T12:41:55+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.5,
+              "want_to_try": 8.0,
+              "craft": 8.0,
+              "prompt_fidelity": 8.5
+            },
+            "hard_fails": [],
+            "mean": 8.25,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T12:44:40+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "night_market_penguin_rush",
+      "template_version": "v1"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "Candid grainy low-resolution security-camera frame from a high ceiling corner, wide and slightly fisheye with a faint green-grey tint, slightly motion-blurred at the edges, inside a 24-hour Taiwanese convenience store at 2 AM: a crowd of tabby cats in identical dark suit jackets, all dressed in the same outfit with full animal bodies and long clothing covering their legs, queued in a line at the microwave, tails lashing the floor impatiently, one cat at the back rearing up on its hind legs to shove into the cat ahead while two others hiss at each other. The first cat has both front paws pressed flat against the microwave glass with its nose squashed flat, pupils hugely dilated, drooling. Hidden in a corner of the frame: a whole glowing raw fish slowly spinning inside the microwave, a kitten in a tiny matching suit jacket sneaking away behind the chip shelf with a stolen sausage, and a green timestamp reading 02:47 AM in the bottom right corner. Photorealistic fur and fabric, mixed warm and cold ambient light, expressive faces, vertical 3:4, no readable text except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T12:45:56+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.5,
+              "craft": 7.5,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [
+              "watermark_or_logo"
+            ],
+            "mean": 7.25,
+            "verdict": "reject",
+            "reasons": [
+              "watermark_or_logo"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T12:48:11+00:00",
+            "fixes": [
+              {
+                "target": "fill:conbini_cctv_cats",
+                "replace": "with its nose squashed flat",
+                "with": "with its cheek mashed flat against the glass and its gaze locked on the glowing fish"
+              },
+              {
+                "target": "fill:conbini_cctv_cats",
+                "replace": "wide and slightly fisheye with a faint green-grey tint",
+                "with": "wide and slightly fisheye with heavy video noise, visible compression blocks, washed-out colours and a faint green-grey tint"
+              },
+              {
+                "target": "fill:conbini_cctv_cats",
+                "replace": "in identical dark suit jackets",
+                "with": "in identical long dark suit coats that drape down over their hind legs"
+              },
+              {
+                "target": "fill:conbini_cctv_cats",
+                "replace": "behind the chip shelf",
+                "with": "behind the shelf of plain unbranded snack packets"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "conbini_cctv_cats",
+      "template_version": "v1"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "Candid phone snapshot taken from the back corner at chest height, slightly motion-blurred at the edges, inside a packed glass office elevator at 6 PM on Friday: a crowd of capybaras in identical beige trench coats and blue lanyards, all dressed in the same outfit with full animal bodies and long clothing covering their legs, standing shoulder to shoulder on their round barrel-shaped capybara bodies, furry forepaws poking out of the coat sleeves, serene half-closed eyes, completely unbothered. In the exact middle, the only human, a sweating office worker, is pinned between two huge capybara backsides with a briefcase shoved up under his chin, gasping for air. Hidden in a corner of the frame: a red warning light above the door with the word OVERLOAD, and one capybara quietly eating a tangerine. Photorealistic fur and fabric, mixed warm and cold ambient light, expressive faces, vertical 3:4, no readable text except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T12:46:32+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.0,
+              "want_to_try": 8.0,
+              "craft": 8.0,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [],
+            "mean": 8.0,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T12:48:11+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "elevator_overload_capybaras",
+      "template_version": "v1"
+    },
+    {
+      "id": "r07",
+      "kind": "image",
+      "prompt": "Candid grainy low-resolution security-camera frame from a high ceiling corner, wide and slightly fisheye with heavy video noise, visible compression blocks, washed-out colours and a faint green-grey tint, slightly motion-blurred at the edges, inside a 24-hour Taiwanese convenience store at 2 AM: a crowd of tabby cats in identical long dark suit coats that drape down over their hind legs, all dressed in the same outfit with full animal bodies and long clothing covering their legs, queued in a line at the microwave, tails lashing the floor impatiently, one cat at the back rearing up on its hind legs to shove into the cat ahead while two others hiss at each other. The first cat has both front paws pressed flat against the microwave glass with its cheek mashed flat against the glass and its gaze locked on the glowing fish, pupils hugely dilated, drooling. Hidden in a corner of the frame: a whole glowing raw fish slowly spinning inside the microwave, a kitten in a tiny matching suit jacket sneaking away behind the shelf of plain unbranded snack packets with a stolen sausage, and a green timestamp reading 02:47 AM in the bottom right corner. Photorealistic fur and fabric, mixed warm and cold ambient light, expressive faces, vertical 3:4, no readable text except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T12:49:03+00:00",
+      "samples": [
+        {
+          "file": "media/r07_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.5,
+              "craft": 6.5,
+              "prompt_fidelity": 5.5
+            },
+            "hard_fails": [
+              "anatomy_or_count",
+              "off_prompt",
+              "watermark_or_logo"
+            ],
+            "mean": 6.62,
+            "verdict": "reject",
+            "reasons": [
+              "anatomy_or_count",
+              "off_prompt",
+              "watermark_or_logo",
+              "craft 6.5 < 7.0",
+              "prompt_fidelity 5.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T12:50:14+00:00",
+            "fixes": [
+              {
+                "target": "fill:conbini_cctv_cats",
+                "replace": "one cat at the back rearing up on its hind legs to shove into the cat ahead",
+                "with": "one cat at the back, wearing the same long dark suit coat as the others, rearing up on its hind legs to shove into the cat ahead"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "conbini_cctv_cats",
+      "template_version": "v1"
+    },
+    {
+      "id": "r08",
+      "kind": "image",
+      "prompt": "Candid grainy low-resolution security-camera frame from a high ceiling corner, wide and slightly fisheye with heavy video noise, visible compression blocks, washed-out colours and a faint green-grey tint, slightly motion-blurred at the edges, inside a 24-hour Taiwanese convenience store at 2 AM: a crowd of tabby cats in identical long dark suit coats that drape down over their hind legs, all dressed in the same outfit with full animal bodies and long clothing covering their legs, queued in a line at the microwave, tails lashing the floor impatiently, one cat at the back rearing up on its hind legs to shove into the cat ahead while two others hiss at each other. The first cat has both front paws pressed flat against the microwave glass with its cheek mashed flat against the glass and its gaze locked on the glowing fish, pupils hugely dilated, drooling. Hidden in a corner of the frame: a whole glowing raw fish slowly spinning inside the microwave, a kitten in a tiny matching suit jacket sneaking away behind the shelf of plain unbranded snack packets with a stolen sausage, and a green timestamp reading 02:47 AM in the bottom right corner. Photorealistic fur and fabric, mixed warm and cold ambient light, expressive faces, vertical 3:4, no readable text except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T12:51:13+00:00",
+      "samples": [
+        {
+          "file": "media/r08_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.5,
+              "craft": 7.0,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [
+              "off_prompt"
+            ],
+            "mean": 7.0,
+            "verdict": "reject",
+            "reasons": [
+              "off_prompt",
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "off_prompt 僅因 CCTV 低畫質未呈現；每隻貓同款外套、無人腿",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T12:53:23+00:00",
+            "fixes": [
+              {
+                "target": "fill:conbini_cctv_cats",
+                "replace": "heavy video noise, visible compression blocks, washed-out colours and a faint green-grey tint",
+                "with": "coarse blocky pixelation across the whole frame, smeared crushed shadows, blown-out highlights on the tube lights and flat desaturated green-grey colours like a cheap analogue recording"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "conbini_cctv_cats",
+      "template_version": "v1"
+    },
+    {
+      "id": "r09",
+      "kind": "image",
+      "prompt": "Candid grainy low-resolution security-camera frame from a high ceiling corner, wide and slightly fisheye with heavy video noise, visible compression blocks, washed-out colours and a faint green-grey tint, slightly motion-blurred at the edges, inside a 24-hour Taiwanese convenience store at 2 AM: a crowd of tabby cats in identical long dark suit coats that drape down over their hind legs, all dressed in the same outfit with full animal bodies and long clothing covering their legs, queued in a line at the microwave, tails lashing the floor impatiently, one cat at the back rearing up on its hind legs to shove into the cat ahead while two others hiss at each other. The first cat has both front paws pressed flat against the microwave glass with its cheek mashed flat against the glass and its gaze locked on the glowing fish, pupils hugely dilated, drooling. Hidden in a corner of the frame: a whole glowing raw fish slowly spinning inside the microwave, a kitten in a tiny matching suit jacket sneaking away behind the shelf of plain unbranded snack packets with a stolen sausage, and a green timestamp reading 02:47 AM in the bottom right corner. Photorealistic fur and fabric, mixed warm and cold ambient light, expressive faces, vertical 3:4, no readable text except words spelled out above.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T12:53:14+00:00",
+      "samples": [
+        {
+          "file": "media/r09_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 8.0,
+              "craft": 7.5,
+              "prompt_fidelity": 6.0
+            },
+            "hard_fails": [
+              "anatomy_or_count"
+            ],
+            "mean": 7.12,
+            "verdict": "reject",
+            "reasons": [
+              "anatomy_or_count",
+              "prompt_fidelity 6.0 < 7.0"
+            ],
+            "notes": "疑似後方一隻貓沒穿外套（小、被遮擋，審核者信心中等）；監視器畫質未兌現只影響 fidelity",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T12:54:54+00:00",
+            "fixes": [
+              {
+                "target": "fill:conbini_cctv_cats",
+                "replace": "with its cheek mashed flat against the glass and its gaze locked on the glowing fish",
+                "with": "with its whole face squashed sideways against the microwave glass, both eyes rolled toward the glowing fish and fixed on it"
+              }
+            ],
+            "user_override": {
+              "by": "user",
+              "reason": "使用者看過 r09 圖，認為比 AI 審核者描述好得多，指名放行（2026-12-09 對話）；AI 結論保留：anatomy_or_count（後方疑似一隻貓沒穿外套）",
+              "ai_verdict": "reject",
+              "at": "2026-12-09T13:24:34+00:00"
+            }
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "conbini_cctv_cats",
+      "template_version": "v1"
+    }
+  ],
+  "master_prompt": "Candid <view>, slightly motion-blurred at the edges, inside <place>: a crowd of <animal>, all dressed in the same outfit with full animal bodies and long clothing covering their legs, <action>. <climax>. Hidden in a corner of the frame: <egg>. Photorealistic fur and fabric, mixed warm and cold ambient light, expressive faces, vertical 3:4, no readable text except words spelled out above.",
+  "approved": [
+    "media/r04_1.jpg",
+    "media/r02_1.jpg",
+    "media/r06_1.jpg",
+    "media/r09_1.jpg"
+  ],
+  "copy": {
+    "hook": "整排柴犬在捷運上像骨牌一樣倒下，最底下那隻死魚眼看著你 🐕",
+    "intro": "同一個模板，四個台灣日常場景：捷運、超商監視器、電梯、夜市。每個畫面都有一個「崩壞瞬間」和一個要放大才看到的彩蛋。複製下面的模板、換掉 6 個空格，做出你自己的現場。（圖片皆為 AI 生成）",
+    "slot_hints": {
+      "view": "拍攝視角：路人手機隨手拍、超商監視器俯拍、通勤時站在對面的人，視角決定「真實感」",
+      "place": "場景：挑一個大家天天經過、而且很擠的地方",
+      "animal": "整群主角與統一服裝：寫清楚是哪種動物、穿什麼，全員同款",
+      "action": "整群在做的事：要有共同的目標或方向（排隊盯微波爐、整排往右倒、一起伸脖子）",
+      "climax": "最好笑的那一個瞬間：一隻被壓扁的臉、唯一一個窒息的人類、一個愣住的攤販",
+      "egg": "角落的小彩蛋：滑落的手機、偷香腸的小貓、吃橘子的水豚，讓人放大找"
+    },
+    "why_it_works": [
+      {
+        "clause": "Candid <view>, slightly motion-blurred at the edges",
+        "why": "手機偷拍或監視器的視角，加上邊緣微微動態模糊，大腦會直接把它當成「真的有人拍到」，防備心就降低了。"
+      },
+      {
+        "clause": "all dressed in the same outfit with full animal bodies and long clothing covering their legs",
+        "why": "全員同款服裝加上「長衣蓋住腿」，避開動物穿衣最常見的恐怖谷（半人半獸的腿）。實測仍有少數個體會露出毛腿，所以要挑本來就直立的動物。"
+      },
+      {
+        "clause": "Hidden in a corner of the frame:",
+        "why": "把彩蛋放在角落，讀者會放大找，停留時間變長，也有東西可以留言討論。實測被點名的物件會畫得比想像中顯眼。"
+      },
+      {
+        "clause": "expressive faces",
+        "why": "表情是笑點的來源：被壓扁的臉、死魚眼、愣住的人類。沒有這句，動物會變成整齊的擺拍。"
+      },
+      {
+        "clause": "no readable text except words spelled out above",
+        "why": "只允許你在空格裡明寫的字（例如 02:47 AM、OVERLOAD）出現，其他招牌與包裝就不會變成亂碼。"
+      }
+    ],
+    "variations": [
+      "把 <view> 換成行車記錄器畫面，<place> 換成公車站，<animal> 換成企鵝",
+      "把 <climax> 換成「全場只有一隻在滑手機」",
+      "把 <animal> 換成你家的寵物品種，<place> 換成你每天通勤的那一站",
+      "進階：在 <egg> 裡加一行畫面角落的時間戳或警示燈文字"
+    ],
+    "english": "One template, four everyday Taiwanese scenes: an MRT carriage, a convenience-store security camera, an office elevator and a night market lane. Each has one meltdown moment and one tiny easter egg in a corner. Copy the template, swap the 6 slots and stage your own scene. All images are AI generated.",
+    "cta": "你最想看哪個場景的崩壞現場？\nA) 公車站牌下一起伸脖子\nB) 茶水間一起盯咖啡機\nC) 電影院散場一起伸懶腰\nD) 留言你的場景和動物，我挑一個做下一篇！\n收藏起來，換成你的通勤現場試試。",
+    "hashtags": [
+      "#NanoBanana3",
+      "#AI繪圖",
+      "#Prompt教學",
+      "#台灣日常",
+      "#PromptTemplate"
+    ],
+    "x_text": "捷運整排柴犬骨牌式睡倒、超商監視器拍到貓搶微波爐、電梯水豚夾住唯一的人類、夜市企鵝嚇傻攤販。模板與 6 個空格都在最後一張圖，換成你的現場。圖片為 AI 生成。"
+  },
+  "publish": [
+    {
+      "platform": "facebook_profile",
+      "external_id": "30217929334544185",
+      "status": "published",
+      "verified": true,
+      "visibility": "public",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "",
+        "media_count": 5,
+        "audience": "所有人"
+      },
+      "at": "2026-12-09T13:30:00+00:00"
+    },
+    {
+      "platform": "twitter",
+      "external_id": "https://x.com/jaesm14774/status/2130656374011138060",
+      "status": "published",
+      "verified": true,
+      "visibility": "public",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://x.com/jaesm14774/status/2130656374011138060",
+        "media_count": 4,
+        "dropped_media": 0
+      },
+      "at": "2026-12-09T13:30:45+00:00"
+    },
+    {
+      "platform": "fbgroup_3208727879422567",
+      "external_id": "https://www.facebook.com/groups/3208727879422567/posts/4133248916970454/",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/groups/3208727879422567/posts/4133248916970454/",
+        "media_count": 4,
+        "group_id": "3208727879422567",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-09T13:31:13+00:00"
+    },
+    {
+      "platform": "fbgroup_592850912909945",
+      "external_id": "https://www.facebook.com/groups/592850912909945/posts/1547712954090398/",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/groups/592850912909945/posts/1547712954090398/",
+        "media_count": 4,
+        "group_id": "592850912909945",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-09T13:36:38+00:00"
+    }
+  ],
+  "pack": {
+    "slots": [
+      "view",
+      "place",
+      "animal",
+      "action",
+      "climax",
+      "egg"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "Candid <view>, slightly motion-blurred at the edges, inside <place>: a crowd of <animal>, all dressed in the same outfit with full animal bodies and long clothing covering their legs, <action>. <climax>. Hidden in a corner of the frame: <egg>. Photorealistic fur and fabric, mixed warm and cold ambient light, expressive faces, vertical 3:4, no readable text except words spelled out above."
+      }
+    ],
+    "fills": [
+      {
+        "name": "conbini_cctv_cats",
+        "label": "凌晨超商監視器 × 虎斑貓 × 貼著微波爐的第一隻",
+        "values": {
+          "view": "grainy low-resolution security-camera frame from a high ceiling corner, wide and slightly fisheye with heavy video noise, visible compression blocks, washed-out colours and a faint green-grey tint",
+          "place": "a 24-hour Taiwanese convenience store at 2 AM",
+          "animal": "tabby cats in identical long dark suit coats that drape down over their hind legs",
+          "action": "queued in a line at the microwave, tails lashing the floor impatiently, one cat at the back rearing up on its hind legs to shove into the cat ahead while two others hiss at each other",
+          "climax": "The first cat has both front paws pressed flat against the microwave glass with its cheek mashed flat against the glass and its gaze locked on the glowing fish, pupils hugely dilated, drooling",
+          "egg": "a whole glowing raw fish slowly spinning inside the microwave, a kitten in a tiny matching suit jacket sneaking away behind the shelf of plain unbranded snack packets with a stolen sausage, and a green timestamp reading 02:47 AM in the bottom right corner"
+        },
+        "edits": [
+          {
+            "view": "security-camera frame from a high ceiling corner, wide and slightly fisheye",
+            "place": "a 24-hour Taiwanese convenience store at 2 AM",
+            "animal": "tabby cats in identical dark suit jackets",
+            "action": "queued in a line at the microwave, tails lashing the floor impatiently while two cats at the back hiss at each other",
+            "climax": "The first cat has both front paws pressed flat against the microwave glass with its nose squashed flat, pupils hugely dilated, drooling",
+            "egg": "a whole glowing raw fish slowly spinning inside the microwave, and a green timestamp reading 02:47 AM in the bottom right corner"
+          },
+          {
+            "view": "grainy low-resolution security-camera frame from a high ceiling corner, wide and slightly fisheye with a faint green-grey tint",
+            "place": "a 24-hour Taiwanese convenience store at 2 AM",
+            "animal": "tabby cats in identical dark suit jackets",
+            "action": "queued in a line at the microwave, tails lashing the floor impatiently, one cat at the back rearing up on its hind legs to shove into the cat ahead while two others hiss at each other",
+            "climax": "The first cat has both front paws pressed flat against the microwave glass with its nose squashed flat, pupils hugely dilated, drooling",
+            "egg": "a whole glowing raw fish slowly spinning inside the microwave, a kitten in a tiny matching suit jacket sneaking away behind the chip shelf with a stolen sausage, and a green timestamp reading 02:47 AM in the bottom right corner"
+          }
+        ]
+      },
+      {
+        "name": "mrt_domino_shibas",
+        "label": "早晨捷運 × 柴犬 × 骨牌式社畜崩壞",
+        "values": {
+          "view": "phone snapshot taken by a standing passenger across the aisle",
+          "place": "a Taipei MRT carriage at 8:40 on a weekday morning",
+          "animal": "shiba inus in identical beige trench coats and long trousers",
+          "action": "fast asleep in a domino slope, the whole row tipping to the right, each head resting on the next shoulder, one with a long string of drool hanging onto the neighbour's sleeve",
+          "climax": "The shiba at the very bottom of the pile has its cheeks squashed out of shape and one dead-fish eye open, staring straight into the camera in despair",
+          "egg": "a phone slipping out of a sleeping paw, its screen glowing with a chat message from the boss and a red unread badge"
+        },
+        "edits": []
+      },
+      {
+        "name": "elevator_overload_capybaras",
+        "label": "週五電梯 × 水豚 × 唯一一個窒息的人類",
+        "values": {
+          "view": "phone snapshot taken from the back corner at chest height",
+          "place": "a packed glass office elevator at 6 PM on Friday",
+          "animal": "capybaras in identical beige trench coats and blue lanyards",
+          "action": "standing shoulder to shoulder on their round barrel-shaped capybara bodies, furry forepaws poking out of the coat sleeves, serene half-closed eyes, completely unbothered",
+          "climax": "In the exact middle, the only human, a sweating office worker, is pinned between two huge capybara backsides with a briefcase shoved up under his chin, gasping for air",
+          "egg": "a red warning light above the door with the word OVERLOAD, and one capybara quietly eating a tangerine"
+        },
+        "edits": [
+          {
+            "view": "phone snapshot taken from the back corner at chest height",
+            "place": "a packed glass office elevator at 6 PM on Friday",
+            "animal": "capybaras in identical beige trench coats and blue lanyards",
+            "action": "standing shoulder to shoulder with serene half-closed eyes, completely unbothered",
+            "climax": "In the exact middle, the only human, a sweating office worker, is pinned between two huge capybara backsides with a briefcase shoved up under his chin, gasping for air",
+            "egg": "a red warning light above the door with the word OVERLOAD, and one capybara quietly eating a tangerine"
+          }
+        ]
+      },
+      {
+        "name": "night_market_penguin_rush",
+        "label": "雨後夜市 × 國王企鵝 × 嚇傻的攤販",
+        "values": {
+          "view": "phone snapshot taken at shoulder height through drifting steam",
+          "place": "a narrow Taiwanese night market lane just after rain",
+          "animal": "king penguins in identical clear plastic rain ponchos",
+          "action": "all leaning toward the same sizzling fried-chicken stall in one diagonal line, necks stretched and beaks open, each pressing into the back of the penguin ahead",
+          "climax": "The stall owner, the only human, is frozen mid-flip with a spatula raised high, staring at the crowd in disbelief",
+          "egg": "one small penguin hiding under a bigger penguin's poncho, quietly holding a fried chicken skewer"
+        },
+        "edits": []
+      }
+    ]
+  },
+  "approved_round": "pack:v1",
+  "approved_variants": [
+    "night_market_penguin_rush",
+    "mrt_domino_shibas",
+    "elevator_overload_capybaras",
+    "conbini_cctv_cats"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r04_1.jpg",
+        "media/r02_1.jpg",
+        "media/r06_1.jpg",
+        "media/r09_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r04_1.jpg",
+        "media/r02_1.jpg",
+        "media/r06_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": 187
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r04_1.jpg",
+        "media/r02_1.jpg",
+        "media/r06_1.jpg"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r04_1.jpg",
+        "media/r02_1.jpg",
+        "media/r06_1.jpg"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "published",
+    "digest": "abb3ecfc7aa6",
+    "message_id": 1580213693965279363,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-09T13:24:59+00:00",
+    "by": "844044658216271904",
+    "accepted_at": "2026-12-09T13:29:22+00:00",
+    "at": "2026-12-09T13:36:38+00:00",
+    "receipts": [
+      {
+        "platform": "facebook_profile",
+        "status": "published",
+        "verified": true,
+        "url": null,
+        "error": null,
+        "reason": null
+      },
+      {
+        "platform": "twitter",
+        "status": "published",
+        "verified": true,
+        "url": null,
+        "error": null,
+        "reason": null
+      },
+      {
+        "platform": "fbgroup_3208727879422567",
+        "status": "published",
+        "verified": false,
+        "url": null,
+        "error": null,
+        "reason": null
+      },
+      {
+        "platform": "fbgroup_592850912909945",
+        "status": "published",
+        "verified": false,
+        "url": null,
+        "error": null,
+        "reason": null
+      }
+    ]
+  }
+}

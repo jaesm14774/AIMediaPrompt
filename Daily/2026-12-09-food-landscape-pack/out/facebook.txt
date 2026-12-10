@@ -1,0 +1,75 @@
+你的鹽酥雞，其實是一座酥脆大峽谷 🏜️
+
+同一個模板，四種食物：鬆餅、壽司、提拉米蘇、鹽酥雞，都變成一整片可以走進去的微縮地景。複製下面的模板、換掉 6 個空格，你也能把任何一道菜拍成風景。（圖片皆為 AI 生成）
+
+👇 Prompt 模板｜Template（把 <空格> 換成你的題材）
+━━━━━━━━━━━━━━
+Macro photograph of <dish> served in <vessel>, arranged so the food itself becomes a vast miniature landscape: <terrain>. The landscape fills the whole dish from rim to rim, with foreground, middle ground and far distance all densely detailed, every feature built from real edible ingredients with visible food texture, and many tiny toy-scale trees made of <tree_food>, each far smaller than the main food pieces, give it scale. <light_weather>. Shallow depth of field, 60mm macro lens, photorealistic, background of <backdrop>, vertical 3:4, no text.
+━━━━━━━━━━━━━━
+
+🧩 空格說明｜Slots
+• <dish>：主角食物，挑質地天然像地形的（酥脆塊像岩石、粉末像沙丘、層層疊像梯田）
+• <vessel>：盛裝的容器與桌面，保持單純，讓地景佔滿它
+• <terrain>：食物長成的地貌，寫出每種食材各自扮演的地形（雪山、河流、峽谷、懸崖）
+• <tree_food>：當作玩具尺寸小樹的食材，越小越有尺度感（香草碎、迷迭香、花椰菜碎）
+• <light_weather>：光源方向與色溫，加一點霧氣或蒸氣增加縱深
+• <backdrop>：容器外的背景，保持柔焦
+
+📝 填空範例｜Example fills（每組都是上面同一個模板）
+
+【鹽酥雞的酥脆岩原】
+<dish> = a pile of Taiwanese salt-and-pepper fried popcorn chicken (yan su ji)
+<vessel> = a paper takeout bag opened flat on a night market table
+<terrain> = crunchy golden fried chicken pieces heaped into a craggy badlands of mesas, ridges and rocky canyons, white pepper powder dusted on the peaks like snow, red chili powder staining the canyon floors like red desert clay, and a winding river of dark soy sauce running through the lowest valley
+<tree_food> = tiny fried basil leaves standing upright in clusters along the canyon rims
+<light_weather> = warm golden glow from a night market string of bulbs with a haze of fragrant steam rising between the rocks
+<backdrop> = a softly blurred night market street
+
+【提拉米蘇的可可沙漠】
+<dish> = a large rectangular slice of tiramisu with a thick cocoa powder top
+<vessel> = a rustic ceramic baking dish on a wooden cafe table
+<terrain> = three or four rows of steep cocoa dunes, each with a thin sharp crest line, dense wind-ripple texture on every slope and a dark shadow on the lee side, repeating toward the far wall of the dish so the horizon looks distant, the camera low at table height just above the dune tops, a cluster of ladyfinger sponge slabs of different heights, each half-buried and leaning at a different angle with eroded stepped sides and cocoa dust drifted against their bases like a mesa range, a dark espresso oasis lake in the lowest valley, and two small cream mascarpone plateaus with cocoa-streaked edges at the far side of the dish
+<tree_food> = tiny mint leaves planted upright around the espresso lake like palm groves
+<light_weather> = low golden afternoon light raking across the dunes with a faint dusting of cocoa haze in the air
+<backdrop> = a softly blurred cozy cafe
+
+【鬆餅山的糖漿瀑布】
+<dish> = a tall stack of fluffy pancakes
+<vessel> = a speckled enamel plate
+<terrain> = mountain ranges folded from torn layers of fluffy pancake, with a thick ribbon of golden maple syrup pouring over the tallest pancake cliff edge in a clear vertical waterfall into a lake of crushed blueberries below, powdered sugar snow resting on the peaks, and a butter-yellow meadow in the foreground, the mountains and trees shaped directly from the food itself
+<tree_food> = rosemary sprigs trimmed to about one centimetre, standing upright as conifers only on the pancake slopes and meadow inside the plate
+<light_weather> = soft golden sunrise light skimming across the syrup
+<backdrop> = a softly blurred sunny kitchen
+
+【壽司盤的海岸梯田】
+<dish> = a sushi platter
+<vessel> = a black lacquer tray
+<terrain> = terraced rice paddies of sushi rice stepping down to a calm sea of clear soy sauce, with orange salmon sashimi cliffs, a forest of nori-sheet pines, and a mossy green wasabi hill
+<tree_food> = fresh dill sprigs
+<light_weather> = soft side light from a window with a gentle sheen on the soy sauce sea
+<backdrop> = a softly blurred dark wooden counter
+
+🎯 設計巧思｜Why it works
+1. arranged so the food itself becomes a vast miniature landscape — 重點是「食物本身就是地景」，不是在食物旁邊擺模型。讀者看到食材質地變成岩石、雪山、河流，才會有「這是食物？」的第一眼驚奇。
+2. every feature built from real edible ingredients with visible food texture — 這句要求模型用真食材做出每一個地貌並保留食物質感；實測有些題材（例如小樹）仍會被畫成像模型店的塑膠樹，所以建議挑天然小巧的食材。
+3. many tiny toy-scale trees made of <tree_food>, each far smaller than the main food pieces — 小樹是比例尺：樹比食物塊小很多，大腦才會自動把一盤菜放大成一片山谷。這也是最容易失敗的地方，食材要選天然小巧的。
+4. with foreground, middle ground and far distance all densely detailed — 要求前中遠三層都有細節，避免模型只在碗中央堆一座小山、其餘留白。
+5. Shallow depth of field, 60mm macro lens, photorealistic — 微距加淺景深讓食材質地可信，寫實外殼才撐得起奇幻地景。
+
+🔁 變化玩法｜Variations
+• 把 <dish> 換成一碗牛肉麵，<terrain> 寫成麵條河谷與滷牛肉岩壁
+• 把 <dish> 換成一盤水餃，<tree_food> 換成香菜末
+• 把 <light_weather> 換成夜晚路燈光與細雨，同一片地景變成另一種氣氛
+• 挑戰：選質地一眼像地形的食物（酥脆、粉末、層疊），成功率最高；湯湯水水的最難
+
+🇬🇧 English
+One template, four foods: pancakes, sushi, tiramisu and Taiwanese popcorn chicken each become a vast miniature landscape. Copy the template, swap the 6 slots, and turn any dish into scenery. All images are AI generated.
+
+你最想把哪道菜變成風景？
+A) 牛肉麵的麵條河谷
+B) 豆腐花的梯田
+C) 蛋糕的奶油雪山
+D) 留言你的菜，我挑一道做下一篇！
+收藏起來，換成你家的菜試試。
+
+#Krea2 #AI繪圖 #Prompt教學 #微縮世界 #PromptTemplate

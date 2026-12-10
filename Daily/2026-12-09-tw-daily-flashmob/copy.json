@@ -1,0 +1,42 @@
+{
+ "hook": "捷運上全是柴犬，而且全都在同一秒睡著 🐕",
+ "intro": "同一個模板，四個台灣日常場景：捷運、超商、夜市、電梯。每一群動物都在做「同一個動作」，像沒人通知的快閃。複製下面的模板、換掉 4 個空格，你也能做出自己城市的集體現場。（圖片皆為 AI 生成）",
+ "slot_hints": {
+  "place": "場景：挑一個大家天天經過、而且很擠的地方（捷運、超商、夜市、電梯、公車站）",
+  "animal": "整群主角：挑一種動物，並寫清楚牠有「真正的動物身體」，不然會變成人身動物頭",
+  "action": "全員同一個動作：一定要有一個大家共同朝向的目標（盯微波爐、擠向攤位、看樓層），沒有目標的動作快閃感會變弱",
+  "detail": "場景細節與光線：兩三樣具體的東西，加上一個彩蛋（例如沒人敢坐的空位）"
+ },
+ "why_it_works": [
+  {
+   "clause": "and every single one of them is <action>",
+   "why": "「每一個」都在做同一件事，才是這個梗的核心；只要有目標（微波爐、攤位、樓層），整群的視線就自然排成一條線。"
+  },
+  {
+   "clause": "identical posture and identical expression",
+   "why": "把姿勢和表情都鎖成「一樣」，讀者會一眼看到複製貼上的荒謬感，而不是一群各自亂動的動物。"
+  },
+  {
+   "clause": "like a flash mob nobody announced",
+   "why": "給模型一個語氣：沒人通知、卻默契十足。這句讓畫面像抓拍，不像擺拍。"
+  },
+  {
+   "clause": "Wide candid documentary photograph",
+   "why": "用紀錄攝影的語氣，荒謬的內容配上最正經的畫面，反差才會出來。"
+  },
+  {
+   "clause": "the whole crowd sharp from front to back",
+   "why": "整群從前到後都清楚，才看得出每一隻都在做同一個動作，而不是只有前排在演。"
+  }
+ ],
+ "variations": [
+  "把 <place> 換成公車站牌下，<animal> 換成企鵝，<action> 換成同時看向公車來的方向",
+  "把 <place> 換成辦公室茶水間，<animal> 換成水豚，<action> 換成同時盯著咖啡機",
+  "把 <animal> 換成你家的寵物品種，<place> 換成你每天通勤的那一站",
+  "進階：在 <detail> 裡加一個彩蛋，例如全場只有一隻在滑手機"
+ ],
+ "english": "One template, four everyday Taiwanese scenes: an MRT carriage, a convenience store, a night market lane and an office elevator. In each, a whole crowd of animals does the exact same thing, like a flash mob nobody announced. Copy the template, swap the 4 slots, and stage your own city's crowd. All images are AI generated.",
+ "cta": "你最想看哪個場景的集體快閃？\nA) 公車站牌下一起伸脖子\nB) 茶水間一起盯咖啡機\nC) 電影院散場一起伸懶腰\nD) 留言你的場景和動物，我挑一個做下一篇！\n收藏起來，換成你的通勤現場試試。",
+ "hashtags": ["#NanoBanana3", "#AI繪圖", "#Prompt教學", "#台灣日常", "#PromptTemplate"],
+ "x_text": "捷運上所有柴犬同一秒睡著 🐕 超商一排貓一起盯微波爐、夜市企鵝一起伸脖子、電梯水豚一起看樓層。模板與 4 個空格都在最後一張圖，換成你的通勤現場。圖片為 AI 生成。"
+}

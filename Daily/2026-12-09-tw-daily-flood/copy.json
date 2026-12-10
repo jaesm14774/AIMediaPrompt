@@ -1,0 +1,44 @@
+{
+ "hook": "雙十二的快遞箱把我家吞了，貓還坐在最上面看我 📦",
+ "intro": "同一個模板，四個台灣節氣場景：雙十二包裹、冬至湯圓、聖誕禮物、寒流泡麵。每個畫面都是「東西多到淹沒房間」的崩壞瞬間，有人被埋、有寵物端坐山頂、角落還藏一個小彩蛋。複製下面的模板、換掉 6 個空格，做出你家的現場。（圖片皆為 AI 生成）",
+ "slot_hints": {
+  "view": "拍攝視角：站在門口手機隨手拍、廚房門口蒸氣糊鏡、躺在床上拍，視角決定真實感",
+  "place": "場景：挑一個有節日或季節話題的家裡空間",
+  "flood": "淹沒房間的東西：會流動、會滾動的（湯圓、粉圓）比硬質堆疊更有淹沒感",
+  "victim": "被埋住的人：寫清楚是誰、被埋到哪裡、手上拿著什麼，一個表情就有故事",
+  "pet": "坐在最高處的寵物：品種加上姿勢與神情，越淡定越好笑",
+  "egg": "角落的小彩蛋：探頭的倉鼠、開關上的一顆湯圓，讓人放大找"
+ },
+ "why_it_works": [
+  {
+   "clause": "Candid <view>, slightly tilted and a little blurred like a panicked snapshot",
+   "why": "手機倉促亂拍的歪斜與微模糊，大腦會直接當成真的有人拍到，防備心就降低了。"
+  },
+  {
+   "clause": "has completely overtaken the room",
+   "why": "一句話交代「房間被佔領」的規模，後面的人與寵物只要負責反差。實測會流動的題材（湯圓）最像被淹沒，硬質箱子容易變成整齊的塔。"
+  },
+  {
+   "clause": "Sitting calmly on top of the highest pile is <pet>",
+   "why": "人慌張、寵物淡定的反差就是笑點，讀者會自然留言幫寵物配台詞。"
+  },
+  {
+   "clause": "Hidden in a corner of the frame:",
+   "why": "把彩蛋放在角落，讀者會放大找，停留時間變長，也有東西可以留言討論。"
+  },
+  {
+   "clause": "every pet a real animal with a natural animal body and no clothing",
+   "why": "寵物不穿衣服、保持自然動物身體，避開動物擬人最常見的恐怖谷。"
+  }
+ ],
+ "variations": [
+  "把 <flood> 換成粉圓或珍珠奶茶，<place> 換成手搖飲料店",
+  "把 <pet> 換成你家的寵物品種，<place> 換成你家客廳",
+  "把 <victim> 換成「全家人排排被埋，只露出一排頭」",
+  "進階：在 <egg> 裡加一個角落的時鐘或日曆，讓人猜是哪一天"
+ ],
+ "english": "One template, four Taiwanese seasonal scenes: Double Twelve parcels, Winter Solstice tangyuan, Christmas gifts and cold-snap instant noodles. Each shows a room swallowed by stuff, a buried person, a calm pet on the summit and a tiny easter egg in a corner. Copy the template, swap the 6 slots and stage your own flood. All images are AI generated.",
+ "cta": "你家下一個被淹沒的是什麼？\nA) 年菜和年貨\nB) 手搖飲杯\nC) 換季的衣服\nD) 留言你的題材和寵物，我挑一個做下一篇！\n收藏起來，換成你家的現場試試。",
+ "hashtags": ["#NanoBanana3", "#AI繪圖", "#Prompt教學", "#台灣日常", "#PromptTemplate"],
+ "x_text": "雙十二包裹山、冬至湯圓海嘯、聖誕禮物山、寒流泡麵囤貨，一個模板四種淹沒。模板與 6 個空格都在最後一張圖，換成你家的現場。圖片為 AI 生成。"
+}

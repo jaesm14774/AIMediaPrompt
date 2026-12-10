@@ -1,0 +1,520 @@
+{
+  "version": 1,
+  "title": "食物組成的無邊地形（重做版）",
+  "created": "2026-12-09T04:34:57+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 8,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Epic wide landscape photograph of a vast terrain made entirely of crispy golden Taiwanese fried popcorn chicken: craggy badlands of mesas, ridges and deep canyons, white pepper powder resting on the peaks like snow, red chili powder staining the canyon floors like desert clay, and a river of dark soy sauce winding through the valley. The camera sits low inside the landscape so the terrain fills the frame edge to edge and a hazy horizon with a glowing amber dusk sky streaked with thin steam clouds rises at the top, like a real faraway land. Every feature keeps the visible texture of real food, and tiny toy-scale trees made of fried basil leaves give it enormous scale. Tilt-shift macro lens, razor-sharp texture, photorealistic, atmospheric haze toward the horizon, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T04:35:16+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 7.0,
+              "craft": 8.0,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [],
+            "mean": 7.0,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.5 < 7.0",
+              "want_to_try 7.0 < 7.5",
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "reads as real badlands; crust texture weak; basil dots",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T04:37:37+00:00",
+            "fixes": [
+              {
+                "target": "fill:popcorn_chicken_badlands",
+                "replace": "craggy badlands of mesas, ridges and deep canyons",
+                "with": "craggy badlands built from stacked bubbly fried-batter nuggets, every mesa, ridge and canyon wall showing crunchy golden crust bumps and crisp pitted coating"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "popcorn_chicken_badlands",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Epic wide landscape photograph of a vast terrain made entirely of cocoa-dusted tiramisu: endless sweeping cocoa powder sand dunes with razor-sharp wind-carved crests and rippled slopes, ladyfinger sponge mesas rising from the sand, a dark espresso oasis lake in the lowest valley, and cream-colored mascarpone plateaus along the far horizon. The camera sits low inside the landscape so the terrain fills the frame edge to edge and a hazy horizon with a pale golden afternoon sky with a faint haze of cocoa dust rises at the top, like a real faraway land. Every feature keeps the visible texture of real food, and tiny toy-scale trees made of chopped fresh mint give it enormous scale. Tilt-shift macro lens, razor-sharp texture, photorealistic, atmospheric haze toward the horizon, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T04:35:37+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.png",
+          "review": {
+            "scores": {
+              "wow": 4.0,
+              "want_to_try": 5.0,
+              "craft": 7.5,
+              "prompt_fidelity": 3.5
+            },
+            "hard_fails": [
+              "off_prompt"
+            ],
+            "mean": 5.0,
+            "verdict": "reject",
+            "reasons": [
+              "off_prompt",
+              "wow 4.0 < 7.0",
+              "want_to_try 5.0 < 7.5",
+              "prompt_fidelity 3.5 < 7.0"
+            ],
+            "notes": "plain Mars desert, no tiramisu identity",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T04:37:37+00:00",
+            "fixes": [
+              {
+                "target": "fill:tiramisu_dunes",
+                "replace": "chopped fresh mint",
+                "with": "upright fresh mint sprigs with bright green leaves, planted in clusters on the foreground dune like tiny conifers"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "tiramisu_dunes",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Epic wide landscape photograph of a vast terrain made entirely of sushi rice, salmon and seaweed: terraced rice paddies of sushi rice stepping down to a calm sea of clear soy sauce, orange salmon sashimi cliffs, forests of nori-sheet pines, and mossy green wasabi hills. The camera sits low inside the landscape so the terrain fills the frame edge to edge and a hazy horizon with a soft peach-pink sunrise sky rises at the top, like a real faraway land. Every feature keeps the visible texture of real food, and tiny toy-scale trees made of fresh dill sprigs give it enormous scale. Tilt-shift macro lens, razor-sharp texture, photorealistic, atmospheric haze toward the horizon, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T04:35:58+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.png",
+          "review": {
+            "scores": {
+              "wow": 8.5,
+              "want_to_try": 8.5,
+              "craft": 8.5,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [],
+            "mean": 8.38,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "pass",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T04:37:38+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "sushi_terraces",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "Epic wide landscape photograph of a vast terrain made entirely of fluffy pancakes: mountain ranges folded from torn layers of pancake with powdered sugar snow on the peaks, a thick golden maple syrup waterfall pouring down a cliff into a lake of crushed blueberries, and a butter-yellow meadow in the foreground. The camera sits low inside the landscape so the terrain fills the frame edge to edge and a hazy horizon with a clear blue morning sky rises at the top, like a real faraway land. Every feature keeps the visible texture of real food, and tiny toy-scale trees made of tiny rosemary sprigs standing upright as conifers give it enormous scale. Tilt-shift macro lens, razor-sharp texture, photorealistic, atmospheric haze toward the horizon, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T04:36:27+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 7.0,
+              "craft": 8.0,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.12,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.5 < 7.0",
+              "want_to_try 7.0 < 7.5"
+            ],
+            "notes": "food diorama, single stack, pale syrup",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T04:37:39+00:00",
+            "fixes": [
+              {
+                "target": "fill:pancake_falls",
+                "replace": "a butter-yellow meadow in the foreground",
+                "with": "a vast rolling plain of golden pancake crumb and melted butter pools with pancake ridges repeating toward the horizon"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "pancake_falls",
+      "template_version": "v1"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "Epic wide landscape photograph of a vast terrain made entirely of crispy golden Taiwanese fried popcorn chicken: craggy badlands built from stacked bubbly fried-batter nuggets, every mesa, ridge and canyon wall showing crunchy golden crust bumps and crisp pitted coating, white pepper powder resting on the peaks like snow, red chili powder staining the canyon floors like desert clay, and a river of dark soy sauce winding through the valley. The camera sits low inside the landscape so the terrain fills the frame edge to edge and a hazy horizon with a glowing amber dusk sky streaked with thin steam clouds rises at the top, like a real faraway land. Every feature keeps the visible texture of real food, and tiny toy-scale trees made of whole crisp fried basil leaves standing upright in clusters along the riverbank give it enormous scale. Tilt-shift macro lens, razor-sharp texture, photorealistic, atmospheric haze toward the horizon, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T04:38:01+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.5,
+              "want_to_try": 7.5,
+              "craft": 8.5,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [],
+            "mean": 7.88,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "pass",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T04:39:39+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "popcorn_chicken_badlands",
+      "template_version": "v1"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "Epic wide landscape photograph of a vast terrain made entirely of cocoa-dusted tiramisu: sweeping dunes of fluffy cocoa-dusted mascarpone cream with soft clumped crests, large coffee-soaked ladyfinger sponge slabs with visible porous crumb standing up from the slopes like mesas, a dark espresso oasis lake in the lowest valley, and cream-colored mascarpone plateaus along the far horizon. The camera sits low inside the landscape so the terrain fills the frame edge to edge and a hazy horizon with a pale golden afternoon sky with a faint haze of cocoa dust rises at the top, like a real faraway land. Every feature keeps the visible texture of real food, and tiny toy-scale trees made of upright fresh mint sprigs with bright green leaves, planted in clusters on the foreground dune like tiny conifers give it enormous scale. Tilt-shift macro lens, razor-sharp texture, photorealistic, atmospheric haze toward the horizon, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T04:38:20+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.0,
+              "want_to_try": 7.0,
+              "craft": 7.0,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [
+              "off_prompt"
+            ],
+            "mean": 6.62,
+            "verdict": "reject",
+            "reasons": [
+              "off_prompt",
+              "wow 6.0 < 7.0",
+              "want_to_try 7.0 < 7.5",
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "reads as mars desert; cream/sponge blocks look pasted on",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T04:39:40+00:00",
+            "fixes": [
+              {
+                "target": "fill:tiramisu_dunes",
+                "replace": "upright fresh mint sprigs with bright green leaves, planted in clusters on the foreground dune like tiny conifers",
+                "with": "minuscule mint leaf tufts, each only as tall as a dune ripple, scattered in small groups across the mid-distance dunes like tiny conifers"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "tiramisu_dunes",
+      "template_version": "v1"
+    },
+    {
+      "id": "r07",
+      "kind": "image",
+      "prompt": "Epic wide landscape photograph of a vast terrain made entirely of fluffy pancakes: mountain ranges folded from torn layers of pancake with powdered sugar snow on the peaks, a glossy deep-amber maple syrup waterfall cascading down a tall cliff of layered pancakes into a wide lake of crushed blueberries stretching far into the distance, and a vast rolling plain of golden pancake crumb and melted butter pools with pancake ridges repeating toward the horizon. The camera sits low inside the landscape so the terrain fills the frame edge to edge and a hazy horizon with a clear blue morning sky rises at the top, like a real faraway land. Every feature keeps the visible texture of real food, and tiny toy-scale trees made of tiny rosemary sprigs standing upright as conifers give it enormous scale. Tilt-shift macro lens, razor-sharp texture, photorealistic, atmospheric haze toward the horizon, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T04:38:39+00:00",
+      "samples": [
+        {
+          "file": "media/r07_1.png",
+          "review": {
+            "scores": {
+              "wow": 8.5,
+              "want_to_try": 8.5,
+              "craft": 8.5,
+              "prompt_fidelity": 9.0
+            },
+            "hard_fails": [],
+            "mean": 8.62,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "pass",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T04:39:40+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "pancake_falls",
+      "template_version": "v1"
+    },
+    {
+      "id": "r08",
+      "kind": "image",
+      "prompt": "Epic wide landscape photograph of a vast terrain made entirely of cocoa-dusted tiramisu: sweeping dunes of cocoa-dusted mascarpone cream, towering canyon cliffs cut open like a tiramisu cross-section with each wall showing stacked bands of coffee-soaked porous ladyfinger sponge alternating with thick mascarpone cream under a cocoa-dusted top, a dark espresso oasis lake in the lowest valley, and layered tiramisu cliffs fading into haze along the far horizon. The camera sits low inside the landscape so the terrain fills the frame edge to edge and a hazy horizon with a pale golden afternoon sky with a faint haze of cocoa dust rises at the top, like a real faraway land. Every feature keeps the visible texture of real food, and tiny toy-scale trees made of minuscule mint leaf tufts, each only as tall as a dune ripple, scattered in small groups across the mid-distance dunes like tiny conifers give it enormous scale. Tilt-shift macro lens, razor-sharp texture, photorealistic, atmospheric haze toward the horizon, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T04:40:02+00:00",
+      "samples": [
+        {
+          "file": "media/r08_1.png",
+          "review": {
+            "scores": {
+              "wow": 8.3,
+              "want_to_try": 8.5,
+              "craft": 8.0,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [],
+            "mean": 8.2,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "pass",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T04:40:47+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "tiramisu_dunes",
+      "template_version": "v1"
+    }
+  ],
+  "master_prompt": "Epic wide landscape photograph of a vast terrain made entirely of <food>: <terrain>. The camera sits low inside the landscape so the terrain fills the frame edge to edge and a hazy horizon with <sky> rises at the top, like a real faraway land. Every feature keeps the visible texture of real food, and tiny toy-scale trees made of <tree_food> give it enormous scale. Tilt-shift macro lens, razor-sharp texture, photorealistic, atmospheric haze toward the horizon, vertical 3:4, no text.",
+  "approved": [
+    "media/r03_1.png",
+    "media/r07_1.png",
+    "media/r08_1.png",
+    "media/r05_1.png"
+  ],
+  "copy": {
+    "hook": "這不是風景照，是一整片「食物地形」🏜️",
+    "intro": "同一個模板，四種食物：鹽酥雞、提拉米蘇、壽司、鬆餅，各自長成一整片遼闊地形，連地平線和天空都有。複製下面的模板、換掉 4 個空格，你也能讓任何食物變成一片大地。（圖片皆為 AI 生成）",
+    "slot_hints": {
+      "food": "整片地形的材料：挑質地天然像地形的食物（酥脆塊像岩石、粉末像沙丘、層層疊像梯田）",
+      "terrain": "地貌清單：寫出每種食材各自扮演的地形（山、河、峽谷、瀑布、湖）",
+      "sky": "地平線上的天空與光線（夕陽琥珀、日出粉紅、晴朗藍天）",
+      "tree_food": "當作玩具尺寸小樹的食材，越小越有尺度感（香草碎、迷迭香、薄荷）"
+    },
+    "why_it_works": [
+      {
+        "clause": "Epic wide landscape photograph of a vast terrain made entirely of <food>",
+        "why": "主體直接寫成「整片地形」而不是「一盤食物」，模型才不會畫出餐盤、桌面，畫面就是一片大地。"
+      },
+      {
+        "clause": "The camera sits low inside the landscape so the terrain fills the frame edge to edge",
+        "why": "鏡頭放低、地形填滿畫面，讀者看不到盤緣，尺度感立刻從「一盤菜」變成「一座山谷」。"
+      },
+      {
+        "clause": "a hazy horizon with <sky> rises at the top, like a real faraway land",
+        "why": "地平線與天空是「這是風景」的關鍵線索，加上遠方的霧氣，才有縱深。"
+      },
+      {
+        "clause": "Every feature keeps the visible texture of real food",
+        "why": "要求每個地貌保留食物質感，讀者才認得出這是食物而不是普通風景；實測有些題材仍偏像一般沙漠或峽谷，所以要在 <terrain> 裡寫清楚每種食材的樣子。"
+      },
+      {
+        "clause": "tiny toy-scale trees made of <tree_food>",
+        "why": "小樹是比例尺，樹比地形小很多，大腦才會把食物放大成巨大地景。實測小樹常被畫成通用的綠色針葉樹。"
+      }
+    ],
+    "variations": [
+      "把 <food> 換成牛肉麵，<terrain> 寫成麵條河谷與滷牛肉岩壁",
+      "把 <sky> 換成夜晚星空與月光，同一片地形變成另一種氣氛",
+      "把 <food> 換成起司火鍋，<terrain> 寫成融化起司瀑布與麵包山脈",
+      "挑戰：選質地一眼像地形的食物（酥脆、粉末、層疊），成功率最高"
+    ],
+    "english": "One template, four foods: Taiwanese popcorn chicken, tiramisu, sushi and pancakes each become a vast landscape with a horizon and sky. Copy the template, swap the 4 slots, and turn any food into a faraway land. All images are AI generated.",
+    "cta": "你最想把哪道菜變成大地？\nA) 牛肉麵的麵條河谷\nB) 起司火鍋的融化瀑布\nC) 蛋糕的奶油雪山\nD) 留言你的菜，我挑一道做下一篇！\n收藏起來，換成你的菜試試。",
+    "hashtags": [
+      "#Krea2",
+      "#AI繪圖",
+      "#Prompt教學",
+      "#食物地景",
+      "#PromptTemplate"
+    ],
+    "x_text": "一個模板，四種食物都長成一整片大地 🏜️ 鹽酥雞、提拉米蘇、壽司、鬆餅，有地平線也有天空。模板與 4 個空格都在最後一張圖，複製後換成你的菜。圖片為 AI 生成。"
+  },
+  "publish": [],
+  "pack": {
+    "slots": [
+      "food",
+      "terrain",
+      "sky",
+      "tree_food"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "Epic wide landscape photograph of a vast terrain made entirely of <food>: <terrain>. The camera sits low inside the landscape so the terrain fills the frame edge to edge and a hazy horizon with <sky> rises at the top, like a real faraway land. Every feature keeps the visible texture of real food, and tiny toy-scale trees made of <tree_food> give it enormous scale. Tilt-shift macro lens, razor-sharp texture, photorealistic, atmospheric haze toward the horizon, vertical 3:4, no text."
+      }
+    ],
+    "fills": [
+      {
+        "name": "popcorn_chicken_badlands",
+        "label": "台灣鹽酥雞的酥脆岩原",
+        "values": {
+          "food": "crispy golden Taiwanese fried popcorn chicken",
+          "terrain": "craggy badlands built from stacked bubbly fried-batter nuggets, every mesa, ridge and canyon wall showing crunchy golden crust bumps and crisp pitted coating, white pepper powder resting on the peaks like snow, red chili powder staining the canyon floors like desert clay, and a river of dark soy sauce winding through the valley",
+          "sky": "a glowing amber dusk sky streaked with thin steam clouds",
+          "tree_food": "whole crisp fried basil leaves standing upright in clusters along the riverbank"
+        },
+        "edits": [
+          {
+            "food": "crispy golden Taiwanese fried popcorn chicken",
+            "terrain": "craggy badlands of mesas, ridges and deep canyons, white pepper powder resting on the peaks like snow, red chili powder staining the canyon floors like desert clay, and a river of dark soy sauce winding through the valley",
+            "sky": "a glowing amber dusk sky streaked with thin steam clouds",
+            "tree_food": "fried basil leaves"
+          }
+        ]
+      },
+      {
+        "name": "tiramisu_dunes",
+        "label": "提拉米蘇的可可沙漠",
+        "values": {
+          "food": "cocoa-dusted tiramisu",
+          "terrain": "sweeping dunes of cocoa-dusted mascarpone cream, towering canyon cliffs cut open like a tiramisu cross-section with each wall showing stacked bands of coffee-soaked porous ladyfinger sponge alternating with thick mascarpone cream under a cocoa-dusted top, a dark espresso oasis lake in the lowest valley, and layered tiramisu cliffs fading into haze along the far horizon",
+          "sky": "a pale golden afternoon sky with a faint haze of cocoa dust",
+          "tree_food": "minuscule mint leaf tufts, each only as tall as a dune ripple, scattered in small groups across the mid-distance dunes like tiny conifers"
+        },
+        "edits": [
+          {
+            "food": "cocoa-dusted tiramisu",
+            "terrain": "endless sweeping cocoa powder sand dunes with razor-sharp wind-carved crests and rippled slopes, ladyfinger sponge mesas rising from the sand, a dark espresso oasis lake in the lowest valley, and cream-colored mascarpone plateaus along the far horizon",
+            "sky": "a pale golden afternoon sky with a faint haze of cocoa dust",
+            "tree_food": "chopped fresh mint"
+          },
+          {
+            "food": "cocoa-dusted tiramisu",
+            "terrain": "sweeping dunes of fluffy cocoa-dusted mascarpone cream with soft clumped crests, large coffee-soaked ladyfinger sponge slabs with visible porous crumb standing up from the slopes like mesas, a dark espresso oasis lake in the lowest valley, and cream-colored mascarpone plateaus along the far horizon",
+            "sky": "a pale golden afternoon sky with a faint haze of cocoa dust",
+            "tree_food": "upright fresh mint sprigs with bright green leaves, planted in clusters on the foreground dune like tiny conifers"
+          }
+        ]
+      },
+      {
+        "name": "sushi_terraces",
+        "label": "壽司的海岸梯田",
+        "values": {
+          "food": "sushi rice, salmon and seaweed",
+          "terrain": "terraced rice paddies of sushi rice stepping down to a calm sea of clear soy sauce, orange salmon sashimi cliffs, forests of nori-sheet pines, and mossy green wasabi hills",
+          "sky": "a soft peach-pink sunrise sky",
+          "tree_food": "fresh dill sprigs"
+        },
+        "edits": []
+      },
+      {
+        "name": "pancake_falls",
+        "label": "鬆餅的糖漿瀑布山脈",
+        "values": {
+          "food": "fluffy pancakes",
+          "terrain": "mountain ranges folded from torn layers of pancake with powdered sugar snow on the peaks, a glossy deep-amber maple syrup waterfall cascading down a tall cliff of layered pancakes into a wide lake of crushed blueberries stretching far into the distance, and a vast rolling plain of golden pancake crumb and melted butter pools with pancake ridges repeating toward the horizon",
+          "sky": "a clear blue morning sky",
+          "tree_food": "tiny rosemary sprigs standing upright as conifers"
+        },
+        "edits": [
+          {
+            "food": "fluffy pancakes",
+            "terrain": "mountain ranges folded from torn layers of pancake with powdered sugar snow on the peaks, a thick golden maple syrup waterfall pouring down a cliff into a lake of crushed blueberries, and a butter-yellow meadow in the foreground",
+            "sky": "a clear blue morning sky",
+            "tree_food": "tiny rosemary sprigs standing upright as conifers"
+          }
+        ]
+      }
+    ]
+  },
+  "approved_round": "pack:v1",
+  "approved_variants": [
+    "sushi_terraces",
+    "pancake_falls",
+    "tiramisu_dunes",
+    "popcorn_chicken_badlands"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r03_1.png",
+        "media/r07_1.png",
+        "media/r08_1.png",
+        "media/r05_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r03_1.png",
+        "media/r07_1.png",
+        "media/r08_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": 181
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r03_1.png",
+        "media/r07_1.png",
+        "media/r08_1.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r03_1.png",
+        "media/r07_1.png",
+        "media/r08_1.png"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "pending",
+    "digest": "bef4440a2dc4",
+    "message_id": 1580081820769194154,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-09T04:40:59+00:00"
+  }
+}

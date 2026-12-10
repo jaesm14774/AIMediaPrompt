@@ -1401,6 +1401,24 @@
         "card/prompt_card.png"
       ],
       "weight": 179
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r22_1.png",
+        "media/r26_1.png",
+        "media/r18_1.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r22_1.png",
+        "media/r26_1.png",
+        "media/r18_1.png"
+      ],
+      "weight": null
     }
   },
   "review": {

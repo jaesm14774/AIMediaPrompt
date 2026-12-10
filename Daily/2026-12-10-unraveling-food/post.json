@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "title": "每日 9：一拉就脫線的食物",
+  "created": "2026-12-09T23:24:07+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 4,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Photorealistic macro food photo of one hamburger on a wooden table, shot straight from the side. The left half is completely real and delicious. The right half is unraveling into chunky knitted yarn, row by row, with each yarn color matching the ingredient it came from, and a clear boundary in the middle where real food turns into knitting. A human hand enters from the right and pulls one single strand, stretched tight. Warm window light, soft background, vertical 3:4, no text anywhere.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T23:25:00+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.4,
+              "want_to_try": 8.4,
+              "craft": 7.6,
+              "prompt_fidelity": 7.2
+            },
+            "hard_fails": [],
+            "mean": 7.65,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T23:30:04+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "burger",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Photorealistic macro food photo of one pineapple on a wooden table, shot straight from the side. The left half is completely real and delicious. The right half is unraveling into chunky knitted yarn, row by row, with each yarn color matching the ingredient it came from, and a clear boundary in the middle where real food turns into knitting. A human hand enters from the right and pulls one single strand, stretched tight. Warm window light, soft background, vertical 3:4, no text anywhere.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T23:25:36+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.8,
+              "craft": 7.2,
+              "prompt_fidelity": 7.3
+            },
+            "hard_fails": [],
+            "mean": 7.33,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T23:30:04+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "pineapple",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Photorealistic macro food photo of one salmon sushi on a wooden table, shot straight from the side. The left half is completely real and delicious. The right half is unraveling into chunky knitted yarn, row by row, with each yarn color matching the ingredient it came from, and a clear boundary in the middle where real food turns into knitting. A human hand enters from the right and pulls one single strand, stretched tight. Warm window light, soft background, vertical 3:4, no text anywhere.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T23:26:14+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.2,
+              "want_to_try": 8.5,
+              "craft": 8.4,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.78,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T23:30:05+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "sushi",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "Photorealistic macro food photo of one strawberry cake slice on a wooden table, shot straight from the side. The left half is completely real and delicious. The right half is unraveling into chunky knitted yarn, row by row, with each yarn color matching the ingredient it came from, and a clear boundary in the middle where real food turns into knitting. A human hand enters from the right and pulls one single strand, stretched tight. Warm window light, soft background, vertical 3:4, no text anywhere.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T23:26:50+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.6,
+              "want_to_try": 8.2,
+              "craft": 7.8,
+              "prompt_fidelity": 7.8
+            },
+            "hard_fails": [],
+            "mean": 7.85,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T23:30:06+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "shortcake",
+      "template_version": "v1"
+    }
+  ],
+  "master_prompt": "Photorealistic macro food photo of one <food> on a wooden table, shot straight from the side. The left half is completely real and delicious. The right half is unraveling into chunky knitted yarn, row by row, with each yarn color matching the ingredient it came from, and a clear boundary in the middle where real food turns into knitting. A human hand enters from the right and pulls one single strand, stretched tight. Warm window light, soft background, vertical 3:4, no text anywhere.",
+  "approved": [
+    "media/r04_1.jpg",
+    "media/r01_1.jpg",
+    "media/r03_1.jpg",
+    "media/r02_1.jpg"
+  ],
+  "copy": {
+    "hook": "拉一下線，蛋糕就散開了 🧶",
+    "intro": "今天這一招是「材質變身」：左半邊是真的食物，右半邊正被一條線拆成毛線。只要填一個詞。\n🍰 草莓蛋糕\n🍔 漢堡\n🍣 鮭魚壽司\n🍍 鳳梨\n模板已經寫好畫面：左真右織的分界、毛線跟著食材換色、一隻手從右邊拉線。你只要換「食物」一個詞。（圖片皆為 AI 生成）",
+    "slot_hints": {
+      "food": "食物（英文 1–3 個字）：固體、一整顆或一整塊、有分層或明顯色塊的最穩，例如 donut、onigiri、swiss roll、gua bao。不建議：拉麵、湯、火鍋、飲料（麵條本來就像毛線，液體很難織）"
+    },
+    "why_it_works": [
+      {
+        "clause": "The left half is completely real and delicious. The right half is unraveling into chunky knitted yarn",
+        "why": "同一個食物放兩種材質，一眼就看到反差；先讓人以為是美食照，再發現不對勁。"
+      },
+      {
+        "clause": "with each yarn color matching the ingredient it came from",
+        "why": "毛線顏色跟著食材走，才像同一顆食物變過去的，不是兩張圖硬拼。"
+      },
+      {
+        "clause": "a clear boundary in the middle where real food turns into knitting",
+        "why": "指定中間要有清楚的交界，AI 才不會把整顆都織成毛線。"
+      },
+      {
+        "clause": "A human hand enters from the right and pulls one single strand, stretched tight",
+        "why": "一隻手拉著線，靜態圖就有「正在發生」的感覺。"
+      },
+      {
+        "clause": "shot straight from the side ... Warm window light",
+        "why": "鏡位和光線寫死，只換一個詞，整組看起來像同一個系列。"
+      }
+    ],
+    "variations": [
+      "換成 donut",
+      "換成 onigiri",
+      "換成 swiss roll",
+      "換成 gua bao（刈包）"
+    ],
+    "english": "Today's trick is material transformation. Fill in one word: the left half of the food stays completely real while the right half unravels into knitting, with a hand pulling one strand. Strawberry cake, hamburger, salmon sushi, pineapple. All images are AI generated.",
+    "cta": "下一個想拆哪個食物？\nA) 刈包\nB) 甜甜圈\nC) 飯糰\nD) 留言你的食物，我挑一個做下一張！\n收藏起來，換成你的詞試試。",
+    "hashtags": [
+      "#NanoBanana3",
+      "#AI繪圖",
+      "#Prompt教學",
+      "#材質變身",
+      "#PromptTemplate"
+    ],
+    "x_text": "今天這一招：材質變身。只填一個食物，左半邊是真的，右半邊被一條線拆成毛線。草莓蛋糕、漢堡、鮭魚壽司。模板在最後一張圖。圖片為 AI 生成。"
+  },
+  "publish": [],
+  "pack": {
+    "slots": [
+      "food"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "Photorealistic macro food photo of one <food> on a wooden table, shot straight from the side. The left half is completely real and delicious. The right half is unraveling into chunky knitted yarn, row by row, with each yarn color matching the ingredient it came from, and a clear boundary in the middle where real food turns into knitting. A human hand enters from the right and pulls one single strand, stretched tight. Warm window light, soft background, vertical 3:4, no text anywhere."
+      }
+    ],
+    "fills": [
+      {
+        "name": "burger",
+        "label": "漢堡",
+        "values": {
+          "food": "hamburger"
+        },
+        "edits": []
+      },
+      {
+        "name": "pineapple",
+        "label": "鳳梨",
+        "values": {
+          "food": "pineapple"
+        },
+        "edits": []
+      },
+      {
+        "name": "sushi",
+        "label": "鮭魚壽司",
+        "values": {
+          "food": "salmon sushi"
+        },
+        "edits": []
+      },
+      {
+        "name": "shortcake",
+        "label": "草莓蛋糕",
+        "values": {
+          "food": "strawberry cake slice"
+        },
+        "edits": []
+      }
+    ]
+  },
+  "approved_round": "pack:v1",
+  "approved_variants": [
+    "shortcake",
+    "burger",
+    "sushi",
+    "pineapple"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r04_1.jpg",
+        "media/r01_1.jpg",
+        "media/r03_1.jpg",
+        "media/r02_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r04_1.jpg",
+        "media/r01_1.jpg",
+        "media/r03_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": 168
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r04_1.jpg",
+        "media/r01_1.jpg",
+        "media/r03_1.jpg"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r04_1.jpg",
+        "media/r01_1.jpg",
+        "media/r03_1.jpg"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "rejected",
+    "digest": "27b699401d45",
+    "message_id": 1580366099256442910,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-09T23:30:33+00:00",
+    "by": "844044658216271904",
+    "reason": "這張及格，想法新穎但不有趣，使用者看到這個會覺得诶這題材我沒想過耶，但是好像缺少了 讓他oh my god 我也要用這個prompt template生成看看的那種迫切感",
+    "at": "2026-12-09T23:32:52+00:00"
+  }
+}

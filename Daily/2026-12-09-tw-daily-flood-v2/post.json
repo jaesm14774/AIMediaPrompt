@@ -1,0 +1,493 @@
+{
+  "version": 1,
+  "title": "家被淹沒的瞬間（第4次，吸收第3次退回）",
+  "created": "2026-12-09T13:45:45+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 7,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Candid phone snapshot taken from the apartment doorway at chest height, tilted at a noticeable angle with visible motion blur and a touch of phone flash glare, like a panicked snapshot, inside a small Taipei apartment living room on the evening of Double Twelve shopping day: hundreds of brown cardboard delivery boxes of every size with plain unmarked sides, avalanching across the sofa and pouring through the doorway has completely taken over the room, heaped in chaotic mounds that climb the walls. Only two socked feet kicking in the air and one hand gripping a utility knife stick out from under the boxes, the rest of the person buried and out of sight. Sitting calmly on top of the highest pile is a fat orange tabby cat in a loaf pose, looking down at the camera with cold disdain, the only living thing looking at the camera. Hidden in a corner of the frame: a tiny hamster peeking out of one half-opened box near the floor. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text anywhere, all packaging shown with colorful abstract patterns only.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T13:46:57+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.5,
+              "want_to_try": 8.0,
+              "craft": 8.0,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [],
+            "mean": 7.88,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T13:51:23+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "double12_parcels",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Candid phone snapshot taken from the kitchen doorway, flour dust hanging in the air, tilted at a noticeable angle with visible motion blur and a touch of phone flash glare, like a panicked snapshot, inside a Taiwanese family kitchen on Winter Solstice afternoon: a flood of raw white and pink glutinous rice balls tumbling out of an overturned bag, clouds of flour in the air, rolling across the counters and floor has completely taken over the room, heaped in chaotic mounds that climb the walls. A grandmother in a floral apron with a flour-dusted face, seen from the side and turned away from the camera, scooping desperately with a ladle and shouting. Sitting calmly on top of the highest pile is a shiba inu sitting on the counter with one raw rice ball stuck on its nose, looking guilty, the only living thing looking at the camera. Hidden in a corner of the frame: a single raw rice ball balanced on top of the kitchen light switch. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text anywhere, all packaging shown with colorful abstract patterns only.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T13:47:37+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 8.0,
+              "craft": 7.8,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.45,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T13:51:24+00:00",
+            "fixes": [
+              {
+                "target": "fill:solstice_raw_tangyuan",
+                "replace": "seen from the side and turned away from the camera, scooping desperately with a ladle and shouting",
+                "with": "seen from behind with her back fully to the camera and her face hidden, hunched over and scooping desperately at the rice balls with a ladle, shoulders raised in panic"
+              },
+              {
+                "target": "fill:solstice_raw_tangyuan",
+                "replace": "rolling across the counters and floor",
+                "with": "heaped in deep mounds that climb the counters and bury the floor up to the cabinet doors, filling the kitchen from wall to wall"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "solstice_raw_tangyuan",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Candid phone snapshot taken from the bed with a blanket edge in the frame, tilted at a noticeable angle with visible motion blur and a touch of phone flash glare, like a panicked snapshot, inside a tiny studio apartment during a cold snap: thousands of instant noodle cups with red, green and yellow abstract patterns and shiny foil lids, with torn seasoning sachets scattered everywhere, sliding off every shelf has completely taken over the room, heaped in chaotic mounds that climb the walls. A messy-haired student seen from behind, both hands clutching his head, standing waist-deep in the noodle cups facing the mountain. Sitting calmly on top of the highest pile is a fluffy samoyed lying on the pile like a king with its tongue out, the only living thing looking at the camera. Hidden in a corner of the frame: only the tip of a cat's tail sticking out from behind a tower of cups on the windowsill. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text anywhere, all packaging shown with colorful abstract patterns only.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T13:48:28+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.0,
+              "want_to_try": 8.0,
+              "craft": 7.8,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [],
+            "mean": 7.95,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T13:51:25+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "coldsnap_noodles",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "Candid phone snapshot taken from the bedroom doorway, hand shaking, tilted at a noticeable angle with visible motion blur and a touch of phone flash glare, like a panicked snapshot, inside a cramped Taiwanese bedroom on the first cold morning of winter: a tide of colorful puffer jackets, wool sweaters and scarves erupting from an overstuffed wardrobe, sleeves tangled across the bed and floor has completely taken over the room, heaped in chaotic mounds that climb the walls. A dad seen from behind, buried head-first in the clothes with only his legs in checkered pajama pants kicking in the air. Sitting calmly on top of the highest pile is a white cat curled up on the highest heap of sweaters, staring at the camera with half-closed eyes, the only living thing looking at the camera. Hidden in a corner of the frame: a single striped sock hanging from the ceiling lamp. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text anywhere, all packaging shown with colorful abstract patterns only.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T13:49:30+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.5,
+              "want_to_try": 8.0,
+              "craft": 7.8,
+              "prompt_fidelity": 7.5
+            },
+            "hard_fails": [],
+            "mean": 7.7,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T13:51:25+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "winter_clothes",
+      "template_version": "v1"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "Candid phone snapshot taken from the kitchen doorway, flour dust hanging in the air, tilted at a noticeable angle with visible motion blur and a touch of phone flash glare, like a panicked snapshot, inside a Taiwanese family kitchen on Winter Solstice afternoon: a flood of raw white and pink glutinous rice balls tumbling out of an overturned bag, clouds of flour in the air, heaped in deep mounds that climb the counters and bury the floor up to the cabinet doors, filling the kitchen from wall to wall has completely taken over the room, heaped in chaotic mounds that climb the walls. A grandmother in a floral apron with a flour-dusted back, seen from behind with her back fully to the camera and her face hidden, hunched over and scooping desperately at the rice balls with a ladle, shoulders raised in panic. Sitting calmly on top of the highest pile is a shiba inu sitting on the counter with one raw rice ball stuck on its nose, looking guilty, the only living thing looking at the camera. Hidden in a corner of the frame: a single raw rice ball balanced on top of the kitchen light switch. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text anywhere, all packaging shown with colorful abstract patterns only.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T13:52:19+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.2,
+              "want_to_try": 8.0,
+              "craft": 6.5,
+              "prompt_fidelity": 6.8
+            },
+            "hard_fails": [],
+            "mean": 7.12,
+            "verdict": "reject",
+            "reasons": [
+              "craft 6.5 < 7.0",
+              "prompt_fidelity 6.8 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T13:53:41+00:00",
+            "fixes": [
+              {
+                "target": "fill:solstice_raw_tangyuan",
+                "replace": "tumbling out of an overturned bag",
+                "with": "tumbling out of an overturned woven rice sack printed with large colorful abstract flower patterns"
+              },
+              {
+                "target": "fill:solstice_raw_tangyuan",
+                "replace": "heaped in deep mounds that climb the counters and bury the floor up to the cabinet doors, filling the kitchen from wall to wall",
+                "with": "heaped in deep chaotic mounds that bury the floor up to the cabinet doors, spill across the counters, and climb the tiled walls up to the window sill, with rice balls wedged into the dish rack and drifting off the stove, filling the kitchen from wall to wall"
+              },
+              {
+                "target": "fill:solstice_raw_tangyuan",
+                "replace": "hunched over and scooping desperately at the rice balls with a ladle, shoulders raised in panic",
+                "with": "hunched over and flinging a ladleful of rice balls into the air with one hand while the other hand grips the counter edge, shoulders raised high in panic, one slipper kicked off"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "solstice_raw_tangyuan",
+      "template_version": "v1"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "Candid phone snapshot taken from the kitchen doorway, flour dust hanging in the air, tilted at a noticeable angle with visible motion blur and a touch of phone flash glare, like a panicked snapshot, inside a Taiwanese family kitchen on Winter Solstice afternoon: a flood of raw white and pink glutinous rice balls tumbling out of an overturned woven rice sack printed with large colorful abstract flower patterns, clouds of flour in the air, heaped in deep chaotic mounds that bury the floor up to the cabinet doors, spill across the counters, and climb the tiled walls up to the window sill, with rice balls wedged into the dish rack and drifting off the stove, filling the kitchen from wall to wall has completely taken over the room, heaped in chaotic mounds that climb the walls. A grandmother in a floral apron with a flour-dusted back, seen from behind with her back fully to the camera and her face hidden, hunched over and flinging a ladleful of rice balls into the air with one hand while the other hand grips the counter edge, shoulders raised high in panic, one slipper kicked off. Sitting calmly on top of the highest pile is a shiba inu sitting on the counter with one raw rice ball stuck on its nose, looking guilty, the only living thing looking at the camera. Hidden in a corner of the frame: a single raw rice ball balanced on top of the kitchen light switch. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text anywhere, all packaging shown with colorful abstract patterns only.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T13:54:34+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.8,
+              "craft": 6.8,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [
+              "anatomy_or_count"
+            ],
+            "mean": 7.03,
+            "verdict": "reject",
+            "reasons": [
+              "anatomy_or_count",
+              "craft 6.8 < 7.0",
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T13:55:46+00:00",
+            "fixes": [
+              {
+                "target": "fill:solstice_raw_tangyuan",
+                "replace": "one slipper kicked off",
+                "with": "her left foot bare on the flour-covered tiles while its matching slipper lies upside down on the floor beside her, and only her right foot still wearing a slipper"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "solstice_raw_tangyuan",
+      "template_version": "v1"
+    },
+    {
+      "id": "r07",
+      "kind": "image",
+      "prompt": "Candid phone snapshot taken from the shop entrance, a smear of fingerprint on the lens edge, tilted at a noticeable angle with visible motion blur and a touch of phone flash glare, like a panicked snapshot, inside a small Taiwanese bubble tea shop at the evening rush: a flood of black tapioca pearls and clear plastic cups with colorful abstract patterned lids, pouring out of a toppled giant tub and drifting across the counter and floor, heaped in deep chaotic mounds that climb the shelves has completely taken over the room, heaped in chaotic mounds that climb the walls. A shop clerk in a striped apron seen from behind with her back fully to the camera, one hand gripping the counter edge and the other holding a scoop high in the air, shoulders raised in panic. Sitting calmly on top of the highest pile is a corgi sitting on the counter with one black pearl stuck to its nose, looking guilty, the only living thing looking at the camera. Hidden in a corner of the frame: a single black pearl balanced on the button of the cash register. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text anywhere, all packaging shown with colorful abstract patterns only.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T13:56:42+00:00",
+      "samples": [
+        {
+          "file": "media/r07_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.5,
+              "want_to_try": 8.0,
+              "craft": 7.3,
+              "prompt_fidelity": 7.2
+            },
+            "hard_fails": [],
+            "mean": 7.5,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T13:57:55+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "tilted at a noticeable angle with visible motion blur and a touch of phone flash glare, like a panicked snapshot",
+                "with": "tilted so the whole room slopes steeply across the frame, the raised arm and everything near the edges smeared with horizontal motion blur, and a bright white phone-flash hotspot glaring off the steel surfaces, like a panicked snapshot"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "bubble_tea_pearls",
+      "template_version": "v1"
+    }
+  ],
+  "master_prompt": "Candid <view>, tilted at a noticeable angle with visible motion blur and a touch of phone flash glare, like a panicked snapshot, inside <place>: <flood> has completely taken over the room, heaped in chaotic mounds that climb the walls. <victim>. Sitting calmly on top of the highest pile is <pet>, the only living thing looking at the camera. Hidden in a corner of the frame: <egg>. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text anywhere, all packaging shown with colorful abstract patterns only.",
+  "approved": [
+    "media/r03_1.jpg",
+    "media/r01_1.jpg",
+    "media/r07_1.jpg",
+    "media/r04_1.jpg"
+  ],
+  "copy": {
+    "hook": "雙十二的快遞箱把客廳吞了，只剩兩隻腳露出來，貓還在最上面看我 📦",
+    "intro": "同一個模板，四個台灣日常的「淹沒現場」：雙十二包裹、寒流泡麵、換季冬衣、手搖店粉圓。每張都有被埋住或背對鏡頭搶救的人、一隻唯一看著你的寵物，角落還藏一個小彩蛋。複製下面的模板、換掉 6 個空格，做出你家的現場。（圖片皆為 AI 生成）",
+    "slot_hints": {
+      "view": "拍攝視角：站在門口手機隨手拍、躺在床上拍、鏡頭邊緣沾到指紋，視角決定真實感",
+      "place": "場景：挑一個有節日或季節話題、大家都懂的空間",
+      "flood": "淹沒房間的東西：寫清楚是什麼、從哪裡爆出來；包裝請寫「彩色抽象花紋」，避免整片純白或亂碼文字",
+      "victim": "受害者：背對鏡頭、抱頭、只露出手腳，比正對鏡頭微笑更像真的抓拍",
+      "pet": "坐在最高處的寵物：品種加上姿勢與神情，是畫面裡唯一看著鏡頭的活物",
+      "egg": "角落的小彩蛋：探頭的倉鼠、窗台的貓尾巴、燈上的襪子，讓人放大找"
+    },
+    "why_it_works": [
+      {
+        "clause": "Candid <view>, tilted at a noticeable angle with visible motion blur",
+        "why": "歪斜和動態模糊會讓大腦直接當成真的有人拍到。實測模型對模糊和傾斜常常不夠力，想更有抓拍感可以再把這句加重。"
+      },
+      {
+        "clause": "<victim> … seen from behind",
+        "why": "人物背對鏡頭、抱頭或只露出腿，是真正災難現場的反應；人人都對鏡頭微笑就變成擺拍。這是第 3 次退回後加進來的規則。"
+      },
+      {
+        "clause": "the only living thing looking at the camera",
+        "why": "全場只有寵物看鏡頭，反差就是笑點，讀者會自然替牠配台詞。"
+      },
+      {
+        "clause": "Hidden in a corner of the frame:",
+        "why": "彩蛋放在角落，讀者會放大找，停留時間變長，也有東西可以留言討論。"
+      },
+      {
+        "clause": "all packaging shown with colorful abstract patterns only",
+        "why": "商品包裝只用彩色抽象花紋，避開純白像假貨和亂碼文字兩個最常見的破綻。"
+      }
+    ],
+    "variations": [
+      "把 <flood> 換成年貨或手搖飲杯，<place> 換成你家客廳",
+      "把 <pet> 換成你家的寵物品種",
+      "把 <victim> 換成「全家人排排被埋，只露出一排腳」",
+      "進階：在 <egg> 裡加一個角落的時鐘或日曆，讓人猜是哪一天"
+    ],
+    "english": "One template, four everyday Taiwanese flood scenes: Double Twelve parcels, cold-snap instant noodles, winter clothes and a bubble tea shop full of tapioca pearls. Each has a buried or turned-away person, one pet calmly staring at the camera and a tiny easter egg in a corner. Copy the template, swap the 6 slots and stage your own flood. All images are AI generated.",
+    "cta": "你家下一個被淹沒的是什麼？\nA) 年菜和年貨\nB) 手搖飲杯\nC) 換季的棉被\nD) 留言你的題材和寵物，我挑一個做下一篇！\n收藏起來，換成你家的現場試試。",
+    "hashtags": [
+      "#NanoBanana3",
+      "#AI繪圖",
+      "#Prompt教學",
+      "#台灣日常",
+      "#PromptTemplate"
+    ],
+    "x_text": "雙十二包裹山、寒流泡麵囤貨、冬衣雪崩、手搖店粉圓海，一個模板四種淹沒。模板與 6 個空格都在最後一張圖，換成你家的現場。圖片為 AI 生成。"
+  },
+  "publish": [],
+  "pack": {
+    "slots": [
+      "view",
+      "place",
+      "flood",
+      "victim",
+      "pet",
+      "egg"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "Candid <view>, tilted at a noticeable angle with visible motion blur and a touch of phone flash glare, like a panicked snapshot, inside <place>: <flood> has completely taken over the room, heaped in chaotic mounds that climb the walls. <victim>. Sitting calmly on top of the highest pile is <pet>, the only living thing looking at the camera. Hidden in a corner of the frame: <egg>. Photorealistic textures, warm indoor light mixed with cold window light, every pet a real animal with a natural animal body and no clothing, vertical 3:4, no readable text anywhere, all packaging shown with colorful abstract patterns only."
+      }
+    ],
+    "fills": [
+      {
+        "name": "double12_parcels",
+        "label": "雙12 × 包裹山 × 只剩腳和手",
+        "values": {
+          "view": "phone snapshot taken from the apartment doorway at chest height",
+          "place": "a small Taipei apartment living room on the evening of Double Twelve shopping day",
+          "flood": "hundreds of brown cardboard delivery boxes of every size with plain unmarked sides, avalanching across the sofa and pouring through the doorway",
+          "victim": "Only two socked feet kicking in the air and one hand gripping a utility knife stick out from under the boxes, the rest of the person buried and out of sight",
+          "pet": "a fat orange tabby cat in a loaf pose, looking down at the camera with cold disdain",
+          "egg": "a tiny hamster peeking out of one half-opened box near the floor"
+        },
+        "edits": []
+      },
+      {
+        "name": "bubble_tea_pearls",
+        "label": "手搖店 × 粉圓海 × 柯基坐櫃台",
+        "values": {
+          "view": "phone snapshot taken from the shop entrance, a smear of fingerprint on the lens edge",
+          "place": "a small Taiwanese bubble tea shop at the evening rush",
+          "flood": "a flood of black tapioca pearls and clear plastic cups with colorful abstract patterned lids, pouring out of a toppled giant tub and drifting across the counter and floor, heaped in deep chaotic mounds that climb the shelves",
+          "victim": "A shop clerk in a striped apron seen from behind with her back fully to the camera, one hand gripping the counter edge and the other holding a scoop high in the air, shoulders raised in panic",
+          "pet": "a corgi sitting on the counter with one black pearl stuck to its nose, looking guilty",
+          "egg": "a single black pearl balanced on the button of the cash register"
+        },
+        "edits": []
+      },
+      {
+        "name": "coldsnap_noodles",
+        "label": "寒流 × 彩色泡麵杯 × 抱頭背影",
+        "values": {
+          "view": "phone snapshot taken from the bed with a blanket edge in the frame",
+          "place": "a tiny studio apartment during a cold snap",
+          "flood": "thousands of instant noodle cups with red, green and yellow abstract patterns and shiny foil lids, with torn seasoning sachets scattered everywhere, sliding off every shelf",
+          "victim": "A messy-haired student seen from behind, both hands clutching his head, standing waist-deep in the noodle cups facing the mountain",
+          "pet": "a fluffy samoyed lying on the pile like a king with its tongue out",
+          "egg": "only the tip of a cat's tail sticking out from behind a tower of cups on the windowsill"
+        },
+        "edits": []
+      },
+      {
+        "name": "winter_clothes",
+        "label": "換季 × 冬衣雪崩 × 只剩雙腿",
+        "values": {
+          "view": "phone snapshot taken from the bedroom doorway, hand shaking",
+          "place": "a cramped Taiwanese bedroom on the first cold morning of winter",
+          "flood": "a tide of colorful puffer jackets, wool sweaters and scarves erupting from an overstuffed wardrobe, sleeves tangled across the bed and floor",
+          "victim": "A dad seen from behind, buried head-first in the clothes with only his legs in checkered pajama pants kicking in the air",
+          "pet": "a white cat curled up on the highest heap of sweaters, staring at the camera with half-closed eyes",
+          "egg": "a single striped sock hanging from the ceiling lamp"
+        },
+        "edits": []
+      }
+    ],
+    "swapped": [
+      {
+        "name": "solstice_raw_tangyuan",
+        "label": "冬至 × 生湯圓粉海 × 麵粉阿嬤",
+        "values": {
+          "view": "phone snapshot taken from the kitchen doorway, flour dust hanging in the air",
+          "place": "a Taiwanese family kitchen on Winter Solstice afternoon",
+          "flood": "a flood of raw white and pink glutinous rice balls tumbling out of an overturned woven rice sack printed with large colorful abstract flower patterns, clouds of flour in the air, heaped in deep chaotic mounds that bury the floor up to the cabinet doors, spill across the counters, and climb the tiled walls up to the window sill, with rice balls wedged into the dish rack and drifting off the stove, filling the kitchen from wall to wall",
+          "victim": "A grandmother in a floral apron with a flour-dusted back, seen from behind with her back fully to the camera and her face hidden, hunched over and flinging a ladleful of rice balls into the air with one hand while the other hand grips the counter edge, shoulders raised high in panic, one slipper kicked off",
+          "pet": "a shiba inu sitting on the counter with one raw rice ball stuck on its nose, looking guilty",
+          "egg": "a single raw rice ball balanced on top of the kitchen light switch"
+        },
+        "replaced_by": "bubble_tea_pearls"
+      }
+    ]
+  },
+  "approved_round": "pack:v1",
+  "approved_variants": [
+    "coldsnap_noodles",
+    "double12_parcels",
+    "bubble_tea_pearls",
+    "winter_clothes"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r03_1.jpg",
+        "media/r01_1.jpg",
+        "media/r07_1.jpg",
+        "media/r04_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r03_1.jpg",
+        "media/r01_1.jpg",
+        "media/r07_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": 167
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r03_1.jpg",
+        "media/r01_1.jpg",
+        "media/r07_1.jpg"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r03_1.jpg",
+        "media/r01_1.jpg",
+        "media/r07_1.jpg"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "rejected",
+    "digest": "c42b9e06002a",
+    "message_id": 1580222061241045163,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-09T13:58:13+00:00",
+    "by": "844044658216271904",
+    "reason": "比上一版好， 但不夠有趣驚奇， 這就是類似生活中的事情 但不有趣.... 超脫現實讓人能感到驚艷 或 好笑的事情，這個程度不夠",
+    "at": "2026-12-09T14:00:57+00:00"
+  }
+}

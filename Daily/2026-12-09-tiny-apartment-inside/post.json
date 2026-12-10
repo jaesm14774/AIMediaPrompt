@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "title": "每日 8：物品裡的小公寓",
+  "created": "2026-12-09T15:15:29+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 4,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "A cutaway view of a giant old leather suitcase sliced open like a dollhouse, revealing a tiny cozy apartment building inside with exactly six rooms on three floors, each room lit by a warm lamp and home to a different tiny mouse doing a small everyday thing like cooking, reading, sleeping, watering a plant, playing music or waving from a balcony. The outside of the old leather suitcase stays clearly recognizable. Soft evening light, storybook hand-painted style, centered, vertical 3:4, no text anywhere.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T15:16:19+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.2,
+              "want_to_try": 8.5,
+              "craft": 8.3,
+              "prompt_fidelity": 9.0
+            },
+            "hard_fails": [],
+            "mean": 8.25,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T15:21:03+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "suitcase_mice",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "A cutaway view of a giant blue teapot sliced open like a dollhouse, revealing a tiny cozy apartment building inside with exactly six rooms on three floors, each room lit by a warm lamp and home to a different tiny frog doing a small everyday thing like cooking, reading, sleeping, watering a plant, playing music or waving from a balcony. The outside of the blue teapot stays clearly recognizable. Soft evening light, storybook hand-painted style, centered, vertical 3:4, no text anywhere.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T15:17:05+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.5,
+              "want_to_try": 8.5,
+              "craft": 7.6,
+              "prompt_fidelity": 8.5
+            },
+            "hard_fails": [],
+            "mean": 8.03,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T15:21:04+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "teapot_frogs",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "A cutaway view of a giant vintage refrigerator sliced open like a dollhouse, revealing a tiny cozy apartment building inside with exactly six rooms on three floors, each room lit by a warm lamp and home to a different tiny penguin doing a small everyday thing like cooking, reading, sleeping, watering a plant, playing music or waving from a balcony. The outside of the vintage refrigerator stays clearly recognizable. Soft evening light, storybook hand-painted style, centered, vertical 3:4, no text anywhere.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T15:17:48+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.2,
+              "want_to_try": 8.3,
+              "craft": 8.0,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [],
+            "mean": 7.88,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T15:21:04+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "fridge_penguins",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "A cutaway view of a giant retro toaster sliced open like a dollhouse, revealing a tiny cozy apartment building inside with exactly six rooms on three floors, each room lit by a warm lamp and home to a different tiny hedgehog doing a small everyday thing like cooking, reading, sleeping, watering a plant, playing music or waving from a balcony. The outside of the retro toaster stays clearly recognizable. Soft evening light, storybook hand-painted style, centered, vertical 3:4, no text anywhere.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T15:18:28+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.3,
+              "want_to_try": 8.5,
+              "craft": 7.8,
+              "prompt_fidelity": 8.8
+            },
+            "hard_fails": [],
+            "mean": 8.1,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T15:21:05+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "toaster_hedgehogs",
+      "template_version": "v1"
+    }
+  ],
+  "master_prompt": "A cutaway view of a giant <object> sliced open like a dollhouse, revealing a tiny cozy apartment building inside with exactly six rooms on three floors, each room lit by a warm lamp and home to a different tiny <resident> doing a small everyday thing like cooking, reading, sleeping, watering a plant, playing music or waving from a balcony. The outside of the <object> stays clearly recognizable. Soft evening light, storybook hand-painted style, centered, vertical 3:4, no text anywhere.",
+  "approved": [
+    "media/r02_1.jpg",
+    "media/r04_1.jpg",
+    "media/r01_1.jpg",
+    "media/r03_1.jpg"
+  ],
+  "copy": {
+    "hook": "打開一個茶壺，裡面住著六戶青蛙 🫖",
+    "intro": "只填兩個詞，就能把任何日常物品「切開」，裡面是一棟住滿小動物的公寓。\n🫖 茶壺＋青蛙\n🍞 烤麵包機＋刺蝟\n🧳 舊行李箱＋老鼠\n🧊 冰箱＋企鵝\n模板已經寫好畫面：六間房、三層樓、每間亮著暖燈、每隻在做不同的小事。你只要換「物品」和「住戶」兩個詞，四張的格局幾乎一模一樣。（圖片皆為 AI 生成）",
+    "slot_hints": {
+      "object": "物品（英文 1–3 個字）：直立、有體積、外形一眼認得的硬物最穩，例如 suitcase、teapot、refrigerator、toaster、lighthouse、wardrobe。不建議：書本、披薩這類扁平物，或枕頭這類軟物",
+      "resident": "住戶（英文一個字）：有手的哺乳類或兩棲類最穩，例如 mouse、frog、penguin、hedgehog、rabbit、bear。不建議：鳥、魚、蛇（做不出煮飯、拉琴的動作）"
+    },
+    "why_it_works": [
+      {
+        "clause": "A cutaway view of a giant <object> sliced open like a dollhouse",
+        "why": "「切開像娃娃屋」是一個大家都懂的畫法，AI 不用猜；換什麼物品，剖面做法都一樣。"
+      },
+      {
+        "clause": "exactly six rooms on three floors",
+        "why": "把房間數與樓層寫死，四張圖的格局才會幾乎一樣，也避免畫成一團亂。"
+      },
+      {
+        "clause": "each room lit by a warm lamp and home to a different tiny <resident> doing a small everyday thing",
+        "why": "每間一隻、各做一件小事（煮飯、看書、睡覺、澆花、拉琴、陽台揮手），畫面有故事，也讓人放大一間一間看。"
+      },
+      {
+        "clause": "The outside of the <object> stays clearly recognizable",
+        "why": "外觀還認得出是行李箱或茶壺，反差才成立：平凡的外殼，裡面是一整個世界。"
+      },
+      {
+        "clause": "Soft evening light, storybook hand-painted style",
+        "why": "光線與畫風寫死在模板，所以只換兩個詞，整組效果仍然一致。"
+      }
+    ],
+    "variations": [
+      "物品換成 lighthouse，住戶換成 rabbit",
+      "物品換成 wardrobe，住戶換成 squirrel",
+      "物品換成 grand piano，住戶換成 bear",
+      "物品換成 pumpkin，住戶換成 mouse"
+    ],
+    "english": "Fill in just two short words and slice any everyday object open like a dollhouse to reveal a tiny apartment building full of animals: suitcase + mouse, toaster + hedgehog, teapot + frog, refrigerator + penguin. The template locks the whole layout (six rooms, three floors, a different small activity in each), so swapping the object and the resident gives nearly the same composition. All images are AI generated.",
+    "cta": "你想看哪個物品裡住了哪種動物？\nA) 燈塔＋兔子\nB) 衣櫃＋松鼠\nC) 鋼琴＋熊\nD) 留言你的組合，我挑一個做下一張！\n收藏起來，換成你的兩個詞試試。",
+    "hashtags": [
+      "#NanoBanana3",
+      "#AI繪圖",
+      "#Prompt教學",
+      "#迷你世界",
+      "#PromptTemplate"
+    ],
+    "x_text": "只填兩個詞：物品＋住戶，就能把日常物品切開，裡面是一棟住滿小動物的公寓。茶壺＋青蛙、烤麵包機＋刺蝟、行李箱＋老鼠。模板在最後一張圖。圖片為 AI 生成。"
+  },
+  "publish": [],
+  "pack": {
+    "slots": [
+      "object",
+      "resident"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "A cutaway view of a giant <object> sliced open like a dollhouse, revealing a tiny cozy apartment building inside with exactly six rooms on three floors, each room lit by a warm lamp and home to a different tiny <resident> doing a small everyday thing like cooking, reading, sleeping, watering a plant, playing music or waving from a balcony. The outside of the <object> stays clearly recognizable. Soft evening light, storybook hand-painted style, centered, vertical 3:4, no text anywhere."
+      }
+    ],
+    "fills": [
+      {
+        "name": "suitcase_mice",
+        "label": "舊行李箱＋老鼠",
+        "values": {
+          "object": "old leather suitcase",
+          "resident": "mouse"
+        },
+        "edits": []
+      },
+      {
+        "name": "teapot_frogs",
+        "label": "茶壺＋青蛙",
+        "values": {
+          "object": "blue teapot",
+          "resident": "frog"
+        },
+        "edits": []
+      },
+      {
+        "name": "fridge_penguins",
+        "label": "舊冰箱＋企鵝",
+        "values": {
+          "object": "vintage refrigerator",
+          "resident": "penguin"
+        },
+        "edits": []
+      },
+      {
+        "name": "toaster_hedgehogs",
+        "label": "烤麵包機＋刺蝟",
+        "values": {
+          "object": "retro toaster",
+          "resident": "hedgehog"
+        },
+        "edits": []
+      }
+    ]
+  },
+  "approved_round": "pack:v1",
+  "approved_variants": [
+    "teapot_frogs",
+    "toaster_hedgehogs",
+    "suitcase_mice",
+    "fridge_penguins"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r02_1.jpg",
+        "media/r04_1.jpg",
+        "media/r01_1.jpg",
+        "media/r03_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r02_1.jpg",
+        "media/r04_1.jpg",
+        "media/r01_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": 182
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r02_1.jpg",
+        "media/r04_1.jpg",
+        "media/r01_1.jpg"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r02_1.jpg",
+        "media/r04_1.jpg",
+        "media/r01_1.jpg"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "rejected",
+    "digest": "1ce308e75bc6",
+    "message_id": 1580243065556439272,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-09T15:21:41+00:00",
+    "by": "844044658216271904",
+    "reason": "這個prompt夠好了，但你已經做非常非常多的物品當大空間的prompt了， 每一天都要不一樣，不同題材，且持續吸引觀眾願意追蹤願意陪你一起進步成長!不該停留相同題材太久",
+    "at": "2026-12-09T23:17:00+00:00"
+  }
+}

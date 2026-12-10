@@ -1,0 +1,1461 @@
+{
+  "version": 1,
+  "title": "食物組成的微縮景觀",
+  "created": "2026-12-09T02:05:35+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 28,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Macro photograph of a steaming Taiwanese salty soy milk (xian dou jiang) served in a white ceramic bowl on a breakfast shop table, arranged so the food itself becomes a vast miniature landscape: curdled soy milk folded into snowy white mountain ridges, a crispy fried dough stick bridge crossing a river of red chili oil, dried shrimp and pickled radish piled up as rocky foothills, and chopped scallion spread as green meadows. The landscape fills the whole dish from rim to rim, every feature built from real edible ingredients with visible food texture, and tiny toy-scale trees made of scallion sprigs give it scale. warm morning window light with rising steam drifting between the peaks like mountain mist. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred Taiwanese breakfast shop, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:07:51+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.5,
+              "want_to_try": 7.5,
+              "craft": 7.5,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [],
+            "mean": 7.25,
+            "verdict": "reject",
+            "reasons": [
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "trees only scattered scallion bits",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:10:02+00:00",
+            "fixes": [
+              {
+                "target": "fill:soy_milk_alps",
+                "replace": "scallion sprigs",
+                "with": "whole scallion stalks standing upright in clusters along the foothills like a spring forest"
+              },
+              {
+                "target": "fill:soy_milk_alps",
+                "replace": "curdled soy milk folded into snowy white mountain ridges",
+                "with": "curdled soy milk folded into a wide range of snowy white mountain ridges that rises across the full width of the bowl"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "soy_milk_alps",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Macro photograph of a bubbling spicy hotpot served in a black cast-iron pot, arranged so the food itself becomes a vast miniature landscape: a glowing red chili broth river winding through a deep canyon, with cubed tofu cliffs, layered sliced beef rock walls, and enoki mushroom grass plains along the banks. The landscape fills the whole dish from rim to rim, every feature built from real edible ingredients with visible food texture, and tiny toy-scale trees made of broccoli florets give it scale. fiery orange glow rising from the simmering broth with steam clouds hanging over the canyon. Shallow depth of field, 60mm macro lens, photorealistic, background of a dim blurred restaurant table, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:08:12+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.0,
+              "want_to_try": 6.5,
+              "craft": 6.0,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [],
+            "mean": 6.25,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.0 < 7.0",
+              "want_to_try 6.5 < 7.5",
+              "craft 6.0 < 7.0",
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "ingredients lined up, no canyon depth",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:10:03+00:00",
+            "fixes": [
+              {
+                "target": "fill:hotpot_canyon",
+                "replace": "fiery orange glow rising from the simmering broth with steam clouds hanging over the canyon",
+                "with": "warm orange glow from the simmering broth with soft steam clouds hanging over the canyon"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "hotpot_canyon",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Macro photograph of a tall stack of fluffy pancakes served in a speckled enamel plate, arranged so the food itself becomes a vast miniature landscape: layered pancake mountains with a golden maple syrup waterfall pouring down the cliffs into a blueberry lake, powdered sugar snow resting on the peaks, and a butter-yellow meadow in the foreground. The landscape fills the whole dish from rim to rim, every feature built from real edible ingredients with visible food texture, and tiny toy-scale trees made of fresh rosemary sprigs give it scale. soft golden sunrise light skimming across the syrup. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred sunny kitchen, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:08:31+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 7.0,
+              "craft": 6.5,
+              "prompt_fidelity": 5.5
+            },
+            "hard_fails": [],
+            "mean": 6.38,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.5 < 7.0",
+              "want_to_try 7.0 < 7.5",
+              "craft 6.5 < 7.0",
+              "prompt_fidelity 5.5 < 7.0"
+            ],
+            "notes": "plastic-looking trees, chalky peaks",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:10:04+00:00",
+            "fixes": [
+              {
+                "target": "fill:pancake_falls",
+                "replace": "fresh rosemary sprigs",
+                "with": "fresh rosemary sprigs standing upright as conifers"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "pancake_falls",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "Macro photograph of a sushi platter served in a black lacquer tray, arranged so the food itself becomes a vast miniature landscape: terraced rice paddies of sushi rice stepping down to a calm sea of clear soy sauce, with orange salmon sashimi cliffs, a forest of nori-sheet pines, and a mossy green wasabi hill. The landscape fills the whole dish from rim to rim, every feature built from real edible ingredients with visible food texture, and tiny toy-scale trees made of fresh dill sprigs give it scale. soft side light from a window with a gentle sheen on the soy sauce sea. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred dark wooden counter, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:08:49+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.png",
+          "review": {
+            "scores": {
+              "wow": 8.0,
+              "want_to_try": 8.0,
+              "craft": 8.0,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [],
+            "mean": 8.0,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "pass",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:10:04+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "sushi_terraces",
+      "template_version": "v1"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "Macro photograph of a steaming Taiwanese salty soy milk (xian dou jiang) served in a white ceramic bowl on a breakfast shop table, arranged so the food itself becomes a vast miniature landscape: curdled soy milk folded into a wide range of snowy white mountain ridges that rises across the full width of the bowl, a crispy fried dough stick bridge crossing a river of red chili oil, dried shrimp and pickled radish piled up as rocky foothills, and chopped scallion spread as green meadows. The landscape fills the whole dish from rim to rim, every feature built from real edible ingredients with visible food texture, and tiny toy-scale trees made of whole scallion stalks standing upright in clusters along the foothills like a spring forest give it scale. warm morning window light with rising steam drifting between the peaks like mountain mist. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred Taiwanese breakfast shop, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:10:34+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.png",
+          "review": {
+            "scores": {
+              "wow": 8.0,
+              "want_to_try": 8.2,
+              "craft": 8.3,
+              "prompt_fidelity": 8.5
+            },
+            "hard_fails": [],
+            "mean": 8.25,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "pass",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:12:02+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "soy_milk_alps",
+      "template_version": "v1"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "Macro photograph of a bubbling spicy hotpot served in a black cast-iron pot, arranged so the food itself becomes a vast miniature landscape: a glowing red chili broth river winding through a deep canyon, with tall stacked tofu cliffs, sliced beef draped in layers as rock walls, and enoki mushroom grass plains spreading along the banks, seen from a low angle at broth level so the scene feels vast. The landscape fills the whole dish from rim to rim, every feature built from real edible ingredients with visible food texture, and tiny toy-scale trees made of broccoli florets give it scale. warm orange glow from the simmering broth with soft steam clouds hanging over the canyon. Shallow depth of field, 60mm macro lens, photorealistic, background of a dim blurred restaurant table, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:10:54+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.0,
+              "want_to_try": 6.5,
+              "craft": 8.0,
+              "prompt_fidelity": 6.0
+            },
+            "hard_fails": [],
+            "mean": 6.62,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.0 < 7.0",
+              "want_to_try 6.5 < 7.5",
+              "prompt_fidelity 6.0 < 7.0"
+            ],
+            "notes": "looks like a hotpot photo, no scale",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:12:04+00:00",
+            "fixes": [
+              {
+                "target": "fill:hotpot_canyon",
+                "replace": "a glowing red chili broth river winding through a deep canyon, with tall stacked tofu cliffs, sliced beef draped in layers as rock walls, and enoki mushroom grass plains spreading along the banks, seen from a low angle at broth level so the scene feels vast",
+                "with": "a glowing red chili broth river winding in an S-curve between two steep canyon walls, the left wall built from tofu blocks stacked into sheer cliffs and the right wall from sliced beef layered into striped rock strata, with enoki mushroom grass plains rolling along both banks and a narrow stretch of bare broth in the foreground, shot from just above the rim with the lens aimed across the pot so the tofu cliffs tower like distant escarpments and the broccoli trees look tiny beside them"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "hotpot_canyon",
+      "template_version": "v1"
+    },
+    {
+      "id": "r07",
+      "kind": "image",
+      "prompt": "Macro photograph of a tall stack of fluffy pancakes served in a speckled enamel plate, arranged so the food itself becomes a vast miniature landscape: mountain ranges folded from torn layers of fluffy pancake, with a golden maple syrup waterfall pouring down the cliffs into a lake of crushed blueberries, powdered sugar snow resting on the peaks, and a butter-yellow meadow in the foreground, the mountains and trees shaped directly from the food itself. The landscape fills the whole dish from rim to rim, every feature built from real edible ingredients with visible food texture, and tiny toy-scale trees made of fresh rosemary sprigs standing upright as conifers give it scale. soft golden sunrise light skimming across the syrup. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred sunny kitchen, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:11:13+00:00",
+      "samples": [
+        {
+          "file": "media/r07_1.png",
+          "review": {
+            "scores": {
+              "wow": 8.0,
+              "want_to_try": 8.0,
+              "craft": 8.0,
+              "prompt_fidelity": 7.8
+            },
+            "hard_fails": [],
+            "mean": 7.95,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "pass",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:12:03+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "pancake_falls",
+      "template_version": "v1"
+    },
+    {
+      "id": "r08",
+      "kind": "image",
+      "prompt": "Macro photograph of a bubbling spicy hotpot served in a black cast-iron pot, arranged so the food itself becomes a vast miniature landscape: a glowing red chili broth river winding in an S-curve between two steep canyon walls, the left wall built from tofu blocks stacked into sheer cliffs and the right wall from sliced beef layered into striped rock strata, with enoki mushroom grass plains rolling along both banks and a narrow stretch of bare broth in the foreground, shot from just above the rim with the lens aimed across the pot so the tofu cliffs tower like distant escarpments and the broccoli trees look tiny beside them. The landscape fills the whole dish from rim to rim, every feature built from real edible ingredients with visible food texture, and tiny toy-scale trees made of broccoli florets give it scale. warm orange glow from the simmering broth with soft steam clouds hanging over the canyon. Shallow depth of field, 60mm macro lens, photorealistic, background of a dim blurred restaurant table, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:12:25+00:00",
+      "samples": [
+        {
+          "file": "media/r08_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 7.0,
+              "craft": 8.0,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [],
+            "mean": 7.0,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.5 < 7.0",
+              "want_to_try 7.0 < 7.5",
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "scale illusion failed",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:13:06+00:00",
+            "fixes": [
+              {
+                "target": "fill:hotpot_canyon",
+                "replace": "tiny toy-scale trees made of broccoli florets",
+                "with": "tiny toy-scale trees made of broccoli florets trimmed to pea size, dozens of them lining the cliff tops and banks"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "hotpot_canyon",
+      "template_version": "v1"
+    },
+    {
+      "id": "r09",
+      "kind": "image",
+      "prompt": "Macro photograph of a tall Taiwanese mango milk shaved ice served in a wide white porcelain bowl on a dessert shop table, arranged so the food itself becomes a vast miniature landscape: mountains of finely shaved milk ice rising in snowy peaks, golden mango sauce flowing down the slopes as glowing rivers into a pool of diced mango cubes that sit like amber boulders, and condensed milk glaciers drifting along the valley floor. The landscape fills the whole dish from rim to rim, every feature built from real edible ingredients with visible food texture, and tiny toy-scale trees made of tiny fresh mint leaves standing upright in clusters along the lower slopes give it scale. cool bright daylight from a shop window with a frosty haze drifting over the peaks. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred Taiwanese dessert shop, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:13:27+00:00",
+      "samples": [
+        {
+          "file": "media/r09_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.0,
+              "want_to_try": 7.0,
+              "craft": 8.0,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [
+              "off_prompt"
+            ],
+            "mean": 6.88,
+            "verdict": "reject",
+            "reasons": [
+              "off_prompt",
+              "wow 6.0 < 7.0",
+              "want_to_try 7.0 < 7.5",
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "plastic-looking trees, single central mound",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:14:09+00:00",
+            "fixes": [
+              {
+                "target": "fill:mango_ice_glacier",
+                "replace": "tiny fresh mint leaves standing upright in clusters along the lower slopes",
+                "with": "dense clusters of finely chopped fresh mint and basil shreds pressed into the ice slopes, forming dark green forests of tiny conifer shapes"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "mango_ice_glacier",
+      "template_version": "v1"
+    },
+    {
+      "id": "r10",
+      "kind": "image",
+      "prompt": "Macro photograph of a tall Taiwanese mango milk shaved ice served in a wide white porcelain bowl on a dessert shop table, arranged so the food itself becomes a vast miniature landscape: a whole mountain range of shaved milk ice with five overlapping ridgelines spreading across the full width of the bowl, several thin golden mango sauce rivers winding down different slopes and merging into a mango puree lake, ribbons of white condensed milk forming glaciers between the ridges, and diced mango boulders scattered along the shoreline. The landscape fills the whole dish from rim to rim, every feature built from real edible ingredients with visible food texture, and tiny toy-scale trees made of dense clusters of finely chopped fresh mint and basil shreds pressed into the ice slopes, forming dark green forests of tiny conifer shapes give it scale. cool bright daylight from a shop window with a frosty haze drifting over the peaks. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred Taiwanese dessert shop, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:14:31+00:00",
+      "samples": [
+        {
+          "file": "media/r10_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 7.0,
+              "craft": 8.0,
+              "prompt_fidelity": 6.0
+            },
+            "hard_fails": [
+              "off_prompt"
+            ],
+            "mean": 6.88,
+            "verdict": "reject",
+            "reasons": [
+              "off_prompt",
+              "wow 6.5 < 7.0",
+              "want_to_try 7.0 < 7.5",
+              "prompt_fidelity 6.0 < 7.0"
+            ],
+            "notes": "single central peak, bowl half empty",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:15:08+00:00",
+            "fixes": [
+              {
+                "target": "fill:mango_ice_glacier",
+                "replace": "a whole mountain range of shaved milk ice with five overlapping ridgelines spreading across the full width of the bowl, several thin golden mango sauce rivers winding down different slopes and merging into a mango puree lake",
+                "with": "five separate snow-white shaved-ice peaks of different heights standing shoulder to shoulder from the left rim to the right rim of the bowl, with a wide golden mango puree lake filling the valley between the front two peaks and two thin mango sauce rivers flowing into it from the back ridges"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "mango_ice_glacier",
+      "template_version": "v1"
+    },
+    {
+      "id": "r11",
+      "kind": "image",
+      "prompt": "Macro photograph of a tall Taiwanese mango milk shaved ice served in a wide white porcelain bowl on a dessert shop table, arranged so the food itself becomes a vast miniature landscape: five separate snow-white shaved-ice peaks of different heights standing shoulder to shoulder from the left rim to the right rim of the bowl, with a wide golden mango puree lake filling the valley between the front two peaks and two thin mango sauce rivers flowing into it from the back ridges, thick white condensed milk glaciers sliding down the saddles between the peaks and ending in the golden lake, and diced mango boulders scattered along the shoreline. The landscape fills the whole dish from rim to rim, every feature built from real edible ingredients with visible food texture, and tiny toy-scale trees made of dense clusters of finely chopped fresh mint and basil shreds pressed into the ice slopes, forming dark green forests of tiny conifer shapes give it scale. cool bright daylight from a shop window with a frosty haze drifting over the peaks. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred Taiwanese dessert shop, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:15:30+00:00",
+      "samples": [
+        {
+          "file": "media/r11_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 7.5,
+              "craft": 7.0,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [
+              "off_prompt"
+            ],
+            "mean": 6.88,
+            "verdict": "reject",
+            "reasons": [
+              "off_prompt",
+              "wow 6.5 < 7.0",
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "peaks as ring of cones, rivers missing",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:16:12+00:00",
+            "fixes": [
+              {
+                "target": "fill:mango_ice_glacier",
+                "replace": "cool bright daylight from a shop window with a frosty haze drifting over the peaks",
+                "with": "cool bright daylight from a shop window with thin cold mist hugging the valley floor below the peaks"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "mango_ice_glacier",
+      "template_version": "v1"
+    },
+    {
+      "id": "r12",
+      "kind": "image",
+      "prompt": "Macro photograph of a large rectangular slice of tiramisu with a thick cocoa powder top served in a rustic ceramic baking dish on a wooden cafe table, arranged so the food itself becomes a vast miniature landscape: rolling cocoa powder sand dunes with sharp wind-carved crests stretching from one rim to the other, jagged ladyfinger sponge cliffs breaking through the dunes like desert mesas, a dark espresso oasis lake in the lowest valley, and cream-colored mascarpone plateaus catching the light. The landscape fills the whole dish from rim to rim, every feature built from real edible ingredients with visible food texture, and tiny toy-scale trees made of tiny mint leaves planted upright around the espresso lake like palm groves give it scale. low golden afternoon light raking across the dunes with a faint dusting of cocoa haze in the air. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred cozy cafe, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:16:32+00:00",
+      "samples": [
+        {
+          "file": "media/r12_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.5,
+              "craft": 7.5,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [],
+            "mean": 7.12,
+            "verdict": "reject",
+            "reasons": [
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "mesas missing, dunes soft",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:17:09+00:00",
+            "fixes": [
+              {
+                "target": "fill:tiramisu_dunes",
+                "replace": "jagged ladyfinger sponge cliffs breaking through the dunes like desert mesas",
+                "with": "three tall tan ladyfinger sponge slabs standing on edge and jutting up through the cocoa dunes like flat-topped desert mesas, their soaked brown tops and pale sponge sides clearly visible"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "tiramisu_dunes",
+      "template_version": "v1"
+    },
+    {
+      "id": "r13",
+      "kind": "image",
+      "prompt": "Macro photograph of a large rectangular slice of tiramisu with a thick cocoa powder top served in a rustic ceramic baking dish on a wooden cafe table, arranged so the food itself becomes a vast miniature landscape: cocoa powder dunes with razor-sharp wind-carved crests, fine ripple lines on the windward slopes and a deep shadow side on each ridge, stretching from one rim to the other, three tall tan ladyfinger sponge slabs standing on edge and jutting up through the cocoa dunes like flat-topped desert mesas with their soaked brown tops and pale sponge sides clearly visible, a dark espresso oasis lake in the lowest valley, and two small cream mascarpone plateaus with cocoa-streaked edges at the far side of the dish so the dunes continue to the dish walls. The landscape fills the whole dish from rim to rim, every feature built from real edible ingredients with visible food texture, and tiny toy-scale trees made of tiny mint leaves planted upright around the espresso lake like palm groves give it scale. low golden afternoon light raking across the dunes with a faint dusting of cocoa haze in the air. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred cozy cafe, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:17:28+00:00",
+      "samples": [
+        {
+          "file": "media/r13_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 7.5,
+              "craft": 7.0,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [],
+            "mean": 6.88,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.5 < 7.0",
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "dunes low, slabs like sticks, dish rim visible",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:18:09+00:00",
+            "fixes": [
+              {
+                "target": "fill:tiramisu_dunes",
+                "replace": "three tall tan ladyfinger sponge slabs standing on edge and jutting up through the cocoa dunes like flat-topped desert mesas",
+                "with": "a cluster of five to six ladyfinger sponge slabs of different heights, each half-buried and leaning at a different angle, with eroded stepped sides and cocoa dust drifted against their bases, like a mesa range"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "tiramisu_dunes",
+      "template_version": "v1"
+    },
+    {
+      "id": "r14",
+      "kind": "image",
+      "prompt": "Macro photograph of a large rectangular slice of tiramisu with a thick cocoa powder top served in a rustic ceramic baking dish on a wooden cafe table, arranged so the food itself becomes a vast miniature landscape: three or four rows of steep cocoa dunes, each with a thin sharp crest line, dense wind-ripple texture on every slope and a dark shadow on the lee side, repeating toward the far wall of the dish so the horizon looks distant, the camera low at table height just above the dune tops, a cluster of ladyfinger sponge slabs of different heights, each half-buried and leaning at a different angle with eroded stepped sides and cocoa dust drifted against their bases like a mesa range, a dark espresso oasis lake in the lowest valley, and two small cream mascarpone plateaus with cocoa-streaked edges at the far side of the dish. The landscape fills the whole dish from rim to rim, every feature built from real edible ingredients with visible food texture, and tiny toy-scale trees made of tiny mint leaves planted upright around the espresso lake like palm groves give it scale. low golden afternoon light raking across the dunes with a faint dusting of cocoa haze in the air. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred cozy cafe, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:18:29+00:00",
+      "samples": [
+        {
+          "file": "media/r14_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.0,
+              "want_to_try": 6.5,
+              "craft": 7.0,
+              "prompt_fidelity": 5.5
+            },
+            "hard_fails": [],
+            "mean": 6.25,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.0 < 7.0",
+              "want_to_try 6.5 < 7.5",
+              "prompt_fidelity 5.5 < 7.0"
+            ],
+            "notes": "dunes low, no distance, slabs like tombstones",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:19:12+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "The landscape fills the whole dish from rim to rim",
+                "with": "The landscape fills the whole dish from rim to rim with foreground, middle ground and far distance all densely detailed"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "tiramisu_dunes",
+      "template_version": "v1"
+    },
+    {
+      "id": "r15",
+      "kind": "image",
+      "prompt": "Macro photograph of a steaming Taiwanese salty soy milk (xian dou jiang) served in a white ceramic bowl on a breakfast shop table, arranged so the food itself becomes a vast miniature landscape: curdled soy milk folded into a wide range of snowy white mountain ridges that rises across the full width of the bowl, a crispy fried dough stick bridge crossing a river of red chili oil, dried shrimp and pickled radish piled up as rocky foothills, and chopped scallion spread as green meadows. The landscape fills the whole dish from rim to rim, with foreground, middle ground and far distance all densely detailed, every feature built from real edible ingredients with visible food texture, and many tiny toy-scale trees made of whole scallion stalks standing upright in clusters along the foothills like a spring forest, each far smaller than the main food pieces, give it scale. warm morning window light with rising steam drifting between the peaks like mountain mist. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred Taiwanese breakfast shop, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:19:36+00:00",
+      "samples": [
+        {
+          "file": "media/r15_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.5,
+              "craft": 7.5,
+              "prompt_fidelity": 6.0
+            },
+            "hard_fails": [
+              "off_prompt"
+            ],
+            "mean": 7.0,
+            "verdict": "reject",
+            "reasons": [
+              "off_prompt",
+              "prompt_fidelity 6.0 < 7.0"
+            ],
+            "notes": "no upright scallion trees; front half of bowl flat",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:21:52+00:00",
+            "fixes": [
+              {
+                "target": "fill:soy_milk_alps",
+                "replace": "whole scallion stalks standing upright in clusters along the foothills like a spring forest",
+                "with": "a dozen thin whole scallion stalks, each cut to a tiny toy-tree height and planted upright in tight clusters on the dried shrimp foothills and snowy slopes, clearly visible in the foreground"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "soy_milk_alps",
+      "template_version": "v2"
+    },
+    {
+      "id": "r16",
+      "kind": "image",
+      "prompt": "Macro photograph of a tall stack of fluffy pancakes served in a speckled enamel plate, arranged so the food itself becomes a vast miniature landscape: mountain ranges folded from torn layers of fluffy pancake, with a golden maple syrup waterfall pouring down the cliffs into a lake of crushed blueberries, powdered sugar snow resting on the peaks, and a butter-yellow meadow in the foreground, the mountains and trees shaped directly from the food itself. The landscape fills the whole dish from rim to rim, with foreground, middle ground and far distance all densely detailed, every feature built from real edible ingredients with visible food texture, and many tiny toy-scale trees made of fresh rosemary sprigs standing upright as conifers, each far smaller than the main food pieces, give it scale. soft golden sunrise light skimming across the syrup. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred sunny kitchen, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:19:55+00:00",
+      "samples": [
+        {
+          "file": "media/r16_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.5,
+              "want_to_try": 8.0,
+              "craft": 7.5,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [
+              "off_prompt"
+            ],
+            "mean": 7.5,
+            "verdict": "reject",
+            "reasons": [
+              "off_prompt"
+            ],
+            "notes": "rosemary fell onto table outside plate; no waterfall",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:21:53+00:00",
+            "fixes": [
+              {
+                "target": "fill:pancake_falls",
+                "replace": "fresh rosemary sprigs standing upright as conifers",
+                "with": "rosemary sprigs trimmed to about one centimetre, standing upright as conifers only on the pancake slopes and meadow inside the plate"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "pancake_falls",
+      "template_version": "v2"
+    },
+    {
+      "id": "r17",
+      "kind": "image",
+      "prompt": "Macro photograph of a sushi platter served in a black lacquer tray, arranged so the food itself becomes a vast miniature landscape: terraced rice paddies of sushi rice stepping down to a calm sea of clear soy sauce, with orange salmon sashimi cliffs, a forest of nori-sheet pines, and a mossy green wasabi hill. The landscape fills the whole dish from rim to rim, with foreground, middle ground and far distance all densely detailed, every feature built from real edible ingredients with visible food texture, and many tiny toy-scale trees made of fresh dill sprigs, each far smaller than the main food pieces, give it scale. soft side light from a window with a gentle sheen on the soy sauce sea. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred dark wooden counter, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:20:15+00:00",
+      "samples": [
+        {
+          "file": "media/r17_1.png",
+          "review": {
+            "scores": {
+              "wow": 8.0,
+              "want_to_try": 8.0,
+              "craft": 8.0,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [],
+            "mean": 8.0,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "pass",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:21:54+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "sushi_terraces",
+      "template_version": "v2"
+    },
+    {
+      "id": "r18",
+      "kind": "image",
+      "prompt": "Macro photograph of a large rectangular slice of tiramisu with a thick cocoa powder top served in a rustic ceramic baking dish on a wooden cafe table, arranged so the food itself becomes a vast miniature landscape: three or four rows of steep cocoa dunes, each with a thin sharp crest line, dense wind-ripple texture on every slope and a dark shadow on the lee side, repeating toward the far wall of the dish so the horizon looks distant, the camera low at table height just above the dune tops, a cluster of ladyfinger sponge slabs of different heights, each half-buried and leaning at a different angle with eroded stepped sides and cocoa dust drifted against their bases like a mesa range, a dark espresso oasis lake in the lowest valley, and two small cream mascarpone plateaus with cocoa-streaked edges at the far side of the dish. The landscape fills the whole dish from rim to rim, with foreground, middle ground and far distance all densely detailed, every feature built from real edible ingredients with visible food texture, and many tiny toy-scale trees made of tiny mint leaves planted upright around the espresso lake like palm groves, each far smaller than the main food pieces, give it scale. low golden afternoon light raking across the dunes with a faint dusting of cocoa haze in the air. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred cozy cafe, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:20:36+00:00",
+      "samples": [
+        {
+          "file": "media/r18_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.5,
+              "craft": 7.5,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.25,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "pass",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:21:54+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "tiramisu_dunes",
+      "template_version": "v2"
+    },
+    {
+      "id": "r19",
+      "kind": "image",
+      "prompt": "Macro photograph of a steaming Taiwanese salty soy milk (xian dou jiang) served in a white ceramic bowl on a breakfast shop table, arranged so the food itself becomes a vast miniature landscape: curdled soy milk folded into three rows of snowy white mountain ridges that fill the bowl from the front rim to the back rim, with the nearest ridge rising just behind the front edge, a crispy fried dough stick bridge crossing a river of red chili oil, dried shrimp and pickled radish piled up as rocky foothills, and chopped scallion spread as green meadows. The landscape fills the whole dish from rim to rim, with foreground, middle ground and far distance all densely detailed, every feature built from real edible ingredients with visible food texture, and many tiny toy-scale trees made of a dozen thin whole scallion stalks, each cut to a tiny toy-tree height and planted upright in tight clusters on the dried shrimp foothills and snowy slopes, clearly visible in the foreground, each far smaller than the main food pieces, give it scale. warm morning window light with rising steam drifting between the peaks like mountain mist. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred Taiwanese breakfast shop, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:22:14+00:00",
+      "samples": [
+        {
+          "file": "media/r19_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 7.0,
+              "craft": 7.0,
+              "prompt_fidelity": 5.5
+            },
+            "hard_fails": [
+              "off_prompt"
+            ],
+            "mean": 6.5,
+            "verdict": "reject",
+            "reasons": [
+              "off_prompt",
+              "wow 6.5 < 7.0",
+              "want_to_try 7.0 < 7.5",
+              "prompt_fidelity 5.5 < 7.0"
+            ],
+            "notes": "no toy trees visible",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:23:28+00:00",
+            "fixes": [
+              {
+                "target": "fill:soy_milk_alps",
+                "replace": "a dozen thin whole scallion stalks, each cut to a tiny toy-tree height and planted upright in tight clusters on the dried shrimp foothills and snowy slopes, clearly visible in the foreground",
+                "with": "fresh coriander sprigs trimmed to about one centimetre, each standing upright like a tiny green conifer, planted in tight clusters along the dried shrimp foothills and the snowy ridge slopes, clearly visible in the foreground"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "soy_milk_alps",
+      "template_version": "v2"
+    },
+    {
+      "id": "r20",
+      "kind": "image",
+      "prompt": "Macro photograph of a tall stack of fluffy pancakes served in a speckled enamel plate, arranged so the food itself becomes a vast miniature landscape: mountain ranges folded from torn layers of fluffy pancake, with a thick ribbon of golden maple syrup pouring over the tallest pancake cliff edge in a clear vertical waterfall into a lake of crushed blueberries below, powdered sugar snow resting on the peaks, and a butter-yellow meadow in the foreground, the mountains and trees shaped directly from the food itself. The landscape fills the whole dish from rim to rim, with foreground, middle ground and far distance all densely detailed, every feature built from real edible ingredients with visible food texture, and many tiny toy-scale trees made of rosemary sprigs trimmed to about one centimetre, standing upright as conifers only on the pancake slopes and meadow inside the plate, each far smaller than the main food pieces, give it scale. soft golden sunrise light skimming across the syrup. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred sunny kitchen, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:22:33+00:00",
+      "samples": [
+        {
+          "file": "media/r20_1.png",
+          "review": {
+            "scores": {
+              "wow": 8.0,
+              "want_to_try": 8.3,
+              "craft": 8.0,
+              "prompt_fidelity": 7.5
+            },
+            "hard_fails": [],
+            "mean": 7.95,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "pass",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:23:29+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "pancake_falls",
+      "template_version": "v2"
+    },
+    {
+      "id": "r21",
+      "kind": "image",
+      "prompt": "Macro photograph of a steaming Taiwanese salty soy milk (xian dou jiang) served in a white ceramic bowl on a breakfast shop table, arranged so the food itself becomes a vast miniature landscape: curdled soy milk folded into three rows of snowy white mountain ridges that fill the bowl from the front rim to the back rim, with the nearest ridge rising just behind the front edge, a crispy fried dough stick bridge crossing a river of red chili oil, dried shrimp and pickled radish piled up as rocky foothills, and chopped scallion spread as green meadows. The landscape fills the whole dish from rim to rim, with foreground, middle ground and far distance all densely detailed, every feature built from real edible ingredients with visible food texture, and many tiny toy-scale trees made of a dozen thin whole scallion stalks, each cut to a tiny toy-tree height and planted upright in tight clusters on the dried shrimp foothills and snowy slopes, clearly visible in the foreground, each far smaller than the main food pieces, give it scale. warm morning window light with rising steam drifting between the peaks like mountain mist. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred Taiwanese breakfast shop, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:23:48+00:00",
+      "samples": [
+        {
+          "file": "media/r21_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 6.5,
+              "craft": 7.5,
+              "prompt_fidelity": 5.5
+            },
+            "hard_fails": [
+              "off_prompt"
+            ],
+            "mean": 6.5,
+            "verdict": "reject",
+            "reasons": [
+              "off_prompt",
+              "wow 6.5 < 7.0",
+              "want_to_try 6.5 < 7.5",
+              "prompt_fidelity 5.5 < 7.0"
+            ],
+            "notes": "no trees, single layer of peaks, bare liquid",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:33:39+00:00",
+            "fixes": [
+              {
+                "target": "fill:soy_milk_alps",
+                "replace": "a dozen thin whole scallion stalks, each cut to a tiny toy-tree height and planted upright in tight clusters on the dried shrimp foothills and snowy slopes, clearly visible in the foreground",
+                "with": "dense upright scallion-green mini pine trees planted in forests that cover every mountain slope and foothill, with a visible grove in the front third of the bowl"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "soy_milk_alps",
+      "template_version": "v2"
+    },
+    {
+      "id": "r22",
+      "kind": "image",
+      "prompt": "Macro photograph of a Taiwanese braised pork rice bowl (lu rou fan) served in a small blue-and-white porcelain bowl on a street food stall table, arranged so the food itself becomes a vast miniature landscape: steep ridges of glossy white rice rising in overlapping rows from the front rim to the back rim, dark braised pork sauce flowing down the slopes as winding brown rivers into a pond of sauce at the valley floor, halved braised eggs resting like smooth boulders on the shore, and golden pickled radish spread as meadows between the ridges. The landscape fills the whole dish from rim to rim, with foreground, middle ground and far distance all densely detailed, every feature built from real edible ingredients with visible food texture, and many tiny toy-scale trees made of tiny broccoli florets standing upright in clusters on the slopes, each far smaller than the main food pieces, give it scale. warm tungsten light from a street stall bulb with a fine veil of steam drifting between the ridges. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred night market stall, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:24:55+00:00",
+      "samples": [
+        {
+          "file": "media/r22_1.png",
+          "review": {
+            "scores": {
+              "wow": 5.0,
+              "want_to_try": 5.5,
+              "craft": 7.5,
+              "prompt_fidelity": 5.0
+            },
+            "hard_fails": [
+              "off_prompt"
+            ],
+            "mean": 5.75,
+            "verdict": "reject",
+            "reasons": [
+              "off_prompt",
+              "wow 5.0 < 7.0",
+              "want_to_try 5.5 < 7.5",
+              "prompt_fidelity 5.0 < 7.0"
+            ],
+            "notes": "broccoli not toy-scale, no sauce rivers",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:25:41+00:00",
+            "fixes": [
+              {
+                "target": "fill:lurou_rice_range",
+                "replace": "tiny broccoli florets standing upright in clusters on the slopes",
+                "with": "pinhead-sized broccoli floret crumbs, each no taller than a single rice grain, scattered densely along the ridges and valley floor"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "lurou_rice_range",
+      "template_version": "v2"
+    },
+    {
+      "id": "r23",
+      "kind": "image",
+      "prompt": "Macro photograph of a Taiwanese braised pork rice bowl (lu rou fan) served in a small blue-and-white porcelain bowl on a street food stall table, arranged so the food itself becomes a vast miniature landscape: a mountain range of steep glossy white rice ridges stacked in overlapping rows, with the farthest peaks fading into steam haze at the back rim, several thin glossy braised pork sauce streams winding in S-curves down between the ridges and merging into one wide sauce lake that spans the lower half of the bowl, quail-egg-sized braised egg halves each only a small fraction of the bowl width resting on the lakeshore like smooth boulders, and golden pickled radish spread as meadows between the ridges. The landscape fills the whole dish from rim to rim, with foreground, middle ground and far distance all densely detailed, every feature built from real edible ingredients with visible food texture, and many tiny toy-scale trees made of pinhead-sized broccoli floret crumbs, each no taller than a single rice grain, scattered densely along the ridges and valley floor, each far smaller than the main food pieces, give it scale. warm tungsten light from a street stall bulb with a fine veil of steam drifting between the ridges. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred night market stall, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:26:03+00:00",
+      "samples": [
+        {
+          "file": "media/r23_1.png",
+          "review": {
+            "scores": {
+              "wow": 5.5,
+              "want_to_try": 6.5,
+              "craft": 7.5,
+              "prompt_fidelity": 4.5
+            },
+            "hard_fails": [
+              "off_prompt"
+            ],
+            "mean": 6.0,
+            "verdict": "reject",
+            "reasons": [
+              "off_prompt",
+              "wow 5.5 < 7.0",
+              "want_to_try 6.5 < 7.5",
+              "prompt_fidelity 4.5 < 7.0"
+            ],
+            "notes": "no trees visible, no sauce streams, eggs whole",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:26:46+00:00",
+            "fixes": [
+              {
+                "target": "fill:lurou_rice_range",
+                "replace": "pinhead-sized broccoli floret crumbs, each no taller than a single rice grain, scattered densely along the ridges and valley floor",
+                "with": "dark green broccoli floret crumbs the size of a sesame seed standing upright in clusters on every rice ridge slope and along the sauce shoreline, forming visible forests that shrink toward the back peaks"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "lurou_rice_range",
+      "template_version": "v2"
+    },
+    {
+      "id": "r24",
+      "kind": "image",
+      "prompt": "Macro photograph of a Taiwanese braised pork rice bowl (lu rou fan) served in a small blue-and-white porcelain bowl on a street food stall table, arranged so the food itself becomes a vast miniature landscape: a mountain range of steep glossy white rice ridges spanning the full bowl width in overlapping rows, the farthest rows small and hazy, narrow dark brown sauce rivers with minced pork banks each cutting a visible S-shaped valley down the rice slopes from near the summits into a sauce lake at the front, thumbnail-sized slivers of braised egg white scattered on the lakeshore and mid slopes like smooth boulders with the rice ridges clearly towering above them, and golden pickled radish spread as meadows between the ridges. The landscape fills the whole dish from rim to rim, with foreground, middle ground and far distance all densely detailed, every feature built from real edible ingredients with visible food texture, and many tiny toy-scale trees made of dark green broccoli floret crumbs the size of a sesame seed standing upright in clusters on every rice ridge slope and along the sauce shoreline, forming visible forests that shrink toward the back peaks, each far smaller than the main food pieces, give it scale. warm tungsten light from a street stall bulb with a fine veil of steam drifting between the ridges. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred night market stall, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:27:07+00:00",
+      "samples": [
+        {
+          "file": "media/r24_1.png",
+          "review": {
+            "scores": {
+              "wow": 4.5,
+              "want_to_try": 5.0,
+              "craft": 7.0,
+              "prompt_fidelity": 3.5
+            },
+            "hard_fails": [
+              "off_prompt"
+            ],
+            "mean": 5.0,
+            "verdict": "reject",
+            "reasons": [
+              "off_prompt",
+              "wow 4.5 < 7.0",
+              "want_to_try 5.0 < 7.5",
+              "prompt_fidelity 3.5 < 7.0"
+            ],
+            "notes": "single rice pyramid, broccoli not tiny, no rivers",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:27:49+00:00",
+            "fixes": [
+              {
+                "target": "fill:lurou_rice_range",
+                "replace": "a mountain range of steep glossy white rice ridges spanning the full bowl width in overlapping rows, the farthest rows small and hazy",
+                "with": "five separate white rice peaks of different heights spread across the full bowl width, the back peaks smaller and hazy, with deep dark gaps between the peaks"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "lurou_rice_range",
+      "template_version": "v2"
+    },
+    {
+      "id": "r25",
+      "kind": "image",
+      "prompt": "Macro photograph of a Taiwanese silky tofu pudding dessert (dou hua) served in a wide white ceramic bowl on a dessert stall table, arranged so the food itself becomes a vast miniature landscape: snow-white tofu pudding carved into stepped terraces descending in wide curved tiers to a pool of amber brown sugar ginger syrup, roasted peanuts resting like boulders along the shore, red adzuki beans forming a pebble beach, and dark grass jelly cubes stacked as cliffs on one side. The landscape fills the whole dish from rim to rim, with foreground, middle ground and far distance all densely detailed, every feature built from real edible ingredients with visible food texture, and many tiny toy-scale trees made of tiny fresh mint leaves standing upright in clusters on the terrace edges, each far smaller than the main food pieces, give it scale. soft warm window light with a gentle sheen on the syrup and a thin veil of steam. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred Taiwanese dessert stall, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:28:11+00:00",
+      "samples": [
+        {
+          "file": "media/r25_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.8,
+              "want_to_try": 7.2,
+              "craft": 7.6,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.15,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.8 < 7.0",
+              "want_to_try 7.2 < 7.5"
+            ],
+            "notes": "few tiers, mint too big",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:28:50+00:00",
+            "fixes": [
+              {
+                "target": "fill:douhua_terraces",
+                "replace": "tiny fresh mint leaves standing upright in clusters on the terrace edges",
+                "with": "single mint leaves no bigger than a grain of rice, planted in dense dotted rows along every terrace edge like a tiny forest, far smaller than any peanut"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "douhua_terraces",
+      "template_version": "v2"
+    },
+    {
+      "id": "r26",
+      "kind": "image",
+      "prompt": "Macro photograph of a Taiwanese silky tofu pudding dessert (dou hua) served in a wide white ceramic bowl on a dessert stall table, arranged so the food itself becomes a vast miniature landscape: snow-white tofu pudding carved into many thin concentric rice-paddy terraces that wrap around the whole bowl from rim to rim, each tier edged with a glossy line of amber syrup like irrigation water, spilling down to a winding syrup river with roasted peanut halves as boulders along the bank, red adzuki beans as a pebble beach, and dark grass jelly cubes stacked into a sheer cliff in the far distance. The landscape fills the whole dish from rim to rim, with foreground, middle ground and far distance all densely detailed, every feature built from real edible ingredients with visible food texture, and many tiny toy-scale trees made of single mint leaves no bigger than a grain of rice, planted in dense dotted rows along every terrace edge like a tiny forest, far smaller than any peanut, each far smaller than the main food pieces, give it scale. low golden side light skimming across the terraces so every tier casts a long thin shadow, with a visible layer of white steam drifting low across the valley like morning mist. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred Taiwanese dessert stall, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:29:09+00:00",
+      "samples": [
+        {
+          "file": "media/r26_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 7.0,
+              "craft": 8.0,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [],
+            "mean": 7.0,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.5 < 7.0",
+              "want_to_try 7.0 < 7.5",
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "trees too big, terraces few and thick",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:29:51+00:00",
+            "fixes": [
+              {
+                "target": "fill:douhua_terraces",
+                "replace": "single mint leaves no bigger than a grain of rice, planted in dense dotted rows along every terrace edge like a tiny forest, far smaller than any peanut",
+                "with": "micro-sprigs of chopped mint, each only a few millimetres tall, planted in dotted rows along the terrace edges and clustered on the hilltops"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "douhua_terraces",
+      "template_version": "v2"
+    },
+    {
+      "id": "r27",
+      "kind": "image",
+      "prompt": "Macro photograph of a Taiwanese silky tofu pudding dessert (dou hua) served in a wide white ceramic bowl on a dessert stall table, arranged so the food itself becomes a vast miniature landscape: snow-white tofu pudding carved into very many razor-thin stepped rice-paddy terraces climbing a steep hillside, every tier edged with a bright glossy line of amber syrup that catches the light like flooded paddy water, the terraces curving across the full width of the bowl, spilling down to a winding syrup river with roasted peanut halves as boulders along the bank, red adzuki beans as a pebble beach on the river bank, and dark grass jelly cubes stacked into a sheer cliff in the far distance. The landscape fills the whole dish from rim to rim, with foreground, middle ground and far distance all densely detailed, every feature built from real edible ingredients with visible food texture, and many tiny toy-scale trees made of micro-sprigs of chopped mint, each only a few millimetres tall, planted in dotted rows along the terrace edges and clustered on the hilltops, each far smaller than the main food pieces, give it scale. low golden side light skimming across the terraces so every tier casts a long thin shadow, with a visible layer of white steam drifting low across the valley like morning mist. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred Taiwanese dessert stall, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:30:12+00:00",
+      "samples": [
+        {
+          "file": "media/r27_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.5,
+              "craft": 7.5,
+              "prompt_fidelity": 6.0
+            },
+            "hard_fails": [],
+            "mean": 7.0,
+            "verdict": "reject",
+            "reasons": [
+              "prompt_fidelity 6.0 < 7.0"
+            ],
+            "notes": "syrup lines and far cliff missing",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:31:05+00:00",
+            "fixes": [
+              {
+                "target": "fill:douhua_terraces",
+                "replace": "dark grass jelly cubes stacked into a sheer cliff in the far distance",
+                "with": "a wall of dark glossy grass jelly cubes stacked into a tall black cliff filling the whole far back half of the bowl"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "douhua_terraces",
+      "template_version": "v2"
+    },
+    {
+      "id": "r28",
+      "kind": "image",
+      "prompt": "Macro photograph of a pile of Taiwanese salt-and-pepper fried popcorn chicken (yan su ji) served in a paper takeout bag opened flat on a night market table, arranged so the food itself becomes a vast miniature landscape: crunchy golden fried chicken pieces heaped into a craggy badlands of mesas, ridges and rocky canyons, white pepper powder dusted on the peaks like snow, red chili powder staining the canyon floors like red desert clay, and a winding river of dark soy sauce running through the lowest valley. The landscape fills the whole dish from rim to rim, with foreground, middle ground and far distance all densely detailed, every feature built from real edible ingredients with visible food texture, and many tiny toy-scale trees made of tiny fried basil leaves standing upright in clusters along the canyon rims, each far smaller than the main food pieces, give it scale. warm golden glow from a night market string of bulbs with a haze of fragrant steam rising between the rocks. Shallow depth of field, 60mm macro lens, photorealistic, background of a softly blurred night market street, vertical 3:4, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T02:31:26+00:00",
+      "samples": [
+        {
+          "file": "media/r28_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 8.0,
+              "craft": 7.5,
+              "prompt_fidelity": 7.5
+            },
+            "hard_fails": [],
+            "mean": 7.5,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "pass; reviewer optional suggestions only",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T02:32:01+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "popcorn_chicken_badlands",
+      "template_version": "v2"
+    }
+  ],
+  "master_prompt": "Macro photograph of <dish> served in <vessel>, arranged so the food itself becomes a vast miniature landscape: <terrain>. The landscape fills the whole dish from rim to rim, with foreground, middle ground and far distance all densely detailed, every feature built from real edible ingredients with visible food texture, and many tiny toy-scale trees made of <tree_food>, each far smaller than the main food pieces, give it scale. <light_weather>. Shallow depth of field, 60mm macro lens, photorealistic, background of <backdrop>, vertical 3:4, no text.",
+  "approved": [
+    "media/r20_1.png",
+    "media/r17_1.png",
+    "media/r28_1.png",
+    "media/r18_1.png"
+  ],
+  "copy": {
+    "hook": "你的鹽酥雞，其實是一座酥脆大峽谷 🏜️",
+    "intro": "同一個模板，四種食物：鬆餅、壽司、提拉米蘇、鹽酥雞，都變成一整片可以走進去的微縮地景。複製下面的模板、換掉 6 個空格，你也能把任何一道菜拍成風景。（圖片皆為 AI 生成）",
+    "slot_hints": {
+      "dish": "主角食物，挑質地天然像地形的（酥脆塊像岩石、粉末像沙丘、層層疊像梯田）",
+      "vessel": "盛裝的容器與桌面，保持單純，讓地景佔滿它",
+      "terrain": "食物長成的地貌，寫出每種食材各自扮演的地形（雪山、河流、峽谷、懸崖）",
+      "tree_food": "當作玩具尺寸小樹的食材，越小越有尺度感（香草碎、迷迭香、花椰菜碎）",
+      "light_weather": "光源方向與色溫，加一點霧氣或蒸氣增加縱深",
+      "backdrop": "容器外的背景，保持柔焦"
+    },
+    "why_it_works": [
+      {
+        "clause": "arranged so the food itself becomes a vast miniature landscape",
+        "why": "重點是「食物本身就是地景」，不是在食物旁邊擺模型。讀者看到食材質地變成岩石、雪山、河流，才會有「這是食物？」的第一眼驚奇。"
+      },
+      {
+        "clause": "every feature built from real edible ingredients with visible food texture",
+        "why": "這句要求模型用真食材做出每一個地貌並保留食物質感；實測有些題材（例如小樹）仍會被畫成像模型店的塑膠樹，所以建議挑天然小巧的食材。"
+      },
+      {
+        "clause": "many tiny toy-scale trees made of <tree_food>, each far smaller than the main food pieces",
+        "why": "小樹是比例尺：樹比食物塊小很多，大腦才會自動把一盤菜放大成一片山谷。這也是最容易失敗的地方，食材要選天然小巧的。"
+      },
+      {
+        "clause": "with foreground, middle ground and far distance all densely detailed",
+        "why": "要求前中遠三層都有細節，避免模型只在碗中央堆一座小山、其餘留白。"
+      },
+      {
+        "clause": "Shallow depth of field, 60mm macro lens, photorealistic",
+        "why": "微距加淺景深讓食材質地可信，寫實外殼才撐得起奇幻地景。"
+      }
+    ],
+    "variations": [
+      "把 <dish> 換成一碗牛肉麵，<terrain> 寫成麵條河谷與滷牛肉岩壁",
+      "把 <dish> 換成一盤水餃，<tree_food> 換成香菜末",
+      "把 <light_weather> 換成夜晚路燈光與細雨，同一片地景變成另一種氣氛",
+      "挑戰：選質地一眼像地形的食物（酥脆、粉末、層疊），成功率最高；湯湯水水的最難"
+    ],
+    "english": "One template, four foods: pancakes, sushi, tiramisu and Taiwanese popcorn chicken each become a vast miniature landscape. Copy the template, swap the 6 slots, and turn any dish into scenery. All images are AI generated.",
+    "cta": "你最想把哪道菜變成風景？\nA) 牛肉麵的麵條河谷\nB) 豆腐花的梯田\nC) 蛋糕的奶油雪山\nD) 留言你的菜，我挑一道做下一篇！\n收藏起來，換成你家的菜試試。",
+    "hashtags": [
+      "#Krea2",
+      "#AI繪圖",
+      "#Prompt教學",
+      "#微縮世界",
+      "#PromptTemplate"
+    ],
+    "x_text": "一個模板，四道菜都變成微縮地景 🏜️ 鬆餅、壽司、提拉米蘇、鹽酥雞，食物本身就是山與河。模板與 6 個空格都在最後一張圖，複製後換成你的菜。圖片為 AI 生成。"
+  },
+  "publish": [],
+  "pack": {
+    "slots": [
+      "dish",
+      "vessel",
+      "terrain",
+      "tree_food",
+      "light_weather",
+      "backdrop"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "Macro photograph of <dish> served in <vessel>, arranged so the food itself becomes a vast miniature landscape: <terrain>. The landscape fills the whole dish from rim to rim, every feature built from real edible ingredients with visible food texture, and tiny toy-scale trees made of <tree_food> give it scale. <light_weather>. Shallow depth of field, 60mm macro lens, photorealistic, background of <backdrop>, vertical 3:4, no text."
+      },
+      {
+        "id": "v2",
+        "template": "Macro photograph of <dish> served in <vessel>, arranged so the food itself becomes a vast miniature landscape: <terrain>. The landscape fills the whole dish from rim to rim, with foreground, middle ground and far distance all densely detailed, every feature built from real edible ingredients with visible food texture, and many tiny toy-scale trees made of <tree_food>, each far smaller than the main food pieces, give it scale. <light_weather>. Shallow depth of field, 60mm macro lens, photorealistic, background of <backdrop>, vertical 3:4, no text."
+      }
+    ],
+    "fills": [
+      {
+        "name": "popcorn_chicken_badlands",
+        "label": "鹽酥雞的酥脆岩原",
+        "values": {
+          "dish": "a pile of Taiwanese salt-and-pepper fried popcorn chicken (yan su ji)",
+          "vessel": "a paper takeout bag opened flat on a night market table",
+          "terrain": "crunchy golden fried chicken pieces heaped into a craggy badlands of mesas, ridges and rocky canyons, white pepper powder dusted on the peaks like snow, red chili powder staining the canyon floors like red desert clay, and a winding river of dark soy sauce running through the lowest valley",
+          "tree_food": "tiny fried basil leaves standing upright in clusters along the canyon rims",
+          "light_weather": "warm golden glow from a night market string of bulbs with a haze of fragrant steam rising between the rocks",
+          "backdrop": "a softly blurred night market street"
+        },
+        "edits": []
+      },
+      {
+        "name": "tiramisu_dunes",
+        "label": "提拉米蘇的可可沙漠",
+        "values": {
+          "dish": "a large rectangular slice of tiramisu with a thick cocoa powder top",
+          "vessel": "a rustic ceramic baking dish on a wooden cafe table",
+          "terrain": "three or four rows of steep cocoa dunes, each with a thin sharp crest line, dense wind-ripple texture on every slope and a dark shadow on the lee side, repeating toward the far wall of the dish so the horizon looks distant, the camera low at table height just above the dune tops, a cluster of ladyfinger sponge slabs of different heights, each half-buried and leaning at a different angle with eroded stepped sides and cocoa dust drifted against their bases like a mesa range, a dark espresso oasis lake in the lowest valley, and two small cream mascarpone plateaus with cocoa-streaked edges at the far side of the dish",
+          "tree_food": "tiny mint leaves planted upright around the espresso lake like palm groves",
+          "light_weather": "low golden afternoon light raking across the dunes with a faint dusting of cocoa haze in the air",
+          "backdrop": "a softly blurred cozy cafe"
+        },
+        "edits": [
+          {
+            "dish": "a large rectangular slice of tiramisu with a thick cocoa powder top",
+            "vessel": "a rustic ceramic baking dish on a wooden cafe table",
+            "terrain": "rolling cocoa powder sand dunes with sharp wind-carved crests stretching from one rim to the other, jagged ladyfinger sponge cliffs breaking through the dunes like desert mesas, a dark espresso oasis lake in the lowest valley, and cream-colored mascarpone plateaus catching the light",
+            "tree_food": "tiny mint leaves planted upright around the espresso lake like palm groves",
+            "light_weather": "low golden afternoon light raking across the dunes with a faint dusting of cocoa haze in the air",
+            "backdrop": "a softly blurred cozy cafe"
+          },
+          {
+            "dish": "a large rectangular slice of tiramisu with a thick cocoa powder top",
+            "vessel": "a rustic ceramic baking dish on a wooden cafe table",
+            "terrain": "cocoa powder dunes with razor-sharp wind-carved crests, fine ripple lines on the windward slopes and a deep shadow side on each ridge, stretching from one rim to the other, three tall tan ladyfinger sponge slabs standing on edge and jutting up through the cocoa dunes like flat-topped desert mesas with their soaked brown tops and pale sponge sides clearly visible, a dark espresso oasis lake in the lowest valley, and two small cream mascarpone plateaus with cocoa-streaked edges at the far side of the dish so the dunes continue to the dish walls",
+            "tree_food": "tiny mint leaves planted upright around the espresso lake like palm groves",
+            "light_weather": "low golden afternoon light raking across the dunes with a faint dusting of cocoa haze in the air",
+            "backdrop": "a softly blurred cozy cafe"
+          }
+        ]
+      },
+      {
+        "name": "pancake_falls",
+        "label": "鬆餅山的糖漿瀑布",
+        "values": {
+          "dish": "a tall stack of fluffy pancakes",
+          "vessel": "a speckled enamel plate",
+          "terrain": "mountain ranges folded from torn layers of fluffy pancake, with a thick ribbon of golden maple syrup pouring over the tallest pancake cliff edge in a clear vertical waterfall into a lake of crushed blueberries below, powdered sugar snow resting on the peaks, and a butter-yellow meadow in the foreground, the mountains and trees shaped directly from the food itself",
+          "tree_food": "rosemary sprigs trimmed to about one centimetre, standing upright as conifers only on the pancake slopes and meadow inside the plate",
+          "light_weather": "soft golden sunrise light skimming across the syrup",
+          "backdrop": "a softly blurred sunny kitchen"
+        },
+        "edits": [
+          {
+            "dish": "a tall stack of fluffy pancakes",
+            "vessel": "a speckled enamel plate",
+            "terrain": "layered pancake mountains with a golden maple syrup waterfall pouring down the cliffs into a blueberry lake, powdered sugar snow resting on the peaks, and a butter-yellow meadow in the foreground",
+            "tree_food": "fresh rosemary sprigs",
+            "light_weather": "soft golden sunrise light skimming across the syrup",
+            "backdrop": "a softly blurred sunny kitchen"
+          },
+          {
+            "dish": "a tall stack of fluffy pancakes",
+            "vessel": "a speckled enamel plate",
+            "terrain": "mountain ranges folded from torn layers of fluffy pancake, with a golden maple syrup waterfall pouring down the cliffs into a lake of crushed blueberries, powdered sugar snow resting on the peaks, and a butter-yellow meadow in the foreground, the mountains and trees shaped directly from the food itself",
+            "tree_food": "fresh rosemary sprigs standing upright as conifers",
+            "light_weather": "soft golden sunrise light skimming across the syrup",
+            "backdrop": "a softly blurred sunny kitchen"
+          }
+        ]
+      },
+      {
+        "name": "sushi_terraces",
+        "label": "壽司盤的海岸梯田",
+        "values": {
+          "dish": "a sushi platter",
+          "vessel": "a black lacquer tray",
+          "terrain": "terraced rice paddies of sushi rice stepping down to a calm sea of clear soy sauce, with orange salmon sashimi cliffs, a forest of nori-sheet pines, and a mossy green wasabi hill",
+          "tree_food": "fresh dill sprigs",
+          "light_weather": "soft side light from a window with a gentle sheen on the soy sauce sea",
+          "backdrop": "a softly blurred dark wooden counter"
+        },
+        "edits": []
+      }
+    ],
+    "swapped": [
+      {
+        "name": "hotpot_canyon",
+        "label": "麻辣鍋的火紅峽谷",
+        "values": {
+          "dish": "a bubbling spicy hotpot",
+          "vessel": "a black cast-iron pot",
+          "terrain": "a glowing red chili broth river winding in an S-curve between two steep canyon walls, the left wall built from tofu blocks stacked into sheer cliffs and the right wall from sliced beef layered into striped rock strata, with enoki mushroom grass plains rolling along both banks and a narrow stretch of bare broth in the foreground, shot from just above the rim with the lens aimed across the pot so the tofu cliffs tower like distant escarpments and the broccoli trees look tiny beside them",
+          "tree_food": "broccoli florets",
+          "light_weather": "warm orange glow from the simmering broth with soft steam clouds hanging over the canyon",
+          "backdrop": "a dim blurred restaurant table"
+        },
+        "replaced_by": "mango_ice_glacier"
+      },
+      {
+        "name": "mango_ice_glacier",
+        "label": "芒果牛奶冰的冰河山谷",
+        "values": {
+          "dish": "a tall Taiwanese mango milk shaved ice",
+          "vessel": "a wide white porcelain bowl on a dessert shop table",
+          "terrain": "five separate snow-white shaved-ice peaks of different heights standing shoulder to shoulder from the left rim to the right rim of the bowl, with a wide golden mango puree lake filling the valley between the front two peaks and two thin mango sauce rivers flowing into it from the back ridges, thick white condensed milk glaciers sliding down the saddles between the peaks and ending in the golden lake, and diced mango boulders scattered along the shoreline",
+          "tree_food": "dense clusters of finely chopped fresh mint and basil shreds pressed into the ice slopes, forming dark green forests of tiny conifer shapes",
+          "light_weather": "cool bright daylight from a shop window with a frosty haze drifting over the peaks",
+          "backdrop": "a softly blurred Taiwanese dessert shop"
+        },
+        "replaced_by": "tiramisu_dunes"
+      },
+      {
+        "name": "soy_milk_alps",
+        "label": "台灣早餐店的鹹豆漿雪山",
+        "values": {
+          "dish": "a steaming Taiwanese salty soy milk (xian dou jiang)",
+          "vessel": "a white ceramic bowl on a breakfast shop table",
+          "terrain": "curdled soy milk folded into three rows of snowy white mountain ridges that fill the bowl from the front rim to the back rim, with the nearest ridge rising just behind the front edge, a crispy fried dough stick bridge crossing a river of red chili oil, dried shrimp and pickled radish piled up as rocky foothills, and chopped scallion spread as green meadows",
+          "tree_food": "a dozen thin whole scallion stalks, each cut to a tiny toy-tree height and planted upright in tight clusters on the dried shrimp foothills and snowy slopes, clearly visible in the foreground",
+          "light_weather": "warm morning window light with rising steam drifting between the peaks like mountain mist",
+          "backdrop": "a softly blurred Taiwanese breakfast shop"
+        },
+        "replaced_by": "lurou_rice_range"
+      },
+      {
+        "name": "lurou_rice_range",
+        "label": "台灣滷肉飯的醬汁山脈",
+        "values": {
+          "dish": "a Taiwanese braised pork rice bowl (lu rou fan)",
+          "vessel": "a small blue-and-white porcelain bowl on a street food stall table",
+          "terrain": "a mountain range of steep glossy white rice ridges spanning the full bowl width in overlapping rows, the farthest rows small and hazy, narrow dark brown sauce rivers with minced pork banks each cutting a visible S-shaped valley down the rice slopes from near the summits into a sauce lake at the front, thumbnail-sized slivers of braised egg white scattered on the lakeshore and mid slopes like smooth boulders with the rice ridges clearly towering above them, and golden pickled radish spread as meadows between the ridges",
+          "tree_food": "dark green broccoli floret crumbs the size of a sesame seed standing upright in clusters on every rice ridge slope and along the sauce shoreline, forming visible forests that shrink toward the back peaks",
+          "light_weather": "warm tungsten light from a street stall bulb with a fine veil of steam drifting between the ridges",
+          "backdrop": "a softly blurred night market stall"
+        },
+        "replaced_by": "douhua_terraces"
+      },
+      {
+        "name": "douhua_terraces",
+        "label": "台灣豆花的薑汁梯田",
+        "values": {
+          "dish": "a Taiwanese silky tofu pudding dessert (dou hua)",
+          "vessel": "a wide white ceramic bowl on a dessert stall table",
+          "terrain": "snow-white tofu pudding carved into very many razor-thin stepped rice-paddy terraces climbing a steep hillside, every tier edged with a bright glossy line of amber syrup that catches the light like flooded paddy water, the terraces curving across the full width of the bowl, spilling down to a winding syrup river with roasted peanut halves as boulders along the bank, red adzuki beans as a pebble beach on the river bank, and dark grass jelly cubes stacked into a sheer cliff in the far distance",
+          "tree_food": "micro-sprigs of chopped mint, each only a few millimetres tall, planted in dotted rows along the terrace edges and clustered on the hilltops",
+          "light_weather": "low golden side light skimming across the terraces so every tier casts a long thin shadow, with a visible layer of white steam drifting low across the valley like morning mist",
+          "backdrop": "a softly blurred Taiwanese dessert stall"
+        },
+        "replaced_by": "popcorn_chicken_badlands"
+      }
+    ]
+  },
+  "approved_round": "pack:v2",
+  "approved_variants": [
+    "pancake_falls",
+    "sushi_terraces",
+    "popcorn_chicken_badlands",
+    "tiramisu_dunes"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r20_1.png",
+        "media/r17_1.png",
+        "media/r28_1.png",
+        "media/r18_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r20_1.png",
+        "media/r17_1.png",
+        "media/r28_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": 179
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r20_1.png",
+        "media/r17_1.png",
+        "media/r28_1.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r20_1.png",
+        "media/r17_1.png",
+        "media/r28_1.png"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "rejected",
+    "digest": "f00b88d48e0b",
+    "message_id": 1580049852140753051,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-09T02:33:57+00:00",
+    "by": "844044658216271904",
+    "reason": "我希望它可以是整個地形，不是一個餐盒，這樣根本不是食物地形，而就是食物裝飾，一點都不特別啊",
+    "at": "2026-12-09T02:36:59+00:00"
+  }
+}

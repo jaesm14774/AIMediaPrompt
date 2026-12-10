@@ -1,0 +1,826 @@
+{
+  "version": 1,
+  "title": "每日 10：毛孩犯行紀念銅像",
+  "created": "2026-12-09T23:47:56+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 17,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Photorealistic photo of a city square at golden hour. A solemn bronze monument about twice life size honors a orange cat: the bronze orange cat stands in a grand heroic pose while proudly destroying a bronze coffee mug, with the damage clearly visible. At the foot of the stone pedestal, the real living orange cat is doing it again right now to a real coffee mug, looking completely unbothered. Beside it, a tired office worker kneels and respectfully offers a brand new coffee mug with both hands. A few passersby take photos with their phones. Blank stone pedestal, no plaque writing, no text anywhere, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T23:48:37+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.6,
+              "want_to_try": 7.8,
+              "craft": 7.8,
+              "prompt_fidelity": 8.8
+            },
+            "hard_fails": [],
+            "mean": 8.0,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T23:53:32+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "cat_mug",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Photorealistic photo of a city square at golden hour. A solemn bronze monument about twice life size honors a corgi: the bronze corgi stands in a grand heroic pose while proudly destroying a bronze house slipper, with the damage clearly visible. At the foot of the stone pedestal, the real living corgi is doing it again right now to a real house slipper, looking completely unbothered. Beside it, a tired office worker kneels and respectfully offers a brand new house slipper with both hands. A few passersby take photos with their phones. Blank stone pedestal, no plaque writing, no text anywhere, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T23:49:17+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.1,
+              "want_to_try": 7.5,
+              "craft": 7.7,
+              "prompt_fidelity": 7.7
+            },
+            "hard_fails": [],
+            "mean": 7.5,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T23:53:33+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "corgi_slipper",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Photorealistic photo of a city square at golden hour. A solemn bronze monument about twice life size honors a white rabbit: the bronze white rabbit stands in a grand heroic pose while proudly destroying a bronze phone charger cable, with the damage clearly visible. At the foot of the stone pedestal, the real living white rabbit is doing it again right now to a real phone charger cable, looking completely unbothered. Beside it, a tired office worker kneels and respectfully offers a brand new phone charger cable with both hands. A few passersby take photos with their phones. Blank stone pedestal, no plaque writing, no text anywhere, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T23:49:53+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.2,
+              "want_to_try": 6.5,
+              "craft": 6.3,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [
+              "anatomy_or_count"
+            ],
+            "mean": 6.38,
+            "verdict": "reject",
+            "reasons": [
+              "anatomy_or_count",
+              "wow 6.2 < 7.0",
+              "want_to_try 6.5 < 7.5",
+              "craft 6.3 < 7.0",
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T23:53:34+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "about twice life size",
+                "with": "towering high over the people"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "rabbit_cable",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "Photorealistic photo of a city square at golden hour. A solemn bronze monument about twice life size honors a husky dog: the bronze husky dog stands in a grand heroic pose while proudly destroying a bronze sofa cushion, with the damage clearly visible. At the foot of the stone pedestal, the real living husky dog is doing it again right now to a real sofa cushion, looking completely unbothered. Beside it, a tired office worker kneels and respectfully offers a brand new sofa cushion with both hands. A few passersby take photos with their phones. Blank stone pedestal, no plaque writing, no text anywhere, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T23:50:33+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.5,
+              "want_to_try": 7.5,
+              "craft": 6.0,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [
+              "anatomy_or_count"
+            ],
+            "mean": 7.25,
+            "verdict": "reject",
+            "reasons": [
+              "anatomy_or_count",
+              "craft 6.0 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-09T23:53:34+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "about twice life size",
+                "with": "towering high over the people"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "husky_sofa",
+      "template_version": "v1"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "Photorealistic photo of a city square at golden hour. A towering solemn bronze monument honors a orange cat: the bronze orange cat strikes a grand heroic pose on its own natural animal paws, its belly sculpted as one smooth continuous surface, while proudly destroying an oversized bronze coffee mug with big obvious damage. The stone pedestal is very short, so the statue and the real pet fill the frame together. In front of it, the real living orange cat is caught mid-act wrecking a real coffee mug, with large torn or spilled pieces flying, while staring smugly straight into the camera. Beside it, a dishevelled Taiwanese office worker with a face of total surrender drops to both knees, bows deeply and lifts a matching brand new coffee mug high overhead with both hands like a sacred tribute. A few passersby take photos with their phones. Every surface is plain and unmarked, no text anywhere, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T23:54:26+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "cat_mug",
+      "template_version": "v2"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "Photorealistic photo of a city square at golden hour. A towering solemn bronze monument honors a corgi: the bronze corgi strikes a grand heroic pose on its own natural animal paws, its belly sculpted as one smooth continuous surface, while proudly destroying an oversized bronze house slipper with big obvious damage. The stone pedestal is very short, so the statue and the real pet fill the frame together. In front of it, the real living corgi is caught mid-act wrecking a real house slipper, with large torn or spilled pieces flying, while staring smugly straight into the camera. Beside it, a dishevelled Taiwanese office worker with a face of total surrender drops to both knees, bows deeply and lifts a matching brand new house slipper high overhead with both hands like a sacred tribute. A few passersby take photos with their phones. Every surface is plain and unmarked, no text anywhere, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T23:55:13+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi_slipper",
+      "template_version": "v2"
+    },
+    {
+      "id": "r07",
+      "kind": "image",
+      "prompt": "Photorealistic photo of a city square at golden hour. A towering solemn bronze monument honors a white rabbit: the bronze white rabbit strikes a grand heroic pose on its own natural animal paws, its belly sculpted as one smooth continuous surface, while proudly destroying an oversized bronze toilet paper roll with big obvious damage. The stone pedestal is very short, so the statue and the real pet fill the frame together. In front of it, the real living white rabbit is caught mid-act wrecking a real toilet paper roll, with large torn or spilled pieces flying, while staring smugly straight into the camera. Beside it, a dishevelled Taiwanese office worker with a face of total surrender drops to both knees, bows deeply and lifts a matching brand new toilet paper roll high overhead with both hands like a sacred tribute. A few passersby take photos with their phones. Every surface is plain and unmarked, no text anywhere, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T23:56:02+00:00",
+      "samples": [
+        {
+          "file": "media/r07_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "rabbit_tissue",
+      "template_version": "v2"
+    },
+    {
+      "id": "r08",
+      "kind": "image",
+      "prompt": "Photorealistic photo of a city square at golden hour. A towering solemn bronze monument honors a husky dog: the bronze husky dog strikes a grand heroic pose on its own natural animal paws, its belly sculpted as one smooth continuous surface, while proudly destroying an oversized bronze sofa cushion with big obvious damage. The stone pedestal is very short, so the statue and the real pet fill the frame together. In front of it, the real living husky dog is caught mid-act wrecking a real sofa cushion, with large torn or spilled pieces flying, while staring smugly straight into the camera. Beside it, a dishevelled Taiwanese office worker with a face of total surrender drops to both knees, bows deeply and lifts a matching brand new sofa cushion high overhead with both hands like a sacred tribute. A few passersby take photos with their phones. Every surface is plain and unmarked, no text anywhere, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T23:56:51+00:00",
+      "samples": [
+        {
+          "file": "media/r08_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "husky_sofa",
+      "template_version": "v2"
+    },
+    {
+      "id": "r09",
+      "kind": "image",
+      "prompt": "Photorealistic photo of a city square at golden hour. A towering solemn bronze monument honors a female husky dog: the bronze female husky dog strikes a grand heroic pose on its own natural animal paws, its belly sculpted as one smooth continuous surface, while proudly destroying an oversized bronze sofa cushion with big obvious damage. The stone pedestal is very short, so the statue and the real pet fill the frame together. In front of it, the real living female husky dog is caught mid-act wrecking a real sofa cushion, with large torn or spilled pieces flying, while staring smugly straight into the camera. Beside it, a dishevelled Taiwanese office worker with a face of total surrender drops to both knees, bows deeply and lifts a matching brand new sofa cushion high overhead with both hands like a sacred tribute. A few passersby take photos with their phones. Every surface is plain and unmarked, no text anywhere, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T23:58:02+00:00",
+      "samples": [
+        {
+          "file": "media/r09_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "husky_sofa",
+      "template_version": "v2"
+    },
+    {
+      "id": "r10",
+      "kind": "image",
+      "prompt": "Photorealistic photo of a city square at golden hour. A towering solemn bronze monument honors a female corgi: the bronze female corgi strikes a grand heroic pose on its own natural animal paws, its belly sculpted as one smooth continuous surface, while proudly destroying an oversized bronze house slipper with big obvious damage. The stone pedestal is very short, so the statue and the real pet fill the frame together. In front of it, the real living female corgi is caught mid-act wrecking a real house slipper, with large torn or spilled pieces flying, while staring smugly straight into the camera. Beside it, a dishevelled Taiwanese office worker with a face of total surrender drops to both knees, bows deeply and lifts a matching brand new house slipper high overhead with both hands like a sacred tribute. A few passersby take photos with their phones. Every surface is plain and unmarked, no text anywhere, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-09T23:59:00+00:00",
+      "samples": [
+        {
+          "file": "media/r10_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi_slipper",
+      "template_version": "v2"
+    },
+    {
+      "id": "r11",
+      "kind": "image",
+      "prompt": "Photorealistic photo of a Taipei city square at golden hour. A towering solemn bronze monument honors a orange cat: the bronze orange cat sits upright like a proud guardian lion, haunches and thighs resting flat on the plinth and covering its whole underside, one front paw planted heroically on an oversized bronze coffee mug that it has destroyed, with big obvious damage. The stone pedestal is very short, so the statue and the real pet fill the frame together. In front of it, the real living orange cat is caught mid-act wrecking a real coffee mug, with large torn or spilled pieces flying, while staring smugly straight into the camera. Beside it, a dishevelled Taiwanese office worker with a face of total surrender drops to both knees, bows deeply and lifts a matching brand new coffee mug high overhead with both hands like a sacred tribute. A few passersby take photos with their phones. Every surface is plain and unmarked, no text anywhere, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T00:00:07+00:00",
+      "samples": [
+        {
+          "file": "media/r11_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.1,
+              "want_to_try": 8.2,
+              "craft": 7.8,
+              "prompt_fidelity": 7.7
+            },
+            "hard_fails": [],
+            "mean": 7.95,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T00:05:45+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "cat_mug",
+      "template_version": "v3"
+    },
+    {
+      "id": "r12",
+      "kind": "image",
+      "prompt": "Photorealistic photo of a Taipei city square at golden hour. A towering solemn bronze monument honors a female corgi: the bronze female corgi sits upright like a proud guardian lion, haunches and thighs resting flat on the plinth and covering its whole underside, one front paw planted heroically on an oversized bronze house slipper that it has destroyed, with big obvious damage. The stone pedestal is very short, so the statue and the real pet fill the frame together. In front of it, the real living female corgi is caught mid-act wrecking a real house slipper, with large torn or spilled pieces flying, while staring smugly straight into the camera. Beside it, a dishevelled Taiwanese office worker with a face of total surrender drops to both knees, bows deeply and lifts a matching brand new house slipper high overhead with both hands like a sacred tribute. A few passersby take photos with their phones. Every surface is plain and unmarked, no text anywhere, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T00:01:04+00:00",
+      "samples": [
+        {
+          "file": "media/r12_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.3,
+              "want_to_try": 7.4,
+              "craft": 7.6,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.33,
+            "verdict": "reject",
+            "reasons": [
+              "want_to_try 7.4 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T00:05:46+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "lifts a matching brand new <thing> high overhead",
+                "with": "raises a matching brand new <thing> far above his bowed head toward the real <pet>"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "corgi_slipper",
+      "template_version": "v3"
+    },
+    {
+      "id": "r13",
+      "kind": "image",
+      "prompt": "Photorealistic photo of a Taipei city square at golden hour. A towering solemn bronze monument honors a white rabbit: the bronze white rabbit sits upright like a proud guardian lion, haunches and thighs resting flat on the plinth and covering its whole underside, one front paw planted heroically on an oversized bronze toilet paper roll that it has destroyed, with big obvious damage. The stone pedestal is very short, so the statue and the real pet fill the frame together. In front of it, the real living white rabbit is caught mid-act wrecking a real toilet paper roll, with large torn or spilled pieces flying, while staring smugly straight into the camera. Beside it, a dishevelled Taiwanese office worker with a face of total surrender drops to both knees, bows deeply and lifts a matching brand new toilet paper roll high overhead with both hands like a sacred tribute. A few passersby take photos with their phones. Every surface is plain and unmarked, no text anywhere, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T00:01:44+00:00",
+      "samples": [
+        {
+          "file": "media/r13_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.1,
+              "want_to_try": 7.3,
+              "craft": 7.7,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.28,
+            "verdict": "reject",
+            "reasons": [
+              "want_to_try 7.3 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T00:05:46+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "lifts a matching brand new <thing> high overhead",
+                "with": "raises a matching brand new <thing> far above his bowed head toward the real <pet>"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "rabbit_tissue",
+      "template_version": "v3"
+    },
+    {
+      "id": "r14",
+      "kind": "image",
+      "prompt": "Photorealistic photo of a Taipei city square at golden hour. A towering solemn bronze monument honors a female husky dog: the bronze female husky dog sits upright like a proud guardian lion, haunches and thighs resting flat on the plinth and covering its whole underside, one front paw planted heroically on an oversized bronze sofa cushion that it has destroyed, with big obvious damage. The stone pedestal is very short, so the statue and the real pet fill the frame together. In front of it, the real living female husky dog is caught mid-act wrecking a real sofa cushion, with large torn or spilled pieces flying, while staring smugly straight into the camera. Beside it, a dishevelled Taiwanese office worker with a face of total surrender drops to both knees, bows deeply and lifts a matching brand new sofa cushion high overhead with both hands like a sacred tribute. A few passersby take photos with their phones. Every surface is plain and unmarked, no text anywhere, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T00:02:23+00:00",
+      "samples": [
+        {
+          "file": "media/r14_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.4,
+              "want_to_try": 7.4,
+              "craft": 7.2,
+              "prompt_fidelity": 6.8
+            },
+            "hard_fails": [],
+            "mean": 7.2,
+            "verdict": "reject",
+            "reasons": [
+              "want_to_try 7.4 < 7.5",
+              "prompt_fidelity 6.8 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T00:05:47+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "lifts a matching brand new <thing> high overhead",
+                "with": "raises a matching brand new <thing> far above his bowed head toward the real <pet>"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "husky_sofa",
+      "template_version": "v3"
+    },
+    {
+      "id": "r15",
+      "kind": "image",
+      "prompt": "Photorealistic photo of a Taipei city square at golden hour. A towering solemn bronze monument honors a corgi: the bronze corgi sits upright like a proud guardian lion, haunches and thighs resting flat on the plinth and covering its whole underside, one front paw planted heroically on an oversized bronze fluffy house slipper that it has destroyed, with big obvious damage. The stone pedestal is very short, so the statue and the real pet fill the frame together. In front of it, the real living corgi is caught mid-act wrecking a real fluffy house slipper, with large torn or spilled pieces flying, while staring smugly straight into the camera. Beside it, a dishevelled Taiwanese office worker with a face of total surrender drops to both knees, bows deeply and lifts a matching brand new fluffy house slipper high overhead with both hands like a sacred tribute. A few passersby take photos with their phones. Every surface is plain and unmarked, no text anywhere, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T00:06:46+00:00",
+      "samples": [
+        {
+          "file": "media/r15_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.0,
+              "want_to_try": 8.3,
+              "craft": 7.9,
+              "prompt_fidelity": 7.5
+            },
+            "hard_fails": [],
+            "mean": 7.93,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T00:10:45+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "corgi_slipper",
+      "template_version": "v3"
+    },
+    {
+      "id": "r16",
+      "kind": "image",
+      "prompt": "Photorealistic photo of a Taipei city square at golden hour. A towering solemn bronze monument honors a white rabbit: the bronze white rabbit sits upright like a proud guardian lion, haunches and thighs resting flat on the plinth and covering its whole underside, one front paw planted heroically on an oversized bronze toilet paper roll that it has destroyed, with big obvious damage. The stone pedestal is very short, so the statue and the real pet fill the frame together. In front of it, the real living white rabbit is caught mid-act wrecking a real toilet paper roll, with large torn or spilled pieces flying, while staring smugly straight into the camera. Beside it, a dishevelled Taiwanese office worker with a face of total surrender drops to both knees, bows deeply and lifts a matching brand new toilet paper roll high overhead with both hands like a sacred tribute. A few passersby take photos with their phones. Every surface is plain and unmarked, no text anywhere, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T00:07:25+00:00",
+      "samples": [
+        {
+          "file": "media/r16_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.6,
+              "want_to_try": 8.2,
+              "craft": 8.0,
+              "prompt_fidelity": 7.6
+            },
+            "hard_fails": [],
+            "mean": 7.85,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T00:10:46+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "rabbit_tissue",
+      "template_version": "v3"
+    },
+    {
+      "id": "r17",
+      "kind": "image",
+      "prompt": "Photorealistic photo of a Taipei city square at golden hour. A towering solemn bronze monument honors a husky dog: the bronze husky dog sits upright like a proud guardian lion, haunches and thighs resting flat on the plinth and covering its whole underside, one front paw planted heroically on an oversized bronze sofa cushion that it has destroyed, with big obvious damage. The stone pedestal is very short, so the statue and the real pet fill the frame together. In front of it, the real living husky dog is caught mid-act wrecking a real sofa cushion, with large torn or spilled pieces flying, while staring smugly straight into the camera. Beside it, a dishevelled Taiwanese office worker with a face of total surrender drops to both knees, bows deeply and lifts a matching brand new sofa cushion high overhead with both hands like a sacred tribute. A few passersby take photos with their phones. Every surface is plain and unmarked, no text anywhere, vertical 3:4.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T00:08:14+00:00",
+      "samples": [
+        {
+          "file": "media/r17_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.0,
+              "want_to_try": 8.4,
+              "craft": 7.7,
+              "prompt_fidelity": 8.2
+            },
+            "hard_fails": [],
+            "mean": 8.07,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T00:10:47+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "husky_sofa",
+      "template_version": "v3"
+    }
+  ],
+  "master_prompt": "Photorealistic photo of a Taipei city square at golden hour. A towering solemn bronze monument honors a <pet>: the bronze <pet> sits upright like a proud guardian lion, haunches and thighs resting flat on the plinth and covering its whole underside, one front paw planted heroically on an oversized bronze <thing> that it has destroyed, with big obvious damage. The stone pedestal is very short, so the statue and the real pet fill the frame together. In front of it, the real living <pet> is caught mid-act wrecking a real <thing>, with large torn or spilled pieces flying, while staring smugly straight into the camera. Beside it, a dishevelled Taiwanese office worker with a face of total surrender drops to both knees, bows deeply and lifts a matching brand new <thing> high overhead with both hands like a sacred tribute. A few passersby take photos with their phones. Every surface is plain and unmarked, no text anywhere, vertical 3:4.",
+  "approved": [
+    "media/r11_1.jpg",
+    "media/r15_1.jpg",
+    "media/r17_1.jpg",
+    "media/r16_1.jpg"
+  ],
+  "copy": {
+    "hook": "我家那隻拆了東西，結果市中心幫牠立了銅像 🏛️",
+    "intro": "只要填兩個詞：寵物，加上牠弄壞的東西。銅像紀念牠的罪行，本尊在旁邊當場再犯，主人跪著獻上全新的一個。\n🐱 橘貓＋馬克杯\n🐶 柯基＋毛拖鞋\n🐺 哈士奇＋抱枕\n🐰 白兔＋衛生紙\n模板已經寫好廣場、坐姿銅像、現行犯和跪拜的主人。你只要換那兩個詞。（圖片皆為 AI 生成）",
+    "slot_hints": {
+      "pet": "寵物（英文 1–3 個字）：orange cat、corgi、husky dog、white rabbit",
+      "thing": "牠最常弄壞的東西（英文 1–4 個字）：coffee mug、toilet paper roll、sofa cushion、fluffy house slipper。挑壞掉一眼看得出來的；充電線這類細線在手機上看不出咬壞"
+    },
+    "why_it_works": [
+      {
+        "clause": "A towering solemn bronze monument honors a <pet>",
+        "why": "用最莊重的銅像紀念最丟臉的事，反差本身就是笑點。"
+      },
+      {
+        "clause": "the bronze <pet> sits upright like a proud guardian lion ... covering its whole underside",
+        "why": "坐姿像鎮守的石獅，氣派；也避免銅像腹部畫出不適合公開的細節（站姿時實際發生過）。"
+      },
+      {
+        "clause": "the real living <pet> is caught mid-act wrecking a real <thing> ... staring smugly straight into the camera",
+        "why": "紀念碑才剛立好，本尊當場再犯還看鏡頭，第二個笑點。"
+      },
+      {
+        "clause": "a dishevelled Taiwanese office worker ... lifts a matching brand new <thing>",
+        "why": "跪著獻上全新的受害物，養寵物的人一看就認出自己。"
+      },
+      {
+        "clause": "no text anywhere",
+        "why": "不讓 AI 生碑文，避免亂碼字。"
+      }
+    ],
+    "variations": [
+      "換成 black cat ＋ potted plant",
+      "換成 golden retriever ＋ sneaker",
+      "換成 hamster ＋ tissue box",
+      "換成 parrot ＋ pencil"
+    ],
+    "english": "Your pet's worst crime, honored with a bronze monument. Fill in two words: the pet and the thing it wrecks. The statue celebrates it, the real pet does it again, and the owner offers a new one. All images are AI generated.",
+    "cta": "你家那隻的「前科」是什麼？\n留言「寵物＋弄壞的東西」，我挑幾個幫牠立銅像！\n收藏起來，換成你的兩個詞試試。",
+    "hashtags": [
+      "#NanoBanana3",
+      "#AI繪圖",
+      "#Prompt教學",
+      "#寵物日常",
+      "#PromptTemplate"
+    ],
+    "x_text": "寵物弄壞東西，市中心幫牠立銅像。只填兩個詞：寵物＋弄壞的東西。橘貓馬克杯、柯基毛拖鞋、哈士奇抱枕。模板在最後一張圖。圖片為 AI 生成。"
+  },
+  "publish": [
+    {
+      "platform": "facebook_profile",
+      "external_id": "30223549643982154",
+      "status": "published",
+      "verified": true,
+      "visibility": "public",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "",
+        "media_count": 5,
+        "audience": "所有人"
+      },
+      "at": "2026-12-10T00:24:09+00:00"
+    },
+    {
+      "platform": "twitter",
+      "external_id": "https://x.com/jaesm14774/status/2130820991182069784",
+      "status": "published",
+      "verified": true,
+      "visibility": "public",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://x.com/jaesm14774/status/2130820991182069784",
+        "media_count": 4,
+        "dropped_media": 0
+      },
+      "at": "2026-12-10T00:24:59+00:00"
+    },
+    {
+      "platform": "fbgroup_3208727879422567",
+      "external_id": "https://www.facebook.com/groups/3208727879422567/posts/4133832223578790/",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/groups/3208727879422567/posts/4133832223578790/",
+        "media_count": 4,
+        "group_id": "3208727879422567",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-10T00:25:30+00:00"
+    },
+    {
+      "platform": "fbgroup_592850912909945",
+      "external_id": "https://www.facebook.com/groups/592850912909945/posts/1548215884040105/",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/groups/592850912909945/posts/1548215884040105/",
+        "media_count": 4,
+        "group_id": "592850912909945",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-10T00:30:55+00:00"
+    }
+  ],
+  "pack": {
+    "slots": [
+      "pet",
+      "thing"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "Photorealistic photo of a city square at golden hour. A solemn bronze monument about twice life size honors a <pet>: the bronze <pet> stands in a grand heroic pose while proudly destroying a bronze <thing>, with the damage clearly visible. At the foot of the stone pedestal, the real living <pet> is doing it again right now to a real <thing>, looking completely unbothered. Beside it, a tired office worker kneels and respectfully offers a brand new <thing> with both hands. A few passersby take photos with their phones. Blank stone pedestal, no plaque writing, no text anywhere, vertical 3:4."
+      },
+      {
+        "id": "v2",
+        "template": "Photorealistic photo of a city square at golden hour. A towering solemn bronze monument honors a <pet>: the bronze <pet> strikes a grand heroic pose on its own natural animal paws, its belly sculpted as one smooth continuous surface, while proudly destroying an oversized bronze <thing> with big obvious damage. The stone pedestal is very short, so the statue and the real pet fill the frame together. In front of it, the real living <pet> is caught mid-act wrecking a real <thing>, with large torn or spilled pieces flying, while staring smugly straight into the camera. Beside it, a dishevelled Taiwanese office worker with a face of total surrender drops to both knees, bows deeply and lifts a matching brand new <thing> high overhead with both hands like a sacred tribute. A few passersby take photos with their phones. Every surface is plain and unmarked, no text anywhere, vertical 3:4."
+      },
+      {
+        "id": "v3",
+        "template": "Photorealistic photo of a Taipei city square at golden hour. A towering solemn bronze monument honors a <pet>: the bronze <pet> sits upright like a proud guardian lion, haunches and thighs resting flat on the plinth and covering its whole underside, one front paw planted heroically on an oversized bronze <thing> that it has destroyed, with big obvious damage. The stone pedestal is very short, so the statue and the real pet fill the frame together. In front of it, the real living <pet> is caught mid-act wrecking a real <thing>, with large torn or spilled pieces flying, while staring smugly straight into the camera. Beside it, a dishevelled Taiwanese office worker with a face of total surrender drops to both knees, bows deeply and lifts a matching brand new <thing> high overhead with both hands like a sacred tribute. A few passersby take photos with their phones. Every surface is plain and unmarked, no text anywhere, vertical 3:4."
+      }
+    ],
+    "fills": [
+      {
+        "name": "cat_mug",
+        "label": "橘貓＋馬克杯",
+        "values": {
+          "pet": "orange cat",
+          "thing": "coffee mug"
+        },
+        "edits": []
+      },
+      {
+        "name": "corgi_slipper",
+        "label": "柯基＋拖鞋",
+        "values": {
+          "pet": "corgi",
+          "thing": "fluffy house slipper"
+        },
+        "edits": [
+          {
+            "pet": "corgi",
+            "thing": "house slipper"
+          },
+          {
+            "pet": "female corgi",
+            "thing": "house slipper"
+          }
+        ]
+      },
+      {
+        "name": "rabbit_tissue",
+        "label": "兔子＋衛生紙",
+        "values": {
+          "pet": "white rabbit",
+          "thing": "toilet paper roll"
+        },
+        "edits": []
+      },
+      {
+        "name": "husky_sofa",
+        "label": "哈士奇＋抱枕",
+        "values": {
+          "pet": "husky dog",
+          "thing": "sofa cushion"
+        },
+        "edits": [
+          {
+            "pet": "husky dog",
+            "thing": "sofa cushion"
+          },
+          {
+            "pet": "female husky dog",
+            "thing": "sofa cushion"
+          }
+        ]
+      }
+    ],
+    "swapped": [
+      {
+        "name": "rabbit_cable",
+        "label": "兔子＋充電線",
+        "values": {
+          "pet": "white rabbit",
+          "thing": "phone charger cable"
+        },
+        "replaced_by": "rabbit_tissue"
+      }
+    ]
+  },
+  "approved_round": "pack:v3",
+  "approved_variants": [
+    "cat_mug",
+    "corgi_slipper",
+    "husky_sofa",
+    "rabbit_tissue"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r11_1.jpg",
+        "media/r15_1.jpg",
+        "media/r17_1.jpg",
+        "media/r16_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r11_1.jpg",
+        "media/r15_1.jpg",
+        "media/r17_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": 166
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r11_1.jpg",
+        "media/r15_1.jpg",
+        "media/r17_1.jpg"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "card/prompt_card.png",
+        "media/r11_1.jpg",
+        "media/r15_1.jpg",
+        "media/r17_1.jpg"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "published",
+    "digest": "5b50a4eb892e",
+    "message_id": 1580376382884810823,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-10T00:11:25+00:00",
+    "by": "844044658216271904",
+    "accepted_at": "2026-12-10T00:23:37+00:00",
+    "at": "2026-12-10T00:30:55+00:00",
+    "receipts": [
+      {
+        "platform": "facebook_profile",
+        "status": "published",
+        "verified": true,
+        "url": null,
+        "error": null,
+        "reason": null
+      },
+      {
+        "platform": "twitter",
+        "status": "published",
+        "verified": true,
+        "url": null,
+        "error": null,
+        "reason": null
+      },
+      {
+        "platform": "fbgroup_3208727879422567",
+        "status": "published",
+        "verified": false,
+        "url": null,
+        "error": null,
+        "reason": null
+      },
+      {
+        "platform": "fbgroup_592850912909945",
+        "status": "published",
+        "verified": false,
+        "url": null,
+        "error": null,
+        "reason": null
+      }
+    ]
+  }
+}

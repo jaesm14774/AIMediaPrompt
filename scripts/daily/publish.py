@@ -1,7 +1,7 @@
 """發布：透過 mediaoverload 已在跑的 Chrome CDP bridge，發到個人 FB 與 X。
 
-社團（GROUPS）：每個社團是獨立的平台鍵（fbgroup_<id>，檔名安全、收據互不影響），文案用 X 風格短文、
-Prompt 卡放第一張；提交時社團之間與個人頁之後都會間隔 GROUP_GAP_SECONDS，避免被當成洗版。
+社團（GROUPS）：每個社團是獨立的平台鍵（fbgroup_<id>，檔名安全、收據互不影響），文案與圖序跟個人專頁相同（模板放內文）；
+提交時社團之間與個人頁之後都會間隔 GROUP_GAP_SECONDS，避免被當成洗版。
 
 三道防線（對外發文不可逆，所以刻意囉嗦）：
 1. preview：只印出「將要發的完整文案與媒體」和內容指紋（digest），不連網。
@@ -15,7 +15,9 @@ import hashlib
 import json
 import os
 import shutil
+import threading
 import time
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -32,12 +34,15 @@ GROUPS: dict[str, dict[str, str]] = {
     "fbgroup_3208727879422567": {"id": "3208727879422567", "name": "AI咒語公社", "short": "AI咒語公社"},
     "fbgroup_592850912909945": {"id": "592850912909945", "short": "小小詠唱師",
                                 "name": "ChatGPT Image 2 + Seedance 2.0 and ALL AI生成式藝術小小詠唱師"},
+    "fbgroup_795524902323495": {"id": "795524902323495", "name": "AI Prompt Party", "short": "AI Prompt Party"},
+    "fbgroup_792222238781874": {"id": "792222238781874", "name": "AI Art Image Hub", "short": "AI Art Image Hub"},
 }
 ALL_PLATFORMS = PLATFORMS + tuple(GROUPS)
-# 社團規則（AI咒語公社 / 小小詠唱師）都禁止洗版；兩個社團之間至少隔這麼久才送下一個。
+# 社團只發這幾個（使用者 2026-12-10：再多會被降觸及）。社團禁止洗版；兩個社團之間至少隔這麼久才送下一個。
 GROUP_GAP_SECONDS = int(os.getenv("DAILY_GROUP_GAP_SECONDS", "300"))
 GROUP_DAILY_LIMIT = 2  # 小小詠唱師規定一天至多 3 則；保守留 1 則餘裕
 LEDGER = manifest.DAILY_ROOT / "ledger.jsonl"
+_SUBMIT_LOCK = threading.Lock()  # 只有一個 Discord 監聽程序會 submit，程序內的鎖就夠
 
 
 def default_platforms(data: dict[str, Any]) -> tuple[str, ...]:
@@ -72,7 +77,11 @@ def plan(directory: Path, platforms: tuple[str, ...] | None = None) -> dict[str,
             raise manifest.ManifestError(
                 f"尚未 compose {platform}：請先執行 compose（社團版用 compose-groups）。")
     if data.get("pack"):  # 模板包：圖片、公開模板、公開填空必須逐字一致，才允許送審或發布
-        from . import pack
+        from . import pack, video
+        if pack.is_video(data):
+            final = directory / data["video"]["file"]
+            if not final.is_file() or video.sha256_of(final) != data["video"]["sha256"]:
+                raise manifest.ManifestError("final.mp4 不存在或內容和 compile 當時不同：請重新 compile。")
         facebook = composed.get("facebook_profile")
         pack.verify(data, facebook.read_text(encoding="utf-8") if facebook else None)
     stage = MEDIAOVERLOAD_ROOT / "output" / "ai_art_lab" / directory.name
@@ -176,6 +185,12 @@ def _post(platform: str, item: dict[str, Any], submit: bool) -> dict[str, Any]:
 
 def run(directory: Path, *, mode: str, confirm: str = "", platforms: tuple[str, ...] | None = None,
         sleep=time.sleep) -> dict[str, Any]:
+    """submit 一次只跑一則：兩則貼文連續按通過時，後者排隊，社團間隔與每日上限才算得準。"""
+    with _SUBMIT_LOCK if mode == "submit" else nullcontext():
+        return _run(directory, mode=mode, confirm=confirm, platforms=platforms, sleep=sleep)
+
+
+def _run(directory: Path, *, mode: str, confirm: str, platforms: tuple[str, ...] | None, sleep) -> dict[str, Any]:
     data = manifest.load(directory)
     built = plan(directory, platforms)
     platforms = tuple(built["platforms"])

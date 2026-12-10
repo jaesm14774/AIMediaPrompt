@@ -17,7 +17,7 @@ _LIGHT_RANGES = ((0x0000, 0x10FF), (0x2000, 0x200D), (0x2010, 0x201F), (0x2032, 
 
 # 專案規則：所有中文必須是繁體。用 OpenCC s2t 逐字偵測「簡體專用字」；
 # 繁簡共用的字（干、后、里…）排除掉以免誤判。沒裝 OpenCC 時退回一小組高頻簡體字。
-_SHARED_FORMS = set("干后里台系只松表向周余征准采斗云面几范复岩")  # 岩：教育部標準字體即作「岩」，OpenCC 會誤判  # 復/复 例外：復、複 才是繁體，故下面把 复 移出
+_SHARED_FORMS = set("干后里台系只松表向周余征准采斗云面几范复岩群")  # 岩：教育部標準字體即作「岩」，OpenCC 會誤判  # 復/复 例外：復、複 才是繁體，故下面把 复 移出
 _SHARED_FORMS.discard("复")
 _FALLBACK_SIMPLIFIED = set("这个为与说时们爱关国图网发开对动样点过还没吗见觉话让认头长门问间车东书风飞马鸟鱼鸡龙复制")
 try:
@@ -30,13 +30,15 @@ except Exception:  # pragma: no cover - 依環境而定
 MODEL_TAGS = {
     "krea2-turbo": "#Krea2", "nano2": "#NanoBanana2", "nano21": "#NanoBanana2", "nano2.1": "#NanoBanana2",
     "nano-2.1": "#NanoBanana2", "nano-pro": "#NanoBananaPro", "nano2-lite": "#NanoBanana2",
+    "nano3": "#NanoBanana3", "nano-3": "#NanoBanana3",
     "image4": "#Imagen4", "imagen4": "#Imagen4",
+    "veo-lite": "#Veo3", "veo-lite-lp": "#Veo3", "omni-1.2": "#GeminiOmni", "omni-1.2-flash": "#GeminiOmni",
 }
 
 
 def required_model_tags(data: dict[str, Any]) -> list[str]:
     """由「真正產出發布圖片的 round」的 model 推出必須出現的 hashtag；未知模型直接報錯，不猜。"""
-    approved = set(data["approved"])
+    approved = set(data["approved"]) | {c["file"] for c in data.get("approved_clips") or []}
     models = {r["model"] for r in data["rounds"] if any(s["file"] in approved for s in r["samples"])}
     tags = []
     for model in sorted(models):
@@ -60,6 +62,9 @@ def check_model_tags(copy: dict[str, Any], required: list[str]) -> list[str]:
 
 
 REQUIRED_COPY_KEYS = ("hook", "intro", "why_it_works", "variations", "cta", "hashtags", "x_text")
+# 模板包（每日流程）走「無字笑點」版型：圖片自己講完笑話，文字只留可複製的模板與填空（使用者 2026-12-10）。
+PACK_COPY_KEYS = ("hook", "hashtags", "x_text")
+MAX_PACK_HOOK = 40
 
 
 def twitter_weight(text: str) -> int:
@@ -72,20 +77,24 @@ def find_simplified(text: str) -> list[str]:
     return sorted({c for c in text if "一" <= c <= "鿿" and c not in _SHARED_FORMS and _S2T.convert(c) != c})
 
 
-def validate_copy(copy: dict[str, Any]) -> list[str]:
+def validate_copy(copy: dict[str, Any], *, pack: bool = False) -> list[str]:
     errors: list[str] = []
-    for key in REQUIRED_COPY_KEYS:
+    for key in (PACK_COPY_KEYS if pack else REQUIRED_COPY_KEYS):
         if not copy.get(key):
             errors.append(f"copy.json 缺少欄位：{key}")
     if errors:
         return errors
-    if len(copy["why_it_works"]) < 3:
+    if pack:
+        hook = str(copy["hook"]).strip()
+        if NL in hook or len(hook) > MAX_PACK_HOOK:
+            errors.append(f"hook 只能一行且 ≤ {MAX_PACK_HOOK} 字：笑點由圖片講，文字越少越好")
+    elif len(copy["why_it_works"]) < 3:
         errors.append("why_it_works 至少 3 點（設計巧思是收藏率的來源）")
     tags = copy["hashtags"]
     if not 3 <= len(tags) <= 6 or any(not str(t).startswith("#") for t in tags):
         errors.append("hashtags 需 3-6 個且以 # 開頭")
     flat = "\n".join(str(v) for v in copy.values() if isinstance(v, (str, int, float)))
-    flat += "\n".join(str(x) for x in copy["why_it_works"]) + "\n".join(str(x) for x in copy["variations"])
+    flat += "\n".join(str(x) for x in copy.get("why_it_works", [])) + "\n".join(str(x) for x in copy.get("variations", []))
     bad = find_simplified(flat)
     if bad:
         errors.append(f"出現簡體字（專案規定只能繁體）：{''.join(bad)}")
@@ -100,23 +109,16 @@ def render_x(copy: dict[str, Any]) -> str:
 
 
 _LINK_RE = re.compile(r"https?://|www\.|\b[\w-]+\.(?:com|net|org|io|tw|co)\b", re.I)
-_LAST_IMAGE_RE = re.compile(r"最後(?:一)?(張|頁)")
 
 
-def render_group(copy: dict[str, Any]) -> str:
-    """社團貼文：X 風格短文，Prompt 卡改放第一張，所以文案裡「最後一張」要改成「第一張」。
+def render_group(profile_caption: str) -> str:
+    """社團貼文與個人專頁完全相同（使用者 2026-12-10：社團規則改了，提示詞直接放內文）。
 
-    社團規則：禁止連結與宣傳（AI咒語公社、小小詠唱師都是）、hashtag 要含 AI 工具。這裡只做機械檢查，
-    不替創意把關；copy.json 可用 group_text 完全覆寫（例如文案提到的順序不是單純的「最後一張」）。
+    只保留一道機械檢查：社團禁止連結／網址。
     """
-    body = str(copy.get("group_text") or copy["x_text"]).strip()
-    body = _LAST_IMAGE_RE.sub(lambda m: f"第一{m.group(1)}", body)
-    if _LAST_IMAGE_RE.search(body) or ("最後" in body and "圖" in body):
-        raise manifest.ManifestError("社團文案提到圖片順序：Prompt 卡在第一張，請在 copy.json 用 group_text 改寫。")
-    text = f"{body}\n\n{' '.join(copy['hashtags'][:3])}"
-    if _LINK_RE.search(text):
-        raise manifest.ManifestError("社團禁止連結／網址（AI咒語公社規則）：請移除文案中的連結。")
-    return text
+    if _LINK_RE.search(profile_caption):
+        raise manifest.ManifestError("社團禁止連結／網址：請移除文案中的連結。")
+    return profile_caption
 
 
 def render_facebook(copy: dict[str, Any], master_prompt: str) -> str:
@@ -170,28 +172,26 @@ def _wrap_px(text: str, font, max_width: int) -> list[str]:
     return lines
 
 
-def validate_pack_copy(copy: dict[str, Any], slots: list[str]) -> list[str]:
-    hints = copy.get("slot_hints") or {}
-    missing = [x for x in slots if not str(hints.get(x, "")).strip()]
-    return [f"copy.json 的 slot_hints 缺少空格說明：{missing}"] if missing else []
-
-
 def render_facebook_pack(copy: dict[str, Any], pack: dict[str, Any]) -> str:
+    """一行鉤子 → 模板 → 填空 →（選填）一行收尾 → hashtag。說明文字刻意不放：笑點在圖裡。
+
+    影片包多一段動作模板：① 生起始圖 → ② 把那張圖拿去做影片（image-to-video）。
+    """
     rule = "━━━━━━━━━━━━━━"
     template = pack["versions"][-1]["template"]
-    parts = [copy["hook"].strip(), "", copy["intro"].strip(), "",
-             "👇 Prompt 模板｜Template（把 <空格> 換成你的題材）", rule, template, rule, "", "🧩 空格說明｜Slots"]
-    parts += [f"• <{k}>：{copy['slot_hints'][k]}" for k in pack["slots"]]
-    parts += ["", "📝 填空範例｜Example fills（每組都是上面同一個模板）"]
+    motion = pack.get("motion")
+    if motion:
+        parts = [copy["hook"].strip(), "", "👇 ① 圖片模板｜Image template（AI 生成｜AI-generated）", rule, template, rule,
+                 "", "🎬 ② 影片模板｜Video template（image-to-video）", rule, motion[-1]["template"], rule]
+    else:
+        parts = [copy["hook"].strip(), "", "👇 Prompt 模板｜Template（AI 生成｜AI-generated）", rule, template, rule]
     for fill in pack["fills"]:
         parts += ["", f"【{fill['label']}】"] + [f"<{k}> = {fill['values'][k]}" for k in pack["slots"]]
-    parts += ["", "🎯 設計巧思｜Why it works"]
-    for i, item in enumerate(copy["why_it_works"], 1):
-        parts.append(f"{i}. {item['clause']} — {item['why']}")
-    parts += ["", "🔁 變化玩法｜Variations"] + [f"• {v}" for v in copy["variations"]]
-    if copy.get("english"):
-        parts += ["", "🇬🇧 English", copy["english"].strip()]
-    parts += ["", copy["cta"].strip(), "", " ".join(copy["hashtags"])]
+        if motion:  # 影片專屬填空接在同一組下面，讀者一組填完圖和影片
+            parts += [f"<{k}> = {v}" for k, v in fill.get("motion_values", {}).items()]
+    if str(copy.get("cta") or "").strip():
+        parts += ["", copy["cta"].strip()]
+    parts += ["", " ".join(copy["hashtags"])]
     return NL.join(parts) + NL
 
 
@@ -239,21 +239,19 @@ def render_prompt_card(master_prompt: str, out_path: Path, *, title: str = "COPY
 
 
 def group_media(data: dict[str, Any]) -> list[str]:
-    """社團圖序：Prompt 卡第一張，其後是與 X 相同的最強 3 張（模板包）或主圖（單圖）。"""
-    approved = data["approved"]
-    return ["card/prompt_card.png"] + (list(approved[:3]) if data.get("pack") else [approved[0]])
+    """社團圖序與個人專頁相同（圖片在前、Prompt 卡最後）。"""
+    return list(data["composed"]["facebook_profile"]["media"])
 
 
-def _apply_groups(directory: Path, data: dict[str, Any], copy: dict[str, Any]) -> str:
+def _apply_groups(directory: Path, data: dict[str, Any]) -> str:
     from . import publish
-    if not (directory / "card" / "prompt_card.png").is_file():
-        raise manifest.ManifestError("缺少 Prompt 卡：請先 compose。")
-    text = render_group(copy)
-    (directory / "out").mkdir(exist_ok=True)
+    profile = directory / "out" / "facebook.txt"
+    if not profile.is_file() or "facebook_profile" not in (data.get("composed") or {}):
+        raise manifest.ManifestError("缺少個人專頁版本：請先 compose。")
+    text = render_group(profile.read_text(encoding="utf-8"))
     (directory / "out" / "group.txt").write_text(text, encoding="utf-8")
-    composed = data.setdefault("composed", {})
     for key in publish.GROUPS:
-        composed[key] = {"media": group_media(data), "weight": None}
+        data["composed"][key] = {"media": group_media(data), "weight": None}
     return text
 
 
@@ -261,14 +259,12 @@ def compose_groups(directory: Path) -> dict[str, Any]:
     """只加／更新社團版，不碰個人頁與 X 的檔案；已發布過個人頁的貼文也能補發社團。"""
     data = manifest.load(directory)
     manifest.assert_publishable(data)
-    copy = data.get("copy")
-    if not copy:
-        raise manifest.ManifestError("這則貼文還沒有 compose 過（沒有 copy）；請先執行 compose。")
     prior = [r for r in data.get("publish", []) if str(r.get("platform", "")).startswith("fbgroup_")
              and r.get("status") in {"published", "unconfirmed"}]
     if prior:
         raise manifest.ManifestError("社團已有發布（或待確認）收據：不能再改社團文案。")
-    text = _apply_groups(directory, data, copy)
+    text = _apply_groups(directory, data)
+    data.pop("group_warning", None)
     manifest.save(directory, data)
     return {"caption": text, "media": group_media(data)}
 
@@ -283,22 +279,25 @@ def compose(directory: Path) -> dict[str, Any]:
         raise manifest.ManifestError(f"缺少 {copy_path}；請先依 skill 撰寫文案。")
     import json
     copy = json.loads(copy_path.read_text(encoding="utf-8"))
-    errors = validate_copy(copy)
+    errors = validate_copy(copy, pack=bool(data.get("pack")))
     if not errors:
         errors = check_model_tags(copy, required_model_tags(data))
     if errors:
         raise manifest.ManifestError("；".join(errors))
+    card = None
     if data.get("pack"):
         pk = data["pack"]
-        errors = validate_pack_copy(copy, pk["slots"])
-        if errors:
-            raise manifest.ManifestError("；".join(errors))
-        card = render_prompt_card(pack_card_text(copy, pk, data["approved_variants"][0]),
-                                  directory / "card" / "prompt_card.png")
-        media = list(data["approved"])
-        out = {  # FB：4 張 + 卡片；X 最多 4 張：最強 3 張 + 卡片（模板在卡片上）
-            "facebook_profile": {"caption": render_facebook_pack(copy, pk), "media": media + ["card/prompt_card.png"]},
-            "twitter": {"caption": render_x(copy), "media": media[:3] + ["card/prompt_card.png"]},
+        if pk.get("motion"):  # 影片包：只發影片（模板在 FB 內文）。X 影片和圖片混放未驗證，不冒半套發布的風險
+            fb_media = x_media = [data["video"]["file"]]
+        else:  # FB：4 張 + 卡片；X 最多 4 張：最強 3 張 + 卡片（模板在卡片上）
+            card = render_prompt_card(pack_card_text(copy, pk, data["approved_variants"][0]),
+                                      directory / "card" / "prompt_card.png")
+            media = list(data["approved"])
+            fb_media = media + ["card/prompt_card.png"]
+            x_media = media[:3] + ["card/prompt_card.png"]
+        out = {
+            "facebook_profile": {"caption": render_facebook_pack(copy, pk), "media": fb_media},
+            "twitter": {"caption": render_x(copy), "media": x_media},
         }
     else:
         card = render_prompt_card(data["master_prompt"], directory / "card" / "prompt_card.png")
@@ -315,13 +314,15 @@ def compose(directory: Path) -> dict[str, Any]:
                         for k, v in out.items()}
     data["copy"] = copy
     warning = ""
+    data.pop("group_warning", None)
     try:
-        _apply_groups(directory, data, copy)
+        _apply_groups(directory, data)
     except manifest.ManifestError as exc:  # 社團規則不合只影響社團版：個人頁與 X 照常，並清掉過期的社團版
         warning = f"社團版沒有產生：{exc}"
         for key in list(data.get("composed", {})):
             if key.startswith("fbgroup_"):
                 del data["composed"][key]
         (directory / "out" / "group.txt").unlink(missing_ok=True)
+        data["group_warning"] = warning  # 排程跑時沒人看 CLI 輸出：審核訊息會讀這個欄位
     manifest.save(directory, data)
-    return {"card": str(card), **out, **({"group_warning": warning} if warning else {})}
+    return {"card": str(card) if card else None, **out, **({"group_warning": warning} if warning else {})}

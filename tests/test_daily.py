@@ -151,6 +151,24 @@ def test_copy_validation_requires_design_insights_and_traditional_chinese():
     assert any("簡體" in e for e in compose.validate_copy(bad))
 
 
+def test_pack_copy_needs_only_hook_tags_and_x_text():
+    minimal = {"hook": "🐱☕💥", "hashtags": ["#NanoBanana3", "#AIart", "#aiprompt"], "x_text": "🐱☕💥"}
+    assert compose.validate_copy(minimal, pack=True) == []
+    assert compose.validate_copy(minimal)  # 舊的單圖版型仍要求完整欄位
+    assert any("hook" in e for e in compose.validate_copy({**minimal, "hook": "很長的說明" * 10}, pack=True))
+    assert any("簡體" in e for e in compose.validate_copy({**minimal, "cta": "直接复制"}, pack=True))
+
+
+def test_pack_post_is_only_hook_template_fills_and_tags():
+    pk = {"slots": ["pet"], "versions": [{"id": "v1", "template": "a <pet> statue"}],
+          "fills": [{"label": "🐱", "values": {"pet": "cat"}}]}
+    copy = {"hook": "🐱☕💥", "intro": "不該出現的說明", "why_it_works": [{"clause": "x", "why": "y"}],
+            "hashtags": ["#NanoBanana3", "#AIart", "#aiprompt"]}
+    text = compose.render_facebook_pack(copy, pk)
+    assert text.splitlines()[0] == "🐱☕💥" and "a <pet> statue" in text and "<pet> = cat" in text
+    assert "AI-generated" in text and "不該出現的說明" not in text and "Why it works" not in text
+
+
 def test_facebook_post_leads_with_hook_and_carries_the_full_prompt():
     text = compose.render_facebook(_copy(), "FULL PROMPT BODY")
     assert text.splitlines()[0].startswith("這張圖") and "FULL PROMPT BODY" in text
@@ -231,6 +249,14 @@ def test_a_failed_top_up_sample_sinks_the_prompt(post):
 
 # ---- 模板包（template pack）----
 from daily import pack  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _relaxed_simple_fill_limits(request, monkeypatch):
+    """既有測試用 4 格模板；輕鬆填限制由專屬測試以真實門檻驗證。"""
+    if "simple_fill" not in request.node.name:
+        monkeypatch.setattr(pack, "MAX_SLOTS", 99)
+        monkeypatch.setattr(pack, "MAX_FILL_CHARS", 999)
 
 TEMPLATE = "A macro photo of <vessel>. <sea> is a calm ocean and <sun> rises at the horizon. Background: <backdrop>."
 
@@ -391,6 +417,15 @@ def test_pack_compose_gives_fb_four_images_plus_card_and_x_three_plus_card(post,
     assert "<vessel>" in fb and fb.count("【填空") == 4 and "<vessel> = bowl 3" in fb
 
 
+def test_pack_composes_and_verifies_from_minimal_copy(post, tmp_path, monkeypatch):
+    _sent_pack(post, tmp_path, monkeypatch)
+    minimal = {"hook": "🐱☕💥", "hashtags": ["#Krea2", "#AIart", "#aiprompt"], "x_text": "🐱☕💥"}
+    (post / "copy.json").write_text(json.dumps(minimal, ensure_ascii=False), encoding="utf-8")
+    compose.compose(post)
+    fb = (post / "out" / "facebook.txt").read_text(encoding="utf-8")
+    assert len(pack.verify(manifest.load(post), fb)) == 4 and "Why it works" not in fb
+
+
 def test_accept_by_an_allowed_reviewer_publishes_with_the_exact_digest(post, tmp_path, monkeypatch):
     digest = _sent_pack(post, tmp_path, monkeypatch)
     spy = Spy()
@@ -528,32 +563,22 @@ def test_a_published_post_can_never_be_recomposed_or_resent_for_review(post, tmp
         dr.review_message(post)
 
 
-# ---- 社團發文（AI咒語公社等）：X 風格短文、Prompt 卡第一張、每個社團獨立收據 ----
+# ---- 社團發文（AI咒語公社等）：與個人專頁同一份文案與圖序、每個社團獨立收據 ----
 
-def test_group_post_is_the_x_text_with_the_prompt_card_first(post, tmp_path, monkeypatch):
+def test_group_post_is_identical_to_the_profile_post(post, tmp_path, monkeypatch):
     _sent_pack(post, tmp_path, monkeypatch)
-    data = manifest.load(post)
+    composed = manifest.load(post)["composed"]
     for key in publish.GROUPS:
-        media = data["composed"][key]["media"]
-        assert media[0] == "card/prompt_card.png" and len(media) == 4 and "card/prompt_card.png" not in media[1:]
-    # 個人頁（卡片最後）與 X 維持原樣
-    assert data["composed"]["facebook_profile"]["media"][-1] == "card/prompt_card.png"
-    assert data["composed"]["twitter"]["media"][-1] == "card/prompt_card.png"
+        assert composed[key]["media"] == composed["facebook_profile"]["media"]
     group = (post / "out" / "group.txt").read_text(encoding="utf-8")
-    assert group.endswith("#Krea2 #AIArt #Prompt") and group.splitlines()[0] == _pack_copy()["x_text"]
+    assert group == (post / "out" / "facebook.txt").read_text(encoding="utf-8")
 
 
-def test_group_caption_rewrites_last_image_to_first_and_rejects_links_or_unclear_order():
-    copy = dict(_copy(), x_text="模板與空格都在最後一張圖，複製後換成你的題材。")
-    text = compose.render_group(copy)
-    assert "第一張圖" in text and "最後" not in text
-    with pytest.raises(manifest.ManifestError, match="連結"):
-        compose.render_group(dict(_copy(), x_text="看更多 https://example.com"))
-    with pytest.raises(manifest.ManifestError, match="連結"):
-        compose.render_group(dict(_copy(), x_text="更多在 mysite.com 喔"))
-    with pytest.raises(manifest.ManifestError, match="group_text"):
-        compose.render_group(dict(_copy(), x_text="看完最後那幾張圖再試"))
-    assert compose.render_group(dict(copy, group_text="模板在第一張。")).startswith("模板在第一張。")
+def test_group_caption_rejects_links():
+    assert compose.render_group("模板在內文。") == "模板在內文。"
+    for text in ("看更多 https://example.com", "更多在 mysite.com 喔"):
+        with pytest.raises(manifest.ManifestError, match="連結"):
+            compose.render_group(text)
 
 
 def test_each_group_has_its_own_filename_safe_key_and_is_part_of_the_digest(post, tmp_path, monkeypatch):
@@ -562,7 +587,7 @@ def test_each_group_has_its_own_filename_safe_key_and_is_part_of_the_digest(post
     for key, group in publish.GROUPS.items():
         assert ":" not in key and key in built["platforms"]
         assert built["platforms"][key]["group_id"] == group["id"] and group["id"].isdigit()
-        assert Path(built["platforms"][key]["media"][0]).name == f"{key}_prompt_card.png"
+        assert Path(built["platforms"][key]["media"][-1]).name == f"{key}_prompt_card.png"
     before = built["digest"]
     g = post / "out" / "group.txt"
     g.write_text(g.read_text(encoding="utf-8") + "!", encoding="utf-8")
@@ -620,11 +645,23 @@ def test_submit_spaces_groups_apart_and_keeps_group_receipts_independent(post, t
     result = publish.run(post, mode="submit", confirm=digest, sleep=naps.append)
     assert [c[0] for c in calls] == ["facebook_profile", "twitter", *publish.GROUPS]
     assert [c[1] for c in calls[2:]] == [g["id"] for g in publish.GROUPS.values()]  # 各社團拿到自己的 id
-    assert len(naps) == 1 and publish.GROUP_GAP_SECONDS - 5 <= naps[0] <= publish.GROUP_GAP_SECONDS
+    assert len(naps) == len(publish.GROUPS) - 1  # 第一個社團不用等，之後每個都隔開
+    assert all(publish.GROUP_GAP_SECONDS - 5 <= n <= publish.GROUP_GAP_SECONDS for n in naps)
     assert {r["platform"] for r in result["receipts"]} == {"facebook_profile", "twitter", *publish.GROUPS}
     data = manifest.load(post)  # 其中一個社團有收據，不會擋另一個社團
     assert publish._prior_blocks(data, "fbgroup_3208727879422567") == "published"
     assert publish._prior_blocks({"publish": [data["publish"][2]]}, "fbgroup_592850912909945") is None
+
+
+def test_submit_holds_a_lock_so_two_approved_posts_cannot_post_at_the_same_time(post, tmp_path, monkeypatch):
+    digest = _sent_pack(post, tmp_path, monkeypatch)
+    held = []
+    monkeypatch.setattr(publish, "_post", lambda platform, item, submit: held.append(publish._SUBMIT_LOCK.locked())
+                        or {"platform": platform, "status": "published", "verified": True})
+    monkeypatch.setattr(publish, "LEDGER", tmp_path / "ledger.jsonl")
+    _approved_in_discord(post, digest)
+    publish.run(post, mode="submit", confirm=digest, sleep=lambda s: None)
+    assert held and all(held) and not publish._SUBMIT_LOCK.locked()
 
 
 def test_group_gap_also_applies_across_posts(post, tmp_path, monkeypatch):
@@ -649,7 +686,7 @@ def test_an_unconfirmed_group_post_is_never_retried(post, tmp_path, monkeypatch)
     publish.run(post, mode="submit", confirm=digest, sleep=lambda s: None)
     again = publish.run(post, mode="submit", confirm=digest, sleep=lambda s: None)
     assert all(r["status"] == "skipped" for r in again["receipts"])  # 全部已有收據，一個都不重發
-    assert len(calls) == 4
+    assert len(calls) == 2 + len(publish.GROUPS)
 
 
 def test_the_daily_group_cap_stops_a_group_and_is_reported_as_not_posted(post, tmp_path, monkeypatch):
@@ -718,19 +755,299 @@ def test_a_post_already_on_profile_and_x_can_still_go_to_review_for_the_groups_o
 def test_a_group_rule_problem_never_breaks_profile_and_x_compose(post, tmp_path, monkeypatch):
     _sent_pack(post, tmp_path, monkeypatch)
     bad = _pack_copy()
-    bad["x_text"] = "詳見 https://example.com 喔"
+    bad["cta"] = "詳見 https://example.com 喔"
     (post / "copy.json").write_text(json.dumps(bad, ensure_ascii=False), encoding="utf-8")
     result = compose.compose(post)
     assert "連結" in result["group_warning"]
     data = manifest.load(post)
     assert not [k for k in data["composed"] if k.startswith("fbgroup_")] and not (post / "out" / "group.txt").exists()
     assert (post / "out" / "x.txt").is_file() and set(publish.plan(post)["platforms"]) == {"facebook_profile", "twitter"}
+    assert "連結" in dr.review_message(post)["content"] and "社團版沒有產生" in dr.review_message(post)["content"]
 
 
 def test_discord_review_message_shows_the_group_variant_and_attaches_group_text(post, tmp_path, monkeypatch):
     _sent_pack(post, tmp_path, monkeypatch)
     msg = dr.review_message(post)
-    assert "Prompt 卡在第一張" in msg["content"] and "group.txt" in msg["content"] and "小小詠唱師" in msg["content"]
+    assert "與個人 FB 相同的全文" in msg["content"] and "group.txt" in msg["content"] and "小小詠唱師" in msg["content"]
     assert [p.name for p in msg["texts"]] == ["facebook.txt", "x.txt", "group.txt"]
     assert len(msg["images"]) + len(msg["texts"]) <= 10  # Discord 一則訊息最多 10 個附件
     assert len(msg["content"]) <= 1990 and "按 ✅" in msg["content"]
+
+
+def test_user_override_lets_an_ai_rejected_variant_through_and_is_disclosed(post):
+    _pack_post(post)
+    for name in ("f1", "f2", "f3"):
+        _pack_round(post, name)
+    _pack_round(post, "f4", hard=["garbled_text"], fixes=FIX)
+    data = manifest.load(post)
+    assert not pack.status(data)["passed"]
+    with pytest.raises(manifest.ManifestError):
+        pack.override(data, "f4", "r04", 1, "  ")  # 沒原因不給放行
+    pack.override(data, "f4", "r04", 1, "使用者看圖認可")
+    assert pack.status(data)["passed"]
+    assert pack.overridden(data) == [{"name": "f4", "reason": "使用者看圖認可"}]
+    review = next(r for r in data["rounds"] if r["id"] == "r04")["samples"][0]["review"]
+    assert review["verdict"] == "reject" and review["hard_fails"]  # AI 的結論原樣保留
+    pack.approve(data)
+
+
+def test_discord_review_message_names_every_user_override_and_its_reason(post, tmp_path, monkeypatch):
+    _pack_post(post)
+    for name in ("f1", "f2", "f3"):
+        _pack_round(post, name)
+    _pack_round(post, "f4", hard=["garbled_text"], fixes=FIX)
+    data = manifest.load(post)
+    pack.override(data, "f4", "r04", 1, "使用者看圖認可")
+    pack.approve(data)
+    manifest.save(post, data)
+    (post / "copy.json").write_text(json.dumps(_pack_copy(), ensure_ascii=False), encoding="utf-8")
+    compose.compose(post)
+    monkeypatch.setattr(publish, "MEDIAOVERLOAD_ROOT", tmp_path / "mo")
+    content = dr.review_message(post)["content"]
+    assert "f4" in content and "使用者指名放行" in content and "使用者看圖認可" in content
+
+
+def test_simple_fill_rule_also_covers_fill_edits_and_swaps(post):
+    fills = [{"name": f"v{i}", "values": {"animal": f"cat {i}"}} for i in range(4)]
+    data = manifest.load(post)
+    pack.init(data, "A giant <animal> asleep", fills)
+    long_value = "a very long sentence describing a whole scene in detail"
+    with pytest.raises(manifest.ManifestError, match="太長"):
+        pack.edit_fill(data, "v0", {"animal": long_value})
+    with pytest.raises(manifest.ManifestError, match="太長"):
+        pack.swap_variant(data, "v1", {"name": "v9", "values": {"animal": long_value}})
+
+
+def test_simple_fill_rule_rejects_many_slots_and_long_fills(post):
+    fills = [{"name": f"v{i}", "values": {"animal": f"cat {i}", "place": "town"}} for i in range(4)]
+    d = manifest.load(post)
+    pack.init(d, "A giant <animal> asleep, tiny <place> on its back", fills)  # 2 格短詞：通過
+
+    d2 = manifest.load(post)
+    d2["pack"] = None
+    many = "<a> <b> <c> <d>"
+    with pytest.raises(manifest.ManifestError, match="空格太多"):
+        pack.init(d2, many, [{"name": f"v{i}", "values": {k: "x" for k in "abcd"}} for i in range(4)])
+
+    long_fills = [{"name": f"v{i}", "values": {"animal": "a very long sentence describing a whole scene in detail", "place": "town"}}
+                  for i in range(4)]
+    with pytest.raises(manifest.ManifestError, match="太長"):
+        pack.init(d2, "A <animal> in <place>", long_fills)
+
+
+# ---- 影片模板包 ----
+import shutil as _shutil  # noqa: E402
+import subprocess  # noqa: E402
+
+from daily import video  # noqa: E402
+
+MOTION = "<sun> slowly <action> out of <sea> inside <vessel> and splashes over the rim. No speech, no text."
+NAMES = ("f1", "f2", "f3", "f4")
+ACTIONS = {name: {"action": f"move {i}"} for i, name in enumerate(NAMES, 1)}
+HAS_FFMPEG = bool(_shutil.which("ffmpeg") and _shutil.which("ffprobe"))
+
+
+def _video_pack(post, aspect="9:16"):
+    """四張起始圖過關 + 登記動作模板。"""
+    _pack_post(post)
+    for name in ("f1", "f2", "f3", "f4"):
+        _pack_round(post, name)
+        data = manifest.load(post)
+        data["rounds"][-1]["aspect"] = aspect
+        manifest.save(post, data)
+    data = manifest.load(post)
+    pack.approve(data)
+    pack.set_motion(data, MOTION, ACTIONS)
+    manifest.save(post, data)
+
+
+def _clip_round(post, name, scores=GOOD, content=b"mp4"):
+    data = manifest.load(post)
+    plan = pack.check_can_generate_clip(data, name)
+    f = f"media/r{len(data['rounds']) + 1:02d}_1.mp4"
+    (post / f).write_bytes(content)
+    rnd = manifest.add_round(data, kind="video", prompt=plan["prompt"], model="veo-lite", aspect=plan["aspect"],
+                             files=[f], reference=plan["start_frame"],
+                             extra={"variant": name, "template_version": "v1",
+                                    "motion_version": pack.current_motion(data)["id"]})
+    manifest.record_review(data, rnd["id"], 1, dict(scores), [], fixes=FIX)
+    manifest.save(post, data)
+    return f
+
+
+def test_video_prompt_sent_to_flow_is_exactly_the_public_motion_template(post, monkeypatch):
+    # Given 影片包；When 花點數生一支片段
+    _video_pack(post)
+    calls = []
+
+    def fake_run(argv):
+        calls.append(argv)
+        Path(argv[argv.index("--out-file") + 1]).write_bytes(b"mp4")
+        return 0
+
+    monkeypatch.setattr(flow, "_run", fake_run)
+    flow.generate_clip(post, "f1")
+    # Then prompt 逐字等於動作模板代入填空，不偷加字；veo-lite 有 10 點上限、不帶解析度
+    argv = calls[0]
+    assert argv[argv.index("--initial-frame") + 2] == (
+        "egg 1 slowly move 1 out of soup 1 inside bowl 1 and splashes over the rim. No speech, no text.")
+    assert argv[argv.index("--max-credits") + 1] == "10"
+    assert "--resolution" not in argv and "--duration" not in argv  # 這個帳號的 veo-lite 帶了會被擋
+
+
+def test_credits_are_never_spent_on_a_start_frame_that_cannot_become_a_video(post):
+    _video_pack(post, aspect="3:4")
+    with pytest.raises(manifest.ManifestError, match="9:16"):
+        pack.check_can_generate_clip(manifest.load(post), "f1")
+
+
+def test_every_variant_needs_its_own_video_fill(post):
+    _pack_post(post)
+    data = manifest.load(post)
+    with pytest.raises(manifest.ManifestError, match="影片填空"):
+        pack.set_motion(data, MOTION, {"f1": {"action": "jumps"}})
+    with pytest.raises(manifest.ManifestError, match="必須不同"):
+        pack.set_motion(data, "A cat <action>. No speech.", {n: {"action": "jumps"} for n in NAMES})
+    with pytest.raises(manifest.ManifestError, match="No speech"):
+        pack.set_motion(data, "<sun> <action> from <vessel>.", ACTIONS)
+    with pytest.raises(manifest.ManifestError, match="影片專屬空格"):
+        pack.set_motion(data, "<sun> rises from <vessel>. No speech.")
+    assert not pack.is_video(data)
+
+
+def test_video_blanks_never_change_the_image_prompts(post):
+    _pack_post(post)
+    data = manifest.load(post)
+    before = [pack.variant_prompt(data, n) for n in NAMES]
+    pack.set_motion(data, MOTION, ACTIONS)
+    pack.edit_fill(data, "f2", {"action": "spins"})
+    assert [pack.variant_prompt(data, n) for n in NAMES] == before
+    assert "spins" in pack.motion_prompt(data, "f2")
+    assert pack.fill_of(data, "f2")["edits"] == []  # 影片填空不佔圖片修改次數
+
+
+def test_every_fill_needs_a_passing_clip_before_publishing(post):
+    _video_pack(post)
+    for name in NAMES[:3]:
+        _clip_round(post, name)
+    data = manifest.load(post)
+    with pytest.raises(manifest.ManifestError, match="f4"):
+        pack.approve_video(data)
+    with pytest.raises(manifest.ManifestError, match="approve --video"):
+        pack.assert_publishable(data)
+
+
+def test_changing_one_video_fill_voids_only_that_clip(post):
+    _video_pack(post)
+    for name in NAMES:
+        _clip_round(post, name)
+    data = manifest.load(post)
+    pack.approve_video(data)
+    pack.edit_fill(data, "f3", {"action": "spins"})
+    assert [c["passed"] for c in pack.status(data)["clips"]] == [True, True, False, True]
+    with pytest.raises(manifest.ManifestError, match="重新核准"):
+        pack.assert_publishable(data)
+
+
+def test_changing_the_motion_template_voids_all_approved_clips(post):
+    _video_pack(post)
+    for name in NAMES:
+        _clip_round(post, name)
+    data = manifest.load(post)
+    pack.approve_video(data)
+    pack.set_motion(data, "<sun> <action> into <sea>. No speech.")  # 空格相同：沿用影片填空
+    assert [c["passed"] for c in pack.status(data)["clips"]] == [False] * 4
+    with pytest.raises(manifest.ManifestError, match="重新核准"):
+        pack.assert_publishable(data)
+
+
+def test_a_pack_refuses_handwritten_video_prompts(post, monkeypatch):
+    _video_pack(post)
+    monkeypatch.setattr(flow, "_run", lambda argv: pytest.fail("不應該花點數"))
+    with pytest.raises(manifest.ManifestError, match="video --variant"):
+        flow.generate_video(post, "anything", start_frame="media/r01_1.png")
+
+
+def test_a_swapped_variant_cannot_reuse_another_video_prompt(post):
+    _pack_post(post)
+    data = manifest.load(post)
+    pack.set_motion(data, "A cat <action>. No speech.", ACTIONS)
+    fill = {"name": "f9", "values": dict(data["pack"]["fills"][0]["values"]), "motion_values": {"action": "move 2"}}
+    with pytest.raises(manifest.ManifestError, match="一模一樣"):
+        pack.swap_variant(data, "f1", fill)
+    pack.swap_variant(data, "f1", {**fill, "motion_values": {"action": "naps"}})
+    assert pack.motion_prompt(data, "f9") == "A cat naps. No speech."
+
+
+def test_a_video_pack_can_fall_back_to_an_image_pack(post):
+    # Given 影片做不出來；When 放棄影片
+    _video_pack(post)
+    data = manifest.load(post)
+    pack.drop_motion(data)
+    # Then 圖片包照樣可發，而且不能偷偷重開影片
+    pack.assert_publishable(data)
+    assert not pack.is_video(data)
+    with pytest.raises(manifest.ManifestError, match="放棄影片"):
+        pack.set_motion(data, MOTION, ACTIONS)
+
+
+@pytest.mark.skipif(not HAS_FFMPEG, reason="需要 ffmpeg")
+def test_video_pack_publishes_one_stitched_clip_with_both_prompts_public(post, tmp_path, monkeypatch):
+    # Given 每組填空各一支過審片段（真的 mp4，本機 ffmpeg 產生）
+    _video_pack(post)
+    for name, color in zip(NAMES, ("red", "blue", "green", "yellow")):
+        clip = tmp_path / f"{color}.mp4"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color={color}:s=180x320:d=1:r=24",
+                        "-f", "lavfi", "-i", "sine=duration=1", "-shortest", "-pix_fmt", "yuv420p", str(clip)],
+                       check=True)
+        _clip_round(post, name, content=clip.read_bytes())
+    data = manifest.load(post)
+    pack.approve_video(data)
+    manifest.save(post, data)
+    copy = {"hook": "🥚🌅", "hashtags": ["#Krea2", "#Veo3", "#AIart"], "x_text": "🥚🌅"}
+    (post / "copy.json").write_text(json.dumps(copy, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(manifest.ManifestError, match="compile"):  # 還沒接片就組文案：清楚擋下
+        compose.compose(post)
+    # When 接片、組文案
+    video.compile_post(post)
+    compose.compose(post)
+    monkeypatch.setattr(publish, "MEDIAOVERLOAD_ROOT", tmp_path / "mo")
+    built = publish.plan(post)["platforms"]
+    # Then FB 與 X 都只發那支影片；兩段模板在 FB 全文逐字公開；審核訊息附上影片
+    assert [Path(p).name for p in built["facebook_profile"]["media"]] == ["facebook_profile_final.mp4"]
+    assert [Path(p).name for p in built["twitter"]["media"]] == ["twitter_final.mp4"]
+    fb = built["facebook_profile"]["caption"]
+    assert MOTION in fb and TEMPLATE in fb
+    assert all(f"<action> = move {i}" in fb for i in range(1, 5))  # 影片填空也公開
+    assert pack.verify(manifest.load(post), fb)
+    assert 3.6 < video.probe(post / "media" / "final.mp4")["duration"] < 4.6
+    assert [Path(p).suffix for p in dr.review_message(post)["images"]] == [".mp4"]
+    assert len(video.extract_frames(post / "media" / "final.mp4", tmp_path / "frames")) == video.FRAMES_PER_CLIP
+    # And 影片檔事後被換掉就拒絕發布
+    (post / "media" / "final.mp4").write_bytes(b"other")
+    with pytest.raises(manifest.ManifestError, match="重新 compile"):
+        publish.plan(post)
+
+
+def test_a_failed_paid_video_call_still_counts_against_the_limit(post, monkeypatch):
+    # Given gflow 每次都在送出後失敗（可能已扣點）
+    _video_pack(post)
+    calls = []
+    monkeypatch.setattr(flow, "_run", lambda argv: calls.append(argv) or 1)
+    for _ in range(pack.MAX_TRIES_PER_CLIP):
+        with pytest.raises(manifest.ManifestError, match="已算一次嘗試"):
+            flow.generate_clip(post, "f1")
+    # Then 同一支不能再花第三次
+    with pytest.raises(manifest.ManifestError, match="不要原樣重抽"):
+        flow.generate_clip(post, "f1")
+    assert len(calls) == pack.MAX_TRIES_PER_CLIP
+    assert manifest.load(post)["spent"]["videos"] == pack.MAX_TRIES_PER_CLIP
+
+
+def test_video_models_get_a_video_hashtag(post):
+    _video_pack(post)
+    for name in NAMES:
+        _clip_round(post, name)
+    data = manifest.load(post)
+    pack.approve_video(data)
+    assert compose.required_model_tags(data) == ["#Krea2", "#Veo3"]

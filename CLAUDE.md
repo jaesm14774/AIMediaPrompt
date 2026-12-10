@@ -52,7 +52,7 @@ See @.claude/skills/WORKFLOW.md for the complete pipeline and quick reference co
 
 目標只有一個：每天產出可收藏、可量測的 Prompt 教學貼文並發到個人 FB / X。唯一入口是 `.claude/skills/daily-post/SKILL.md`，腳本是 `scripts/daily_post.py`（規則集中在 `scripts/daily/manifest.py`）。
 
-- 成品是**模板包**：一個模板（`<空格>`）+ ≥ 4 組填空 + 4 張同公式不同題材的圖；每個變體的 prompt 由模板機械產生。生圖用本機 Krea（免費）或 **gflow-cli**（nano2），審核用 `quality-reviewer` 子代理依 `daily-post/rubric.md`（v4）盲評並附可落地的 fixes；AI 只篩掉明顯不行的（wow 7.0／want_to_try 7.5／craft 7.0／fidelity 7.0，各自及格，硬傷不放行），模板最多 3 版，用完就放棄公式。9.0 S 級門檻只屬於舊 Pipeline，不適用每日流程。
+- 成品是**模板包**：一個模板（`<空格>`）+ ≥ 4 組填空 + 4 張同公式不同題材的圖；每個變體的 prompt 由模板機械產生。生圖用本機 Krea（免費）或 **gflow-cli**（nano3），審核用 `quality-reviewer` 子代理依 `daily-post/rubric.md`（v4）盲評並附可落地的 fixes；AI 只篩掉明顯不行的（wow 7.0／want_to_try 7.5／craft 7.0／fidelity 7.0，各自及格，硬傷不放行），模板最多 3 版，用完就放棄公式。9.0 S 級門檻只屬於舊 Pipeline，不適用每日流程。
 - **示範圖一律用原創主體，不用 IP 角色**（版權檢舉與 Meta 營利原創性風險）；`[IP角色]` 佔位符只留給模板，IP 只在使用者當次明確指定時使用。
 - **對外發布只走 Discord 人工審核**：`python scripts/daily_post.py discord serve --send <post>` 把完整貼文（全部圖片、FB／X 原文、內容指紋）送進 Discord，只有 `discord_review_allowed_user_ids` 內的人按「通過並發布」才會執行 `publish --mode submit --confirm <指紋>`；Claude 自己不按通過、不直接 submit。這取代下方「full-pipeline 只到上傳」的舊規則；舊 skill 尚未刪除，等第一則貼文實際發出後再整併。
 

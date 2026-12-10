@@ -46,9 +46,17 @@ _SUBMIT_LOCK = threading.Lock()  # 只有一個 Discord 監聽程序會 submit�
 
 
 def default_platforms(data: dict[str, Any]) -> tuple[str, ...]:
-    """個人頁 + X 一律；社團只在這則貼文 compose 過社團版時才算（舊貼文不會被悄悄加社團）。"""
+    """個人頁 + X 一律；社團只在這則貼文 compose 過社團版時才算（舊貼文不會被悄悄加社團）。
+
+    不補發（使用者 2026-12-10）：只要已有任何平台發出（或待確認），就只留下當時送過的社團
+    （有收據，失敗的仍可重試）；沒送過的社團一律不加，包含因每日上限延後的。
+    """
     composed = data.get("composed") or {}
-    return PLATFORMS + tuple(k for k in GROUPS if k in composed)
+    groups = tuple(k for k in GROUPS if k in composed)
+    if any(_prior_blocks(data, p) for p in ALL_PLATFORMS):
+        tried = {receipt.get("platform") for receipt in data.get("publish", [])}
+        groups = tuple(k for k in groups if k in tried)
+    return PLATFORMS + groups
 
 
 def _caption_file(platform: str) -> str:

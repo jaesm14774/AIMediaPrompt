@@ -23,6 +23,7 @@ from . import manifest, pack, publish
 ENV_FILE = Path(os.getenv(
     "MEDIAOVERLOAD_ENV", r"C:\Users\jaesm14774\Desktop\self_project\mediaoverload\media_overload.env"))
 ACCEPT, REJECT = "a", "r"
+NOTHING_LEFT = "這則貼文沒有可發的平台（已有發布收據；已發布過的貼文不補發社團），不能再送審。"
 DISCORD_FILE_LIMIT = 10_000_000
 
 
@@ -73,7 +74,7 @@ def parse_custom_id(cid: str) -> tuple[str, str, str]:
 def mark_sent(directory: Path, *, digest: str, message_id: int, channel_id: int) -> None:
     data = manifest.load(directory)
     if not publish.remaining_platforms(data):
-        raise ReviewError("這則貼文所有平台都已有發布收據，不能再送審。")
+        raise ReviewError(NOTHING_LEFT)
     data["review"] = {"status": "pending", "digest": digest, "message_id": message_id,
                       "channel_id": channel_id, "sent_at": _now()}
     manifest.save(directory, data)
@@ -145,7 +146,7 @@ def review_message(directory: Path) -> dict[str, Any]:
     data = manifest.load(directory)
     todo = publish.remaining_platforms(data)
     if not todo:
-        raise ReviewError("這則貼文所有平台都已有發布收據，不能再送審。")
+        raise ReviewError(NOTHING_LEFT)
     built = publish.plan(directory)
     digest = built["digest"]
     already = [p for p in built["platforms"] if p not in todo]

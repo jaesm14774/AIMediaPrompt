@@ -182,7 +182,7 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(pack.status(data)["variants"][0:0] or "ok"))
         elif args.cmd == "pack-verify":
             fb = directory / "out" / "facebook.txt"
-            rows = pack.verify(data, fb.read_text(encoding="utf-8") if fb.is_file() else None)
+            rows = pack.verify(data, fb.read_text(encoding="utf-8") if fb.is_file() else None, directory)
             print(json.dumps({"ok": True, "images": rows}, ensure_ascii=False, indent=2))
         elif args.cmd == "pack-status":
             print(json.dumps(pack.status(data), ensure_ascii=False, indent=2))

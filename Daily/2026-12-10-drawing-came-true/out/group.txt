@@ -1,0 +1,24 @@
+🖍️➡️🐱🐴🦒🐶😳
+
+👇 Prompt 模板｜Template（AI 生成｜AI-generated）
+━━━━━━━━━━━━━━
+Candid photograph in <place>. In the foreground a child's hands hold up a very naive crayon scribble by a five-year-old: a <animal> drawn as nothing but one wobbly circle with the face inside it, no neck, its ears and tail scribbled on the outline, one huge eye, one tiny dot eye, a wide zigzag smile and four stick legs. Behind it stands that exact drawing made real: a living furry ball taller than a person that copies the crayon outline exactly, with no neck and no separate head, recognisable as a <animal> by its big ears, tail, colour and markings, with one dinner-plate eye, one button eye, the same neat flat white zigzag smile and four pencil-thin straight legs. Real fur and real shadows, cute and proud. One adult beside it stares with mouth open. Warm daylight, whole creature visible, vertical 3:4. No text, no letters.
+━━━━━━━━━━━━━━
+
+【🐱🛋️】
+<place> = a bright living room
+<animal> = orange cat
+
+【🐴🌼】
+<place> = a sunny flower meadow
+<animal> = brown horse with black mane
+
+【🦒🏡】
+<place> = a small backyard
+<animal> = giraffe
+
+【🐶🌳】
+<place> = a city park
+<animal> = blue dog
+
+#NanoBanana3 #AIart #aiprompt #PromptTemplate

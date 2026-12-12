@@ -136,10 +136,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--confirm", default="")
     p.add_argument("--platform", action="append", choices=list(publish.ALL_PLATFORMS))
 
+    sub.add_parser("publish-due", help="排程器用：送出已到期的排程社團（只發 Discord 核准過的同一份內容）")
+
     args = parser.parse_args(argv)
     try:
         if args.cmd == "new":
             print(manifest.create(args.slug, args.title, date=args.date))
+            return 0
+        if args.cmd == "publish-due":
+            print(json.dumps(publish.run_all_due(), ensure_ascii=False, indent=2))
             return 0
         if args.cmd == "discord":
             if args.action == "ensure":

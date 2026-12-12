@@ -1,5 +1,17 @@
 {
   "hook": "一行、≤ 40 字，優先只用 emoji（例：🐱☕💥）。笑點由圖片講，不要解釋",
-  "hashtags": ["#<圖片模型：NanoBanana3 或 Krea2>", "#<影片包放 Veo3；圖片包刪掉這格>", "#AIart", "#aiprompt"],
-  "x_text": "同樣一行 emoji；總長含 3 個 hashtag 要 ≤ 280 加權字"
+  "hashtags": [
+    "#<圖片模型：NanoBanana3 或 Krea2>",
+    "#<影片包放 Veo3；圖片包刪掉這格>",
+    "#AIart",
+    "#aiprompt"
+  ],
+  "x_text": "同樣一行 emoji；總長含 3 個 hashtag 要 ≤ 280 加權字",
+  "my_take": "（選填）你自己的一句話：你的反應、你為什麼做這張。一行、≤ 60 字、中文。沒有就不要寫，不要替使用者編",
+  "group_hooks": {
+    "AI咒語公社": "（選填）四個社團各寫一行不同的開頭，≤ 40 字、中文或 emoji 先講",
+    "小小詠唱師": "…",
+    "AI Prompt Party": "…",
+    "AI Art Image Hub": "…"
+  }
 }

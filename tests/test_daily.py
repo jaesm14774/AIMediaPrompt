@@ -1,7 +1,8 @@
 """每日貼文流程的行為測試：只驗證使用者看得到的規則（品質閘門、預算、發布守門），不碰實作細節。"""
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from itertools import pairwise
 from pathlib import Path
 
 import pytest
@@ -1066,3 +1067,140 @@ def test_video_models_get_a_video_hashtag(post):
     data = manifest.load(post)
     pack.approve_video(data)
     assert compose.required_model_tags(data) == ["#Krea2", "#Veo3"]
+
+
+# ---- 原創性（2026-12-12）：中文先講、自己的一句話、社團各自的開頭、空話與重複句 ----
+
+GROUP_OPENINGS = {"AI咒語公社": "咒語公社的朋友，這招兩個詞就能換", "小小詠唱師": "詠唱師們，今天換你出題",
+                  "AI Prompt Party": "完整模板在下面，直接複製", "AI Art Image Hub": "同一個模板，四種現場"}
+
+
+def _recompose(post, **changes):
+    copy = {**_pack_copy(), **changes}
+    (post / "copy.json").write_text(json.dumps(copy, ensure_ascii=False), encoding="utf-8")
+    return compose.compose(post)
+
+
+def test_hook_must_not_open_in_english_but_chinese_or_emoji_is_fine():
+    ok = {**_pack_copy(), "hook": "拉一下線，蛋糕就散開了 🧶"}
+    assert compose.validate_copy(ok, pack=True) == []
+    assert compose.validate_copy({**ok, "hook": "🧶🎂"}, pack=True) == []
+    errors = compose.validate_copy({**ok, "hook": "Pull one thread and the cake unravels"}, pack=True)
+    assert any("英文先講" in e for e in errors)
+
+
+def test_my_take_is_one_chinese_line_and_sits_right_under_the_hook(post, tmp_path, monkeypatch):
+    _sent_pack(post, tmp_path, monkeypatch)
+    _recompose(post, my_take="我家的貓真的幹過這件事，所以做了這張")
+    lines = (post / "out" / "facebook.txt").read_text(encoding="utf-8").split("\n")
+    assert lines[0] == _pack_copy()["hook"] and lines[1] == "我家的貓真的幹過這件事，所以做了這張"
+    publish.plan(post)  # 公開模板與填空仍逐字一致
+    for bad in ("two\nlines 我", "only english here", "我" * (compose.MAX_MY_TAKE + 1)):
+        assert any("my_take" in e for e in compose.validate_copy({**_pack_copy(), "my_take": bad}, pack=True))
+
+
+def test_stock_phrases_are_sent_back_for_a_rewrite():
+    errors = compose.validate_copy({**_pack_copy(), "cta": "不看後悔，快收藏"}, pack=True)
+    assert any("範本空話" in e and "不看後悔" in e for e in errors)
+
+
+def test_each_group_can_get_its_own_opening_while_template_and_images_stay_the_same(post, tmp_path, monkeypatch):
+    _sent_pack(post, tmp_path, monkeypatch)
+    before = publish.plan(post)["digest"]
+    _recompose(post, group_hooks=GROUP_OPENINGS)
+    profile = (post / "out" / "facebook.txt").read_text(encoding="utf-8")
+    built = publish.plan(post)
+    assert built["digest"] != before and not (post / "out" / "group.txt").exists()
+    firsts = set()
+    for key, group in publish.GROUPS.items():
+        caption = built["platforms"][key]["caption"]
+        first, rest = caption.split("\n", 1)
+        assert first == GROUP_OPENINGS[group["short"]] and rest == profile.split("\n", 1)[1]  # 模板仍在內文
+        firsts.add(first)
+    assert len(firsts) == len(publish.GROUPS)
+    msg = dr.review_message(post)
+    assert [p.name for p in msg["texts"]] == ["facebook.txt", "x.txt", "groups_review.txt"]
+    assert "各自換開頭" in msg["content"] and GROUP_OPENINGS["小小詠唱師"] in msg["content"]
+    _recompose(post)  # 拿掉 group_hooks：回到共用 group.txt，不留舊的各社團檔
+    assert (post / "out" / "group.txt").is_file()
+    assert not any((post / "out" / f"{k}.txt").exists() for k in publish.GROUPS)
+
+
+def test_group_openings_must_cover_every_group_and_differ_from_each_other():
+    partial = dict(list(GROUP_OPENINGS.items())[:2])
+    assert any("缺" in e for e in compose.validate_copy({**_pack_copy(), "group_hooks": partial}, pack=True))
+    same = {k: "同一句開頭" for k in GROUP_OPENINGS}
+    assert any("不一樣" in e for e in compose.validate_copy({**_pack_copy(), "group_hooks": same}, pack=True))
+    unknown = {**GROUP_OPENINGS, "沒加入的社團": "哈囉"}
+    assert any("不在發文名單" in e for e in compose.validate_copy({**_pack_copy(), "group_hooks": unknown}, pack=True))
+    english = {**GROUP_OPENINGS, "AI Art Image Hub": "Same template, four scenes"}
+    assert any("英文先講" in e for e in compose.validate_copy({**_pack_copy(), "group_hooks": english}, pack=True))
+
+
+def test_lines_copied_from_recent_posts_are_flagged_in_review(post, tmp_path, monkeypatch):
+    _sent_pack(post, tmp_path, monkeypatch)
+    older = manifest.create("older", "舊貼文", root=tmp_path)
+    data = manifest.load(older)
+    data["copy"] = {"hook": "別的開頭", "cta": "你家那隻的前科是什麼？\n" + _pack_copy()["cta"]}
+    manifest.save(older, data)
+    _recompose(post)
+    assert _pack_copy()["cta"] in manifest.load(post)["repeat_warning"]
+    assert "一模一樣" in dr.review_message(post)["content"]
+    _recompose(post, cta="這次換你出題，留言給我")
+    assert "repeat_warning" not in manifest.load(post)
+
+
+# ---- 個人頁先發、社團隔幾小時（DAILY_GROUP_STAGGER_HOURS，預設關閉） ----
+
+def _staggered(post, tmp_path, monkeypatch, hours=3):
+    digest = _sent_pack(post, tmp_path, monkeypatch)
+    monkeypatch.setattr(publish, "GROUP_STAGGER_HOURS", hours)
+    monkeypatch.setattr(publish, "LEDGER", tmp_path / "ledger.jsonl")
+    calls = []
+    _fake_bridge(monkeypatch, calls)
+    return digest, calls
+
+
+def test_staggered_approval_posts_profile_and_x_now_and_only_schedules_groups(post, tmp_path, monkeypatch):
+    digest, calls = _staggered(post, tmp_path, monkeypatch)
+    result = dr.decide(post, action=dr.ACCEPT, user_id="1", allowed={"1"}, button_digest=digest)
+    assert result["status"] == "published"  # scheduled 不算出問題
+    assert [c[0] for c in calls] == ["facebook_profile", "twitter"]
+    schedule = manifest.load(post)["group_schedule"]
+    assert [i["platform"] for i in schedule] == list(publish.GROUPS)
+    dues = [datetime.fromisoformat(i["due"]) for i in schedule]
+    assert all(round((b - a).total_seconds() / 3600) == 3 for a, b in pairwise(dues))
+    assert publish.run_due(post, now=dues[0] - timedelta(minutes=1)) == []  # 還沒到：什麼都不發
+    assert [c[0] for c in calls] == ["facebook_profile", "twitter"]
+
+
+def test_publish_due_sends_each_group_once_when_its_time_comes(post, tmp_path, monkeypatch):
+    digest, calls = _staggered(post, tmp_path, monkeypatch)
+    dr.decide(post, action=dr.ACCEPT, user_id="1", allowed={"1"}, button_digest=digest)
+    dues = [datetime.fromisoformat(i["due"]) for i in manifest.load(post)["group_schedule"]]
+    got = publish.run_due(post, now=dues[1] + timedelta(minutes=1), sleep=lambda s: None)
+    assert [r["platform"] for r in got] == list(publish.GROUPS)[:2]
+    assert publish.run_due(post, now=dues[1] + timedelta(minutes=2), sleep=lambda s: None) == []  # 不重發
+    results = publish.run_all_due(root=post.parent, now=dues[-1] + timedelta(minutes=1), sleep=lambda s: None)
+    assert [r["platform"] for r in results[post.name]] == list(publish.GROUPS)[2:]
+    assert [c[0] for c in calls] == ["facebook_profile", "twitter", *publish.GROUPS]
+    assert {"post", "platform"} <= set(json.loads((tmp_path / "ledger.jsonl").read_text().splitlines()[-1]))
+
+
+def test_a_schedule_missed_by_more_than_a_day_is_dropped_not_backfilled(post, tmp_path, monkeypatch):
+    digest, calls = _staggered(post, tmp_path, monkeypatch)
+    dr.decide(post, action=dr.ACCEPT, user_id="1", allowed={"1"}, button_digest=digest)
+    last = datetime.fromisoformat(manifest.load(post)["group_schedule"][-1]["due"])
+    got = publish.run_due(post, now=last + timedelta(hours=30), sleep=lambda s: None)
+    assert {r["status"] for r in got} == {"expired"} and len(calls) == 2
+
+
+def test_scheduled_groups_never_go_out_if_the_content_changed_after_approval(post, tmp_path, monkeypatch):
+    digest, calls = _staggered(post, tmp_path, monkeypatch)
+    dr.decide(post, action=dr.ACCEPT, user_id="1", allowed={"1"}, button_digest=digest)
+    g = post / "out" / "group.txt"
+    g.write_text(g.read_text(encoding="utf-8") + "改過", encoding="utf-8")
+    later = datetime.now(timezone.utc) + timedelta(hours=13)
+    with pytest.raises(manifest.ManifestError, match="被改過"):
+        publish.run_due(post, now=later, sleep=lambda s: None)
+    assert len(calls) == 2

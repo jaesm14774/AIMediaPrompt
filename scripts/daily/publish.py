@@ -1,7 +1,10 @@
 """發布：透過 mediaoverload 已在跑的 Chrome CDP bridge，發到個人 FB 與 X。
 
-社團（GROUPS）：每個社團是獨立的平台鍵（fbgroup_<id>，檔名安全、收據互不影響），文案與圖序跟個人專頁相同（模板放內文）；
+社團（GROUPS）：每個社團是獨立的平台鍵（fbgroup_<id>，檔名安全、收據互不影響），文案與圖序跟個人專頁相同（模板放內文），
+copy.json 有 group_hooks 時各社團換成自己的開頭（out/<平台鍵>.txt）。
 提交時社團之間與個人頁之後都會間隔 GROUP_GAP_SECONDS，避免被當成洗版。
+DAILY_GROUP_STAGGER_HOURS > 0 時改成「個人頁先發、社團排程」：按 ✅ 當下只發個人頁與 X，社團記成 scheduled，
+每個社團比前一個晚 N 小時；到期由 `publish-due`（排程器每 15 分鐘跑一次）送出。這是同一次核准的一部分，不是補發。
 
 三道防線（對外發文不可逆，所以刻意囉嗦）：
 1. preview：只印出「將要發的完整文案與媒體」和內容指紋（digest），不連網。
@@ -18,7 +21,7 @@ import shutil
 import threading
 import time
 from contextlib import nullcontext
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -41,6 +44,9 @@ ALL_PLATFORMS = PLATFORMS + tuple(GROUPS)
 # 社團只發這幾個（使用者 2026-12-10：再多會被降觸及）。社團禁止洗版；兩個社團之間至少隔這麼久才送下一個。
 GROUP_GAP_SECONDS = int(os.getenv("DAILY_GROUP_GAP_SECONDS", "300"))
 GROUP_DAILY_LIMIT = 2  # 小小詠唱師規定一天至多 3 則；保守留 1 則餘裕
+# 0 = 舊行為（按 ✅ 當下全部發完）。設成 3 就是個人頁先發，社團每隔 3 小時一個。要先把 publish-due 排進排程器再打開。
+GROUP_STAGGER_HOURS = float(os.getenv("DAILY_GROUP_STAGGER_HOURS", "0"))
+GROUP_SCHEDULE_GRACE_HOURS = 24  # 排程過期太久（電腦關機、排程器沒跑）就不發：跟「不補發」同一個精神
 LEDGER = manifest.DAILY_ROOT / "ledger.jsonl"
 _SUBMIT_LOCK = threading.Lock()  # 只有一個 Discord 監聽程序會 submit，程序內的鎖就夠
 
@@ -55,12 +61,16 @@ def default_platforms(data: dict[str, Any]) -> tuple[str, ...]:
     groups = tuple(k for k in GROUPS if k in composed)
     if any(_prior_blocks(data, p) for p in ALL_PLATFORMS):
         tried = {receipt.get("platform") for receipt in data.get("publish", [])}
+        tried |= {item.get("platform") for item in data.get("group_schedule", [])}  # 核准當下排進去的也算送過
         groups = tuple(k for k in groups if k in tried)
     return PLATFORMS + groups
 
 
-def _caption_file(platform: str) -> str:
-    return {"facebook_profile": "facebook.txt", "twitter": "x.txt"}.get(platform, "group.txt")
+def _caption_path(directory: Path, platform: str) -> Path:
+    if platform in GROUPS:
+        from .compose import group_caption_path
+        return group_caption_path(directory, platform)
+    return directory / "out" / {"facebook_profile": "facebook.txt", "twitter": "x.txt"}[platform]
 
 
 def _headers() -> dict[str, str]:
@@ -79,7 +89,7 @@ def plan(directory: Path, platforms: tuple[str, ...] | None = None) -> dict[str,
     unknown = [p for p in platforms if p not in ALL_PLATFORMS]
     if unknown:
         raise manifest.ManifestError(f"未知的發布平台：{unknown}")
-    composed = {p: directory / "out" / _caption_file(p) for p in platforms}
+    composed = {p: _caption_path(directory, p) for p in platforms}
     for platform, path in composed.items():
         if not path.is_file() or platform not in (data.get("composed") or {}):
             raise manifest.ManifestError(
@@ -216,6 +226,14 @@ def _run(directory: Path, *, mode: str, confirm: str, platforms: tuple[str, ...]
         # 對外發布只走 Discord：按鈕回呼會先把狀態搶占成 publishing，且指紋必須是送審當下那一份。
         raise manifest.ManifestError("這則貼文沒有對應這份內容的 Discord 核准（review 不是 publishing）：不會發出。")
     receipts = []
+    if GROUP_STAGGER_HOURS > 0:  # 個人頁先發：社團只記排程，按 ✅ 這一刻不發（排程失敗過的社團這次直接重試）
+        pending = {i["platform"] for i in data.get("group_schedule", []) if not i.get("done")}
+        listed = {i["platform"] for i in data.get("group_schedule", [])}
+        new = [p for p in platforms if p in GROUPS and p not in listed and not _prior_blocks(data, p)]
+        receipts += [{"platform": p, "status": "scheduled", "verified": False, "reason": "已排程，等 publish-due"}
+                     for p in platforms if p in pending]
+        receipts += _schedule_groups(directory, data, built["digest"], new)
+        platforms = tuple(p for p in platforms if p not in pending and p not in new)
     for platform in platforms:
         blocked = _prior_blocks(data, platform)
         if blocked:
@@ -229,13 +247,87 @@ def _run(directory: Path, *, mode: str, confirm: str, platforms: tuple[str, ...]
             wait = _group_wait_seconds()
             if wait > 0:
                 sleep(wait)  # 任何社團剛發完：隔開時間，不連發（跨貼文也算）
-        receipt = _post(platform, built["platforms"][platform], submit=True)
-        receipt["at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-        receipts.append(receipt)
-        if receipt["status"] not in {"skipped", "deferred"}:
-            data.setdefault("publish", []).append(receipt)
-            manifest.save(directory, data)  # 每發一個平台就落盤，中途失敗也不會遺失收據
-            LEDGER.parent.mkdir(parents=True, exist_ok=True)
-            with LEDGER.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps({"post": directory.name, **receipt}, ensure_ascii=False) + "\n")
+        receipts.append(_send(directory, data, platform, built["platforms"][platform]))
     return {"digest": built["digest"], "receipts": receipts}
+
+
+def _send(directory: Path, data: dict[str, Any], platform: str, item: dict[str, Any]) -> dict[str, Any]:
+    receipt = _post(platform, item, submit=True)
+    receipt["at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    if receipt["status"] not in {"skipped", "deferred"}:
+        data.setdefault("publish", []).append(receipt)
+        manifest.save(directory, data)  # 每發一個平台就落盤，中途失敗也不會遺失收據
+        LEDGER.parent.mkdir(parents=True, exist_ok=True)
+        with LEDGER.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"post": directory.name, **receipt}, ensure_ascii=False) + "\n")
+    return receipt
+
+
+def _schedule_groups(directory: Path, data: dict[str, Any], digest: str, groups: list[str]) -> list[dict[str, Any]]:
+    if not groups:
+        return []
+    now = datetime.now(timezone.utc)
+    schedule = []
+    for i, platform in enumerate(groups):
+        due = now + timedelta(hours=GROUP_STAGGER_HOURS * (i + 1))
+        schedule.append({"platform": platform, "due": due.isoformat(timespec="seconds"), "digest": digest})
+    data["group_schedule"] = data.get("group_schedule", []) + schedule
+    manifest.save(directory, data)
+    return [{"platform": item["platform"], "status": "scheduled", "verified": False, "due": item["due"],
+             "reason": f"個人頁先發；{item['due']} 後由 publish-due 送出"} for item in schedule]
+
+
+def run_due(directory: Path, *, now: datetime | None = None, sleep=time.sleep) -> list[dict[str, Any]]:
+    """送出這則貼文已到期的排程社團。只發核准當下排進去的、內容指紋沒變的；過期太久就放棄（不補發）。"""
+    with _SUBMIT_LOCK:
+        data = manifest.load(directory)
+        schedule = data.get("group_schedule") or []
+        if not schedule:
+            return []
+        review = data.get("review") or {}
+        digest = review.get("digest")
+        if review.get("status") not in {"published", "needs_attention", "publishing"} or not digest:
+            raise manifest.ManifestError("排程社團沒有 Discord 核准紀錄：不會發出。")
+        built = plan(directory)  # 和按 ✅ 時同一組平台（個人頁、X、核准當下排進去的社團），指紋必須一樣
+        if built["digest"] != digest:
+            raise manifest.ManifestError(f"內容在核准後被改過（{digest} → {built['digest']}）：排程社團不會發出。")
+        now = now or datetime.now(timezone.utc)
+        receipts = []
+        for item in schedule:
+            platform = item["platform"]
+            if item.get("done") or _prior_blocks(data, platform):
+                continue
+            due = datetime.fromisoformat(item["due"])
+            if due > now:
+                continue
+            if (now - due).total_seconds() > GROUP_SCHEDULE_GRACE_HOURS * 3600:
+                item["done"] = "expired"
+                receipts.append({"platform": platform, "status": "expired", "reason": "排程過期超過 24 小時，不補發"})
+                continue
+            if _group_posts_today(platform) >= GROUP_DAILY_LIMIT:
+                receipts.append({"platform": platform, "status": "deferred",
+                                 "reason": f"今天已發 {GROUP_DAILY_LIMIT} 則，守社團每日上限；之後再試"})
+                continue
+            wait = _group_wait_seconds()
+            if wait > 0:
+                sleep(wait)
+            receipt = _send(directory, data, platform, built["platforms"][platform])
+            item["done"] = receipt["status"]
+            receipts.append(receipt)
+        manifest.save(directory, data)
+        return receipts
+
+
+def run_all_due(root: Path | None = None, **kwargs) -> dict[str, list[dict[str, Any]]]:
+    """排程器呼叫：掃全部貼文，送出到期的排程社團。單一貼文出錯不影響其他貼文。"""
+    results: dict[str, list[dict[str, Any]]] = {}
+    for path in sorted((root or manifest.DAILY_ROOT).glob("*/post.json")):
+        try:
+            if not (manifest.load(path.parent).get("group_schedule")):
+                continue
+            got = run_due(path.parent, **kwargs)
+        except manifest.ManifestError as exc:
+            got = [{"status": "blocked", "error": str(exc)}]
+        if got:
+            results[path.parent.name] = got
+    return results

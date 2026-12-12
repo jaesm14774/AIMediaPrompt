@@ -7,6 +7,8 @@ description: 每日變現貼文主流程（v4）：選題公式 → 模板 + 4 �
 
 唯一目標：**長久穩定地每天產出「讓人想模仿」的 AI Media Prompt 模板包**，累積會收藏、會分享的受眾，並讓每一則貼文可量測。不保證收益：Meta 營利資格是邀請制，看「合格觀看」。本流程保證的是穩定產出、品質把關、不踩原創性與版權、每篇有收據。
 
+**整體經營方向（2026-12-11）見 `Radar/direction.md`；情報與技巧用 `ai-radar` skill 累積。**
+
 **方向（使用者 2026-12-10）：受眾是全世界。** 只看圖或影片就懂：幽默、有趣、漂亮、有美感，沒有語言隔閡（Bug Capoo 只是「不靠文字」的比喻，**不做固定角色或吉祥物**）。本頁是 AI media prompt 教學，**圖片 prompt 和影片 prompt 都教**：畫面講笑話，文字只留可複製的模板與填空。Kirby 系列已停止發到個人專案。
 
 腳本入口：`python scripts/daily_post.py <new|pack-init|pack-version|pack-fill|pack-motion|pack-status|image|video|frames|review|approve|compile|compose|publish|discord|status>`（`PYTHONUTF8=1`）。規則集中在 `scripts/daily/manifest.py`、`pack.py`，不要在 skill 裡另外發明門檻。標準見 `rubric.md`（v4）。
@@ -33,8 +35,8 @@ description: 每日變現貼文主流程（v4）：選題公式 → 模板 + 4 �
 - Discord 設定從 `mediaoverload/media_overload.env` 執行時讀取（token／頻道／允許名單），不複製、不印出。
 
 ### 1. 選公式（每天 1 個主公式 + 2 個備胎）
-來源優先序：`Daily/ledger.jsonl` 表現好的方向 > `Daily/backlog.md` 的公式庫 > 網路上有趣的 prompt（搜尋後**換一個概念**實作，不照抄）> `Post/shared` 的歷史爆款機制。缺靈感時先跑 `python scripts/inspiration_brief.py`（時節日曆 + 碰撞種子 + 近期退回原因與已用題材），再依 `daily-inspiration` skill 的「想模仿測試」篩，換成原創概念後寫進 backlog。
-好公式 = 一格畫面同時看到「原因」和「後果」的笑點 + 空格明顯可換 + 圖上沒有任何文字 + **不需要語言或在地知識就看得懂**（吃、睡、寵物、嬰兒、上班、手機、天氣、重力、愛面子這類全世界都有的事）。捷運、夜市、招牌文化、節慶、時事梗等要看懂得先知道背景的一律不選；`inspiration_brief.py` 的台灣熱話只在能改成通用笑點時才用。**跨天不重複（使用者第 8 次裁決）**：每天的**核心視覺機制**要和近幾天不同，不只換主體。選題前先列出最近 7 包各用了哪個機制（`rubric.md`「驚奇從哪裡來」的清單，例如尺度／容器反差、物件變身、寫實渲染×荒謬造型、情緒／身分反差、材質轉換、版面型素材），候選以不同機制領頭；盲評時給審核者這份清單，凡被配對到最近兩包同一招的一律淘汰。系列要讓觀眾想追：類型輪替（奇觀場景／材質變身／可收藏素材／角色身分／排版設計），每篇讓人多學到一招。
+**題材天天往外開（使用者 2026-12-10）**：不從表現好的貼文延伸變形，也不同公式再做一輯；題材沒有固定清單。累積的是手藝（怎麼讓陌生題材一秒看懂、好填、好看），不是題材。選題前把最近 10 包的視覺機制與生活領域列成「已探索地圖」，3 個候選都要在地圖外、彼此不同機制也不同領域。靈感可來自 `Daily/backlog.md` 還沒做的點子、網路上有趣的 prompt（**換一個概念**實作，不照抄）、日常觀察；`Daily/ledger.jsonl` 與 `Post/shared` 只拿來學「為什麼讓人停下來」，不沿用題材。缺靈感時先跑 `python scripts/inspiration_brief.py`（時節日曆 + 碰撞種子 + 近期退回原因與已用題材），再依 `daily-inspiration` skill 的「想模仿測試」篩，換成原創概念後寫進 backlog。
+好公式 = 一格畫面同時看到「原因」和「後果」的笑點 + 空格明顯可換 + 圖上沒有任何文字 + **不需要語言或在地知識就看得懂**（吃、睡、寵物、嬰兒、上班、手機、天氣、重力、愛面子這類全世界都有的事；只是例子，不是題材清單）。捷運、夜市、招牌文化、節慶、時事梗等要看懂得先知道背景的一律不選；`inspiration_brief.py` 的台灣熱話只在能改成通用笑點時才用。**跨天不重複（使用者第 8 次裁決）**：每天的**核心視覺機制**要和近幾天不同，不只換主體。選題前先列出最近 7 包各用了哪個機制（`rubric.md`「驚奇從哪裡來」的清單，例如尺度／容器反差、物件變身、寫實渲染×荒謬造型、情緒／身分反差、材質轉換、版面型素材），候選以不同機制領頭；盲評時給審核者這份清單，凡被配對到最近兩包同一招的一律淘汰。讓觀眾想追的理由是「每次都有沒看過的點子，而且抄得動」，每篇讓人多學到一招。
 
 ### 2. 寫模板與 4 組填空
 - **先用一句英文寫下「觀眾應該看到的笑點」**（不含專有名詞），生圖後拿它和第 3 步的盲讀結果比對。笑點寫法見 `prompt-craft.md`「無字笑點」。
@@ -67,10 +69,10 @@ image <post> --variant <name> --backend gflow --model nano3   # 每個變體 1 �
 
 ### 4. 文案（`copy.json`，欄位見 `copy-template.json`）
 只需要 `hook`、`hashtags`、`x_text`（`cta` 選填）。版型由 `compose` 固定：一行 hook → Prompt 模板 → 4 組填空 → hashtag。**不寫**價值說明、空格說明、設計巧思、變化玩法、中英翻譯。
-- `hook`、`x_text`：一行，優先只用 emoji。圖看不懂就改圖，不要靠文字解釋。
+- `hook`、`x_text`：一行。emoji 為主，可加一句很短的英文真人反應或實驗心情（像剛玩出新招的人在分享）；不解釋笑點。圖看不懂就改圖，不要靠文字解釋。
 - 填空的 `label` 用 emoji（例 `🐱☕`），不用中文題目。
 - **原創性（2026-12-12）**：Meta 會降觸及「重複、微改」的內容，同一段話貼五個地方最容易被判成重複。`compose` 會擋：
-  - `hook` 與社團開頭不能英文先講（英文字母占一半以上就退回）；中文或 emoji 先講，英文 Prompt 留在模板區和最後一張卡。
+  - `hook` 與社團開頭不能英文先講；中文或 emoji 先講（個人頁 `hook` 用 emoji 起頭時，後面可接那句很短的英文反應；社團開頭的英文字母超過一半就退回），英文 Prompt 留在模板區和最後一張卡。
   - `my_take`（選填）：使用者自己的一句話，排在 hook 下面。只用使用者說過的話或他當天的反應；沒有就不寫，**不要替他編**。
   - `group_hooks`（選填）：四個社團各一行不同的開頭（換掉第一行，模板、填空、圖片不變，AI Prompt Party 要的完整 Prompt 仍在內文）。寫了就四個都要寫、彼此不同、也不同於個人頁 hook。沒寫時社團照舊用個人頁全文。
   - 範本空話（`compose.BANNED_PHRASES`，例如「不看後悔」「史上最強」）出現就退回。
@@ -95,7 +97,8 @@ python scripts/daily_post.py discord send --send <post>      # 送審後結束�
 - YouTube 尚未接上（需 `mediaoverload/utils/generate_youtube_token.py`）。**影片貼文的上傳尚未實際發過**：橋接會直接上傳 mp4，送審前先跑 `publish <post> --mode check`（只填不送）；失敗就回報，不要改用別的方式發。
 
 ### 6. 回饋（每週）
-從創作者主控板（`professional_dashboard/content/content_library`，只讀）把每則的**合格觀看、每千次瀏覽追蹤數、收藏、分享、收益**填回 ledger，淘汰低表現公式、放大高表現公式；**不要用反應數判斷**。不合格原因看 `professional_dashboard/earnings/earnings_rate`。Discord 退回原因拿來校準 rubric。
+**暫停：約 1 萬追蹤前不抓瀏覽量與收益、不拿它做決策（使用者 2026-12-11）；以下做法之後再啟用。Discord 退回原因照常用來校準。**
+從創作者主控板（`professional_dashboard/content/content_library`，只讀）把每則的**合格觀看、每千次瀏覽追蹤數、收藏、分享、收益**填回 ledger，用來找出哪些**手法**有效（縮圖構圖、填空設計、笑點結構），下次套在沒做過的題材上；表現好的公式不重做、不衍生；**不要用反應數判斷**。不合格原因看 `professional_dashboard/earnings/earnings_rate`。Discord 退回原因拿來校準 rubric。
 
 ## 每日排程
 排程任務 `daily-prompt-pack`（每天 10:04，本機，需 app 開著且電腦醒著）自動走完 1–5 步並送 Discord；發布仍要使用者按通過。

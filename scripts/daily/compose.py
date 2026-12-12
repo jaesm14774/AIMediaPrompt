@@ -345,9 +345,13 @@ def render_prompt_card(master_prompt: str, out_path: Path, *, title: str = "COPY
     return out_path
 
 
-def group_media(data: dict[str, Any]) -> list[str]:
-    """社團圖序與個人專頁相同（圖片在前、Prompt 卡最後）。"""
-    return list(data["composed"]["facebook_profile"]["media"])
+def group_media(data: dict[str, Any], key: str | None = None) -> list[str]:
+    """社團圖序與個人專頁相同（圖片在前、Prompt 卡最後）；有社團新圖時，那個社團的前幾格換成自己的新圖。"""
+    media = list(data["composed"]["facebook_profile"]["media"])
+    if key is None:
+        return media
+    from . import group_images
+    return group_images.apply(media, data, key)
 
 
 def group_openings(copy: dict[str, Any]) -> dict[str, str]:
@@ -378,6 +382,12 @@ def _apply_groups(directory: Path, data: dict[str, Any]) -> str:
     base = profile.read_text(encoding="utf-8")
     openings = group_openings(data.get("copy") or {})
     texts = {key: render_group(base, openings.get(key)) for key in publish.GROUPS}
+    from . import group_images
+    warnings = group_images.refresh(directory, data)  # DAILY_GROUP_FRESH_IMAGES=0 時什麼都不做
+    if warnings:
+        data["group_image_warning"] = "；".join(warnings)  # 審核訊息會列出退回原圖的格子
+    else:
+        data.pop("group_image_warning", None)
     _clear_group_files(directory)
     if openings:  # 各社團自己的開頭：每個社團一個檔；審核用一個合併檔（Discord 附件上限 10 個）
         review = []
@@ -388,7 +398,7 @@ def _apply_groups(directory: Path, data: dict[str, Any]) -> str:
     else:
         (directory / "out" / "group.txt").write_text(next(iter(texts.values())), encoding="utf-8")
     for key in publish.GROUPS:
-        data["composed"][key] = {"media": group_media(data), "weight": None}
+        data["composed"][key] = {"media": group_media(data, key), "weight": None}
     return NL.join(texts.values()) if openings else next(iter(texts.values()))
 
 

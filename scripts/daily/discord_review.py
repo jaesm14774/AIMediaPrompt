@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from . import manifest, pack, publish
+from . import group_images, manifest, pack, publish
 
 ENV_FILE = Path(os.getenv(
     "MEDIAOVERLOAD_ENV", r"C:\Users\jaesm14774\Desktop\self_project\mediaoverload\media_overload.env"))
@@ -175,7 +175,16 @@ def review_message(directory: Path) -> dict[str, Any]:
                            f"{timing}；全文見 `group.txt`。\n")
     names_of = {"facebook_profile": "個人 FB", "twitter": "X", **{k: v["short"] for k, v in publish.GROUPS.items()}}
     targets = "、".join(names_of[p] for p in built["platforms"] if p in todo)
+    fresh_line = ""
+    overview = directory / group_images.PREVIEW
+    has_overview = bool(groups) and group_images.fresh_count(data) > 0 and overview.is_file()
+    if has_overview:
+        legend = "、".join(f"G{i + 1}={publish.GROUPS[k]['short']}" for i, k in enumerate(publish.GROUPS))
+        slots = max(len(v) for v in data["group_images"].values())
+        fresh_line = (f"🎲 每個社團的前 {slots} 張換成同一個 prompt 重抽的新圖（沒經過 AI 審核），"
+                      f"見最後一張附圖 `{overview.name}`（{legend}；紅框＝生成失敗、退回原圖；這張總覽不會發出）。\n")
     warn_line = f"⚠️ {data['group_warning']}\n" if data.get("group_warning") else ""
+    warn_line += f"⚠️ {data['group_image_warning'][:300]}\n" if data.get("group_image_warning") else ""
     warn_line += f"💡 {data['repeat_warning'][:300]}\n" if data.get("repeat_warning") else ""
     override_line = "".join(
         f"⚠️ {r['name']}：AI 審核退回，由使用者指名放行（原因：{r['reason'][:120]}）\n"
@@ -186,7 +195,7 @@ def review_message(directory: Path) -> dict[str, Any]:
     head = (
         f"**待審｜{data['title']}**　指紋 `{digest}`\n"
         f"{media_line}X 會發 {len(x['media'])} {unit}（{', '.join(x_names)}）。\n"
-        f"{group_lines}{override_line}{warn_line}{skip_line}"
+        f"{group_lines}{fresh_line}{override_line}{warn_line}{skip_line}"
         f"FB 全文與 X 全文見附檔 `facebook.txt`、`x.txt`（就是將要發出的原文）。\n\n")
     tail = f"按 ✅ 會立刻發到：{targets}；按 ❌ 退回並填原因。內容若在這之後被改過，按鈕會自動失效。"
     preview = f"**X 文案預覽**\n```\n{x['caption'][:700]}\n```\n"
@@ -195,6 +204,8 @@ def review_message(directory: Path) -> dict[str, Any]:
     texts = [directory / "out" / "facebook.txt", directory / "out" / "x.txt"]
     if groups:
         texts.append(directory / "out" / ("groups_review.txt" if own else "group.txt"))
+    if has_overview:  # 社團新圖的總覽：一張圖看完全部社團，附件總數才不會超過 Discord 的 10 個
+        order = order + [overview]
     return {"digest": digest, "content": content[:1990], "images": order, "texts": texts}
 
 

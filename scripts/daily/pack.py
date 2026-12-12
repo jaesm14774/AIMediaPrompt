@@ -460,7 +460,8 @@ def assert_publishable(data: dict[str, Any]) -> None:
             raise manifest.ManifestError("發布用的 mp4 還沒有用目前核准的片段接成：請執行 compile。")
 
 
-def verify(data: dict[str, Any], facebook_caption: str | None = None) -> list[dict[str, str]]:
+def verify(data: dict[str, Any], facebook_caption: str | None = None,
+           directory: Any = None) -> list[dict[str, str]]:
     """使用者鐵則：所有發布的圖片都必須是「貼文公開的模板 + 公開的填空」逐字產生的，不能私下改 prompt。
 
     逐張檢查：該圖所屬 round 的 prompt == render(目前模板, 目前填空)；若給了 FB 全文，
@@ -482,6 +483,8 @@ def verify(data: dict[str, Any], facebook_caption: str | None = None) -> list[di
             raise manifest.ManifestError(f"{clip['file']} 的影片 prompt 不等於『動作模板 + 填空』：禁止發布。")
         rows.append({"variant": clip["variant"], "file": clip["file"], "round": rnd["id"], "model": rnd["model"],
                      "template": rnd["motion_version"]})
+    from . import group_images
+    group_images.verify(data, directory)  # 社團新圖：prompt 一樣要逐字等於模板 + 填空
     if facebook_caption is not None:
         if template not in facebook_caption:
             raise manifest.ManifestError("FB 全文沒有逐字包含目前的模板：禁止發布。")

@@ -2,6 +2,7 @@
 
 社團（GROUPS）：每個社團是獨立的平台鍵（fbgroup_<id>，檔名安全、收據互不影響），文案與圖序跟個人專頁相同（模板放內文），
 copy.json 有 group_hooks 時各社團換成自己的開頭（out/<平台鍵>.txt）。
+DAILY_GROUP_FRESH_IMAGES > 0 時，各社團的前 N 張圖換成 compose 當下用同一個 prompt 重抽的新圖（見 group_images.py）。
 提交時社團之間與個人頁之後都會間隔 GROUP_GAP_SECONDS，避免被當成洗版。
 DAILY_GROUP_STAGGER_HOURS > 0 時改成「個人頁先發、社團排程」：按 ✅ 當下只發個人頁與 X，社團記成 scheduled，
 每個社團比前一個晚 N 小時；到期由 `publish-due`（排程器每 15 分鐘跑一次）送出。這是同一次核准的一部分，不是補發。
@@ -101,7 +102,7 @@ def plan(directory: Path, platforms: tuple[str, ...] | None = None) -> dict[str,
             if not final.is_file() or video.sha256_of(final) != data["video"]["sha256"]:
                 raise manifest.ManifestError("final.mp4 不存在或內容和 compile 當時不同：請重新 compile。")
         facebook = composed.get("facebook_profile")
-        pack.verify(data, facebook.read_text(encoding="utf-8") if facebook else None)
+        pack.verify(data, facebook.read_text(encoding="utf-8") if facebook else None, directory)
     stage = MEDIAOVERLOAD_ROOT / "output" / "ai_art_lab" / directory.name
     stage.mkdir(parents=True, exist_ok=True)
     result: dict[str, Any] = {}

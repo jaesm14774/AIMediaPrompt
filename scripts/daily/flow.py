@@ -136,6 +136,26 @@ def generate_image(directory: Path, prompt: str, *, model: str = "nano3", aspect
     return rnd
 
 
+def generate_extra(prompt: str, *, model: str, aspect: str, out_dir: Path, reference: Path | None = None) -> Path:
+    """同一個 prompt 再抽一張（社團新圖用）：不登記 round、不扣預算、不審核。seed 由後端隨機，所以每次都不同。
+
+    後端跟原圖同一個：krea2-turbo 走本機 Krea，其餘走 gflow 同一個模型。失敗就丟錯，由呼叫端退回原圖。"""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if model == "krea2-turbo":
+        if reference:
+            raise manifest.ManifestError("Krea 後端不支援參考圖。")
+        from . import krea
+        krea.generate(prompt, aspect=aspect, count=1, out_dir=out_dir)
+        code = 0
+    else:
+        code = _run(build_image_argv(prompt, model=model, aspect=aspect, count=1, out_dir=out_dir,
+                                     reference=reference, project=os.getenv("GFLOW_PROJECT", "")))
+    produced = sorted(p for p in out_dir.iterdir() if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"})
+    if not produced:
+        raise manifest.ManifestError(f"{model} 沒有產出圖片（exit {code}）")
+    return produced[0]
+
+
 def generate_video(directory: Path, prompt: str, *, start_frame: str, model: str = "omni-1.2", seconds: int = 8,
                    aspect: str = "9:16", resolution: str = "360p", project: str = "") -> dict[str, Any]:
     data = manifest.load(directory)

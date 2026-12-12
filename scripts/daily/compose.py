@@ -65,6 +65,12 @@ REQUIRED_COPY_KEYS = ("hook", "intro", "why_it_works", "variations", "cta", "has
 # 模板包（每日流程）走「無字笑點」版型：圖片自己講完笑話，文字只留可複製的模板與填空（使用者 2026-12-10）。
 PACK_COPY_KEYS = ("hook", "hashtags", "x_text")
 MAX_PACK_HOOK = 40
+MAX_MY_TAKE = 60
+# 原創性（2026-12-12）：開頭不能是英文（中文或 emoji 先講），英文 Prompt 留在模板區與最後一張卡。
+HOOK_LATIN_MAX = 0.5
+# 一聽就是範本的句子：出現就退回重寫。只放「誰都會寫」的空話，不放使用者自己的口頭禪。
+BANNED_PHRASES = ("不看後悔", "史上最強", "絕對不能錯過", "讓我們一起", "震驚", "你一定要知道", "效果驚人", "超乎想像")
+RECENT_POSTS_FOR_REPEATS = 5
 
 
 def twitter_weight(text: str) -> int:
@@ -75,6 +81,92 @@ def find_simplified(text: str) -> list[str]:
     if _S2T is None:
         return sorted({c for c in text if c in _FALLBACK_SIMPLIFIED})
     return sorted({c for c in text if "一" <= c <= "鿿" and c not in _SHARED_FORMS and _S2T.convert(c) != c})
+
+
+def latin_share(text: str) -> float:
+    """字母裡英文字母的比例（emoji、標點、數字不算）。用來擋「英文先講」的開頭。"""
+    latin = sum(1 for c in text if c.isascii() and c.isalpha())
+    cjk = sum(1 for c in text if "\u3400" <= c <= "\u9fff")
+    return latin / (latin + cjk) if latin + cjk else 0.0
+
+
+def _has_cjk(text: str) -> bool:
+    return any("\u3400" <= c <= "\u9fff" for c in text)
+
+
+def _group_key(name: str) -> str | None:
+    from . import publish
+    if name in publish.GROUPS:
+        return name
+    for key, group in publish.GROUPS.items():
+        if name in (group["short"], group["name"], group["id"]):
+            return key
+    return None
+
+
+def _one_line_hook_errors(label: str, text: str) -> list[str]:
+    errors = []
+    if NL in text or len(text) > MAX_PACK_HOOK:
+        errors.append(f"{label} 只能一行且 ≤ {MAX_PACK_HOOK} 字")
+    if latin_share(text) > HOOK_LATIN_MAX:
+        errors.append(f"{label} 不能英文先講：開頭用中文或 emoji，英文 Prompt 留在模板區和最後一張卡")
+    return errors
+
+
+def validate_originality(copy: dict[str, Any]) -> list[str]:
+    """原創性的機械檢查：社團各自的開頭、使用者自己的一句話、範本空話。
+
+    group_hooks（選填）：{社團簡稱或平台鍵: 一行開頭}。寫了就要四個社團都寫、彼此不同、也不同於個人頁的 hook；
+    沒寫時社團沿用個人頁全文（使用者 2026-12-10 的規則）。
+    my_take（選填）：使用者自己的一句話（他的反應、他為什麼做這張），一行、要有中文。
+    """
+    from . import publish
+    errors: list[str] = []
+    hook = str(copy.get("hook") or "").strip()
+    take = str(copy.get("my_take") or "").strip()
+    if take and (NL in take or len(take) > MAX_MY_TAKE or not _has_cjk(take)):
+        errors.append(f"my_take 只能一行、≤ {MAX_MY_TAKE} 字、要用中文寫（這是你自己的一句話）")
+    hooks = copy.get("group_hooks")
+    if hooks:
+        if not isinstance(hooks, dict):
+            return errors + ["group_hooks 要寫成 {社團簡稱: 開頭}"]
+        mapped: dict[str, str] = {}
+        for name, line in hooks.items():
+            key = _group_key(str(name))
+            if key is None:
+                errors.append(f"group_hooks 裡的社團不在發文名單：{name}")
+                continue
+            mapped[key] = str(line).strip()
+        missing = [publish.GROUPS[k]["short"] for k in publish.GROUPS if k not in mapped]
+        if missing and len(mapped) == len(hooks):
+            errors.append(f"group_hooks 要四個社團都寫，缺：{'、'.join(missing)}")
+        for key, line in mapped.items():
+            errors += _one_line_hook_errors(f"group_hooks[{publish.GROUPS[key]['short']}]", line)
+        lines = [hook, *mapped.values()]
+        if len(set(lines)) != len(lines):
+            errors.append("group_hooks 每個社團的開頭要不一樣，也不能跟個人頁的 hook 一樣（同一段話貼四次會被當重複內容）")
+    texts = [hook, take, str(copy.get("cta") or ""), str(copy.get("x_text") or "")]
+    texts += [str(v) for v in (hooks.values() if isinstance(hooks, dict) else [])]
+    used = sorted({p for p in BANNED_PHRASES if any(p in t for t in texts)})
+    if used:
+        errors.append(f"出現範本空話，請用自己的話重寫：{'、'.join(used)}")
+    return errors
+
+
+def repeated_lines(copy: dict[str, Any], directory: Path, root: Path | None = None) -> list[str]:
+    """跟最近幾則貼文一字不差的文案行（hook／cta 每一行）。只提醒、不擋：審核訊息會列出來。"""
+    root = root or directory.parent
+    mine = [str(copy.get("hook") or "")] + str(copy.get("cta") or "").split(NL)
+    mine = [line.strip() for line in mine if len(line.strip()) >= 6]
+    seen: set[str] = set()
+    others = sorted((p for p in root.glob("*/post.json") if p.parent != directory), reverse=True)
+    for path in others[:RECENT_POSTS_FOR_REPEATS]:
+        try:
+            old = manifest.load(path.parent).get("copy") or {}
+        except Exception:  # noqa: BLE001 — 壞掉的舊貼文不影響這次 compose
+            continue
+        seen.update(line.strip() for line in [str(old.get("hook") or "")] + str(old.get("cta") or "").split(NL))
+    return [line for line in mine if line in seen]
 
 
 def validate_copy(copy: dict[str, Any], *, pack: bool = False) -> list[str]:
@@ -88,12 +180,17 @@ def validate_copy(copy: dict[str, Any], *, pack: bool = False) -> list[str]:
         hook = str(copy["hook"]).strip()
         if NL in hook or len(hook) > MAX_PACK_HOOK:
             errors.append(f"hook 只能一行且 ≤ {MAX_PACK_HOOK} 字：笑點由圖片講，文字越少越好")
+        if latin_share(hook) > HOOK_LATIN_MAX:
+            errors.append("hook 不能英文先講：開頭用中文或 emoji，英文 Prompt 留在模板區和最後一張卡")
+        errors += validate_originality(copy)
     elif len(copy["why_it_works"]) < 3:
         errors.append("why_it_works 至少 3 點（設計巧思是收藏率的來源）")
     tags = copy["hashtags"]
     if not 3 <= len(tags) <= 6 or any(not str(t).startswith("#") for t in tags):
         errors.append("hashtags 需 3-6 個且以 # 開頭")
     flat = "\n".join(str(v) for v in copy.values() if isinstance(v, (str, int, float)))
+    if isinstance(copy.get("group_hooks"), dict):
+        flat += "\n" + "\n".join(str(v) for v in copy["group_hooks"].values())
     flat += "\n".join(str(x) for x in copy.get("why_it_works", [])) + "\n".join(str(x) for x in copy.get("variations", []))
     bad = find_simplified(flat)
     if bad:
@@ -111,14 +208,19 @@ def render_x(copy: dict[str, Any]) -> str:
 _LINK_RE = re.compile(r"https?://|www\.|\b[\w-]+\.(?:com|net|org|io|tw|co)\b", re.I)
 
 
-def render_group(profile_caption: str) -> str:
-    """社團貼文與個人專頁完全相同（使用者 2026-12-10：社團規則改了，提示詞直接放內文）。
+def render_group(profile_caption: str, opening: str | None = None) -> str:
+    """社團貼文 = 個人專頁全文（使用者 2026-12-10：提示詞直接放內文）。
 
-    只保留一道機械檢查：社團禁止連結／網址。
+    opening：這個社團自己的一行開頭（copy.json 的 group_hooks），換掉第一行；其餘內容（模板、填空、圖序）不變，
+    AI Prompt Party 版規要的完整 Prompt 仍在內文。社團禁止連結／網址。
     """
-    if _LINK_RE.search(profile_caption):
+    text = profile_caption
+    if opening:
+        rest = profile_caption.split(NL, 1)
+        text = opening.strip() + (NL + rest[1] if len(rest) > 1 else NL)
+    if _LINK_RE.search(text):
         raise manifest.ManifestError("社團禁止連結／網址：請移除文案中的連結。")
-    return profile_caption
+    return text
 
 
 def render_facebook(copy: dict[str, Any], master_prompt: str) -> str:
@@ -185,6 +287,8 @@ def render_facebook_pack(copy: dict[str, Any], pack: dict[str, Any]) -> str:
                  "", "🎬 ② 影片模板｜Video template（image-to-video）", rule, motion[-1]["template"], rule]
     else:
         parts = [copy["hook"].strip(), "", "👇 Prompt 模板｜Template（AI 生成｜AI-generated）", rule, template, rule]
+    if str(copy.get("my_take") or "").strip():  # 自己的一句話緊接在開頭下面：讀者先看到人，再看到模板
+        parts[1:1] = [copy["my_take"].strip()]
     for fill in pack["fills"]:
         parts += ["", f"【{fill['label']}】"] + [f"<{k}> = {fill['values'][k]}" for k in pack["slots"]]
         if motion:  # 影片專屬填空接在同一組下面，讀者一組填完圖和影片
@@ -243,16 +347,46 @@ def group_media(data: dict[str, Any]) -> list[str]:
     return list(data["composed"]["facebook_profile"]["media"])
 
 
+def group_openings(copy: dict[str, Any]) -> dict[str, str]:
+    """copy.json 的 group_hooks 換成 {平台鍵: 開頭}；沒寫就是空的（社團沿用個人頁全文）。"""
+    hooks = copy.get("group_hooks") or {}
+    return {key: str(line).strip() for name, line in hooks.items() if (key := _group_key(str(name)))}
+
+
+def group_caption_path(directory: Path, platform: str) -> Path:
+    """有各社團自己的版本就用 out/<平台鍵>.txt，否則用共用的 out/group.txt（舊貼文）。"""
+    own = directory / "out" / f"{platform}.txt"
+    return own if own.is_file() else directory / "out" / "group.txt"
+
+
+def _clear_group_files(directory: Path) -> None:
+    from . import publish
+    for key in publish.GROUPS:
+        (directory / "out" / f"{key}.txt").unlink(missing_ok=True)
+    (directory / "out" / "group.txt").unlink(missing_ok=True)
+    (directory / "out" / "groups_review.txt").unlink(missing_ok=True)
+
+
 def _apply_groups(directory: Path, data: dict[str, Any]) -> str:
     from . import publish
     profile = directory / "out" / "facebook.txt"
     if not profile.is_file() or "facebook_profile" not in (data.get("composed") or {}):
         raise manifest.ManifestError("缺少個人專頁版本：請先 compose。")
-    text = render_group(profile.read_text(encoding="utf-8"))
-    (directory / "out" / "group.txt").write_text(text, encoding="utf-8")
+    base = profile.read_text(encoding="utf-8")
+    openings = group_openings(data.get("copy") or {})
+    texts = {key: render_group(base, openings.get(key)) for key in publish.GROUPS}
+    _clear_group_files(directory)
+    if openings:  # 各社團自己的開頭：每個社團一個檔；審核用一個合併檔（Discord 附件上限 10 個）
+        review = []
+        for key, text in texts.items():
+            (directory / "out" / f"{key}.txt").write_text(text, encoding="utf-8")
+            review += [f"===== {publish.GROUPS[key]['short']} =====", text]
+        (directory / "out" / "groups_review.txt").write_text(NL.join(review), encoding="utf-8")
+    else:
+        (directory / "out" / "group.txt").write_text(next(iter(texts.values())), encoding="utf-8")
     for key in publish.GROUPS:
         data["composed"][key] = {"media": group_media(data), "weight": None}
-    return text
+    return NL.join(texts.values()) if openings else next(iter(texts.values()))
 
 
 def compose_groups(directory: Path) -> dict[str, Any]:
@@ -263,6 +397,15 @@ def compose_groups(directory: Path) -> dict[str, Any]:
              and r.get("status") in {"published", "unconfirmed"}]
     if prior:
         raise manifest.ManifestError("社團已有發布（或待確認）收據：不能再改社團文案。")
+    copy_path = directory / "copy.json"
+    if copy_path.is_file():  # 只吃 copy.json 裡社團用的欄位（group_hooks）；個人頁與 X 不動
+        import json
+        fresh = json.loads(copy_path.read_text(encoding="utf-8"))
+        merged = {**(data.get("copy") or {}), "group_hooks": fresh.get("group_hooks")}
+        errors = validate_originality(merged)
+        if errors:
+            raise manifest.ManifestError("；".join(errors))
+        data["copy"] = {k: v for k, v in merged.items() if v is not None}
     text = _apply_groups(directory, data)
     data.pop("group_warning", None)
     manifest.save(directory, data)
@@ -313,6 +456,11 @@ def compose(directory: Path) -> dict[str, Any]:
     data["composed"] = {k: {"media": v["media"], "weight": twitter_weight(v["caption"]) if k == "twitter" else None}
                         for k, v in out.items()}
     data["copy"] = copy
+    repeats = repeated_lines(copy, directory)
+    if repeats:  # 只提醒：跟最近貼文一字不差的句子，審核時看得到
+        data["repeat_warning"] = f"這幾句跟最近的貼文一模一樣，建議換成自己的話：{'／'.join(repeats)}"
+    else:
+        data.pop("repeat_warning", None)
     warning = ""
     data.pop("group_warning", None)
     try:
@@ -322,7 +470,7 @@ def compose(directory: Path) -> dict[str, Any]:
         for key in list(data.get("composed", {})):
             if key.startswith("fbgroup_"):
                 del data["composed"][key]
-        (directory / "out" / "group.txt").unlink(missing_ok=True)
+        _clear_group_files(directory)
         data["group_warning"] = warning  # 排程跑時沒人看 CLI 輸出：審核訊息會讀這個欄位
     manifest.save(directory, data)
     return {"card": str(card) if card else None, **out, **({"group_warning": warning} if warning else {})}

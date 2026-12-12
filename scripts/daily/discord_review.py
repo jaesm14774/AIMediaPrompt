@@ -131,10 +131,10 @@ def decide(directory: Path, *, action: str, user_id: str, allowed: set[str], but
         manifest.save(directory, data)
         return {"ok": False, "status": "failed", "message": str(exc)}
     receipts = result.get("receipts", [])
-    good = {"published", "skipped"}
+    good = {"published", "skipped", "scheduled"}  # scheduled：個人頁先發，社團交給 publish-due
     final = "published" if receipts and all(r.get("status") in good for r in receipts) else "needs_attention"
     review.update({"status": final, "at": _now(), "receipts": [
-        {k: r.get(k) for k in ("platform", "status", "verified", "url", "error", "reason")} for r in receipts]})
+        {k: r.get(k) for k in ("platform", "status", "verified", "url", "error", "reason", "due")} for r in receipts]})
     data = manifest.load(directory)
     data["review"] = review
     manifest.save(directory, data)
@@ -159,14 +159,24 @@ def review_message(directory: Path) -> dict[str, Any]:
     unit = "個檔案" if pack.is_video(data) else "張圖"
     groups = {k: v for k, v in built["platforms"].items() if k in publish.GROUPS}
     group_lines = ""
+    own = (directory / "out" / "groups_review.txt").is_file()
     if groups:
         sample = next(iter(groups.values()))
         names = "、".join(publish.GROUPS[k]["short"] for k in groups)
-        group_lines = (f"社團（{names}）：與個人 FB 相同的全文（含模板）+ {len(sample['media'])} {unit}，"
-                       f"社團之間隔 {publish.GROUP_GAP_SECONDS // 60} 分鐘送出；全文見 `group.txt`。\n")
+        timing = (f"個人頁先發，社團每隔 {publish.GROUP_STAGGER_HOURS:g} 小時一個（publish-due 送出）"
+                  if publish.GROUP_STAGGER_HOURS > 0 else f"社團之間隔 {publish.GROUP_GAP_SECONDS // 60} 分鐘送出")
+        if own:
+            openings = "".join(f"　{publish.GROUPS[k]['short']}：{v['caption'].split(chr(10), 1)[0][:60]}\n"
+                               for k, v in groups.items())
+            group_lines = (f"社團（{names}）：全文同個人 FB，但各自換開頭 + {len(sample['media'])} {unit}，{timing}；"
+                           f"全文見 `groups_review.txt`。\n{openings}")
+        else:
+            group_lines = (f"社團（{names}）：與個人 FB 相同的全文（含模板）+ {len(sample['media'])} {unit}，"
+                           f"{timing}；全文見 `group.txt`。\n")
     names_of = {"facebook_profile": "個人 FB", "twitter": "X", **{k: v["short"] for k, v in publish.GROUPS.items()}}
     targets = "、".join(names_of[p] for p in built["platforms"] if p in todo)
     warn_line = f"⚠️ {data['group_warning']}\n" if data.get("group_warning") else ""
+    warn_line += f"💡 {data['repeat_warning'][:300]}\n" if data.get("repeat_warning") else ""
     override_line = "".join(
         f"⚠️ {r['name']}：AI 審核退回，由使用者指名放行（原因：{r['reason'][:120]}）\n"
         for r in (pack.overridden(data) if data.get("pack") else []))
@@ -184,7 +194,7 @@ def review_message(directory: Path) -> dict[str, Any]:
     content = head + (preview if len(preview) <= room else "") + tail  # 超長就丟預覽，絕不截掉按鈕說明
     texts = [directory / "out" / "facebook.txt", directory / "out" / "x.txt"]
     if groups:
-        texts.append(directory / "out" / "group.txt")
+        texts.append(directory / "out" / ("groups_review.txt" if own else "group.txt"))
     return {"digest": digest, "content": content[:1990], "images": order, "texts": texts}
 
 

@@ -1,0 +1,24 @@
+🌪️🍝😐 I said I'm still eating.
+
+👇 Prompt 模板｜Template（AI 生成｜AI-generated）
+━━━━━━━━━━━━━━
+Photorealistic studio photo, straight-on medium shot inside a transparent wind tunnel test chamber with a huge fan filling the left edge: a <person> sits upright on a small metal stool, calmly trying to enjoy <thing> while a violent gale blasts from left to right. The <thing> is being ripped out of their hands and streams across the whole right half of the frame in one long, thick, readable horizontal trail, some of it already splattered on the right glass wall. Cheeks rippling, hair and clothes flattened sideways, one eye squinting, the other fixed on the <thing>, completely deadpan and refusing to let go. Bright clean white lab, thin streaks of smoke showing the airflow, sharp high-speed capture, vertical, no text, no logos, no watermark.
+━━━━━━━━━━━━━━
+
+【💼☕】
+<person> = banker
+<thing> = coffee
+
+【👴🍝】
+<person> = grandpa
+<thing> = spaghetti
+
+【👰🥤】
+<person> = bride
+<thing> = chocolate milkshake
+
+【🧑‍🍳🍜】
+<person> = chef
+<thing> = ramen
+
+#NanoBanana3 #AIart #aiprompt #PromptTemplate

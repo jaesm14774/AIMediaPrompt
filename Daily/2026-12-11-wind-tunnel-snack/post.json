@@ -1,0 +1,586 @@
+{
+  "version": 1,
+  "title": "每日 14：風洞裡也要吃完",
+  "created": "2026-12-11T02:09:01+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 6
+  },
+  "spent": {
+    "images": 6,
+    "videos": 4
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Photorealistic studio photo, straight-on medium shot inside a transparent wind tunnel test chamber with a huge fan filling the left edge: a banker sits upright on a small metal stool, calmly trying to enjoy coffee while a violent gale blasts from left to right. The coffee is being ripped out of their hands and streams across the whole right half of the frame in one long, thick, readable horizontal trail, some of it already splattered on the right glass wall. Cheeks rippling, hair and clothes flattened sideways, one eye squinting, the other fixed on the coffee, completely deadpan and refusing to let go. Bright clean white lab, thin streaks of smoke showing the airflow, sharp high-speed capture, vertical, no text, no logos, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-11T02:09:49+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.2,
+              "want_to_try": 7.8,
+              "craft": 7.4,
+              "prompt_fidelity": 7.8
+            },
+            "hard_fails": [],
+            "mean": 7.55,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-11T02:10:37+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "banker_coffee",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Photorealistic studio photo, straight-on medium shot inside a transparent wind tunnel test chamber with a huge fan filling the left edge: a grandpa sits upright on a small metal stool, calmly trying to enjoy spaghetti while a violent gale blasts from left to right. The spaghetti is being ripped out of their hands and streams across the whole right half of the frame in one long, thick, readable horizontal trail, some of it already splattered on the right glass wall. Cheeks rippling, hair and clothes flattened sideways, one eye squinting, the other fixed on the spaghetti, completely deadpan and refusing to let go. Bright clean white lab, thin streaks of smoke showing the airflow, sharp high-speed capture, vertical, no text, no logos, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-11T02:11:20+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.8,
+              "want_to_try": 8.2,
+              "craft": 8.0,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [],
+            "mean": 8.0,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-11T02:14:30+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "grandpa_spaghetti",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Photorealistic studio photo, straight-on medium shot inside a transparent wind tunnel test chamber with a huge fan filling the left edge: a bride sits upright on a small metal stool, calmly trying to enjoy birthday cake while a violent gale blasts from left to right. The birthday cake is being ripped out of their hands and streams across the whole right half of the frame in one long, thick, readable horizontal trail, some of it already splattered on the right glass wall. Cheeks rippling, hair and clothes flattened sideways, one eye squinting, the other fixed on the birthday cake, completely deadpan and refusing to let go. Bright clean white lab, thin streaks of smoke showing the airflow, sharp high-speed capture, vertical, no text, no logos, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-11T02:12:08+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 7.2,
+              "craft": 7.6,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.08,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.5 < 7.0",
+              "want_to_try 7.2 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-11T02:14:30+00:00",
+            "fixes": [
+              {
+                "target": "fill:bride_milkshake",
+                "replace": "birthday cake",
+                "with": "chocolate milkshake"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "bride_milkshake",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "Photorealistic studio photo, straight-on medium shot inside a transparent wind tunnel test chamber with a huge fan filling the left edge: a chef sits upright on a small metal stool, calmly trying to enjoy popcorn while a violent gale blasts from left to right. The popcorn is being ripped out of their hands and streams across the whole right half of the frame in one long, thick, readable horizontal trail, some of it already splattered on the right glass wall. Cheeks rippling, hair and clothes flattened sideways, one eye squinting, the other fixed on the popcorn, completely deadpan and refusing to let go. Bright clean white lab, thin streaks of smoke showing the airflow, sharp high-speed capture, vertical, no text, no logos, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-11T02:12:55+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 5.8,
+              "want_to_try": 6.5,
+              "craft": 6.8,
+              "prompt_fidelity": 6.2
+            },
+            "hard_fails": [],
+            "mean": 6.33,
+            "verdict": "reject",
+            "reasons": [
+              "wow 5.8 < 7.0",
+              "want_to_try 6.5 < 7.5",
+              "craft 6.8 < 7.0",
+              "prompt_fidelity 6.2 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-11T02:14:31+00:00",
+            "fixes": [
+              {
+                "target": "fill:chef_ramen",
+                "replace": "popcorn",
+                "with": "ramen"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "chef_ramen",
+      "template_version": "v1"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "Photorealistic studio photo, straight-on medium shot inside a transparent wind tunnel test chamber with a huge fan filling the left edge: a bride sits upright on a small metal stool, calmly trying to enjoy chocolate milkshake while a violent gale blasts from left to right. The chocolate milkshake is being ripped out of their hands and streams across the whole right half of the frame in one long, thick, readable horizontal trail, some of it already splattered on the right glass wall. Cheeks rippling, hair and clothes flattened sideways, one eye squinting, the other fixed on the chocolate milkshake, completely deadpan and refusing to let go. Bright clean white lab, thin streaks of smoke showing the airflow, sharp high-speed capture, vertical, no text, no logos, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-11T02:15:14+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.7,
+              "want_to_try": 8.2,
+              "craft": 8.1,
+              "prompt_fidelity": 7.9
+            },
+            "hard_fails": [],
+            "mean": 7.97,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-11T02:17:16+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "bride_milkshake",
+      "template_version": "v1"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "Photorealistic studio photo, straight-on medium shot inside a transparent wind tunnel test chamber with a huge fan filling the left edge: a chef sits upright on a small metal stool, calmly trying to enjoy ramen while a violent gale blasts from left to right. The ramen is being ripped out of their hands and streams across the whole right half of the frame in one long, thick, readable horizontal trail, some of it already splattered on the right glass wall. Cheeks rippling, hair and clothes flattened sideways, one eye squinting, the other fixed on the ramen, completely deadpan and refusing to let go. Bright clean white lab, thin streaks of smoke showing the airflow, sharp high-speed capture, vertical, no text, no logos, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-11T02:16:27+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.0,
+              "want_to_try": 8.2,
+              "craft": 8.0,
+              "prompt_fidelity": 8.5
+            },
+            "hard_fails": [],
+            "mean": 8.18,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-11T02:17:17+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "chef_ramen",
+      "template_version": "v1"
+    },
+    {
+      "id": "r07",
+      "kind": "video",
+      "prompt": "The giant fan roars up to full power and the spaghetti becomes a wig. Then the fan stops dead and the air goes completely still: the grandpa sits frozen on the stool, blinks twice with a totally straight face, then calmly takes one small taste of what is left. Locked camera, same person, same glass chamber, same lighting. The characters and scene keep exactly the same look. No speech, no voiceover, no subtitles, no text, no watermark; natural sound effects only.",
+      "model": "veo-lite",
+      "aspect": "9:16",
+      "reference": "media/r02_1.jpg",
+      "created": "2026-12-11T02:19:28+00:00",
+      "samples": [
+        {
+          "file": "media/r07_1.mp4",
+          "review": {
+            "scores": {
+              "wow": 7.6,
+              "want_to_try": 7.8,
+              "craft": 7.2,
+              "prompt_fidelity": 7.7
+            },
+            "hard_fails": [],
+            "mean": 7.58,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-11T02:20:51+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "grandpa_spaghetti",
+      "template_version": "v1",
+      "motion_version": "m1"
+    },
+    {
+      "id": "r08",
+      "kind": "video",
+      "prompt": "The giant fan roars up to full power and the coffee splats on their face. Then the fan stops dead and the air goes completely still: the banker sits frozen on the stool, blinks twice with a totally straight face, then calmly takes one small taste of what is left. Locked camera, same person, same glass chamber, same lighting. The characters and scene keep exactly the same look. No speech, no voiceover, no subtitles, no text, no watermark; natural sound effects only.",
+      "model": "veo-lite",
+      "aspect": "9:16",
+      "reference": "media/r01_1.jpg",
+      "created": "2026-12-11T02:22:42+00:00",
+      "samples": [
+        {
+          "file": "media/r08_1.mp4",
+          "review": {
+            "scores": {
+              "wow": 4.5,
+              "want_to_try": 5.5,
+              "craft": 6.5,
+              "prompt_fidelity": 4.5
+            },
+            "hard_fails": [],
+            "mean": 5.25,
+            "verdict": "reject",
+            "reasons": [
+              "wow 4.5 < 7.0",
+              "want_to_try 5.5 < 7.5",
+              "craft 6.5 < 7.0",
+              "prompt_fidelity 4.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-11T02:29:13+00:00",
+            "fixes": [
+              {
+                "target": "fill:banker_coffee",
+                "replace": "the coffee splats on their face",
+                "with": "the gale flings the whole cup of coffee across their face"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "banker_coffee",
+      "template_version": "v1",
+      "motion_version": "m1"
+    },
+    {
+      "id": "r09",
+      "kind": "video",
+      "prompt": "The giant fan roars up to full power and the milkshake drenches the veil. Then the fan stops dead and the air goes completely still: the bride sits frozen on the stool, blinks twice with a totally straight face, then calmly takes one small taste of what is left. Locked camera, same person, same glass chamber, same lighting. The characters and scene keep exactly the same look. No speech, no voiceover, no subtitles, no text, no watermark; natural sound effects only.",
+      "model": "veo-lite",
+      "aspect": "9:16",
+      "reference": "media/r05_1.jpg",
+      "created": "2026-12-11T02:24:39+00:00",
+      "samples": [
+        {
+          "file": "media/r09_1.mp4",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.5,
+              "craft": 7.5,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [],
+            "mean": 7.12,
+            "verdict": "reject",
+            "reasons": [
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-11T02:29:14+00:00",
+            "fixes": [
+              {
+                "target": "fill:bride_milkshake",
+                "replace": "the milkshake drenches the veil",
+                "with": "the milkshake soaks their face and veil"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "bride_milkshake",
+      "template_version": "v1",
+      "motion_version": "m1"
+    },
+    {
+      "id": "r10",
+      "kind": "video",
+      "prompt": "The giant fan roars up to full power and the noodles slap onto their face. Then the fan stops dead and the air goes completely still: the chef sits frozen on the stool, blinks twice with a totally straight face, then calmly takes one small taste of what is left. Locked camera, same person, same glass chamber, same lighting. The characters and scene keep exactly the same look. No speech, no voiceover, no subtitles, no text, no watermark; natural sound effects only.",
+      "model": "veo-lite",
+      "aspect": "9:16",
+      "reference": "media/r06_1.jpg",
+      "created": "2026-12-11T02:26:24+00:00",
+      "samples": [
+        {
+          "file": "media/r10_1.mp4",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 6.5,
+              "craft": 5.5,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [
+              "garbled_text"
+            ],
+            "mean": 6.25,
+            "verdict": "reject",
+            "reasons": [
+              "garbled_text",
+              "wow 6.5 < 7.0",
+              "want_to_try 6.5 < 7.5",
+              "craft 5.5 < 7.0",
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-11T02:29:14+00:00",
+            "fixes": [
+              {
+                "target": "fill:chef_ramen",
+                "replace": "the noodles slap onto their face",
+                "with": "clean noodles drape over their face and hair"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "chef_ramen",
+      "template_version": "v1",
+      "motion_version": "m1"
+    }
+  ],
+  "master_prompt": "Photorealistic studio photo, straight-on medium shot inside a transparent wind tunnel test chamber with a huge fan filling the left edge: a <person> sits upright on a small metal stool, calmly trying to enjoy <thing> while a violent gale blasts from left to right. The <thing> is being ripped out of their hands and streams across the whole right half of the frame in one long, thick, readable horizontal trail, some of it already splattered on the right glass wall. Cheeks rippling, hair and clothes flattened sideways, one eye squinting, the other fixed on the <thing>, completely deadpan and refusing to let go. Bright clean white lab, thin streaks of smoke showing the airflow, sharp high-speed capture, vertical, no text, no logos, no watermark.",
+  "approved": [
+    "media/r06_1.jpg",
+    "media/r02_1.jpg",
+    "media/r05_1.jpg",
+    "media/r01_1.jpg"
+  ],
+  "copy": {
+    "hook": "🌪️🍝😐 I said I'm still eating.",
+    "hashtags": [
+      "#NanoBanana3",
+      "#AIart",
+      "#aiprompt",
+      "#PromptTemplate"
+    ],
+    "x_text": "🌪️🍝😐 I said I'm still eating."
+  },
+  "publish": [],
+  "pack": {
+    "slots": [
+      "person",
+      "thing"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "Photorealistic studio photo, straight-on medium shot inside a transparent wind tunnel test chamber with a huge fan filling the left edge: a <person> sits upright on a small metal stool, calmly trying to enjoy <thing> while a violent gale blasts from left to right. The <thing> is being ripped out of their hands and streams across the whole right half of the frame in one long, thick, readable horizontal trail, some of it already splattered on the right glass wall. Cheeks rippling, hair and clothes flattened sideways, one eye squinting, the other fixed on the <thing>, completely deadpan and refusing to let go. Bright clean white lab, thin streaks of smoke showing the airflow, sharp high-speed capture, vertical, no text, no logos, no watermark."
+      }
+    ],
+    "fills": [
+      {
+        "name": "banker_coffee",
+        "label": "💼☕",
+        "values": {
+          "person": "banker",
+          "thing": "coffee"
+        },
+        "edits": []
+      },
+      {
+        "name": "grandpa_spaghetti",
+        "label": "👴🍝",
+        "values": {
+          "person": "grandpa",
+          "thing": "spaghetti"
+        },
+        "edits": []
+      },
+      {
+        "name": "bride_milkshake",
+        "label": "👰🥤",
+        "values": {
+          "person": "bride",
+          "thing": "chocolate milkshake"
+        },
+        "edits": [
+          {
+            "person": "bride",
+            "thing": "birthday cake"
+          }
+        ]
+      },
+      {
+        "name": "chef_ramen",
+        "label": "🧑‍🍳🍜",
+        "values": {
+          "person": "chef",
+          "thing": "ramen"
+        },
+        "edits": [
+          {
+            "person": "chef",
+            "thing": "popcorn"
+          }
+        ]
+      }
+    ],
+    "clip_attempts": [
+      {
+        "variant": "grandpa_spaghetti",
+        "prompt": "The giant fan roars up to full power and the spaghetti becomes a wig. Then the fan stops dead and the air goes completely still: the grandpa sits frozen on the stool, blinks twice with a totally straight face, then calmly takes one small taste of what is left. Locked camera, same person, same glass chamber, same lighting. The characters and scene keep exactly the same look. No speech, no voiceover, no subtitles, no text, no watermark; natural sound effects only.",
+        "start_frame": "media/r02_1.jpg"
+      },
+      {
+        "variant": "banker_coffee",
+        "prompt": "The giant fan roars up to full power and the coffee splats on their face. Then the fan stops dead and the air goes completely still: the banker sits frozen on the stool, blinks twice with a totally straight face, then calmly takes one small taste of what is left. Locked camera, same person, same glass chamber, same lighting. The characters and scene keep exactly the same look. No speech, no voiceover, no subtitles, no text, no watermark; natural sound effects only.",
+        "start_frame": "media/r01_1.jpg"
+      },
+      {
+        "variant": "bride_milkshake",
+        "prompt": "The giant fan roars up to full power and the milkshake drenches the veil. Then the fan stops dead and the air goes completely still: the bride sits frozen on the stool, blinks twice with a totally straight face, then calmly takes one small taste of what is left. Locked camera, same person, same glass chamber, same lighting. The characters and scene keep exactly the same look. No speech, no voiceover, no subtitles, no text, no watermark; natural sound effects only.",
+        "start_frame": "media/r05_1.jpg"
+      },
+      {
+        "variant": "chef_ramen",
+        "prompt": "The giant fan roars up to full power and the noodles slap onto their face. Then the fan stops dead and the air goes completely still: the chef sits frozen on the stool, blinks twice with a totally straight face, then calmly takes one small taste of what is left. Locked camera, same person, same glass chamber, same lighting. The characters and scene keep exactly the same look. No speech, no voiceover, no subtitles, no text, no watermark; natural sound effects only.",
+        "start_frame": "media/r06_1.jpg"
+      }
+    ],
+    "motion_dropped": [
+      {
+        "id": "m1",
+        "template": "The giant fan roars up to full power and <action>. Then the fan stops dead and the air goes completely still: the <person> sits frozen on the stool, blinks twice with a totally straight face, then calmly takes one small taste of what is left. Locked camera, same person, same glass chamber, same lighting. The characters and scene keep exactly the same look. No speech, no voiceover, no subtitles, no text, no watermark; natural sound effects only."
+      }
+    ]
+  },
+  "approved_round": "pack:v1",
+  "approved_variants": [
+    "chef_ramen",
+    "grandpa_spaghetti",
+    "bride_milkshake",
+    "banker_coffee"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r06_1.jpg",
+        "media/r02_1.jpg",
+        "media/r05_1.jpg",
+        "media/r01_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r06_1.jpg",
+        "media/r02_1.jpg",
+        "media/r05_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": 64
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "media/r06_1.jpg",
+        "media/r02_1.jpg",
+        "media/r05_1.jpg",
+        "media/r01_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "media/r06_1.jpg",
+        "media/r02_1.jpg",
+        "media/r05_1.jpg",
+        "media/r01_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_795524902323495": {
+      "media": [
+        "media/r06_1.jpg",
+        "media/r02_1.jpg",
+        "media/r05_1.jpg",
+        "media/r01_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_792222238781874": {
+      "media": [
+        "media/r06_1.jpg",
+        "media/r02_1.jpg",
+        "media/r05_1.jpg",
+        "media/r01_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "rejected",
+    "digest": "3339f3956f0c",
+    "message_id": 1580773621310431323,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-11T02:29:50+00:00",
+    "by": "844044658216271904",
+    "reason": "誰會在一個只有大電扇旁的地方，吃東西，還是密閉空間，根本無稽之談，然後也不有趣，到底想表達什麼的感覺....",
+    "at": "2026-12-11T03:24:55+00:00"
+  }
+}

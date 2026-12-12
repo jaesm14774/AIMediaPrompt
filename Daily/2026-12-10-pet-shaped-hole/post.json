@@ -1,0 +1,473 @@
+{
+  "version": 1,
+  "title": "每日 12：撞穿牆的毛孩",
+  "created": "2026-12-10T12:59:32+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 17,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Photorealistic photo, camera square-on to the flat front face of a tall freestanding wall of packed snow that fills most of the frame, the whole wall visible. Punched clean through it: one crisp-edged hole in the exact side-view silhouette of a leaping corgi, true breed proportions, with ears, four legs and tail each separate and readable at thumbnail size; the cut inner edges show how thick the wall is. Through the hole there is only bright open sky, strongly contrasting with the wall. In the foreground beside the hole, not covering it, the real corgi sits facing the camera, face and paws coated in bits of the wall, looking delighted, with a trail of debris running from the hole to its paws. At the other side of the frame the owner stands frozen, face fully visible, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no signs, no lettering, no logos.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:00:29+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi_snow",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Photorealistic photo, camera square-on to the flat front face of a tall freestanding wall of toilet paper rolls that fills most of the frame, the whole wall visible. Punched clean through it: one crisp-edged hole in the exact side-view silhouette of a leaping orange cat, true breed proportions, with ears, four legs and tail each separate and readable at thumbnail size; the cut inner edges show how thick the wall is. Through the hole there is only bright open sky, strongly contrasting with the wall. In the foreground beside the hole, not covering it, the real orange cat sits facing the camera, face and paws coated in bits of the wall, looking delighted, with a trail of debris running from the hole to its paws. At the other side of the frame the owner stands frozen, face fully visible, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no signs, no lettering, no logos.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:01:36+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "cat_paper",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Photorealistic photo, camera square-on to the flat front face of a tall freestanding smooth pink-iced cake that fills most of the frame, the whole wall visible. Punched clean through it: one crisp-edged hole in the exact side-view silhouette of a leaping husky, true breed proportions, with ears, four legs and tail each separate and readable at thumbnail size; the cut inner edges show how thick the wall is. Through the hole there is only bright open sky, strongly contrasting with the wall. In the foreground beside the hole, not covering it, the real husky sits facing the camera, face and paws coated in bits of the wall, looking delighted, with a trail of debris running from the hole to its paws. At the other side of the frame the owner stands frozen, face fully visible, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no signs, no lettering, no logos.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:02:35+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "husky_cake",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "Photorealistic photo, camera square-on to the flat front face of a tall freestanding slab of yellow cheese that fills most of the frame, the whole wall visible. Punched clean through it: one crisp-edged hole in the exact side-view silhouette of a leaping white rabbit, true breed proportions, with ears, four legs and tail each separate and readable at thumbnail size; the cut inner edges show how thick the wall is. Through the hole there is only bright open sky, strongly contrasting with the wall. In the foreground beside the hole, not covering it, the real white rabbit sits facing the camera, face and paws coated in bits of the wall, looking delighted, with a trail of debris running from the hole to its paws. At the other side of the frame the owner stands frozen, face fully visible, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no signs, no lettering, no logos.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:03:27+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "rabbit_cheese",
+      "template_version": "v1"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "Photorealistic photo, camera square-on to the flat front face of a tall freestanding wall of toilet paper rolls that fills most of the frame. Burst clean through its middle: one huge hole shaped like a bold, simple cartoon stencil of a orange cat seen from the side in mid-leap, instantly recognisable as a orange cat, with its ears and tail drawn extra large, a clear round head and muzzle, and four legs stretched far apart with wide gaps between them; smooth clean cut edges in the wall's own material, thick and softly shadowed. Through the hole there is only deep blue sky. In the foreground below one side of the hole, not covering it, the real orange cat sits facing the camera, face and paws coated in bits of the wall, looking delighted, debris scattered from the hole to its paws. At the other side of the frame the owner stands frozen, face fully visible, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no lettering, no logos.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:05:01+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "cat_paper",
+      "template_version": "v2"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "Photorealistic photo, camera square-on to the flat front face of a tall freestanding slab of yellow cheese that fills most of the frame. Burst clean through its middle: one huge hole shaped like a bold, simple cartoon stencil of a white rabbit seen from the side in mid-leap, instantly recognisable as a white rabbit, with its ears and tail drawn extra large, a clear round head and muzzle, and four legs stretched far apart with wide gaps between them; smooth clean cut edges in the wall's own material, thick and softly shadowed. Through the hole there is only deep blue sky. In the foreground below one side of the hole, not covering it, the real white rabbit sits facing the camera, face and paws coated in bits of the wall, looking delighted, debris scattered from the hole to its paws. At the other side of the frame the owner stands frozen, face fully visible, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no lettering, no logos.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:06:05+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "rabbit_cheese",
+      "template_version": "v2"
+    },
+    {
+      "id": "r07",
+      "kind": "image",
+      "prompt": "Photorealistic photo, camera square-on to the flat front face of a tall freestanding wall of packed snow that fills most of the frame. Burst clean through its middle: one huge hole shaped like a bold, simple cartoon stencil of a corgi seen from the side in mid-leap, instantly recognisable as a corgi, with its ears and tail drawn extra large, a clear round head and muzzle, and four legs stretched far apart with wide gaps between them; smooth clean cut edges in the wall's own material, thick and softly shadowed. Through the hole there is only deep blue sky. In the foreground below one side of the hole, not covering it, the real corgi sits facing the camera, face and paws coated in bits of the wall, looking delighted, debris scattered from the hole to its paws. At the other side of the frame the owner stands frozen, face fully visible, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no lettering, no logos.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:07:05+00:00",
+      "samples": [
+        {
+          "file": "media/r07_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi_snow",
+      "template_version": "v2"
+    },
+    {
+      "id": "r08",
+      "kind": "image",
+      "prompt": "Photorealistic photo, camera square-on to the flat front face of a tall freestanding smooth pink-iced cake that fills most of the frame. Burst clean through its middle: one huge hole shaped like a bold, simple cartoon stencil of a husky seen from the side in mid-leap, instantly recognisable as a husky, with its ears and tail drawn extra large, a clear round head and muzzle, and four legs stretched far apart with wide gaps between them; smooth clean cut edges in the wall's own material, thick and softly shadowed. Through the hole there is only deep blue sky. In the foreground below one side of the hole, not covering it, the real husky sits facing the camera, face and paws coated in bits of the wall, looking delighted, debris scattered from the hole to its paws. At the other side of the frame the owner stands frozen, face fully visible, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no lettering, no logos.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:07:41+00:00",
+      "samples": [
+        {
+          "file": "media/r08_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "husky_cake",
+      "template_version": "v2"
+    },
+    {
+      "id": "r09",
+      "kind": "image",
+      "prompt": "Photorealistic photo, camera square-on to the flat front face of a tall rectangular freestanding smooth pink-iced cake that fills most of the frame. In its middle is one huge cookie-cutter hole in the exact shape of a leaping husky seen from the side, as simple and readable as a road-sign pictogram: one smooth continuous outline where the husky's ears, muzzle, four outstretched legs and tail are each clearly separate, taking up half the wall, with crisp straight-cut sides and the rest of the surface untouched. Through the hole there is only deep blue sky. On the ground in front, the real husky sits facing the camera beside a pile of broken pieces of the wall, bits stuck on its face and paws, looking delighted. Standing beside the wall at the right edge, the owner is seen full body, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no lettering, no logos.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:08:50+00:00",
+      "samples": [
+        {
+          "file": "media/r09_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.5,
+              "want_to_try": 8.0,
+              "craft": 8.0,
+              "prompt_fidelity": 8.5
+            },
+            "hard_fails": [],
+            "mean": 8.0,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T13:19:49+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "husky_cake",
+      "template_version": "v3"
+    },
+    {
+      "id": "r10",
+      "kind": "image",
+      "prompt": "Photorealistic photo, camera square-on to the flat front face of a tall rectangular freestanding wall of packed snow that fills most of the frame. In its middle is one huge cookie-cutter hole in the exact shape of a leaping corgi seen from the side, as simple and readable as a road-sign pictogram: one smooth continuous outline where the corgi's ears, muzzle, four outstretched legs and tail are each clearly separate, taking up half the wall, with crisp straight-cut sides and the rest of the surface untouched. Through the hole there is only deep blue sky. On the ground in front, the real corgi sits facing the camera beside a pile of broken pieces of the wall, bits stuck on its face and paws, looking delighted. Standing beside the wall at the right edge, the owner is seen full body, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no lettering, no logos.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:09:50+00:00",
+      "samples": [
+        {
+          "file": "media/r10_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi_snow",
+      "template_version": "v3"
+    },
+    {
+      "id": "r11",
+      "kind": "image",
+      "prompt": "Photorealistic photo, camera square-on to the flat front face of a tall rectangular freestanding smooth-cut block of snow that fills most of the frame. In its middle is one huge cookie-cutter hole in the exact shape of a leaping corgi seen from the side, as simple and readable as a road-sign pictogram: one smooth continuous outline where the corgi's ears, muzzle, four outstretched legs and tail are each clearly separate, taking up half the wall, with crisp straight-cut sides and the rest of the surface untouched. Through the hole there is only deep blue sky. On the ground in front, the real corgi sits facing the camera beside a pile of broken pieces of the wall, bits stuck on its face and paws, looking delighted. Standing beside the wall at the right edge, the owner is seen full body, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no lettering, no logos.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:11:08+00:00",
+      "samples": [
+        {
+          "file": "media/r11_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi_snow",
+      "template_version": "v3"
+    },
+    {
+      "id": "r12",
+      "kind": "image",
+      "prompt": "Photorealistic photo, camera square-on to the flat front face of a tall rectangular freestanding wall of toilet paper rolls that fills most of the frame. In its middle is one huge cookie-cutter hole in the exact shape of a leaping orange cat seen from the side, as simple and readable as a road-sign pictogram: one smooth continuous outline where the orange cat's ears, muzzle, four outstretched legs and tail are each clearly separate, taking up half the wall, with crisp straight-cut sides and the rest of the surface untouched. Through the hole there is only deep blue sky. On the ground in front, the real orange cat sits facing the camera beside a pile of broken pieces of the wall, bits stuck on its face and paws, looking delighted. Standing beside the wall at the right edge, the owner is seen full body, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no lettering, no logos.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:12:00+00:00",
+      "samples": [
+        {
+          "file": "media/r12_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.4,
+              "want_to_try": 8.0,
+              "craft": 7.5,
+              "prompt_fidelity": 7.6
+            },
+            "hard_fails": [],
+            "mean": 7.62,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T13:19:48+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "cat_paper",
+      "template_version": "v3"
+    },
+    {
+      "id": "r13",
+      "kind": "image",
+      "prompt": "Photorealistic photo, camera square-on to the flat front face of a tall rectangular freestanding slab of yellow cheese that fills most of the frame. In its middle is one huge cookie-cutter hole in the exact shape of a leaping white rabbit seen from the side, as simple and readable as a road-sign pictogram: one smooth continuous outline where the white rabbit's ears, muzzle, four outstretched legs and tail are each clearly separate, taking up half the wall, with crisp straight-cut sides and the rest of the surface untouched. Through the hole there is only deep blue sky. On the ground in front, the real white rabbit sits facing the camera beside a pile of broken pieces of the wall, bits stuck on its face and paws, looking delighted. Standing beside the wall at the right edge, the owner is seen full body, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no lettering, no logos.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:12:47+00:00",
+      "samples": [
+        {
+          "file": "media/r13_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.6,
+              "craft": 8.0,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [],
+            "mean": 7.65,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T13:19:49+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "rabbit_cheese",
+      "template_version": "v3"
+    },
+    {
+      "id": "r14",
+      "kind": "image",
+      "prompt": "Photorealistic photo, camera square-on to the flat front face of a tall rectangular freestanding smooth-cut block of snow that fills most of the frame. In its middle is one huge cookie-cutter hole in the exact shape of a leaping corgi seen from the side, as simple and readable as a road-sign pictogram: one smooth continuous outline where the corgi's ears, muzzle, four outstretched legs and tail are each clearly separate, taking up half the wall, with crisp straight-cut sides and the rest of the surface untouched. Through the hole there is only deep blue sky. On the ground in front, the real corgi sits facing the camera beside a pile of broken pieces of the wall, bits stuck on its face and paws, looking delighted. Standing beside the wall at the right edge, the owner is seen full body, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no lettering, no logos.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:13:49+00:00",
+      "samples": [
+        {
+          "file": "media/r14_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi_snow",
+      "template_version": "v3"
+    },
+    {
+      "id": "r15",
+      "kind": "image",
+      "prompt": "Photorealistic photo, camera square-on to the flat front face of a tall rectangular freestanding giant slice of white bread that fills most of the frame. In its middle is one huge cookie-cutter hole in the exact shape of a leaping corgi seen from the side, as simple and readable as a road-sign pictogram: one smooth continuous outline where the corgi's ears, muzzle, four outstretched legs and tail are each clearly separate, taking up half the wall, with crisp straight-cut sides and the rest of the surface untouched. Through the hole there is only deep blue sky. On the ground in front, the real corgi sits facing the camera beside a pile of broken pieces of the wall, bits stuck on its face and paws, looking delighted. Standing beside the wall at the right edge, the owner is seen full body, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no lettering, no logos.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:14:47+00:00",
+      "samples": [
+        {
+          "file": "media/r15_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.0,
+              "want_to_try": 6.8,
+              "craft": 6.5,
+              "prompt_fidelity": 5.8
+            },
+            "hard_fails": [],
+            "mean": 6.28,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.0 < 7.0",
+              "want_to_try 6.8 < 7.5",
+              "craft 6.5 < 7.0",
+              "prompt_fidelity 5.8 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T13:21:56+00:00",
+            "fixes": [
+              {
+                "target": "fill:corgi_snow",
+                "replace": "giant slice of white bread",
+                "with": "giant flat butter biscuit with a smooth, fine-grained golden surface"
+              },
+              {
+                "target": "fill:corgi_snow",
+                "replace": "corgi",
+                "with": "dalmatian"
+              },
+              {
+                "target": "template",
+                "replace": "with crisp straight-cut sides and the rest of the surface untouched",
+                "with": "with crisp straight-cut sides as if laser-cut, smooth edges with no ragged tearing even in soft materials, and the rest of the surface untouched"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "corgi_snow",
+      "template_version": "v3"
+    },
+    {
+      "id": "r16",
+      "kind": "image",
+      "prompt": "Photorealistic photo, camera square-on to the flat front face of a tall rectangular freestanding giant slice of white bread that fills most of the frame. In its middle is one huge cookie-cutter hole in the exact shape of a leaping corgi seen from the side, as simple and readable as a road-sign pictogram: one smooth continuous outline where the corgi's ears, muzzle, four outstretched legs and tail are each clearly separate, taking up half the wall, with crisp straight-cut sides and the rest of the surface untouched. Through the hole there is only deep blue sky. On the ground in front, the real corgi sits facing the camera beside a pile of broken pieces of the wall, bits stuck on its face and paws, looking delighted. Standing beside the wall at the right edge, the owner is seen full body, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no lettering, no logos.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:15:46+00:00",
+      "samples": [
+        {
+          "file": "media/r16_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi_snow",
+      "template_version": "v3"
+    },
+    {
+      "id": "r17",
+      "kind": "image",
+      "prompt": "Photorealistic photo, camera square-on to the flat front face of a tall rectangular freestanding giant slice of white bread that fills most of the frame. In its middle is one huge cookie-cutter hole in the exact shape of a leaping corgi seen from the side, as simple and readable as a road-sign pictogram: one smooth continuous outline where the corgi's ears, muzzle, four outstretched legs and tail are each clearly separate, taking up half the wall, with crisp straight-cut sides and the rest of the surface untouched. Through the hole there is only deep blue sky. On the ground in front, the real corgi sits facing the camera beside a pile of broken pieces of the wall, bits stuck on its face and paws, looking delighted. Standing beside the wall at the right edge, the owner is seen full body, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no lettering, no logos.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:16:40+00:00",
+      "samples": [
+        {
+          "file": "media/r17_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi_snow",
+      "template_version": "v3"
+    }
+  ],
+  "master_prompt": "",
+  "approved": [],
+  "copy": {},
+  "publish": [],
+  "pack": {
+    "slots": [
+      "wall",
+      "pet"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "Photorealistic photo, camera square-on to the flat front face of a tall freestanding <wall> that fills most of the frame, the whole wall visible. Punched clean through it: one crisp-edged hole in the exact side-view silhouette of a leaping <pet>, true breed proportions, with ears, four legs and tail each separate and readable at thumbnail size; the cut inner edges show how thick the wall is. Through the hole there is only bright open sky, strongly contrasting with the wall. In the foreground beside the hole, not covering it, the real <pet> sits facing the camera, face and paws coated in bits of the wall, looking delighted, with a trail of debris running from the hole to its paws. At the other side of the frame the owner stands frozen, face fully visible, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no signs, no lettering, no logos."
+      },
+      {
+        "id": "v2",
+        "template": "Photorealistic photo, camera square-on to the flat front face of a tall freestanding <wall> that fills most of the frame. Burst clean through its middle: one huge hole shaped like a bold, simple cartoon stencil of a <pet> seen from the side in mid-leap, instantly recognisable as a <pet>, with its ears and tail drawn extra large, a clear round head and muzzle, and four legs stretched far apart with wide gaps between them; smooth clean cut edges in the wall's own material, thick and softly shadowed. Through the hole there is only deep blue sky. In the foreground below one side of the hole, not covering it, the real <pet> sits facing the camera, face and paws coated in bits of the wall, looking delighted, debris scattered from the hole to its paws. At the other side of the frame the owner stands frozen, face fully visible, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no lettering, no logos."
+      },
+      {
+        "id": "v3",
+        "template": "Photorealistic photo, camera square-on to the flat front face of a tall rectangular freestanding <wall> that fills most of the frame. In its middle is one huge cookie-cutter hole in the exact shape of a leaping <pet> seen from the side, as simple and readable as a road-sign pictogram: one smooth continuous outline where the <pet>'s ears, muzzle, four outstretched legs and tail are each clearly separate, taking up half the wall, with crisp straight-cut sides and the rest of the surface untouched. Through the hole there is only deep blue sky. On the ground in front, the real <pet> sits facing the camera beside a pile of broken pieces of the wall, bits stuck on its face and paws, looking delighted. Standing beside the wall at the right edge, the owner is seen full body, mouth wide open, both hands on their head. Clean simple setting, warm sunlight, vertical 3:4. No text, no lettering, no logos."
+      }
+    ],
+    "fills": [
+      {
+        "name": "corgi_snow",
+        "label": "🐶🍞",
+        "values": {
+          "pet": "corgi",
+          "wall": "giant slice of white bread"
+        },
+        "edits": [
+          {
+            "pet": "corgi",
+            "wall": "wall of packed snow"
+          },
+          {
+            "pet": "corgi",
+            "wall": "smooth-cut block of snow"
+          }
+        ]
+      },
+      {
+        "name": "cat_paper",
+        "label": "🐱🧻",
+        "values": {
+          "pet": "orange cat",
+          "wall": "wall of toilet paper rolls"
+        },
+        "edits": []
+      },
+      {
+        "name": "husky_cake",
+        "label": "🐺🎂",
+        "values": {
+          "pet": "husky",
+          "wall": "smooth pink-iced cake"
+        },
+        "edits": []
+      },
+      {
+        "name": "rabbit_cheese",
+        "label": "🐰🧀",
+        "values": {
+          "pet": "white rabbit",
+          "wall": "slab of yellow cheese"
+        },
+        "edits": []
+      }
+    ]
+  }
+}

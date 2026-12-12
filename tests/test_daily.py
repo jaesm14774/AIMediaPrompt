@@ -1087,6 +1087,7 @@ def test_hook_must_not_open_in_english_but_chinese_or_emoji_is_fine():
     assert compose.validate_copy({**ok, "hook": "🧶🎂"}, pack=True) == []
     errors = compose.validate_copy({**ok, "hook": "Pull one thread and the cake unravels"}, pack=True)
     assert any("英文先講" in e for e in errors)
+    assert compose.validate_copy({**ok, "hook": "🐱☕💥 did NOT see that coming"}, pack=True) == []
 
 
 def test_my_take_is_one_chinese_line_and_sits_right_under_the_hook(post, tmp_path, monkeypatch):

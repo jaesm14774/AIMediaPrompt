@@ -1,0 +1,1019 @@
+{
+  "version": 1,
+  "title": "破獲私藏記者會",
+  "created": "2026-12-12T06:39:31+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 16,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Photorealistic news photo of a police seizure press conference. A long table with a dark cloth displays dozens of folded plastic bags, sorted into perfectly neat rows and stacks like seized evidence. In the middle of the table, on a red velvet cushion, sits one absurdly gigantic one of them as the prize find. Behind the table stand two stern officers in plain dark uniforms with folded arms, and between them the culprit, a dad in pyjamas, looks into the camera with a small sheepish smile. A few microphones at the table edge, plain blue backdrop, camera flash lighting, no text, no logos.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:39:50+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "dad_bags",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Funny bright photo of a home-made police evidence press conference in a sunny living room. The dining table is covered with a big collection of colourful shopping bags, lined up in neat rows like seized evidence. In the centre stands one enormous giant version of the same thing, taller than the children, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses stand with arms folded, very serious, and between them the culprit, a dad in pyjamas, looks into the camera with a small guilty smile. Colourful toy microphones at the table edge, camera flash, cheerful colours, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:40:23+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "dad_bags",
+      "template_version": "v2"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Funny bright photo of a home-made police evidence press conference in a sunny living room. The dining table is covered with a big collection of yellow rubber ducks, lined up in neat rows like seized evidence. In the centre stands one enormous giant version of the same thing, taller than the children, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses stand with arms folded, very serious, and between them the culprit, a dad in pyjamas, looks into the camera with a small guilty smile. Colourful toy microphones at the table edge, camera flash, cheerful colours, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:41:01+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.4,
+              "want_to_try": 7.2,
+              "craft": 8.2,
+              "prompt_fidelity": 7.5
+            },
+            "hard_fails": [],
+            "mean": 7.33,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.4 < 7.0",
+              "want_to_try 7.2 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:43:59+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "in a sunny living room",
+                "with": "in a sunny living room, with a wide-open cupboard behind the culprit spilling out a heap of the same hoard"
+              },
+              {
+                "target": "template",
+                "replace": "In the centre stands one enormous giant version of the same thing, taller than the children, as the prize find.",
+                "with": "Off to one side stands one gigantic version of the same thing, towering above every person in the room, as the prize find."
+              },
+              {
+                "target": "template",
+                "replace": "two small children in oversized toy police caps and huge toy sunglasses stand with arms folded, very serious",
+                "with": "two small children in oversized toy police caps and huge toy sunglasses lean in from both sides, very serious, each pointing a finger straight at the culprit"
+              },
+              {
+                "target": "template",
+                "replace": "the culprit, a <who> in pyjamas, looks into the camera with a small guilty smile",
+                "with": "the culprit, a <who> in pyjamas, is caught red-handed, with hunched shoulders, wide startled eyes and a sheepish cringing grin, clutching an overflowing armful of <hoard> to the chest"
+              },
+              {
+                "target": "template",
+                "replace": "Colourful toy microphones at the table edge",
+                "with": "Colourful round foam-topped news microphones on little stands, all aimed at the culprit's face"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "dad_ducks",
+      "template_version": "v2"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "Funny bright photo of a home-made police evidence press conference in a sunny living room. The dining table is covered with a big collection of empty glass jars, lined up in neat rows like seized evidence. In the centre stands one enormous giant version of the same thing, taller than the children, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses stand with arms folded, very serious, and between them the culprit, a grandma in pyjamas, looks into the camera with a small guilty smile. Colourful toy microphones at the table edge, camera flash, cheerful colours, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:41:18+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.png",
+          "review": {
+            "scores": {
+              "wow": 5.5,
+              "want_to_try": 6.2,
+              "craft": 7.8,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 6.62,
+            "verdict": "reject",
+            "reasons": [
+              "wow 5.5 < 7.0",
+              "want_to_try 6.2 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:43:59+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "in a sunny living room",
+                "with": "in a sunny living room, with a wide-open cupboard behind the culprit spilling out a heap of the same hoard"
+              },
+              {
+                "target": "template",
+                "replace": "In the centre stands one enormous giant version of the same thing, taller than the children, as the prize find.",
+                "with": "Off to one side stands one gigantic version of the same thing, towering above every person in the room, as the prize find."
+              },
+              {
+                "target": "template",
+                "replace": "two small children in oversized toy police caps and huge toy sunglasses stand with arms folded, very serious",
+                "with": "two small children in oversized toy police caps and huge toy sunglasses lean in from both sides, very serious, each pointing a finger straight at the culprit"
+              },
+              {
+                "target": "template",
+                "replace": "the culprit, a <who> in pyjamas, looks into the camera with a small guilty smile",
+                "with": "the culprit, a <who> in pyjamas, is caught red-handed, with hunched shoulders, wide startled eyes and a sheepish cringing grin, clutching an overflowing armful of <hoard> to the chest"
+              },
+              {
+                "target": "template",
+                "replace": "Colourful toy microphones at the table edge",
+                "with": "Colourful round foam-topped news microphones on little stands, all aimed at the culprit's face"
+              },
+              {
+                "target": "fill:grandma_jars",
+                "replace": "empty glass jars",
+                "with": "old jam jars with mismatched bright lids"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "grandma_jars",
+      "template_version": "v2"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "Funny bright photo of a home-made police evidence press conference in a sunny living room. The dining table is covered with a big collection of used coffee mugs, lined up in neat rows like seized evidence. In the centre stands one enormous giant version of the same thing, taller than the children, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses stand with arms folded, very serious, and between them the culprit, a teenage boy in pyjamas, looks into the camera with a small guilty smile. Colourful toy microphones at the table edge, camera flash, cheerful colours, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:41:35+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.0,
+              "want_to_try": 6.6,
+              "craft": 7.6,
+              "prompt_fidelity": 6.7
+            },
+            "hard_fails": [
+              "off_prompt"
+            ],
+            "mean": 6.72,
+            "verdict": "reject",
+            "reasons": [
+              "off_prompt",
+              "wow 6.0 < 7.0",
+              "want_to_try 6.6 < 7.5",
+              "prompt_fidelity 6.7 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:44:00+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "in a sunny living room",
+                "with": "in a sunny living room, with a wide-open cupboard behind the culprit spilling out a heap of the same hoard"
+              },
+              {
+                "target": "template",
+                "replace": "In the centre stands one enormous giant version of the same thing, taller than the children, as the prize find.",
+                "with": "Off to one side stands one gigantic version of the same thing, towering above every person in the room, as the prize find."
+              },
+              {
+                "target": "template",
+                "replace": "two small children in oversized toy police caps and huge toy sunglasses stand with arms folded, very serious",
+                "with": "two small children in oversized toy police caps and huge toy sunglasses lean in from both sides, very serious, each pointing a finger straight at the culprit"
+              },
+              {
+                "target": "template",
+                "replace": "the culprit, a <who> in pyjamas, looks into the camera with a small guilty smile",
+                "with": "the culprit, a <who> in pyjamas, is caught red-handed, with hunched shoulders, wide startled eyes and a sheepish cringing grin, clutching an overflowing armful of <hoard> to the chest"
+              },
+              {
+                "target": "template",
+                "replace": "Colourful toy microphones at the table edge",
+                "with": "Colourful round foam-topped news microphones on little stands, all aimed at the culprit's face"
+              },
+              {
+                "target": "fill:teen_mugs",
+                "replace": "used coffee mugs",
+                "with": "dirty mismatched home coffee mugs with dried brown drips and spoons stuck inside"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "teen_mugs",
+      "template_version": "v2"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "Funny bright photo of a home-made police evidence press conference in a sunny living room. The dining table is covered with a big collection of TV remote controls, lined up in neat rows like seized evidence. In the centre stands one enormous giant version of the same thing, taller than the children, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses stand with arms folded, very serious, and between them the culprit, a little girl in pyjamas, looks into the camera with a small guilty smile. Colourful toy microphones at the table edge, camera flash, cheerful colours, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:41:53+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.8,
+              "want_to_try": 7.1,
+              "craft": 8.0,
+              "prompt_fidelity": 7.3
+            },
+            "hard_fails": [],
+            "mean": 7.3,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.8 < 7.0",
+              "want_to_try 7.1 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:44:00+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "in a sunny living room",
+                "with": "in a sunny living room, with a wide-open cupboard behind the culprit spilling out a heap of the same hoard"
+              },
+              {
+                "target": "template",
+                "replace": "In the centre stands one enormous giant version of the same thing, taller than the children, as the prize find.",
+                "with": "Off to one side stands one gigantic version of the same thing, towering above every person in the room, as the prize find."
+              },
+              {
+                "target": "template",
+                "replace": "two small children in oversized toy police caps and huge toy sunglasses stand with arms folded, very serious",
+                "with": "two small children in oversized toy police caps and huge toy sunglasses lean in from both sides, very serious, each pointing a finger straight at the culprit"
+              },
+              {
+                "target": "template",
+                "replace": "the culprit, a <who> in pyjamas, looks into the camera with a small guilty smile",
+                "with": "the culprit, a <who> in pyjamas, is caught red-handed, with hunched shoulders, wide startled eyes and a sheepish cringing grin, clutching an overflowing armful of <hoard> to the chest"
+              },
+              {
+                "target": "template",
+                "replace": "Colourful toy microphones at the table edge",
+                "with": "Colourful round foam-topped news microphones on little stands, all aimed at the culprit's face"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "girl_remotes",
+      "template_version": "v2"
+    },
+    {
+      "id": "r07",
+      "kind": "image",
+      "prompt": "Funny bright photo of a home-made police evidence press conference in a sunny living room, with a wide-open cupboard behind the culprit spilling out a heap of the same hoard. The dining table is covered with a big collection of dirty mugs with spoons, lined up in neat rows like seized evidence. Off to one side stands one gigantic version of the same thing, towering above every person in the room, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses lean in from both sides, very serious, each pointing a finger straight at the culprit, and between them the culprit, a teenage boy in pyjamas, is caught red-handed, with hunched shoulders, wide startled eyes and a sheepish cringing grin, clutching an overflowing armful of dirty mugs with spoons to the chest. Colourful round foam-topped news microphones on little stands, all aimed at the culprit's face, camera flash, cheerful colours, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:44:21+00:00",
+      "samples": [
+        {
+          "file": "media/r07_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.6,
+              "want_to_try": 6.9,
+              "craft": 6.8,
+              "prompt_fidelity": 5.9
+            },
+            "hard_fails": [],
+            "mean": 6.55,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.6 < 7.0",
+              "want_to_try 6.9 < 7.5",
+              "craft 6.8 < 7.0",
+              "prompt_fidelity 5.9 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:47:11+00:00",
+            "fixes": [
+              {
+                "target": "fill:teen_mugs",
+                "replace": "dirty mugs with spoons",
+                "with": "chunky coffee mugs"
+              },
+              {
+                "target": "fill:teen_mugs",
+                "replace": "teenage boy",
+                "with": "sheepishly grinning teenage boy"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "teen_mugs",
+      "template_version": "v3"
+    },
+    {
+      "id": "r08",
+      "kind": "image",
+      "prompt": "Funny bright photo of a home-made police evidence press conference in a sunny living room, with a wide-open cupboard behind the culprit spilling out a heap of the same hoard. The dining table is covered with a big collection of yellow rubber ducks, lined up in neat rows like seized evidence. Off to one side stands one gigantic version of the same thing, towering above every person in the room, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses lean in from both sides, very serious, each pointing a finger straight at the culprit, and between them the culprit, a dad in pyjamas, is caught red-handed, with hunched shoulders, wide startled eyes and a sheepish cringing grin, clutching an overflowing armful of yellow rubber ducks to the chest. Colourful round foam-topped news microphones on little stands, all aimed at the culprit's face, camera flash, cheerful colours, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:44:50+00:00",
+      "samples": [
+        {
+          "file": "media/r08_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.7,
+              "want_to_try": 8.0,
+              "craft": 8.0,
+              "prompt_fidelity": 7.2
+            },
+            "hard_fails": [],
+            "mean": 7.72,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:47:12+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "dad_ducks",
+      "template_version": "v3"
+    },
+    {
+      "id": "r09",
+      "kind": "image",
+      "prompt": "Funny bright photo of a home-made police evidence press conference in a sunny living room, with a wide-open cupboard behind the culprit spilling out a heap of the same hoard. The dining table is covered with a big collection of jam jars with bright lids, lined up in neat rows like seized evidence. Off to one side stands one gigantic version of the same thing, towering above every person in the room, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses lean in from both sides, very serious, each pointing a finger straight at the culprit, and between them the culprit, a grandma in pyjamas, is caught red-handed, with hunched shoulders, wide startled eyes and a sheepish cringing grin, clutching an overflowing armful of jam jars with bright lids to the chest. Colourful round foam-topped news microphones on little stands, all aimed at the culprit's face, camera flash, cheerful colours, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:45:07+00:00",
+      "samples": [
+        {
+          "file": "media/r09_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.6,
+              "want_to_try": 7.1,
+              "craft": 7.8,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [],
+            "mean": 7.0,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.6 < 7.0",
+              "want_to_try 7.1 < 7.5",
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:47:13+00:00",
+            "fixes": [
+              {
+                "target": "fill:grandma_jars",
+                "replace": "grandma",
+                "with": "sheepishly grinning grandma"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "grandma_jars",
+      "template_version": "v3"
+    },
+    {
+      "id": "r10",
+      "kind": "image",
+      "prompt": "Funny bright photo of a home-made police evidence press conference in a sunny living room, with a wide-open cupboard behind the culprit spilling out a heap of the same hoard. The dining table is covered with a big collection of TV remote controls, lined up in neat rows like seized evidence. Off to one side stands one gigantic version of the same thing, towering above every person in the room, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses lean in from both sides, very serious, each pointing a finger straight at the culprit, and between them the culprit, a little girl in pyjamas, is caught red-handed, with hunched shoulders, wide startled eyes and a sheepish cringing grin, clutching an overflowing armful of TV remote controls to the chest. Colourful round foam-topped news microphones on little stands, all aimed at the culprit's face, camera flash, cheerful colours, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:45:26+00:00",
+      "samples": [
+        {
+          "file": "media/r10_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.2,
+              "want_to_try": 7.5,
+              "craft": 8.0,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [],
+            "mean": 7.3,
+            "verdict": "reject",
+            "reasons": [
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:47:13+00:00",
+            "fixes": [
+              {
+                "target": "fill:girl_remotes",
+                "replace": "little girl",
+                "with": "sheepishly grinning little girl"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "girl_remotes",
+      "template_version": "v3"
+    },
+    {
+      "id": "r11",
+      "kind": "image",
+      "prompt": "Funny bright photo of a home-made police evidence press conference in a sunny living room, with a wide-open cupboard behind the culprit spilling out a heap of the same hoard. The dining table is covered with a big collection of jam jars with bright lids, lined up in neat rows like seized evidence. Off to one side stands one gigantic version of the same thing, towering above every person in the room, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses lean in from both sides, very serious, each pointing a finger straight at the culprit, and between them the culprit, a sheepishly grinning grandma in pyjamas, is caught red-handed, with hunched shoulders, wide startled eyes and a sheepish cringing grin, clutching an overflowing armful of jam jars with bright lids to the chest. Colourful round foam-topped news microphones on little stands, all aimed at the culprit's face, camera flash, cheerful colours, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:47:40+00:00",
+      "samples": [
+        {
+          "file": "media/r11_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.4,
+              "want_to_try": 7.7,
+              "craft": 7.8,
+              "prompt_fidelity": 7.2
+            },
+            "hard_fails": [],
+            "mean": 7.53,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:49:40+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "grandma_jars",
+      "template_version": "v3"
+    },
+    {
+      "id": "r12",
+      "kind": "image",
+      "prompt": "Funny bright photo of a home-made police evidence press conference in a sunny living room, with a wide-open cupboard behind the culprit spilling out a heap of the same hoard. The dining table is covered with a big collection of chunky coffee mugs, lined up in neat rows like seized evidence. Off to one side stands one gigantic version of the same thing, towering above every person in the room, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses lean in from both sides, very serious, each pointing a finger straight at the culprit, and between them the culprit, a sheepishly grinning teenage boy in pyjamas, is caught red-handed, with hunched shoulders, wide startled eyes and a sheepish cringing grin, clutching an overflowing armful of chunky coffee mugs to the chest. Colourful round foam-topped news microphones on little stands, all aimed at the culprit's face, camera flash, cheerful colours, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:48:07+00:00",
+      "samples": [
+        {
+          "file": "media/r12_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.1,
+              "want_to_try": 7.5,
+              "craft": 7.8,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.35,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:49:41+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "teen_mugs",
+      "template_version": "v3"
+    },
+    {
+      "id": "r13",
+      "kind": "image",
+      "prompt": "Funny bright photo of a home-made police evidence press conference in a sunny living room, with a wide-open cupboard behind the culprit spilling out a heap of the same hoard. The dining table is covered with a big collection of TV remote controls, lined up in neat rows like seized evidence. Off to one side stands one gigantic version of the same thing, towering above every person in the room, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses lean in from both sides, very serious, each pointing a finger straight at the culprit, and between them the culprit, a sheepishly grinning little girl in pyjamas, is caught red-handed, with hunched shoulders, wide startled eyes and a sheepish cringing grin, clutching an overflowing armful of TV remote controls to the chest. Colourful round foam-topped news microphones on little stands, all aimed at the culprit's face, camera flash, cheerful colours, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:48:28+00:00",
+      "samples": [
+        {
+          "file": "media/r13_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.7,
+              "want_to_try": 7.1,
+              "craft": 7.6,
+              "prompt_fidelity": 6.6
+            },
+            "hard_fails": [],
+            "mean": 7.0,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.7 < 7.0",
+              "want_to_try 7.1 < 7.5",
+              "prompt_fidelity 6.6 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:49:42+00:00",
+            "fixes": [
+              {
+                "target": "fill:girl_remotes",
+                "replace": "TV remote controls",
+                "with": "colourful rubber rain boots"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "girl_remotes",
+      "template_version": "v3"
+    },
+    {
+      "id": "r14",
+      "kind": "image",
+      "prompt": "Funny bright photo of a home-made police evidence press conference in a sunny living room, with a wide-open cupboard behind the culprit spilling out a heap of the same hoard. The dining table is covered with a big collection of colourful rubber rain boots, lined up in neat rows like seized evidence. Off to one side stands one gigantic version of the same thing, towering above every person in the room, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses lean in from both sides, very serious, each pointing a finger straight at the culprit, and between them the culprit, a sheepishly grinning little girl in pyjamas, is caught red-handed, with hunched shoulders, wide startled eyes and a sheepish cringing grin, clutching an overflowing armful of colourful rubber rain boots to the chest. Colourful round foam-topped news microphones on little stands, all aimed at the culprit's face, camera flash, cheerful colours, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:50:13+00:00",
+      "samples": [
+        {
+          "file": "media/r14_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "girl_boots",
+      "template_version": "v3"
+    },
+    {
+      "id": "r15",
+      "kind": "image",
+      "prompt": "Funny bright photo of a home-made police evidence press conference in a sunny living room, with a wide-open cupboard behind the culprit spilling out a heap of the same hoard. The dining table is covered with a big collection of fuzzy tennis balls, lined up in neat rows like seized evidence. Off to one side stands one gigantic version of the same thing, towering above every person in the room, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses lean in from both sides, very serious, each pointing a finger straight at the culprit, and between them the culprit, a guilty golden retriever in pyjamas, is caught red-handed, with hunched shoulders, wide startled eyes and a sheepish cringing grin, clutching an overflowing armful of fuzzy tennis balls to the chest. Colourful round foam-topped news microphones on little stands, all aimed at the culprit's face, camera flash, cheerful colours, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:51:04+00:00",
+      "samples": [
+        {
+          "file": "media/r15_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.5,
+              "want_to_try": 7.5,
+              "craft": 7.5,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [],
+            "mean": 7.25,
+            "verdict": "reject",
+            "reasons": [
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:51:42+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "clutching an overflowing armful of <hoard> to the chest",
+                "with": "hugging a big armful of <hoard> to the chest with a few tumbling out"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "dog_balls",
+      "template_version": "v3"
+    },
+    {
+      "id": "r16",
+      "kind": "image",
+      "prompt": "Funny bright photo of a home-made police evidence press conference in a sunny living room, with a wide-open cupboard behind the culprit spilling out a heap of the same hoard. The dining table is covered with a big collection of fuzzy tennis balls, lined up in neat rows like seized evidence. Off to one side stands one gigantic version of the same thing, towering above every person in the room, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses lean in from both sides, very serious, each pointing a finger straight at the culprit, and between them the culprit, a guilty golden retriever in pyjamas, is caught red-handed, with hunched shoulders, wide startled eyes and a sheepish cringing grin, clutching an overflowing armful of fuzzy tennis balls to the chest. Colourful round foam-topped news microphones on little stands, all aimed at the culprit's face, camera flash, cheerful colours, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:51:58+00:00",
+      "samples": [
+        {
+          "file": "media/r16_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.5,
+              "want_to_try": 8.0,
+              "craft": 7.5,
+              "prompt_fidelity": 7.5
+            },
+            "hard_fails": [],
+            "mean": 7.62,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:52:25+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "dog_balls",
+      "template_version": "v3"
+    }
+  ],
+  "master_prompt": "Funny bright photo of a home-made police evidence press conference in a sunny living room, with a wide-open cupboard behind the culprit spilling out a heap of the same hoard. The dining table is covered with a big collection of <hoard>, lined up in neat rows like seized evidence. Off to one side stands one gigantic version of the same thing, towering above every person in the room, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses lean in from both sides, very serious, each pointing a finger straight at the culprit, and between them the culprit, a <who> in pyjamas, is caught red-handed, with hunched shoulders, wide startled eyes and a sheepish cringing grin, clutching an overflowing armful of <hoard> to the chest. Colourful round foam-topped news microphones on little stands, all aimed at the culprit's face, camera flash, cheerful colours, no text.",
+  "approved": [
+    "media/r08_1.png",
+    "media/r16_1.png",
+    "media/r11_1.png",
+    "media/r12_1.png"
+  ],
+  "copy": {
+    "hook": "🚨🎾🦆 Caught. Zero regrets.",
+    "hashtags": [
+      "#Krea2",
+      "#AIart",
+      "#aiprompt"
+    ],
+    "x_text": "🚨🎾🦆 Caught. Zero regrets."
+  },
+  "publish": [
+    {
+      "platform": "facebook_profile",
+      "external_id": "30251087094561742",
+      "status": "published",
+      "verified": true,
+      "visibility": "public",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "",
+        "media_count": 5,
+        "audience": "所有人"
+      },
+      "at": "2026-12-12T07:53:56+00:00"
+    },
+    {
+      "platform": "twitter",
+      "external_id": "https://x.com/jaesm14774/status/2131658983496884581",
+      "status": "published",
+      "verified": true,
+      "visibility": "public",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://x.com/jaesm14774/status/2131658983496884581",
+        "media_count": 4,
+        "dropped_media": 0
+      },
+      "at": "2026-12-12T07:54:35+00:00"
+    },
+    {
+      "platform": "fbgroup_3208727879422567",
+      "external_id": "https://www.facebook.com/groups/3208727879422567/posts/4136633343298678/",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/groups/3208727879422567/posts/4136633343298678/",
+        "media_count": 5,
+        "group_id": "3208727879422567",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-12T07:55:01+00:00"
+    },
+    {
+      "platform": "fbgroup_592850912909945",
+      "external_id": "https://www.facebook.com/groups/592850912909945/posts/1551185050409855/",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/groups/592850912909945/posts/1551185050409855/",
+        "media_count": 5,
+        "group_id": "592850912909945",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-12T08:00:25+00:00"
+    },
+    {
+      "platform": "fbgroup_795524902323495",
+      "external_id": "https://www.facebook.com/photo.php?fbid=30251175211219597&set=gm.1483985650144080&type=3",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/photo.php?fbid=30251175211219597&set=gm.1483985650144080&type=3",
+        "media_count": 5,
+        "group_id": "795524902323495",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-12T08:05:49+00:00"
+    },
+    {
+      "platform": "fbgroup_792222238781874",
+      "external_id": "https://www.facebook.com/groups/aiartimagehub/posts/1673988430605246/",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/groups/aiartimagehub/posts/1673988430605246/",
+        "media_count": 5,
+        "group_id": "792222238781874",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-12T08:11:51+00:00"
+    }
+  ],
+  "pack": {
+    "slots": [
+      "hoard",
+      "who"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "Photorealistic news photo of a police seizure press conference. A long table with a dark cloth displays dozens of <hoard>, sorted into perfectly neat rows and stacks like seized evidence. In the middle of the table, on a red velvet cushion, sits one absurdly gigantic one of them as the prize find. Behind the table stand two stern officers in plain dark uniforms with folded arms, and between them the culprit, a <who> in pyjamas, looks into the camera with a small sheepish smile. A few microphones at the table edge, plain blue backdrop, camera flash lighting, no text, no logos."
+      },
+      {
+        "id": "v2",
+        "template": "Funny bright photo of a home-made police evidence press conference in a sunny living room. The dining table is covered with a big collection of <hoard>, lined up in neat rows like seized evidence. In the centre stands one enormous giant version of the same thing, taller than the children, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses stand with arms folded, very serious, and between them the culprit, a <who> in pyjamas, looks into the camera with a small guilty smile. Colourful toy microphones at the table edge, camera flash, cheerful colours, no text."
+      },
+      {
+        "id": "v3",
+        "template": "Funny bright photo of a home-made police evidence press conference in a sunny living room, with a wide-open cupboard behind the culprit spilling out a heap of the same hoard. The dining table is covered with a big collection of <hoard>, lined up in neat rows like seized evidence. Off to one side stands one gigantic version of the same thing, towering above every person in the room, as the prize find. Behind the table two small children in oversized toy police caps and huge toy sunglasses lean in from both sides, very serious, each pointing a finger straight at the culprit, and between them the culprit, a <who> in pyjamas, is caught red-handed, with hunched shoulders, wide startled eyes and a sheepish cringing grin, clutching an overflowing armful of <hoard> to the chest. Colourful round foam-topped news microphones on little stands, all aimed at the culprit's face, camera flash, cheerful colours, no text."
+      }
+    ],
+    "fills": [
+      {
+        "name": "dad_ducks",
+        "label": "👨🦆",
+        "values": {
+          "who": "dad",
+          "hoard": "yellow rubber ducks"
+        },
+        "edits": []
+      },
+      {
+        "name": "grandma_jars",
+        "label": "👵🫙",
+        "values": {
+          "who": "sheepishly grinning grandma",
+          "hoard": "jam jars with bright lids"
+        },
+        "edits": [
+          {
+            "who": "grandma",
+            "hoard": "empty glass jars"
+          },
+          {
+            "who": "grandma",
+            "hoard": "jam jars with bright lids"
+          }
+        ]
+      },
+      {
+        "name": "teen_mugs",
+        "label": "🧑☕",
+        "values": {
+          "who": "sheepishly grinning teenage boy",
+          "hoard": "chunky coffee mugs"
+        },
+        "edits": [
+          {
+            "who": "teenage boy",
+            "hoard": "used coffee mugs"
+          },
+          {
+            "who": "teenage boy",
+            "hoard": "dirty mugs with spoons"
+          }
+        ]
+      },
+      {
+        "name": "dog_balls",
+        "label": "🐶🎾",
+        "values": {
+          "who": "guilty golden retriever",
+          "hoard": "fuzzy tennis balls"
+        },
+        "edits": []
+      }
+    ],
+    "swapped": [
+      {
+        "name": "dad_bags",
+        "label": "👨🛍️",
+        "values": {
+          "who": "dad",
+          "hoard": "colourful shopping bags"
+        },
+        "replaced_by": "dad_ducks"
+      },
+      {
+        "name": "girl_remotes",
+        "label": "👧📺",
+        "values": {
+          "who": "sheepishly grinning little girl",
+          "hoard": "TV remote controls"
+        },
+        "replaced_by": "girl_boots"
+      },
+      {
+        "name": "girl_boots",
+        "label": "👧👢",
+        "values": {
+          "who": "sheepishly grinning little girl",
+          "hoard": "colourful rubber rain boots"
+        },
+        "replaced_by": "dog_balls"
+      }
+    ]
+  },
+  "approved_round": "pack:v3",
+  "approved_variants": [
+    "dad_ducks",
+    "dog_balls",
+    "grandma_jars",
+    "teen_mugs"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r08_1.png",
+        "media/r16_1.png",
+        "media/r11_1.png",
+        "media/r12_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r08_1.png",
+        "media/r16_1.png",
+        "media/r11_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": 53
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "media/r08_1.png",
+        "media/r16_1.png",
+        "media/r11_1.png",
+        "media/r12_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "media/r08_1.png",
+        "media/r16_1.png",
+        "media/r11_1.png",
+        "media/r12_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_795524902323495": {
+      "media": [
+        "media/r08_1.png",
+        "media/r16_1.png",
+        "media/r11_1.png",
+        "media/r12_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_792222238781874": {
+      "media": [
+        "media/r08_1.png",
+        "media/r16_1.png",
+        "media/r11_1.png",
+        "media/r12_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "published",
+    "digest": "f72763649de3",
+    "message_id": 1581202195876155482,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-12T06:52:46+00:00",
+    "by": "844044658216271904",
+    "accepted_at": "2026-12-12T07:53:29+00:00",
+    "at": "2026-12-12T08:11:51+00:00",
+    "receipts": [
+      {
+        "platform": "facebook_profile",
+        "status": "published",
+        "verified": true,
+        "url": null,
+        "error": null,
+        "reason": null
+      },
+      {
+        "platform": "twitter",
+        "status": "published",
+        "verified": true,
+        "url": null,
+        "error": null,
+        "reason": null
+      },
+      {
+        "platform": "fbgroup_3208727879422567",
+        "status": "published",
+        "verified": false,
+        "url": null,
+        "error": null,
+        "reason": null
+      },
+      {
+        "platform": "fbgroup_592850912909945",
+        "status": "published",
+        "verified": false,
+        "url": null,
+        "error": null,
+        "reason": null
+      },
+      {
+        "platform": "fbgroup_795524902323495",
+        "status": "published",
+        "verified": false,
+        "url": null,
+        "error": null,
+        "reason": null
+      },
+      {
+        "platform": "fbgroup_792222238781874",
+        "status": "published",
+        "verified": false,
+        "url": null,
+        "error": null,
+        "reason": null
+      }
+    ]
+  }
+}

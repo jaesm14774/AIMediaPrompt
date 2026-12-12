@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "title": "夾娃娃機叫床",
+  "created": "2026-12-12T06:22:56+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 3,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Photorealistic candid photo, early morning in a cozy bedroom. A giant shiny chrome claw from an arcade claw machine, hanging on a steel cable from the ceiling, has clamped around the waist of a sleeping grandma and is hoisting them high above the bed. Still blissfully asleep and smiling, the grandma hugs a startled grandpa tightly with both arms, so a startled grandpa is being dragged up into the air too, pulling the bedsheet along. In the foreground a little kid in pyjamas works a big red arcade joystick on a small wooden box, with a wild proud grin. Warm window light, clean uncluttered room, everything fully in frame, no text, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:28:47+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandma_grandpa",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Funny photorealistic action photo in a sunny bedroom. A sleeping grandma is dangling in mid-air high above the empty bed, caught around the belly by the closed steel prongs of a giant arcade claw-machine claw that hangs on a cable from the ceiling. Eyes shut and smiling in deep sleep, the grandma stubbornly clutches a startled grandpa with both arms, and a startled grandpa hangs in the air below, lifted off the bed too. A large empty gap of air separates them from the mattress. In the bottom corner a little child in pyjamas proudly pushes a big red arcade joystick, grinning. Clean simple room, bright warm light, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:32:50+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandma_grandpa",
+      "template_version": "v2"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Funny photorealistic crane-game photo in a sunny bedroom. Three big steel claw prongs are wrapped tightly around the waist of a sleeping grandma, pinching their pyjamas, so the grandma hangs from the claw like a floppy plush prize: body bent, legs drooping, high above the empty bed. The giant arcade claw descends on a cable from the ceiling and sits right on the grandma's back. Eyes shut and smiling in deep sleep, the grandma clutches a startled grandpa in both arms, and a startled grandpa dangles in the air underneath. In the bottom corner a little child in pyjamas pushes a big red arcade joystick with a proud grin. Clean simple room, bright warm light, no text.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-12T06:33:18+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandma_grandpa",
+      "template_version": "v3"
+    }
+  ],
+  "master_prompt": "",
+  "approved": [],
+  "copy": {},
+  "publish": [],
+  "pack": {
+    "slots": [
+      "sleeper",
+      "thing"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "Photorealistic candid photo, early morning in a cozy bedroom. A giant shiny chrome claw from an arcade claw machine, hanging on a steel cable from the ceiling, has clamped around the waist of a sleeping <sleeper> and is hoisting them high above the bed. Still blissfully asleep and smiling, the <sleeper> hugs <thing> tightly with both arms, so <thing> is being dragged up into the air too, pulling the bedsheet along. In the foreground a little kid in pyjamas works a big red arcade joystick on a small wooden box, with a wild proud grin. Warm window light, clean uncluttered room, everything fully in frame, no text, no watermark."
+      },
+      {
+        "id": "v2",
+        "template": "Funny photorealistic action photo in a sunny bedroom. A sleeping <sleeper> is dangling in mid-air high above the empty bed, caught around the belly by the closed steel prongs of a giant arcade claw-machine claw that hangs on a cable from the ceiling. Eyes shut and smiling in deep sleep, the <sleeper> stubbornly clutches <thing> with both arms, and <thing> hangs in the air below, lifted off the bed too. A large empty gap of air separates them from the mattress. In the bottom corner a little child in pyjamas proudly pushes a big red arcade joystick, grinning. Clean simple room, bright warm light, no text."
+      },
+      {
+        "id": "v3",
+        "template": "Funny photorealistic crane-game photo in a sunny bedroom. Three big steel claw prongs are wrapped tightly around the waist of a sleeping <sleeper>, pinching their pyjamas, so the <sleeper> hangs from the claw like a floppy plush prize: body bent, legs drooping, high above the empty bed. The giant arcade claw descends on a cable from the ceiling and sits right on the <sleeper>'s back. Eyes shut and smiling in deep sleep, the <sleeper> clutches <thing> in both arms, and <thing> dangles in the air underneath. In the bottom corner a little child in pyjamas pushes a big red arcade joystick with a proud grin. Clean simple room, bright warm light, no text."
+      }
+    ],
+    "fills": [
+      {
+        "name": "grandma_grandpa",
+        "label": "👵👴",
+        "values": {
+          "sleeper": "grandma",
+          "thing": "a startled grandpa"
+        },
+        "edits": []
+      },
+      {
+        "name": "dad_dog",
+        "label": "👨🐶",
+        "values": {
+          "sleeper": "dad",
+          "thing": "a fluffy big dog"
+        },
+        "edits": []
+      },
+      {
+        "name": "teen_curtain",
+        "label": "🧑🪟",
+        "values": {
+          "sleeper": "teenage boy",
+          "thing": "the window curtain"
+        },
+        "edits": []
+      },
+      {
+        "name": "mom_table",
+        "label": "👩🗄️",
+        "values": {
+          "sleeper": "mom",
+          "thing": "a bedside table"
+        },
+        "edits": []
+      }
+    ]
+  }
+}

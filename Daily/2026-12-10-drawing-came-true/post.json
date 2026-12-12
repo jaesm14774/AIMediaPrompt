@@ -1,0 +1,775 @@
+{
+  "version": 1,
+  "title": "每日 13：塗鴉成真（照著畫錯的地方長）",
+  "created": "2026-12-10T13:27:27+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 13,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Candid photograph in a bright living room. In the foreground a child's hands hold up a wobbly crayon drawing of a orange cat on white paper, filling the lower third of the frame. Behind it stands the same orange cat brought to life as a real, huge, furry animal that copies every drawing mistake: one eye twice as big as the other, both eyes high on one side of the head, four stick-thin legs of very different lengths, a crooked neck, a wide lopsided grin, and patchy crayon-bright fur in the same colours as the drawing. It is clearly a real living animal with real fur and real shadows, not a plush toy or a cartoon, and it looks proud and happy. Beside it one adult stares with mouth open. Warm daylight, whole animal visible, simple background, vertical 3:4. No text, no letters, no signature.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:28:39+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "cat_living",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Candid photograph in a sunny flower meadow. In the foreground a child's hands hold up a wobbly crayon drawing of a purple horse on white paper, filling the lower third of the frame. Behind it stands the same purple horse brought to life as a real, huge, furry animal that copies every drawing mistake: one eye twice as big as the other, both eyes high on one side of the head, four stick-thin legs of very different lengths, a crooked neck, a wide lopsided grin, and patchy crayon-bright fur in the same colours as the drawing. It is clearly a real living animal with real fur and real shadows, not a plush toy or a cartoon, and it looks proud and happy. Beside it one adult stares with mouth open. Warm daylight, whole animal visible, simple background, vertical 3:4. No text, no letters, no signature.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:29:39+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "horse_meadow",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "Candid photograph in a small backyard. In the foreground a child's hands hold up a wobbly crayon drawing of a giraffe on white paper, filling the lower third of the frame. Behind it stands the same giraffe brought to life as a real, huge, furry animal that copies every drawing mistake: one eye twice as big as the other, both eyes high on one side of the head, four stick-thin legs of very different lengths, a crooked neck, a wide lopsided grin, and patchy crayon-bright fur in the same colours as the drawing. It is clearly a real living animal with real fur and real shadows, not a plush toy or a cartoon, and it looks proud and happy. Beside it one adult stares with mouth open. Warm daylight, whole animal visible, simple background, vertical 3:4. No text, no letters, no signature.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:30:46+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "giraffe_yard",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "Candid photograph in a city park. In the foreground a child's hands hold up a wobbly crayon drawing of a blue dog on white paper, filling the lower third of the frame. Behind it stands the same blue dog brought to life as a real, huge, furry animal that copies every drawing mistake: one eye twice as big as the other, both eyes high on one side of the head, four stick-thin legs of very different lengths, a crooked neck, a wide lopsided grin, and patchy crayon-bright fur in the same colours as the drawing. It is clearly a real living animal with real fur and real shadows, not a plush toy or a cartoon, and it looks proud and happy. Beside it one adult stares with mouth open. Warm daylight, whole animal visible, simple background, vertical 3:4. No text, no letters, no signature.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:31:46+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "dog_park",
+      "template_version": "v1"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "Candid photograph in a bright living room. In the foreground a child's hands hold up a very naive crayon scribble by a five-year-old: a orange cat drawn as one round potato-shaped body with the head squashed straight into it, one giant eye and one tiny dot eye, four ruler-straight stick legs and a huge zigzag grin. Behind it stands that exact drawing made real, a living orange cat taller than a person with the same impossible shape: a perfectly round potato body, one eye as big as a dinner plate and the other tiny as a button, four skinny straight legs like broom handles, and a huge zigzag grin. Real fur, real shadows, real depth, clearly alive and very proud of itself, not a plush toy. One adult beside it stares with mouth open. Warm daylight, whole creature visible, vertical 3:4. No text, no letters.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:32:53+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.0,
+              "want_to_try": 6.5,
+              "craft": 7.8,
+              "prompt_fidelity": 5.2
+            },
+            "hard_fails": [],
+            "mean": 6.38,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.0 < 7.0",
+              "want_to_try 6.5 < 7.5",
+              "prompt_fidelity 5.2 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T13:38:04+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "a perfectly round potato body",
+                "with": "a perfectly round potato body with absolutely no neck and no separate head, the face sitting flat on the front of the ball, its outline identical to the crayon sheet"
+              },
+              {
+                "target": "template",
+                "replace": "four skinny straight legs like broom handles",
+                "with": "four pencil-thin, perfectly straight legs with no knees and no thick paws"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "cat_living",
+      "template_version": "v2"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "Candid photograph in a sunny flower meadow. In the foreground a child's hands hold up a very naive crayon scribble by a five-year-old: a purple horse drawn as one round potato-shaped body with the head squashed straight into it, one giant eye and one tiny dot eye, four ruler-straight stick legs and a huge zigzag grin. Behind it stands that exact drawing made real, a living purple horse taller than a person with the same impossible shape: a perfectly round potato body, one eye as big as a dinner plate and the other tiny as a button, four skinny straight legs like broom handles, and a huge zigzag grin. Real fur, real shadows, real depth, clearly alive and very proud of itself, not a plush toy. One adult beside it stares with mouth open. Warm daylight, whole creature visible, vertical 3:4. No text, no letters.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:33:48+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.4,
+              "want_to_try": 6.8,
+              "craft": 7.2,
+              "prompt_fidelity": 5.5
+            },
+            "hard_fails": [],
+            "mean": 6.47,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.4 < 7.0",
+              "want_to_try 6.8 < 7.5",
+              "prompt_fidelity 5.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T13:38:05+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "a perfectly round potato body",
+                "with": "a perfectly round potato body with absolutely no neck and no separate head, the face sitting flat on the front of the ball, its outline identical to the crayon sheet"
+              },
+              {
+                "target": "template",
+                "replace": "four skinny straight legs like broom handles",
+                "with": "four pencil-thin, perfectly straight legs with no knees and no thick paws"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "horse_meadow",
+      "template_version": "v2"
+    },
+    {
+      "id": "r07",
+      "kind": "image",
+      "prompt": "Candid photograph in a small backyard. In the foreground a child's hands hold up a very naive crayon scribble by a five-year-old: a giraffe drawn as one round potato-shaped body with the head squashed straight into it, one giant eye and one tiny dot eye, four ruler-straight stick legs and a huge zigzag grin. Behind it stands that exact drawing made real, a living giraffe taller than a person with the same impossible shape: a perfectly round potato body, one eye as big as a dinner plate and the other tiny as a button, four skinny straight legs like broom handles, and a huge zigzag grin. Real fur, real shadows, real depth, clearly alive and very proud of itself, not a plush toy. One adult beside it stares with mouth open. Warm daylight, whole creature visible, vertical 3:4. No text, no letters.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:34:46+00:00",
+      "samples": [
+        {
+          "file": "media/r07_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.0,
+              "want_to_try": 6.5,
+              "craft": 7.2,
+              "prompt_fidelity": 5.3
+            },
+            "hard_fails": [],
+            "mean": 6.25,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.0 < 7.0",
+              "want_to_try 6.5 < 7.5",
+              "prompt_fidelity 5.3 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T13:38:06+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "a perfectly round potato body",
+                "with": "a perfectly round potato body with absolutely no neck and no separate head, the face sitting flat on the front of the ball, its outline identical to the crayon sheet"
+              },
+              {
+                "target": "template",
+                "replace": "four skinny straight legs like broom handles",
+                "with": "four pencil-thin, perfectly straight legs with no knees and no thick paws"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "giraffe_yard",
+      "template_version": "v2"
+    },
+    {
+      "id": "r08",
+      "kind": "image",
+      "prompt": "Candid photograph in a city park. In the foreground a child's hands hold up a very naive crayon scribble by a five-year-old: a blue dog drawn as one round potato-shaped body with the head squashed straight into it, one giant eye and one tiny dot eye, four ruler-straight stick legs and a huge zigzag grin. Behind it stands that exact drawing made real, a living blue dog taller than a person with the same impossible shape: a perfectly round potato body, one eye as big as a dinner plate and the other tiny as a button, four skinny straight legs like broom handles, and a huge zigzag grin. Real fur, real shadows, real depth, clearly alive and very proud of itself, not a plush toy. One adult beside it stares with mouth open. Warm daylight, whole creature visible, vertical 3:4. No text, no letters.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:35:42+00:00",
+      "samples": [
+        {
+          "file": "media/r08_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.1,
+              "want_to_try": 7.8,
+              "craft": 8.0,
+              "prompt_fidelity": 8.8
+            },
+            "hard_fails": [],
+            "mean": 7.92,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T13:38:07+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "dog_park",
+      "template_version": "v2"
+    },
+    {
+      "id": "r09",
+      "kind": "image",
+      "prompt": "Candid photograph in a bright living room. In the foreground a child's hands hold up a very naive crayon scribble by a five-year-old: a orange cat drawn as nothing but one wobbly circle with the face inside it, no neck, its ears and tail scribbled on the outline, one huge eye, one tiny dot eye, a wide zigzag smile and four stick legs. Behind it stands that exact drawing made real: a living furry ball taller than a person that copies the crayon outline exactly, with no neck and no separate head, recognisable as a orange cat by its big ears, tail, colour and markings, with one dinner-plate eye, one button eye, the same neat flat white zigzag smile and four pencil-thin straight legs. Real fur and real shadows, cute and proud. One adult beside it stares with mouth open. Warm daylight, whole creature visible, vertical 3:4. No text, no letters.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:39:01+00:00",
+      "samples": [
+        {
+          "file": "media/r09_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.2,
+              "want_to_try": 7.7,
+              "craft": 7.2,
+              "prompt_fidelity": 7.8
+            },
+            "hard_fails": [],
+            "mean": 7.47,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T13:43:36+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "the same neat flat white zigzag smile",
+                "with": "the same zigzag smile as a real open grinning mouth set into the fur, with small blunt white teeth and a pink tongue"
+              },
+              {
+                "target": "template",
+                "replace": "Real fur and real shadows, cute and proud.",
+                "with": "Real fur and real shadows. The creature leans eagerly toward the child to admire its own portrait, tail wagging, cute and proud."
+              }
+            ]
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "cat_living",
+      "template_version": "v3"
+    },
+    {
+      "id": "r10",
+      "kind": "image",
+      "prompt": "Candid photograph in a sunny flower meadow. In the foreground a child's hands hold up a very naive crayon scribble by a five-year-old: a purple horse drawn as nothing but one wobbly circle with the face inside it, no neck, its ears and tail scribbled on the outline, one huge eye, one tiny dot eye, a wide zigzag smile and four stick legs. Behind it stands that exact drawing made real: a living furry ball taller than a person that copies the crayon outline exactly, with no neck and no separate head, recognisable as a purple horse by its big ears, tail, colour and markings, with one dinner-plate eye, one button eye, the same neat flat white zigzag smile and four pencil-thin straight legs. Real fur and real shadows, cute and proud. One adult beside it stares with mouth open. Warm daylight, whole creature visible, vertical 3:4. No text, no letters.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:39:43+00:00",
+      "samples": [
+        {
+          "file": "media/r10_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.8,
+              "want_to_try": 7.3,
+              "craft": 7.8,
+              "prompt_fidelity": 6.8
+            },
+            "hard_fails": [],
+            "mean": 7.17,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.8 < 7.0",
+              "want_to_try 7.3 < 7.5",
+              "prompt_fidelity 6.8 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T13:43:37+00:00",
+            "fixes": [
+              {
+                "target": "fill:horse_meadow",
+                "replace": "purple horse",
+                "with": "brown horse with a long black mane and a big black tail"
+              },
+              {
+                "target": "template",
+                "replace": "its ears and tail scribbled on the outline",
+                "with": "its ears, tail and one signature feature (such as a mane, trunk, horns or stripes) scribbled big on the outline"
+              },
+              {
+                "target": "template",
+                "replace": "recognisable as a <animal> by its big ears, tail, colour and markings",
+                "with": "instantly recognisable as a <animal> by its real fur colour, markings, muzzle and signature feature, as well as its big ears and tail"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "horse_meadow",
+      "template_version": "v3"
+    },
+    {
+      "id": "r11",
+      "kind": "image",
+      "prompt": "Candid photograph in a small backyard. In the foreground a child's hands hold up a very naive crayon scribble by a five-year-old: a giraffe drawn as nothing but one wobbly circle with the face inside it, no neck, its ears and tail scribbled on the outline, one huge eye, one tiny dot eye, a wide zigzag smile and four stick legs. Behind it stands that exact drawing made real: a living furry ball taller than a person that copies the crayon outline exactly, with no neck and no separate head, recognisable as a giraffe by its big ears, tail, colour and markings, with one dinner-plate eye, one button eye, the same neat flat white zigzag smile and four pencil-thin straight legs. Real fur and real shadows, cute and proud. One adult beside it stares with mouth open. Warm daylight, whole creature visible, vertical 3:4. No text, no letters.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:40:26+00:00",
+      "samples": [
+        {
+          "file": "media/r11_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.4,
+              "want_to_try": 8.0,
+              "craft": 7.6,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [],
+            "mean": 7.75,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T13:43:38+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "Real fur and real shadows, cute and proud.",
+                "with": "Real fur and real shadows. The creature leans eagerly toward the child to admire its own portrait, tail wagging, cute and proud."
+              }
+            ]
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "giraffe_yard",
+      "template_version": "v3"
+    },
+    {
+      "id": "r12",
+      "kind": "image",
+      "prompt": "Candid photograph in a city park. In the foreground a child's hands hold up a very naive crayon scribble by a five-year-old: a blue dog drawn as nothing but one wobbly circle with the face inside it, no neck, its ears and tail scribbled on the outline, one huge eye, one tiny dot eye, a wide zigzag smile and four stick legs. Behind it stands that exact drawing made real: a living furry ball taller than a person that copies the crayon outline exactly, with no neck and no separate head, recognisable as a blue dog by its big ears, tail, colour and markings, with one dinner-plate eye, one button eye, the same neat flat white zigzag smile and four pencil-thin straight legs. Real fur and real shadows, cute and proud. One adult beside it stares with mouth open. Warm daylight, whole creature visible, vertical 3:4. No text, no letters.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:41:06+00:00",
+      "samples": [
+        {
+          "file": "media/r12_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.5,
+              "craft": 7.7,
+              "prompt_fidelity": 7.2
+            },
+            "hard_fails": [],
+            "mean": 7.35,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T13:43:38+00:00",
+            "fixes": [
+              {
+                "target": "fill:dog_park",
+                "replace": "blue dog",
+                "with": "white dog with big black spots, a black nose and a pink tongue"
+              },
+              {
+                "target": "template",
+                "replace": "recognisable as a <animal> by its big ears, tail, colour and markings",
+                "with": "instantly recognisable as a <animal> by its real fur colour, markings, muzzle and signature feature, as well as its big ears and tail"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "dog_park",
+      "template_version": "v3"
+    },
+    {
+      "id": "r13",
+      "kind": "image",
+      "prompt": "Candid photograph in a sunny flower meadow. In the foreground a child's hands hold up a very naive crayon scribble by a five-year-old: a brown horse with black mane drawn as nothing but one wobbly circle with the face inside it, no neck, its ears and tail scribbled on the outline, one huge eye, one tiny dot eye, a wide zigzag smile and four stick legs. Behind it stands that exact drawing made real: a living furry ball taller than a person that copies the crayon outline exactly, with no neck and no separate head, recognisable as a brown horse with black mane by its big ears, tail, colour and markings, with one dinner-plate eye, one button eye, the same neat flat white zigzag smile and four pencil-thin straight legs. Real fur and real shadows, cute and proud. One adult beside it stares with mouth open. Warm daylight, whole creature visible, vertical 3:4. No text, no letters.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-10T13:44:17+00:00",
+      "samples": [
+        {
+          "file": "media/r13_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.5,
+              "want_to_try": 8.0,
+              "craft": 7.8,
+              "prompt_fidelity": 7.8
+            },
+            "hard_fails": [],
+            "mean": 7.78,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-10T13:45:18+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "horse_meadow",
+      "template_version": "v3"
+    }
+  ],
+  "master_prompt": "Candid photograph in <place>. In the foreground a child's hands hold up a very naive crayon scribble by a five-year-old: a <animal> drawn as nothing but one wobbly circle with the face inside it, no neck, its ears and tail scribbled on the outline, one huge eye, one tiny dot eye, a wide zigzag smile and four stick legs. Behind it stands that exact drawing made real: a living furry ball taller than a person that copies the crayon outline exactly, with no neck and no separate head, recognisable as a <animal> by its big ears, tail, colour and markings, with one dinner-plate eye, one button eye, the same neat flat white zigzag smile and four pencil-thin straight legs. Real fur and real shadows, cute and proud. One adult beside it stares with mouth open. Warm daylight, whole creature visible, vertical 3:4. No text, no letters.",
+  "approved": [
+    "media/r13_1.jpg",
+    "media/r11_1.jpg",
+    "media/r09_1.jpg",
+    "media/r12_1.jpg"
+  ],
+  "copy": {
+    "hook": "🖍️➡️🐱🐴🦒🐶😳",
+    "hashtags": [
+      "#NanoBanana3",
+      "#AIart",
+      "#aiprompt",
+      "#PromptTemplate"
+    ],
+    "x_text": "🖍️➡️🐱🐴🦒🐶😳"
+  },
+  "publish": [
+    {
+      "platform": "facebook_profile",
+      "external_id": "30230127953324323",
+      "status": "published",
+      "verified": true,
+      "visibility": "public",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "",
+        "media_count": 5,
+        "audience": "所有人"
+      },
+      "at": "2026-12-10T13:53:51+00:00"
+    },
+    {
+      "platform": "twitter",
+      "external_id": "https://x.com/jaesm14774/status/2131024932842999823",
+      "status": "published",
+      "verified": true,
+      "visibility": "public",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://x.com/jaesm14774/status/2131024932842999823",
+        "media_count": 4,
+        "dropped_media": 0
+      },
+      "at": "2026-12-10T13:55:19+00:00"
+    },
+    {
+      "platform": "fbgroup_3208727879422567",
+      "external_id": "https://www.facebook.com/groups/3208727879422567/posts/4134502373511775/",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/groups/3208727879422567/posts/4134502373511775/",
+        "media_count": 5,
+        "group_id": "3208727879422567",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-10T13:55:50+00:00"
+    },
+    {
+      "platform": "fbgroup_592850912909945",
+      "external_id": "https://www.facebook.com/groups/592850912909945/posts/1548998640628496/",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/groups/592850912909945/posts/1548998640628496/",
+        "media_count": 5,
+        "group_id": "592850912909945",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-10T14:01:22+00:00"
+    },
+    {
+      "platform": "fbgroup_795524902323495",
+      "external_id": "https://www.facebook.com/groups/795524902323495/posts/1482172970325348/",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/groups/795524902323495/posts/1482172970325348/",
+        "media_count": 5,
+        "group_id": "795524902323495",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-10T14:06:51+00:00"
+    },
+    {
+      "platform": "fbgroup_792222238781874",
+      "external_id": "https://www.facebook.com/groups/aiartimagehub/posts/1672162014121221/",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/groups/aiartimagehub/posts/1672162014121221/",
+        "media_count": 5,
+        "group_id": "792222238781874",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-10T14:12:52+00:00"
+    }
+  ],
+  "pack": {
+    "slots": [
+      "place",
+      "animal"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "Candid photograph in <place>. In the foreground a child's hands hold up a wobbly crayon drawing of a <animal> on white paper, filling the lower third of the frame. Behind it stands the same <animal> brought to life as a real, huge, furry animal that copies every drawing mistake: one eye twice as big as the other, both eyes high on one side of the head, four stick-thin legs of very different lengths, a crooked neck, a wide lopsided grin, and patchy crayon-bright fur in the same colours as the drawing. It is clearly a real living animal with real fur and real shadows, not a plush toy or a cartoon, and it looks proud and happy. Beside it one adult stares with mouth open. Warm daylight, whole animal visible, simple background, vertical 3:4. No text, no letters, no signature."
+      },
+      {
+        "id": "v2",
+        "template": "Candid photograph in <place>. In the foreground a child's hands hold up a very naive crayon scribble by a five-year-old: a <animal> drawn as one round potato-shaped body with the head squashed straight into it, one giant eye and one tiny dot eye, four ruler-straight stick legs and a huge zigzag grin. Behind it stands that exact drawing made real, a living <animal> taller than a person with the same impossible shape: a perfectly round potato body, one eye as big as a dinner plate and the other tiny as a button, four skinny straight legs like broom handles, and a huge zigzag grin. Real fur, real shadows, real depth, clearly alive and very proud of itself, not a plush toy. One adult beside it stares with mouth open. Warm daylight, whole creature visible, vertical 3:4. No text, no letters."
+      },
+      {
+        "id": "v3",
+        "template": "Candid photograph in <place>. In the foreground a child's hands hold up a very naive crayon scribble by a five-year-old: a <animal> drawn as nothing but one wobbly circle with the face inside it, no neck, its ears and tail scribbled on the outline, one huge eye, one tiny dot eye, a wide zigzag smile and four stick legs. Behind it stands that exact drawing made real: a living furry ball taller than a person that copies the crayon outline exactly, with no neck and no separate head, recognisable as a <animal> by its big ears, tail, colour and markings, with one dinner-plate eye, one button eye, the same neat flat white zigzag smile and four pencil-thin straight legs. Real fur and real shadows, cute and proud. One adult beside it stares with mouth open. Warm daylight, whole creature visible, vertical 3:4. No text, no letters."
+      }
+    ],
+    "fills": [
+      {
+        "name": "cat_living",
+        "label": "🐱🛋️",
+        "values": {
+          "animal": "orange cat",
+          "place": "a bright living room"
+        },
+        "edits": []
+      },
+      {
+        "name": "horse_meadow",
+        "label": "🐴🌼",
+        "values": {
+          "animal": "brown horse with black mane",
+          "place": "a sunny flower meadow"
+        },
+        "edits": [
+          {
+            "animal": "purple horse",
+            "place": "a sunny flower meadow"
+          }
+        ]
+      },
+      {
+        "name": "giraffe_yard",
+        "label": "🦒🏡",
+        "values": {
+          "animal": "giraffe",
+          "place": "a small backyard"
+        },
+        "edits": []
+      },
+      {
+        "name": "dog_park",
+        "label": "🐶🌳",
+        "values": {
+          "animal": "blue dog",
+          "place": "a city park"
+        },
+        "edits": []
+      }
+    ]
+  },
+  "approved_round": "pack:v3",
+  "approved_variants": [
+    "horse_meadow",
+    "giraffe_yard",
+    "cat_living",
+    "dog_park"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r13_1.jpg",
+        "media/r11_1.jpg",
+        "media/r09_1.jpg",
+        "media/r12_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r13_1.jpg",
+        "media/r11_1.jpg",
+        "media/r09_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": 49
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "media/r13_1.jpg",
+        "media/r11_1.jpg",
+        "media/r09_1.jpg",
+        "media/r12_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "media/r13_1.jpg",
+        "media/r11_1.jpg",
+        "media/r09_1.jpg",
+        "media/r12_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_795524902323495": {
+      "media": [
+        "media/r13_1.jpg",
+        "media/r11_1.jpg",
+        "media/r09_1.jpg",
+        "media/r12_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_792222238781874": {
+      "media": [
+        "media/r13_1.jpg",
+        "media/r11_1.jpg",
+        "media/r09_1.jpg",
+        "media/r12_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "published",
+    "digest": "39ab70a7400d",
+    "message_id": 1580582037730103358,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-10T13:48:35+00:00",
+    "by": "844044658216271904",
+    "accepted_at": "2026-12-10T13:53:21+00:00",
+    "at": "2026-12-10T14:12:52+00:00",
+    "receipts": [
+      {
+        "platform": "facebook_profile",
+        "status": "published",
+        "verified": true,
+        "url": null,
+        "error": null,
+        "reason": null
+      },
+      {
+        "platform": "twitter",
+        "status": "published",
+        "verified": true,
+        "url": null,
+        "error": null,
+        "reason": null
+      },
+      {
+        "platform": "fbgroup_3208727879422567",
+        "status": "published",
+        "verified": false,
+        "url": null,
+        "error": null,
+        "reason": null
+      },
+      {
+        "platform": "fbgroup_592850912909945",
+        "status": "published",
+        "verified": false,
+        "url": null,
+        "error": null,
+        "reason": null
+      },
+      {
+        "platform": "fbgroup_795524902323495",
+        "status": "published",
+        "verified": false,
+        "url": null,
+        "error": null,
+        "reason": null
+      },
+      {
+        "platform": "fbgroup_792222238781874",
+        "status": "published",
+        "verified": false,
+        "url": null,
+        "error": null,
+        "reason": null
+      }
+    ]
+  }
+}

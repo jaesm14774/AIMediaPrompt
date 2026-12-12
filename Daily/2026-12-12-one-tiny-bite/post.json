@@ -1,0 +1,794 @@
+{
+  "version": 1,
+  "title": "就一小口",
+  "created": "2026-12-11T16:01:47+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 6
+  },
+  "spent": {
+    "images": 13,
+    "videos": 6
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "First-person photo taken from my seat at a cafe table: at the bottom of the frame my own two hands hold out a huge, perfect, completely untouched burger across the table. Facing me, a grandma leans in close, holding up a thumb and finger pinched a tiny gap apart to promise just one tiny bite, eyes locked on the food with hungry intensity, mouth already opening far too wide. Warm daylight, simple blurred background, photorealistic, vertical, no text, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-11T16:02:32+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.8,
+              "want_to_try": 7.4,
+              "craft": 8.4,
+              "prompt_fidelity": 7.6
+            },
+            "hard_fails": [],
+            "mean": 7.55,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.8 < 7.0",
+              "want_to_try 7.4 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-11T16:06:15+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "mouth already opening far too wide",
+                "with": "mouth stretched open absurdly huge like a cartoon"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "grandma_burger",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "First-person photo taken from my seat at a cafe table: at the bottom of the frame my own two hands hold out a huge, perfect, completely untouched birthday cake across the table. Facing me, a bodybuilder leans in close, holding up a thumb and finger pinched a tiny gap apart to promise just one tiny bite, eyes locked on the food with hungry intensity, mouth already opening far too wide. Warm daylight, simple blurred background, photorealistic, vertical, no text, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-11T16:03:07+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.2,
+              "want_to_try": 8.0,
+              "craft": 8.3,
+              "prompt_fidelity": 7.7
+            },
+            "hard_fails": [],
+            "mean": 7.8,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-11T16:06:16+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "bodybuilder_cake",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "First-person photo taken from my seat at a cafe table: at the bottom of the frame my own two hands hold out a huge, perfect, completely untouched ice cream cone across the table. Facing me, a little girl leans in close, holding up a thumb and finger pinched a tiny gap apart to promise just one tiny bite, eyes locked on the food with hungry intensity, mouth already opening far too wide. Warm daylight, simple blurred background, photorealistic, vertical, no text, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-11T16:03:42+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.0,
+              "want_to_try": 6.8,
+              "craft": 8.5,
+              "prompt_fidelity": 7.3
+            },
+            "hard_fails": [],
+            "mean": 7.15,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.0 < 7.0",
+              "want_to_try 6.8 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-11T16:06:16+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "mouth already opening far too wide",
+                "with": "mouth stretched open absurdly huge like a cartoon"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "girl_sundae",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "First-person photo taken from my seat at a cafe table: at the bottom of the frame my own two hands hold out a huge, perfect, completely untouched pizza slice across the table. Facing me, a businessman leans in close, holding up a thumb and finger pinched a tiny gap apart to promise just one tiny bite, eyes locked on the food with hungry intensity, mouth already opening far too wide. Warm daylight, simple blurred background, photorealistic, vertical, no text, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-11T16:04:18+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.4,
+              "want_to_try": 7.0,
+              "craft": 8.0,
+              "prompt_fidelity": 7.4
+            },
+            "hard_fails": [],
+            "mean": 7.2,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.4 < 7.0",
+              "want_to_try 7.0 < 7.5"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-11T16:06:17+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "mouth already opening far too wide",
+                "with": "mouth stretched open absurdly huge like a cartoon"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "businessman_pizza",
+      "template_version": "v1"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "First-person photo taken from my seat at a cafe table: at the bottom of the frame my own two hands hold out a huge, perfect, completely untouched burger across the table. Facing me, a grandma leans in close, holding up a thumb and finger pinched a tiny gap apart to promise just one tiny bite, eyes locked on the food, jaw already dropped absurdly huge like a cartoon, the mouth big enough to fit the whole thing, lunging down toward it. Warm daylight, simple blurred background, photorealistic, vertical, no text, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-11T16:07:02+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.8,
+              "want_to_try": 7.2,
+              "craft": 7.5,
+              "prompt_fidelity": 6.0
+            },
+            "hard_fails": [],
+            "mean": 6.88,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.8 < 7.0",
+              "want_to_try 7.2 < 7.5",
+              "prompt_fidelity 6.0 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:02:59+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "jaw already dropped absurdly huge like a cartoon, the mouth big enough to fit the whole thing",
+                "with": "a gigantic food as wide as the table, towering above the eater head"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "grandma_burger",
+      "template_version": "v2"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "First-person photo taken from my seat at a cafe table: at the bottom of the frame my own two hands hold out a huge, perfect, completely untouched birthday cake across the table. Facing me, a bodybuilder leans in close, holding up a thumb and finger pinched a tiny gap apart to promise just one tiny bite, eyes locked on the food, jaw already dropped absurdly huge like a cartoon, the mouth big enough to fit the whole thing, lunging down toward it. Warm daylight, simple blurred background, photorealistic, vertical, no text, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-11T16:07:49+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.5,
+              "want_to_try": 7.0,
+              "craft": 7.5,
+              "prompt_fidelity": 6.0
+            },
+            "hard_fails": [],
+            "mean": 6.75,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.5 < 7.0",
+              "want_to_try 7.0 < 7.5",
+              "prompt_fidelity 6.0 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:03:00+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "jaw already dropped absurdly huge like a cartoon, the mouth big enough to fit the whole thing",
+                "with": "a gigantic food as wide as the table, towering above the eater head"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "bodybuilder_cake",
+      "template_version": "v2"
+    },
+    {
+      "id": "r07",
+      "kind": "image",
+      "prompt": "First-person photo taken from my seat at a cafe table: at the bottom of the frame my own two hands hold out a huge, perfect, completely untouched giant sundae across the table. Facing me, a little girl leans in close, holding up a thumb and finger pinched a tiny gap apart to promise just one tiny bite, eyes locked on the food, jaw already dropped absurdly huge like a cartoon, the mouth big enough to fit the whole thing, lunging down toward it. Warm daylight, simple blurred background, photorealistic, vertical, no text, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-11T16:08:33+00:00",
+      "samples": [
+        {
+          "file": "media/r07_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.0,
+              "want_to_try": 6.8,
+              "craft": 7.5,
+              "prompt_fidelity": 6.0
+            },
+            "hard_fails": [],
+            "mean": 6.58,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.0 < 7.0",
+              "want_to_try 6.8 < 7.5",
+              "prompt_fidelity 6.0 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:03:01+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "jaw already dropped absurdly huge like a cartoon, the mouth big enough to fit the whole thing",
+                "with": "a gigantic food as wide as the table, towering above the eater head"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "girl_sundae",
+      "template_version": "v2"
+    },
+    {
+      "id": "r08",
+      "kind": "image",
+      "prompt": "First-person photo taken from my seat at a cafe table: at the bottom of the frame my own two hands hold out a huge, perfect, completely untouched whole pizza across the table. Facing me, a businessman leans in close, holding up a thumb and finger pinched a tiny gap apart to promise just one tiny bite, eyes locked on the food, jaw already dropped absurdly huge like a cartoon, the mouth big enough to fit the whole thing, lunging down toward it. Warm daylight, simple blurred background, photorealistic, vertical, no text, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-11T16:09:20+00:00",
+      "samples": [
+        {
+          "file": "media/r08_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.4,
+              "want_to_try": 7.0,
+              "craft": 7.3,
+              "prompt_fidelity": 6.0
+            },
+            "hard_fails": [],
+            "mean": 6.67,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.4 < 7.0",
+              "want_to_try 7.0 < 7.5",
+              "prompt_fidelity 6.0 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:03:02+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "jaw already dropped absurdly huge like a cartoon, the mouth big enough to fit the whole thing",
+                "with": "a gigantic food as wide as the table, towering above the eater head"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "businessman_pizza",
+      "template_version": "v2"
+    },
+    {
+      "id": "r09",
+      "kind": "image",
+      "prompt": "First-person photo taken from my seat at a cafe table: at the bottom of the frame my own two arms struggle to hold up a comically gigantic, perfect, untouched burger, wider than the whole table and filling half of the frame. Peeking over the top of it, a grandma, whose head looks tiny next to it, holds up a thumb and finger pinched a tiny gap apart right in the center, promising just one tiny bite, with a sweet innocent smile and hungry shining eyes. Warm daylight, simple blurred background, photorealistic, vertical, no text, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-12T06:03:58+00:00",
+      "samples": [
+        {
+          "file": "media/r09_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.2,
+              "want_to_try": 8.3,
+              "craft": 8.2,
+              "prompt_fidelity": 8.2
+            },
+            "hard_fails": [],
+            "mean": 8.22,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:07:51+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "grandma_burger",
+      "template_version": "v3"
+    },
+    {
+      "id": "r10",
+      "kind": "image",
+      "prompt": "First-person photo taken from my seat at a cafe table: at the bottom of the frame my own two arms struggle to hold up a comically gigantic, perfect, untouched birthday cake, wider than the whole table and filling half of the frame. Peeking over the top of it, a bodybuilder, whose head looks tiny next to it, holds up a thumb and finger pinched a tiny gap apart right in the center, promising just one tiny bite, with a sweet innocent smile and hungry shining eyes. Warm daylight, simple blurred background, photorealistic, vertical, no text, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-12T06:04:50+00:00",
+      "samples": [
+        {
+          "file": "media/r10_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.2,
+              "want_to_try": 7.8,
+              "craft": 8.0,
+              "prompt_fidelity": 7.5
+            },
+            "hard_fails": [],
+            "mean": 7.62,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:07:52+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "bodybuilder_cake",
+      "template_version": "v3"
+    },
+    {
+      "id": "r11",
+      "kind": "image",
+      "prompt": "First-person photo taken from my seat at a cafe table: at the bottom of the frame my own two arms struggle to hold up a comically gigantic, perfect, untouched ice cream sundae, wider than the whole table and filling half of the frame. Peeking over the top of it, a little girl, whose head looks tiny next to it, holds up a thumb and finger pinched a tiny gap apart right in the center, promising just one tiny bite, with a sweet innocent smile and hungry shining eyes. Warm daylight, simple blurred background, photorealistic, vertical, no text, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-12T06:05:37+00:00",
+      "samples": [
+        {
+          "file": "media/r11_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.0,
+              "want_to_try": 8.2,
+              "craft": 7.6,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [],
+            "mean": 7.95,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:07:53+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "girl_sundae",
+      "template_version": "v3"
+    },
+    {
+      "id": "r12",
+      "kind": "image",
+      "prompt": "First-person photo taken from my seat at a cafe table: at the bottom of the frame my own two arms struggle to hold up a comically gigantic, perfect, untouched pizza, wider than the whole table and filling half of the frame. Peeking over the top of it, a businessman, whose head looks tiny next to it, holds up a thumb and finger pinched a tiny gap apart right in the center, promising just one tiny bite, with a sweet innocent smile and hungry shining eyes. Warm daylight, simple blurred background, photorealistic, vertical, no text, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-12T06:06:26+00:00",
+      "samples": [
+        {
+          "file": "media/r12_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.4,
+              "want_to_try": 7.5,
+              "craft": 7.8,
+              "prompt_fidelity": 6.8
+            },
+            "hard_fails": [],
+            "mean": 7.12,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.4 < 7.0",
+              "prompt_fidelity 6.8 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:07:54+00:00",
+            "fixes": [
+              {
+                "target": "fill:businessman_pizza",
+                "replace": "pizza",
+                "with": "pancake tower"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "businessman_pizza",
+      "template_version": "v3"
+    },
+    {
+      "id": "r13",
+      "kind": "image",
+      "prompt": "First-person photo taken from my seat at a cafe table: at the bottom of the frame my own two arms struggle to hold up a comically gigantic, perfect, untouched pancake tower, wider than the whole table and filling half of the frame. Peeking over the top of it, a businessman, whose head looks tiny next to it, holds up a thumb and finger pinched a tiny gap apart right in the center, promising just one tiny bite, with a sweet innocent smile and hungry shining eyes. Warm daylight, simple blurred background, photorealistic, vertical, no text, no watermark.",
+      "model": "nano3",
+      "aspect": "9:16",
+      "reference": null,
+      "created": "2026-12-12T06:08:52+00:00",
+      "samples": [
+        {
+          "file": "media/r13_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.0,
+              "want_to_try": 7.6,
+              "craft": 7.8,
+              "prompt_fidelity": 7.2
+            },
+            "hard_fails": [],
+            "mean": 7.4,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:09:36+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "businessman_pancakes",
+      "template_version": "v3"
+    },
+    {
+      "id": "r14",
+      "kind": "video",
+      "prompt": "The grandma pops up above the burger and opens their mouth impossibly huge, like a cartoon. In one single gulp the entire burger is sucked into that giant mouth like into a vacuum cleaner, and their cheeks balloon into two enormous round balls. My hands are left holding only one sad pickle slice. With wide innocent eyes they hold up the pinched thumb and finger again: just one tiny bite. Locked first-person camera, same person, same table. No speech, no voiceover, no subtitles, no text, no watermark; natural sound effects only.",
+      "model": "veo-lite",
+      "aspect": "9:16",
+      "reference": "media/r09_1.jpg",
+      "created": "2026-12-12T06:11:35+00:00",
+      "samples": [
+        {
+          "file": "media/r14_1.mp4",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandma_burger",
+      "template_version": "v3",
+      "motion_version": "m1"
+    },
+    {
+      "id": "r15",
+      "kind": "video",
+      "prompt": "The grandma stands up, reaches over with both hands, grabs the whole burger and pulls it to their face. Their mouth opens very wide and they push the entire burger in with both hands, in one go, until it is completely gone. Their cheeks are stuffed full and round like a hamster. My empty hands are left holding only one sad pickle slice. The grandma sits back, blinks innocently and holds up the pinched thumb and finger. Locked first-person camera, same person, same table, everything stays sharp and solid. No speech, no voiceover, no subtitles, no on-screen text, no watermark; natural sound effects only.",
+      "model": "veo-lite",
+      "aspect": "9:16",
+      "reference": "media/r09_1.jpg",
+      "created": "2026-12-12T06:13:33+00:00",
+      "samples": [
+        {
+          "file": "media/r15_1.mp4",
+          "review": {
+            "scores": {
+              "wow": 7.5,
+              "want_to_try": 8.0,
+              "craft": 6.0,
+              "prompt_fidelity": 6.0
+            },
+            "hard_fails": [],
+            "mean": 6.88,
+            "verdict": "reject",
+            "reasons": [
+              "craft 6.0 < 7.0",
+              "prompt_fidelity 6.0 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-12T06:14:42+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "Their mouth opens very wide and they push the entire <food> in with both hands, in one go, until it is completely gone.",
+                "with": "They drag it down below the table edge and munch it out of sight."
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "grandma_burger",
+      "template_version": "v3",
+      "motion_version": "m2"
+    },
+    {
+      "id": "r16",
+      "kind": "video",
+      "prompt": "The grandma grabs the whole burger with both hands, drags it down below the table edge and ducks out of sight with it. Loud frantic munching comes from under the table while my empty hands stay in frame. Then the grandma pops back up without it, cheeks stuffed full and round like a hamster, crumbs all over the face, gently places one sad pickle slice into my open hand, and proudly holds up the pinched thumb and finger again. Locked first-person camera, same person, same table, everything stays sharp and solid. No speech, no voiceover, no subtitles, no on-screen text, no watermark; natural sound effects only.",
+      "model": "veo-lite",
+      "aspect": "9:16",
+      "reference": "media/r09_1.jpg",
+      "created": "2026-12-12T06:16:30+00:00",
+      "samples": [
+        {
+          "file": "media/r16_1.mp4",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandma_burger",
+      "template_version": "v3",
+      "motion_version": "m3"
+    },
+    {
+      "id": "r17",
+      "kind": "video",
+      "prompt": "The little girl stands up, reaches over with both hands, grabs the whole ice cream sundae and pulls it to their face. Their mouth opens very wide and they push the entire ice cream sundae in with both hands, in one go, until it is completely gone. Their cheeks are stuffed full and round like a hamster. My empty hands are left holding only one single red cherry. The little girl sits back, blinks innocently and holds up the pinched thumb and finger. Locked first-person camera, same person, same table, everything stays sharp and solid. No speech, no voiceover, no subtitles, no on-screen text, no watermark; natural sound effects only.",
+      "model": "veo-lite",
+      "aspect": "9:16",
+      "reference": "media/r11_1.jpg",
+      "created": "2026-12-12T11:00:54+00:00",
+      "samples": [
+        {
+          "file": "media/r17_1.mp4",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "girl_sundae",
+      "template_version": "v3",
+      "motion_version": "m2"
+    },
+    {
+      "id": "r18",
+      "kind": "video",
+      "prompt": "The businessman stands up, reaches over with both hands, grabs the whole pancake tower and pulls it to their face. Their mouth opens very wide and they push the entire pancake tower in with both hands, in one go, until it is completely gone. Their cheeks are stuffed full and round like a hamster. My empty hands are left holding only one tiny square of butter. The businessman sits back, blinks innocently and holds up the pinched thumb and finger. Locked first-person camera, same person, same table, everything stays sharp and solid. No speech, no voiceover, no subtitles, no on-screen text, no watermark; natural sound effects only.",
+      "model": "veo-lite",
+      "aspect": "9:16",
+      "reference": "media/r13_1.jpg",
+      "created": "2026-12-12T11:02:50+00:00",
+      "samples": [
+        {
+          "file": "media/r18_1.mp4",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "businessman_pancakes",
+      "template_version": "v3",
+      "motion_version": "m2"
+    }
+  ],
+  "master_prompt": "First-person photo taken from my seat at a cafe table: at the bottom of the frame my own two arms struggle to hold up a comically gigantic, perfect, untouched <food>, wider than the whole table and filling half of the frame. Peeking over the top of it, a <who>, whose head looks tiny next to it, holds up a thumb and finger pinched a tiny gap apart right in the center, promising just one tiny bite, with a sweet innocent smile and hungry shining eyes. Warm daylight, simple blurred background, photorealistic, vertical, no text, no watermark.",
+  "approved": [
+    "media/r09_1.jpg",
+    "media/r11_1.jpg",
+    "media/r10_1.jpg",
+    "media/r13_1.jpg"
+  ],
+  "copy": {},
+  "publish": [],
+  "pack": {
+    "slots": [
+      "food",
+      "who"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "First-person photo taken from my seat at a cafe table: at the bottom of the frame my own two hands hold out a huge, perfect, completely untouched <food> across the table. Facing me, a <who> leans in close, holding up a thumb and finger pinched a tiny gap apart to promise just one tiny bite, eyes locked on the food with hungry intensity, mouth already opening far too wide. Warm daylight, simple blurred background, photorealistic, vertical, no text, no watermark."
+      },
+      {
+        "id": "v2",
+        "template": "First-person photo taken from my seat at a cafe table: at the bottom of the frame my own two hands hold out a huge, perfect, completely untouched <food> across the table. Facing me, a <who> leans in close, holding up a thumb and finger pinched a tiny gap apart to promise just one tiny bite, eyes locked on the food, jaw already dropped absurdly huge like a cartoon, the mouth big enough to fit the whole thing, lunging down toward it. Warm daylight, simple blurred background, photorealistic, vertical, no text, no watermark."
+      },
+      {
+        "id": "v3",
+        "template": "First-person photo taken from my seat at a cafe table: at the bottom of the frame my own two arms struggle to hold up a comically gigantic, perfect, untouched <food>, wider than the whole table and filling half of the frame. Peeking over the top of it, a <who>, whose head looks tiny next to it, holds up a thumb and finger pinched a tiny gap apart right in the center, promising just one tiny bite, with a sweet innocent smile and hungry shining eyes. Warm daylight, simple blurred background, photorealistic, vertical, no text, no watermark."
+      }
+    ],
+    "fills": [
+      {
+        "name": "grandma_burger",
+        "label": "👵🍔",
+        "values": {
+          "who": "grandma",
+          "food": "burger"
+        },
+        "edits": [],
+        "motion_values": {
+          "leftover": "one sad pickle slice"
+        }
+      },
+      {
+        "name": "bodybuilder_cake",
+        "label": "💪🎂",
+        "values": {
+          "who": "bodybuilder",
+          "food": "birthday cake"
+        },
+        "edits": [],
+        "motion_values": {
+          "leftover": "one lonely birthday candle"
+        }
+      },
+      {
+        "name": "girl_sundae",
+        "label": "👧🍨",
+        "values": {
+          "who": "little girl",
+          "food": "ice cream sundae"
+        },
+        "edits": [
+          {
+            "who": "little girl",
+            "food": "ice cream cone"
+          },
+          {
+            "who": "little girl",
+            "food": "giant sundae"
+          }
+        ],
+        "motion_values": {
+          "leftover": "one single red cherry"
+        }
+      },
+      {
+        "name": "businessman_pancakes",
+        "label": "👔🥞",
+        "values": {
+          "who": "businessman",
+          "food": "pancake tower"
+        },
+        "edits": [],
+        "motion_values": {
+          "leftover": "one tiny square of butter"
+        }
+      }
+    ],
+    "swapped": [
+      {
+        "name": "businessman_pizza",
+        "label": "👔🍕",
+        "values": {
+          "who": "businessman",
+          "food": "pizza"
+        },
+        "replaced_by": "businessman_pancakes"
+      }
+    ],
+    "motion": [
+      {
+        "id": "m1",
+        "template": "The <who> pops up above the <food> and opens their mouth impossibly huge, like a cartoon. In one single gulp the entire <food> is sucked into that giant mouth like into a vacuum cleaner, and their cheeks balloon into two enormous round balls. My hands are left holding only <leftover>. With wide innocent eyes they hold up the pinched thumb and finger again: just one tiny bite. Locked first-person camera, same person, same table. No speech, no voiceover, no subtitles, no text, no watermark; natural sound effects only."
+      },
+      {
+        "id": "m2",
+        "template": "The <who> stands up, reaches over with both hands, grabs the whole <food> and pulls it to their face. Their mouth opens very wide and they push the entire <food> in with both hands, in one go, until it is completely gone. Their cheeks are stuffed full and round like a hamster. My empty hands are left holding only <leftover>. The <who> sits back, blinks innocently and holds up the pinched thumb and finger. Locked first-person camera, same person, same table, everything stays sharp and solid. No speech, no voiceover, no subtitles, no on-screen text, no watermark; natural sound effects only."
+      }
+    ],
+    "clip_attempts": [
+      {
+        "variant": "grandma_burger",
+        "prompt": "The grandma pops up above the burger and opens their mouth impossibly huge, like a cartoon. In one single gulp the entire burger is sucked into that giant mouth like into a vacuum cleaner, and their cheeks balloon into two enormous round balls. My hands are left holding only one sad pickle slice. With wide innocent eyes they hold up the pinched thumb and finger again: just one tiny bite. Locked first-person camera, same person, same table. No speech, no voiceover, no subtitles, no text, no watermark; natural sound effects only.",
+        "start_frame": "media/r09_1.jpg"
+      },
+      {
+        "variant": "grandma_burger",
+        "prompt": "The grandma stands up, reaches over with both hands, grabs the whole burger and pulls it to their face. Their mouth opens very wide and they push the entire burger in with both hands, in one go, until it is completely gone. Their cheeks are stuffed full and round like a hamster. My empty hands are left holding only one sad pickle slice. The grandma sits back, blinks innocently and holds up the pinched thumb and finger. Locked first-person camera, same person, same table, everything stays sharp and solid. No speech, no voiceover, no subtitles, no on-screen text, no watermark; natural sound effects only.",
+        "start_frame": "media/r09_1.jpg"
+      },
+      {
+        "variant": "grandma_burger",
+        "prompt": "The grandma grabs the whole burger with both hands, drags it down below the table edge and ducks out of sight with it. Loud frantic munching comes from under the table while my empty hands stay in frame. Then the grandma pops back up without it, cheeks stuffed full and round like a hamster, crumbs all over the face, gently places one sad pickle slice into my open hand, and proudly holds up the pinched thumb and finger again. Locked first-person camera, same person, same table, everything stays sharp and solid. No speech, no voiceover, no subtitles, no on-screen text, no watermark; natural sound effects only.",
+        "start_frame": "media/r09_1.jpg"
+      },
+      {
+        "variant": "bodybuilder_cake",
+        "prompt": "The bodybuilder stands up, reaches over with both hands, grabs the whole birthday cake and pulls it to their face. Their mouth opens very wide and they push the entire birthday cake in with both hands, in one go, until it is completely gone. Their cheeks are stuffed full and round like a hamster. My empty hands are left holding only one lonely birthday candle. The bodybuilder sits back, blinks innocently and holds up the pinched thumb and finger. Locked first-person camera, same person, same table, everything stays sharp and solid. No speech, no voiceover, no subtitles, no on-screen text, no watermark; natural sound effects only.",
+        "start_frame": "media/r10_1.jpg"
+      },
+      {
+        "variant": "girl_sundae",
+        "prompt": "The little girl stands up, reaches over with both hands, grabs the whole ice cream sundae and pulls it to their face. Their mouth opens very wide and they push the entire ice cream sundae in with both hands, in one go, until it is completely gone. Their cheeks are stuffed full and round like a hamster. My empty hands are left holding only one single red cherry. The little girl sits back, blinks innocently and holds up the pinched thumb and finger. Locked first-person camera, same person, same table, everything stays sharp and solid. No speech, no voiceover, no subtitles, no on-screen text, no watermark; natural sound effects only.",
+        "start_frame": "media/r11_1.jpg"
+      },
+      {
+        "variant": "businessman_pancakes",
+        "prompt": "The businessman stands up, reaches over with both hands, grabs the whole pancake tower and pulls it to their face. Their mouth opens very wide and they push the entire pancake tower in with both hands, in one go, until it is completely gone. Their cheeks are stuffed full and round like a hamster. My empty hands are left holding only one tiny square of butter. The businessman sits back, blinks innocently and holds up the pinched thumb and finger. Locked first-person camera, same person, same table, everything stays sharp and solid. No speech, no voiceover, no subtitles, no on-screen text, no watermark; natural sound effects only.",
+        "start_frame": "media/r13_1.jpg"
+      }
+    ],
+    "motion_retired": [
+      {
+        "id": "m3",
+        "template": "The <who> grabs the whole <food> with both hands, drags it down below the table edge and ducks out of sight with it. Loud frantic munching comes from under the table while my empty hands stay in frame. Then the <who> pops back up without it, cheeks stuffed full and round like a hamster, crumbs all over the face, gently places <leftover> into my open hand, and proudly holds up the pinched thumb and finger again. Locked first-person camera, same person, same table, everything stays sharp and solid. No speech, no voiceover, no subtitles, no on-screen text, no watermark; natural sound effects only.",
+        "note": "2026-12-12 使用者選剪接版，改回 m2"
+      }
+    ]
+  },
+  "approved_round": "pack:v3",
+  "approved_variants": [
+    "grandma_burger",
+    "girl_sundae",
+    "bodybuilder_cake",
+    "businessman_pancakes"
+  ]
+}

@@ -5,6 +5,7 @@ copy.json 由 Claude 依 daily-post skill 撰寫；這裡只負責「格式化 +
 from __future__ import annotations
 
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -67,6 +68,7 @@ PACK_COPY_KEYS = ("hook", "hashtags", "x_text")
 MAX_PACK_HOOK = 40
 MAX_MY_TAKE = 60
 # 原創性（2026-12-12）：開頭不能是英文（中文或 emoji 先講），英文 Prompt 留在模板區與最後一張卡。
+# 個人頁 hook 例外：emoji 起頭時，後面可以接一句很短的英文反應；社團開頭不適用。
 HOOK_LATIN_MAX = 0.5
 # 一聽就是範本的句子：出現就退回重寫。只放「誰都會寫」的空話，不放使用者自己的口頭禪。
 BANNED_PHRASES = ("不看後悔", "史上最強", "絕對不能錯過", "讓我們一起", "震驚", "你一定要知道", "效果驚人", "超乎想像")
@@ -180,7 +182,8 @@ def validate_copy(copy: dict[str, Any], *, pack: bool = False) -> list[str]:
         hook = str(copy["hook"]).strip()
         if NL in hook or len(hook) > MAX_PACK_HOOK:
             errors.append(f"hook 只能一行且 ≤ {MAX_PACK_HOOK} 字：笑點由圖片講，文字越少越好")
-        if latin_share(hook) > HOOK_LATIN_MAX:
+        emoji_first = unicodedata.category(hook[:1] or " ") == "So"
+        if latin_share(hook) > HOOK_LATIN_MAX and not emoji_first:
             errors.append("hook 不能英文先講：開頭用中文或 emoji，英文 Prompt 留在模板區和最後一張卡")
         errors += validate_originality(copy)
     elif len(copy["why_it_works"]) < 3:

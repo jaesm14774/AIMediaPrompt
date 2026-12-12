@@ -1205,3 +1205,191 @@ def test_scheduled_groups_never_go_out_if_the_content_changed_after_approval(pos
     with pytest.raises(manifest.ManifestError, match="被改過"):
         publish.run_due(post, now=later, sleep=lambda s: None)
     assert len(calls) == 2
+
+
+# ---- 每個社團各自一張新生成的範例圖（DAILY_GROUP_FRESH_IMAGES，預設關閉） ----
+from daily import group_images  # noqa: E402
+
+
+class FakeGen:
+    """假的生圖後端：每次畫一張顏色不同的 PNG；fail_on 列出的呼叫序號（從 1 起）丟錯。"""
+
+    def __init__(self, fail_on=(), same_bytes_as=None):
+        self.calls, self.fail_on, self.same_bytes_as = [], set(fail_on), same_bytes_as
+
+    def __call__(self, prompt, *, model, aspect, out_dir, reference):
+        from PIL import Image
+        self.calls.append({"prompt": prompt, "model": model, "aspect": aspect, "reference": reference})
+        if len(self.calls) in self.fail_on:
+            raise manifest.ManifestError("後端掛了")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        target = out_dir / "new.png"
+        if self.same_bytes_as:
+            target.write_bytes(self.same_bytes_as.read_bytes())
+        else:
+            Image.new("RGB", (32, 40), (len(self.calls) * 20 % 256, 90, 160)).save(target)
+        return target
+
+
+def _fresh(post, tmp_path, monkeypatch, n=1, gen=None):
+    gen = gen or FakeGen()
+    monkeypatch.setattr(group_images, "FRESH_IMAGES", n)
+    monkeypatch.setattr(group_images, "default_generator", gen)
+    digest = _sent_pack(post, tmp_path, monkeypatch)
+    return digest, gen
+
+
+def test_fresh_group_images_are_off_by_default_and_groups_keep_the_profile_images(post, tmp_path, monkeypatch):
+    gen = FakeGen()
+    monkeypatch.setattr(group_images, "default_generator", gen)
+    assert group_images.FRESH_IMAGES == 0
+    _sent_pack(post, tmp_path, monkeypatch)
+    data = manifest.load(post)
+    assert gen.calls == [] and "group_images" not in data
+    for key in publish.GROUPS:
+        assert data["composed"][key]["media"] == data["composed"]["facebook_profile"]["media"]
+
+
+def test_each_group_gets_its_own_new_cover_from_the_same_prompt_and_profile_stays_put(post, tmp_path, monkeypatch):
+    _, gen = _fresh(post, tmp_path, monkeypatch, n=1)
+    data = manifest.load(post)
+    profile = data["composed"]["facebook_profile"]["media"]
+    cover_variant = data["approved_variants"][0]
+    assert len(gen.calls) == len(publish.GROUPS)
+    assert all(c["prompt"] == pack.variant_prompt(data, cover_variant) for c in gen.calls)  # 逐字同一個 prompt
+    assert all(c["model"] == "krea2-turbo" and c["aspect"] == "3:4" for c in gen.calls)  # 跟原圖同後端、同比例
+    covers = set()
+    for key in publish.GROUPS:
+        media = data["composed"][key]["media"]
+        assert media[0] != profile[0] and media[1:] == profile[1:]  # 只換封面，其餘與 Prompt 卡不變
+        covers.add((post / media[0]).read_bytes())
+    assert len(covers) == len(publish.GROUPS)  # 四個社團的封面彼此不同
+    assert data["composed"]["twitter"]["media"][0] == profile[0]
+    built = publish.plan(post)  # 新圖過得了發布前的逐字檢查
+    assert Path(built["platforms"]["fbgroup_3208727879422567"]["media"][0]).name.endswith("group_fbgroup_3208727879422567_1.png")
+
+
+def test_fresh_images_can_replace_every_example_image(post, tmp_path, monkeypatch):
+    _, gen = _fresh(post, tmp_path, monkeypatch, n=4)
+    data = manifest.load(post)
+    profile = data["composed"]["facebook_profile"]["media"]
+    assert len(gen.calls) == 4 * len(publish.GROUPS)
+    for key in publish.GROUPS:
+        media = data["composed"][key]["media"]
+        assert all(m != p for m, p in zip(media[:4], profile[:4])) and media[4] == profile[4]
+
+
+def test_a_failed_generation_falls_back_to_the_original_image_and_is_shown_in_review(post, tmp_path, monkeypatch):
+    _fresh(post, tmp_path, monkeypatch, n=1, gen=FakeGen(fail_on={2}))
+    data = manifest.load(post)
+    profile = data["composed"]["facebook_profile"]["media"]
+    second = list(publish.GROUPS)[1]
+    assert data["composed"][second]["media"] == profile  # 失敗的社團退回原圖，不會沒圖
+    assert data["group_images"][second][0]["status"] == "fallback"
+    assert sum(data["composed"][k]["media"][0] != profile[0] for k in publish.GROUPS) == len(publish.GROUPS) - 1
+    content = dr.review_message(post)["content"]
+    assert "退回原圖" in content and "小小詠唱師" in content
+
+
+def test_an_image_identical_to_another_one_counts_as_a_failure(post, tmp_path, monkeypatch):
+    _pack_post(post)  # 先做出核准圖，假後端才能「抽到一模一樣的圖」
+    for name in ("f1", "f2", "f3", "f4"):
+        _pack_round(post, name)
+    data = manifest.load(post)
+    pack.approve(data)
+    manifest.save(post, data)
+    gen = FakeGen(same_bytes_as=post / data["approved"][0])
+    monkeypatch.setattr(group_images, "FRESH_IMAGES", 1)
+    monkeypatch.setattr(group_images, "default_generator", gen)
+    (post / "copy.json").write_text(json.dumps(_pack_copy(), ensure_ascii=False), encoding="utf-8")
+    compose.compose(post)
+    data = manifest.load(post)
+    assert {e[0]["status"] for e in data["group_images"].values()} == {"fallback"}
+    assert "group_image_warning" in data
+
+
+def test_recompose_reuses_good_images_and_retries_only_the_failed_ones(post, tmp_path, monkeypatch):
+    _, gen = _fresh(post, tmp_path, monkeypatch, n=1, gen=FakeGen(fail_on={1}))
+    first = manifest.load(post)["group_images"]
+    _recompose(post)
+    data = manifest.load(post)
+    assert len(gen.calls) == len(publish.GROUPS) + 1  # 只重抽上次失敗的那一格
+    assert {e[0]["status"] for e in data["group_images"].values()} == {"fresh"}
+    for key in list(publish.GROUPS)[1:]:
+        assert data["group_images"][key][0]["file"] == first[key][0]["file"]
+    assert "group_image_warning" not in data
+
+
+def test_fresh_images_are_part_of_the_digest_and_cannot_be_swapped_after_review(post, tmp_path, monkeypatch):
+    digest, _ = _fresh(post, tmp_path, monkeypatch, n=1)
+    data = manifest.load(post)
+    entry = data["group_images"]["fbgroup_795524902323495"][0]
+    (post / entry["file"]).write_bytes(b"another picture")
+    with pytest.raises(manifest.ManifestError, match="被換過"):
+        publish.plan(post)
+    _recompose(post)  # compose 重抽一張之後才能再送審，指紋也跟著變
+    assert publish.plan(post)["digest"] != digest
+
+
+def test_a_fresh_image_from_a_different_prompt_is_refused_at_publish_time(post, tmp_path, monkeypatch):
+    _fresh(post, tmp_path, monkeypatch, n=1)
+    data = manifest.load(post)
+    data["group_images"]["fbgroup_792222238781874"][0]["prompt"] += " extra secret words"
+    manifest.save(post, data)
+    with pytest.raises(manifest.ManifestError, match="模板 \\+ 填空"):
+        publish.plan(post)
+
+
+def test_a_stray_file_in_a_group_media_list_is_refused(post, tmp_path, monkeypatch):
+    _fresh(post, tmp_path, monkeypatch, n=1)
+    data = manifest.load(post)
+    stray = post / "media" / "stray.png"
+    stray.write_bytes(b"x")
+    data["composed"]["fbgroup_792222238781874"]["media"][1] = "media/stray.png"
+    manifest.save(post, data)
+    with pytest.raises(manifest.ManifestError, match="來路不明|不是核准圖"):
+        publish.plan(post)
+
+
+def test_review_message_attaches_one_overview_of_all_new_group_images(post, tmp_path, monkeypatch):
+    _fresh(post, tmp_path, monkeypatch, n=4)
+    msg = dr.review_message(post)
+    assert msg["images"][-1].name == "group-images.jpg" and msg["images"][-1].is_file()
+    assert len(msg["images"]) + len(msg["texts"]) <= 10  # Discord 一則訊息最多 10 個附件
+    assert "🎲" in msg["content"] and "G1=AI咒語公社" in msg["content"] and "不會發出" in msg["content"]
+    assert len(msg["content"]) <= 1990 and "按 ✅" in msg["content"]
+
+
+def test_turning_it_off_again_restores_the_shared_images(post, tmp_path, monkeypatch):
+    _fresh(post, tmp_path, monkeypatch, n=1)
+    monkeypatch.setattr(group_images, "FRESH_IMAGES", 0)
+    _recompose(post)
+    data = manifest.load(post)
+    assert "group_images" not in data and not (post / group_images.PREVIEW).exists()
+    for key in publish.GROUPS:
+        assert data["composed"][key]["media"] == data["composed"]["facebook_profile"]["media"]
+
+
+def test_video_packs_are_never_given_fresh_group_images(post, monkeypatch):
+    monkeypatch.setattr(group_images, "FRESH_IMAGES", 1)
+    _video_pack(post)
+    assert group_images.enabled(manifest.load(post)) is False
+
+
+def test_extra_gflow_image_uses_the_same_model_one_sample_and_registers_nothing(tmp_path, monkeypatch):
+    seen = []
+
+    def fake_run(argv):
+        seen.append(argv)
+        out = Path(argv[argv.index("--out") + 1])
+        (out / "gflow_x.png").write_bytes(b"img")
+        return 0
+    monkeypatch.setattr(flow, "_run", fake_run)
+    got = flow.generate_extra("a prompt", model="nano3", aspect="3:4", out_dir=tmp_path / "o")
+    assert got.name == "gflow_x.png"
+    argv = seen[0]
+    assert argv[:3] == ["gflow", "image", "t2i"] and argv[argv.index("--model") + 1] == "nano3"
+    assert argv[argv.index("--count") + 1] == "1"
+    monkeypatch.setattr(flow, "_run", lambda argv: 1)
+    with pytest.raises(manifest.ManifestError, match="沒有產出"):
+        flow.generate_extra("a prompt", model="nano3", aspect="3:4", out_dir=tmp_path / "empty")

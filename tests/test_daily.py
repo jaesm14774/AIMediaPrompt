@@ -1205,3 +1205,57 @@ def test_scheduled_groups_never_go_out_if_the_content_changed_after_approval(pos
     with pytest.raises(manifest.ManifestError, match="被改過"):
         publish.run_due(post, now=later, sleep=lambda s: None)
     assert len(calls) == 2
+
+
+# ---- 模板特色卡（使用者 2026-12-13：模板要有自己的特色，換題材仍是同一個系列）----
+
+SIG_TEMPLATE = ("<who> as a glazed cobalt porcelain figurine with hairline cracks, holding <thing>. "
+                "Cobalt blue and white with one gold accent. Soft white studio light from above. "
+                "Centered three-quarter view, waist-up. Gold kintsugi seams on every crack. No text.")
+SIGNATURE = {"series": "青花瓷", "medium": "glazed cobalt porcelain figurine with hairline cracks",
+             "palette": "Cobalt blue and white with one gold accent",
+             "light": "Soft white studio light from above", "framing": "Centered three-quarter view, waist-up",
+             "anchor": "Gold kintsugi seams on every crack"}
+
+
+def _sig_fills(n=4):
+    return [{"name": f"f{i}", "label": f"題材{i}", "values": {"who": f"a cat {i}", "thing": f"a teacup {i}"}}
+            for i in range(1, n + 1)]
+
+
+def test_pack_with_signature_keeps_it_and_shows_it_in_status(post):
+    data = manifest.load(post)
+    pack.init(data, SIG_TEMPLATE, _sig_fills(), dict(SIGNATURE))
+    assert pack.status(data)["signature"]["series"] == "青花瓷"
+
+
+@pytest.mark.parametrize("change", [
+    {"palette": ""},                                   # 缺一項就不是有特色的模板
+    {"medium": "funny bright photo"},                  # 空泛畫材
+    {"light": "golden hour backlight"},                # 寫在卡上卻沒寫進模板
+    {"anchor": "<thing> glows"},                       # 特色不能給讀者換
+])
+def test_signature_must_be_complete_specific_and_written_into_the_template(post, change):
+    data = manifest.load(post)
+    with pytest.raises(manifest.ManifestError):
+        pack.init(data, SIG_TEMPLATE, _sig_fills(), {**SIGNATURE, **change})
+
+
+def test_signature_is_matched_regardless_of_case_and_spacing(post):
+    data = manifest.load(post)
+    pack.init(data, SIG_TEMPLATE, _sig_fills(), {**SIGNATURE, "light": "soft  WHITE studio light from above"})
+
+
+def test_new_template_version_cannot_drop_the_signature(post):
+    data = manifest.load(post)
+    pack.init(data, SIG_TEMPLATE, _sig_fills(), dict(SIGNATURE))
+    with pytest.raises(manifest.ManifestError):
+        pack.new_version(data, SIG_TEMPLATE.replace("Soft white studio light from above", "Bright daylight"))
+    assert pack.new_version(data, SIG_TEMPLATE.replace("No text.", "No text, no logo.")) == "v2"
+
+
+def test_cli_pack_init_requires_a_signature_file(capsys):
+    import daily_post
+    with pytest.raises(SystemExit):  # argparse 在碰任何檔案之前就擋下
+        daily_post.main(["pack-init", "x", "--template-file", "t", "--fills-file", "f"])
+    assert "--signature-file" in capsys.readouterr().err

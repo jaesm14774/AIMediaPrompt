@@ -82,10 +82,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("post")
     p.add_argument("--template-file", required=True)
     p.add_argument("--fills-file", required=True, help="JSON：[{name,label,values:{slot:value}}]")
+    p.add_argument("--signature-file", required=True,
+                   help="JSON 特色卡：{series,medium,palette,light,framing,anchor}；後五項要逐字寫在模板裡")
 
     p = sub.add_parser("pack-version")
     p.add_argument("post")
     p.add_argument("--template-file", required=True)
+    p.add_argument("--signature-file", help="選填：換一張新的特色卡；不給就沿用舊的，新模板仍要帶著它")
 
     p = sub.add_parser("pack-fill")
     p.add_argument("post")
@@ -160,12 +163,15 @@ def main(argv: list[str] | None = None) -> int:
         data = manifest.load(directory)
         if args.cmd == "pack-init":
             fills = json.loads(Path(args.fills_file).read_text(encoding="utf-8"))
-            pack.init(data, Path(args.template_file).read_text(encoding="utf-8").strip(), fills)
+            signature = json.loads(Path(args.signature_file).read_text(encoding="utf-8"))
+            pack.init(data, Path(args.template_file).read_text(encoding="utf-8").strip(), fills, signature)
             manifest.save(directory, data)
             print(json.dumps({"slots": data["pack"]["slots"], "variants": [f["name"] for f in data["pack"]["fills"]]},
                              ensure_ascii=False))
         elif args.cmd == "pack-version":
-            version = pack.new_version(data, Path(args.template_file).read_text(encoding="utf-8").strip())
+            signature = (json.loads(Path(args.signature_file).read_text(encoding="utf-8"))
+                         if args.signature_file else None)
+            version = pack.new_version(data, Path(args.template_file).read_text(encoding="utf-8").strip(), signature)
             manifest.save(directory, data)
             print(version)
         elif args.cmd == "pack-fill":

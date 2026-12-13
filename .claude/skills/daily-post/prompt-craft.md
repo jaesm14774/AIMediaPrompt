@@ -42,6 +42,31 @@
 - **背景招牌是偽字形的來源**：寫「heavily blurred light panels with no stroke patterns」，並放進 LOCK 的 no readable text。
 - 先寫「做什麼」，最後才用 LOCK 寫「不准什麼」；LOCK 放在 prompt 最後。
 
+## 模板特色卡（2026-12-13，使用者：模板可以套，但每個模板要有自己的特色）
+
+> 使用者原話大意：套模板不是問題，問題是模板太空泛。「產生一個某某場景」很無聊；好模板要想過構圖、角色和畫風的搭配、光影，別人照同一個模板換題材，生出來的東西仍帶著那個模板的特色。不是什麼都要考慮，但屬於那個模板的東西要鎖住。
+
+他按讚的作品，換了題材仍一眼認得出是同一系列，靠的是下面六項同時鎖住。`pack-init` 必須附 `--signature-file`（JSON），六項缺一不可；除 `series` 外，其餘五項要**逐字**寫進模板，讀者照抄才會得到同樣的畫面。
+
+| 鍵 | 要決定什麼 | 他按讚的例子 |
+|---|---|---|
+| `series` | 系列名或編號，讓人記得、想收下一集 | 「夢幻貓咪 17」、「金花銀葉 Vol.2」、「極簡紙境系列」 |
+| `medium` | 具體畫材＋1–2 個看得見的表面特徵（不是 photo / illustration） | glazed cobalt porcelain with hairline cracks；layered torn cream paper with soft shadows；vintage storybook watercolor with colored-pencil edges |
+| `palette` | 主色（2–3 個）＋**一個**強調色 | 鈷藍白＋金；奶油色單色世界、只有角色是彩色；青／紅／黑＋金 |
+| `light` | 光的方向、軟硬、色溫 | soft white studio light from above；warm window light from the left |
+| `framing` | 固定的鏡頭、裁切或容器 | 每個角色都裝在打開的牛皮紙禮物盒裡（吉卜力小確幸）；centered three-quarter view, waist-up |
+| `anchor` | 每張都會出現、讓系列成立的固定元素 | 同一組角色（Arienne 冬日小隊：綠毛衣熊、橘狐、灰帽小狗、紅圍巾小貓）；金繕裂紋；麻繩與標籤 |
+
+寫法：
+- **特色句放在「材質與光」「鏡頭與色調」兩段**，主體與笑點仍放最前面。特色句算進長度，整個模板 ≤ 200 字。
+- **填空只換題材，不換畫風**：空格裡不可以出現畫材、配色或光線；換填後若有一張看起來像別的系列，是模板沒鎖好，不是填空的問題。
+- **四張是一組，不是四張單圖**：同一套畫風，但鏡頭距離或動作要有變化（例如遠景、半身、特寫、收尾），在動態牆上看起來像一個系列而不是同一張圖換臉。
+- **不要寫「funny bright photo」**：這會讓模型用素材網站的預設光線和構圖，正是 12/10 銅像那篇看起來普通的原因。
+
+範例（改寫 12/12 證物記者會）：
+- 改寫前：`Funny bright photo of a home-made police evidence press conference in a sunny living room … cheerful colours, no text.`（沒有畫材、沒有配色規則、光線交給模型）
+- 改寫後特色卡：`{"series": "客廳刑事組", "medium": "1990s flash-lit 35mm snapshot with soft grain", "palette": "beige carpet, wood paneling and one police-blue accent", "light": "harsh on-camera flash with hard shadows on the wall", "framing": "straight-on wide shot at table height, evidence table across the lower third", "anchor": "a folding table with evidence tags and a tiny microphone stand"}`
+
 ## 可替換模板（讓讀者收藏後能套用）
 
 寫完 master prompt 後，抽出 2-3 個變數做成模板的 `<空格>`：

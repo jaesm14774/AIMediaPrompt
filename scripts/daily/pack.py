@@ -104,10 +104,60 @@ def check_fill_length(name: str, values: dict[str, str]) -> None:
                 "每格只能是一個詞或一小句；長句裡的設定請搬進模板。")
 
 
-def init(data: dict[str, Any], template: str, fills: list[dict[str, Any]]) -> None:
+# 模板特色卡（使用者 2026-12-13）：好模板不是「產生某某場景」，而是一套換題材也認得出來的畫面設計。
+# 每一項都要寫死在模板裡（逐字出現），讀者照模板換填空，成品仍帶著同一套畫風、配色、光線與構圖。
+SIGNATURE_KEYS = ("series", "medium", "palette", "light", "framing", "anchor")
+SIGNATURE_IN_TEMPLATE = ("medium", "palette", "light", "framing", "anchor")  # series 是系列名，不必進 prompt
+MAX_SIGNATURE_CHARS = 120
+GENERIC_MEDIUMS = {
+    "photo", "a photo", "funny photo", "funny bright photo", "bright photo", "realistic photo",
+    "photorealistic", "photorealistic photo", "illustration", "an illustration", "image", "picture",
+    "art", "digital art", "3d render", "render", "cartoon", "anime",
+}
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"\s+", " ", str(text)).strip().lower()
+
+
+def check_signature(template: str, signature: Any) -> dict[str, str]:
+    """新模板必須附特色卡：系列名 + 畫材 + 配色 + 光線 + 構圖 + 錨點，後五項逐字寫在模板裡。
+    只檢查「有沒有寫、寫得夠不夠具體」，好不好看仍由審核與使用者決定。"""
+    if not isinstance(signature, dict):
+        raise manifest.ManifestError("特色卡必須是 JSON 物件：" + "、".join(SIGNATURE_KEYS))
+    missing = [k for k in SIGNATURE_KEYS if not str(signature.get(k) or "").strip()]
+    if missing:
+        raise manifest.ManifestError(
+            f"特色卡缺 {missing}：每個模板都要決定系列名、畫材、配色、光線、構圖與錨點，"
+            "不然換填後就只剩「某某場景」，沒有特色。")
+    clean = {k: re.sub(r"\s+", " ", str(signature[k])).strip() for k in SIGNATURE_KEYS}
+    for key, value in clean.items():
+        if len(value) > MAX_SIGNATURE_CHARS:
+            raise manifest.ManifestError(f"特色卡 {key} 太長（{len(value)} 字 > {MAX_SIGNATURE_CHARS}）：寫一句關鍵描述就好。")
+        if SLOT_RE.search(value):
+            raise manifest.ManifestError(f"特色卡 {key} 不可含空格 <…>：特色要寫死，不給讀者換。")
+    if _norm(clean["medium"]) in GENERIC_MEDIUMS or len(clean["medium"].split()) < 3:
+        raise manifest.ManifestError(
+            f"畫材「{clean['medium']}」太空泛：要寫出具體媒材與 1–2 個看得見的表面特徵，"
+            "例如 'glazed cobalt-blue porcelain with hairline cracks'、'layered torn cream paper with soft shadows'。")
+    body = _norm(template)
+    absent = [k for k in SIGNATURE_IN_TEMPLATE if _norm(clean[k]) not in body]
+    if absent:
+        raise manifest.ManifestError(
+            f"特色卡的 {absent} 沒有逐字出現在模板裡：特色要寫進 prompt，讀者照抄才會得到同樣的畫面。")
+    return clean
+
+
+def signature_of(data: dict[str, Any]) -> dict[str, str] | None:
+    return (data.get("pack") or {}).get("signature")
+
+
+def init(data: dict[str, Any], template: str, fills: list[dict[str, Any]],
+         signature: dict[str, Any] | None = None) -> None:
     if data.get("pack"):
         raise manifest.ManifestError("模板包已存在；要改模板請用 new-version。")
     check_simple_fills(template, fills)
+    clean_signature = check_signature(template, signature) if signature is not None else None
     if len(fills) < MIN_VARIANTS:
         raise manifest.ManifestError(f"至少 {MIN_VARIANTS} 個填空變體（讀者要看到同一公式換題材仍成立）。")
     names = [f["name"] for f in fills]
@@ -120,11 +170,16 @@ def init(data: dict[str, Any], template: str, fills: list[dict[str, Any]]) -> No
                       "values": dict(fill["values"]), "edits": []})
     data["pack"] = {"slots": slots_of(template),
                     "versions": [{"id": "v1", "template": template.strip()}], "fills": clean}
+    if clean_signature:
+        data["pack"]["signature"] = clean_signature
     data["budget"]["max_images"] = max(data["budget"]["max_images"], PACK_IMAGE_BUDGET)
 
 
-def new_version(data: dict[str, Any], template: str) -> str:
+def new_version(data: dict[str, Any], template: str, signature: dict[str, Any] | None = None) -> str:
     pack = _pack(data)
+    # 改版不能把特色改掉：有特色卡的包，新模板仍要逐字帶著它（或一併換一張新的特色卡）
+    wanted = signature if signature is not None else pack.get("signature")
+    clean_signature = check_signature(template, wanted) if wanted is not None else None
     if len(pack["versions"]) >= MAX_TEMPLATE_VERSIONS:
         raise manifest.ManifestError(f"模板已改過 {MAX_TEMPLATE_VERSIONS} 版仍未通過：放棄這個公式，換新公式。")
     if slots_of(template) != pack["slots"]:
@@ -133,6 +188,8 @@ def new_version(data: dict[str, Any], template: str) -> str:
         render(template, fill["values"])
     version = f"v{len(pack['versions']) + 1}"
     pack["versions"].append({"id": version, "template": template.strip()})
+    if clean_signature:
+        pack["signature"] = clean_signature
     return version
 
 
@@ -410,6 +467,8 @@ def status(data: dict[str, Any]) -> dict[str, Any]:
     variants = [variant_status(data, n) for n in names]
     result = {"template_version": current_version(data)["id"], "variants": variants,
               "passed": all(v["passed"] for v in variants)}
+    if signature_of(data):
+        result["signature"] = signature_of(data)
     if is_video(data):
         result["motion_version"] = current_motion(data)["id"]
         result["clips"] = [clip_status(data, n) for n in names]

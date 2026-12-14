@@ -59,7 +59,10 @@ def generate(prompt: str, *, aspect: str, count: int, out_dir: Path) -> list[Pat
         seed = random.randint(1, 2**31 - 1)
         wf = build_workflow(prompt, width=width, height=height, seed=seed, prefix=f"daily_{uuid.uuid4().hex[:8]}")
         print(f"[krea2] {i}/{count} {width}x{height} seed={seed}", flush=True)
-        resp = requests.post(f"{COMFY_URL}/prompt", json={"prompt": wf, "client_id": uuid.uuid4().hex}, timeout=30)
+        resp = requests.post(f"{COMFY_URL}/prompt", timeout=30,
+                             # mediaoverload_guard：有標記的請求要換模型時會被拒絕（409），不會疊載進同一個
+                             # 行程（本機會藍屏）。這裡不重啟共用的 ComfyUI，被拒就回報失敗。
+                             json={"prompt": wf, "client_id": uuid.uuid4().hex, "mediaoverload_pipeline": True})
         if resp.status_code != 200:
             print(f"[krea2] 提交失敗 HTTP {resp.status_code}: {resp.text[:300]}")
             continue

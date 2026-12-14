@@ -243,8 +243,9 @@ def swap_variant(data: dict[str, Any], old: str, new_fill: dict[str, Any]) -> No
 
 def variant_rounds(data: dict[str, Any], name: str) -> list[dict[str, Any]]:
     version = current_version(data)["id"]
+    krea_only = data.get("image_backend") == "krea"  # gflow 失敗後整包改用 Krea：舊的其他模型圖與抽次都不再算
     return [r for r in data["rounds"] if r["kind"] == "image" and r.get("variant") == name
-            and r.get("template_version") == version]
+            and r.get("template_version") == version and (not krea_only or r["model"] == "krea2-turbo")]
 
 
 def check_can_generate(data: dict[str, Any], name: str, count: int) -> str:
@@ -479,7 +480,8 @@ def approve(data: dict[str, Any]) -> list[str]:
     state = status(data)
     if not state["passed"]:
         todo = [v["name"] for v in state["variants"] if not v["passed"]]
-        raise manifest.ManifestError(f"模板包尚未通過：這些變體還沒有過關樣本 {todo}")
+        note = "（這篇已改用 Krea，只算 --backend krea 的圖）" if data.get("image_backend") == "krea" else ""
+        raise manifest.ManifestError(f"模板包尚未通過：這些變體還沒有過關樣本 {todo}{note}")
     ranked = sorted(state["variants"], key=lambda v: v["best"]["review"]["scores"]["wow"], reverse=True)
     data["master_prompt"] = current_version(data)["template"]
     data["approved"] = [v["best"]["file"] for v in ranked]

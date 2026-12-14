@@ -1,4 +1,6 @@
 """gflow-cli 包裝：只做「守門 + 呼叫 + 登記」，不替人重試（重試要花點數，由審核決定）。
+圖片例外（使用者 2026-12-13）：gflow 一張都沒生出來（額度用完、逾時等）就改用本機 Krea（免費），
+並記在貼文上，之後同一篇的圖直接走 Krea。影片沒有備援。
 
 規則承襲 Antigravity / mediaoverload 的實戰：
 * 圖片預設 nano3（Nano Banana 3）；nano-pro 只在明確指定時使用。
@@ -25,6 +27,7 @@ IMAGE_ASPECTS = {"9:16", "16:9", "1:1", "4:3", "3:4"}
 VIDEO_ASPECTS = {"9:16", "16:9"}
 DEFAULT_ASPECT = "3:4"  # 最接近 FB/X 動態牆最吃版面的直式構圖
 PACK_VIDEO_MODEL = "veo-lite"
+GFLOW_SETUP_EXIT = 11  # gflow 的 profile 被佔用／設定錯誤：本機問題，不是 Flow 生不出圖，不切 Krea
 VEO_CREDITS = 10  # gflow 文件：veo-lite 一支報價 10 點
 
 GUARD_SUFFIX = (
@@ -88,6 +91,10 @@ def _run(argv: list[str]) -> int:
     return subprocess.run(argv, env=gflow_env()).returncode
 
 
+def _images_in(folder: Path) -> list[Path]:
+    return sorted(p for p in folder.iterdir() if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"})
+
+
 def generate_image(directory: Path, prompt: str, *, model: str = "nano3", aspect: str = DEFAULT_ASPECT,
                    count: int = manifest.SAMPLES_PER_ROUND, reference: str | None = None,
                    project: str = "", backend: str = "gflow", variant: str | None = None) -> dict[str, Any]:
@@ -102,25 +109,45 @@ def generate_image(directory: Path, prompt: str, *, model: str = "nano3", aspect
     ref_path = (directory / reference) if reference else None
     if ref_path and not ref_path.is_file():
         raise manifest.ManifestError(f"reference 不存在：{ref_path}")
+    if backend not in {"gflow", "krea"}:
+        raise manifest.ManifestError(f"未知後端：{backend}")
+    if backend == "gflow" and data.get("image_backend") == "krea" and not ref_path:
+        print("[WARN] 這篇先前 gflow 生圖失敗，已改用 Krea；本次直接走 Krea。", file=sys.stderr)
+        backend = "krea"
     round_id = f"r{len(data['rounds']) + 1:02d}"
     tmp = directory / "media" / f"_{round_id}"
     tmp.mkdir(parents=True, exist_ok=True)
+    fallback = ""
+    if backend == "gflow":
+        code = _run(build_image_argv(prompt, model=model, aspect=aspect, count=count, out_dir=tmp,
+                                     reference=ref_path, project=project or os.getenv("GFLOW_PROJECT", "")))
+        if not _images_in(tmp):
+            if code == GFLOW_SETUP_EXIT:
+                shutil.rmtree(tmp, ignore_errors=True)
+                raise manifest.ManifestError(
+                    f"gflow 被佔用或設定錯誤（exit {code}），未改用 Krea、未登記；等另一個 gflow 跑完再重跑。")
+            fallback = f"gflow 沒有產出圖片（exit {code}）"
+            if ref_path:
+                shutil.rmtree(tmp, ignore_errors=True)
+                raise manifest.ManifestError(f"{fallback}；Krea 不支援 --ref，沒有備援。未登記。")
+            print(f"[WARN] {fallback}，改用 Krea。", file=sys.stderr)
+            data["image_backend"] = "krea"  # 跟著本次 round 一起存檔；Krea 也失敗就不會記
+            backend = "krea"
     if backend == "krea":
         if ref_path:
             raise manifest.ManifestError("Krea 後端目前只支援文字生圖（不支援 --ref）。")
         from . import krea
         model = "krea2-turbo"
-        krea.generate(prompt, aspect=aspect, count=count, out_dir=tmp)
-        code = 0
-    elif backend == "gflow":
-        code = _run(build_image_argv(prompt, model=model, aspect=aspect, count=count, out_dir=tmp,
-                                     reference=ref_path, project=project or os.getenv("GFLOW_PROJECT", "")))
-    else:
-        raise manifest.ManifestError(f"未知後端：{backend}")
-    produced = sorted(p for p in tmp.iterdir() if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"})
-    if code != 0 and not produced:
+        try:
+            krea.generate(prompt, aspect=aspect, count=count, out_dir=tmp)
+        except Exception as exc:  # noqa: BLE001 - 連線中斷等 requests 例外也要清掉暫存、講清楚兩邊都失敗
+            shutil.rmtree(tmp, ignore_errors=True)
+            raise manifest.ManifestError(f"{fallback}；Krea 也失敗：{exc}" if fallback else str(exc)) from exc
+    produced = _images_in(tmp)
+    if not produced:
         shutil.rmtree(tmp, ignore_errors=True)
-        raise manifest.ManifestError(f"gflow 失敗（exit {code}），未扣預算、未登記；是否重試由你決定。")
+        who = "gflow 與 Krea 都" if fallback else "Krea "
+        raise manifest.ManifestError(f"{who}沒有產出圖片；未扣預算、未登記。原因見上方 [krea2]／gflow 訊息。")
     files: list[str] = []
     for i, src in enumerate(produced, 1):
         dest = directory / "media" / f"{round_id}_{i}{src.suffix.lower()}"
@@ -128,11 +155,18 @@ def generate_image(directory: Path, prompt: str, *, model: str = "nano3", aspect
         files.append(f"media/{dest.name}")
     shutil.rmtree(tmp, ignore_errors=True)
     if len(files) < count:
-        print(f"[WARN] gflow 只回傳 {len(files)}/{count} 張；只登記實際收到的。"
+        print(f"[WARN] {backend} 只回傳 {len(files)}/{count} 張；只登記實際收到的。"
               "穩定性要求同一 prompt 至少 2 個樣本，請用同一個 prompt 補抽。", file=sys.stderr)
     rnd = manifest.add_round(data, kind="image", prompt=prompt, model=model, aspect=aspect, files=files,
                              reference=reference, extra=extra)
     manifest.save(directory, data)
+    if variant and data.get("image_backend") == "krea":
+        latest = {r["variant"]: r["model"] for r in data["rounds"]
+                  if r["kind"] == "image" and r.get("template_version") == extra["template_version"]}
+        others = sorted(name for name, used in latest.items() if used != "krea2-turbo")
+        if others:
+            print(f"[WARN] 整包要用同一個後端：變體 {', '.join(others)} 還是其他模型的圖，"
+                  "請用 --backend krea 重生。", file=sys.stderr)
     return rnd
 
 

@@ -1,0 +1,6 @@
+[
+ {"name":"hippo","label":"🦛👰","values":{"jumper":"hippo","bystander":"bride"}},
+ {"name":"walrus","label":"🦭👴","values":{"jumper":"walrus","bystander":"grandpa"}},
+ {"name":"panda","label":"🐼💼","values":{"jumper":"panda","bystander":"businessman"}},
+ {"name":"sumo","label":"🐘👵","values":{"jumper":"sumo wrestler","bystander":"grandma"}}
+]

@@ -1,0 +1,398 @@
+{
+  "version": 1,
+  "title": "全世界最爛的躲法",
+  "created": "2026-12-14T05:12:52+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 6,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still: a huge hippo is playing hide and seek, standing on tiptoe behind a tiny skinny potted plant that is thinner than one of its legs, its whole body bulging out widely on both sides, eyes squeezed shut, chin up, chest out, smug proud grin. In the foreground a little kid in coral red pyjamas covers their face with both hands, one eye peeking between the fingers, deadpan stare straight at the viewer. Sunny living room with a plain solid mint-green wall, warm sunny side light, full body centered in the picture. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T05:15:24+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.8,
+              "want_to_try": 7.8,
+              "craft": 7.0,
+              "prompt_fidelity": 7.8
+            },
+            "hard_fails": [],
+            "mean": 7.35,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.8 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T05:16:35+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "standing on tiptoe behind a tiny skinny <cover> that is thinner than one of its legs",
+                "with": "standing on tiptoe directly behind a skinny <cover> that rises as tall as its face, thinner than one of its legs, running down the middle of the huge body"
+              },
+              {
+                "target": "template",
+                "replace": "In the foreground a little kid in coral red pyjamas covers their face with both hands",
+                "with": "Off to one side, just a step in front and clearly smaller than the hider, the whole little kid in coral red pyjamas stands on the floor, visible from head to bare feet, and covers their face with both hands"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "hippo",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still: a huge hippo is playing hide and seek, standing on tiptoe directly behind a skinny potted plant that rises as tall as its face, thinner than one of its legs, running down the middle of the huge body, its whole body bulging out widely on both sides, eyes squeezed shut, chin up, chest out, smug proud grin. Off to one side, just a step in front and clearly smaller than the hider, the whole little kid in coral red pyjamas stands on the floor, visible from head to bare feet, and covers their face with both hands, one eye peeking between the fingers, deadpan stare straight at the viewer. Sunny living room with a plain solid mint-green wall, warm sunny side light, full body centered in the picture. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T05:18:18+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.6,
+              "want_to_try": 8.0,
+              "craft": 8.2,
+              "prompt_fidelity": 8.4
+            },
+            "hard_fails": [],
+            "mean": 8.05,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "盲讀與評分同一則訊息送出，非嚴格盲讀；四張到齊後另做",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T05:19:07+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "hippo",
+      "template_version": "v2"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still: a huge polar bear is playing hide and seek, standing on tiptoe directly behind a skinny floor lamp that rises as tall as its face, thinner than one of its legs, running down the middle of the huge body, its whole body bulging out widely on both sides, eyes squeezed shut, chin up, chest out, smug proud grin. Off to one side, just a step in front and clearly smaller than the hider, the whole little kid in coral red pyjamas stands on the floor, visible from head to bare feet, and covers their face with both hands, one eye peeking between the fingers, deadpan stare straight at the viewer. Sunny living room with a plain solid mint-green wall, warm sunny side light, full body centered in the picture. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T05:19:49+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.3,
+              "want_to_try": 7.5,
+              "craft": 7.6,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [],
+            "mean": 7.6,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T05:20:55+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "bear",
+      "template_version": "v2"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still: a huge sumo wrestler is playing hide and seek, standing on tiptoe directly behind a skinny broom that rises as tall as its face, thinner than one of its legs, running down the middle of the huge body, its whole body bulging out widely on both sides, eyes squeezed shut, chin up, chest out, smug proud grin. Off to one side, just a step in front and clearly smaller than the hider, the whole little kid in coral red pyjamas stands on the floor, visible from head to bare feet, and covers their face with both hands, one eye peeking between the fingers, deadpan stare straight at the viewer. Sunny living room with a plain solid mint-green wall, warm sunny side light, full body centered in the picture. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T05:19:49+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.1,
+              "want_to_try": 7.5,
+              "craft": 7.1,
+              "prompt_fidelity": 7.8
+            },
+            "hard_fails": [],
+            "mean": 7.38,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T05:20:56+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "sumo",
+      "template_version": "v2"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still: a huge giraffe is playing hide and seek, standing on tiptoe directly behind a skinny umbrella that rises as tall as its face, thinner than one of its legs, running down the middle of the huge body, its whole body bulging out widely on both sides, eyes squeezed shut, chin up, chest out, smug proud grin. Off to one side, just a step in front and clearly smaller than the hider, the whole little kid in coral red pyjamas stands on the floor, visible from head to bare feet, and covers their face with both hands, one eye peeking between the fingers, deadpan stare straight at the viewer. Sunny living room with a plain solid mint-green wall, warm sunny side light, full body centered in the picture. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T05:19:49+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.2,
+              "want_to_try": 7.0,
+              "craft": 7.0,
+              "prompt_fidelity": 6.3
+            },
+            "hard_fails": [],
+            "mean": 6.62,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.2 < 7.0",
+              "want_to_try 7.0 < 7.5",
+              "prompt_fidelity 6.3 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T05:20:56+00:00",
+            "fixes": [
+              {
+                "target": "fill:giraffe",
+                "replace": "giraffe",
+                "with": "round fluffy alpaca"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "giraffe",
+      "template_version": "v2"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still: a huge round fluffy alpaca is playing hide and seek, standing on tiptoe directly behind a skinny umbrella that rises as tall as its face, thinner than one of its legs, running down the middle of the huge body, its whole body bulging out widely on both sides, eyes squeezed shut, chin up, chest out, smug proud grin. Off to one side, just a step in front and clearly smaller than the hider, the whole little kid in coral red pyjamas stands on the floor, visible from head to bare feet, and covers their face with both hands, one eye peeking between the fingers, deadpan stare straight at the viewer. Sunny living room with a plain solid mint-green wall, warm sunny side light, full body centered in the picture. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T08:41:16+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.5,
+              "want_to_try": 7.7,
+              "craft": 8.3,
+              "prompt_fidelity": 8.8
+            },
+            "hard_fails": [],
+            "mean": 8.08,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T08:42:07+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "giraffe",
+      "template_version": "v2"
+    }
+  ],
+  "master_prompt": "3D animated comedy movie still: a huge <hider> is playing hide and seek, standing on tiptoe directly behind a skinny <cover> that rises as tall as its face, thinner than one of its legs, running down the middle of the huge body, its whole body bulging out widely on both sides, eyes squeezed shut, chin up, chest out, smug proud grin. Off to one side, just a step in front and clearly smaller than the hider, the whole little kid in coral red pyjamas stands on the floor, visible from head to bare feet, and covers their face with both hands, one eye peeking between the fingers, deadpan stare straight at the viewer. Sunny living room with a plain solid mint-green wall, warm sunny side light, full body centered in the picture. No text, no watermark.",
+  "approved": [
+    "media/r02_1.jpg",
+    "media/r06_1.jpg",
+    "media/r03_1.jpg",
+    "media/r04_1.jpg"
+  ],
+  "copy": {
+    "hook": "🦛🪴👀 bro thinks he's invisible",
+    "hashtags": [
+      "#NanoBanana3",
+      "#AIart",
+      "#aiprompt"
+    ],
+    "x_text": "🦛🪴👀 bro thinks he's invisible"
+  },
+  "publish": [],
+  "pack": {
+    "slots": [
+      "hider",
+      "cover"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "3D animated comedy movie still: a huge <hider> is playing hide and seek, standing on tiptoe behind a tiny skinny <cover> that is thinner than one of its legs, its whole body bulging out widely on both sides, eyes squeezed shut, chin up, chest out, smug proud grin. In the foreground a little kid in coral red pyjamas covers their face with both hands, one eye peeking between the fingers, deadpan stare straight at the viewer. Sunny living room with a plain solid mint-green wall, warm sunny side light, full body centered in the picture. No text, no watermark."
+      },
+      {
+        "id": "v2",
+        "template": "3D animated comedy movie still: a huge <hider> is playing hide and seek, standing on tiptoe directly behind a skinny <cover> that rises as tall as its face, thinner than one of its legs, running down the middle of the huge body, its whole body bulging out widely on both sides, eyes squeezed shut, chin up, chest out, smug proud grin. Off to one side, just a step in front and clearly smaller than the hider, the whole little kid in coral red pyjamas stands on the floor, visible from head to bare feet, and covers their face with both hands, one eye peeking between the fingers, deadpan stare straight at the viewer. Sunny living room with a plain solid mint-green wall, warm sunny side light, full body centered in the picture. No text, no watermark."
+      }
+    ],
+    "fills": [
+      {
+        "name": "hippo",
+        "label": "🦛🪴",
+        "values": {
+          "hider": "hippo",
+          "cover": "potted plant"
+        },
+        "edits": []
+      },
+      {
+        "name": "bear",
+        "label": "🐻‍❄️💡",
+        "values": {
+          "hider": "polar bear",
+          "cover": "floor lamp"
+        },
+        "edits": []
+      },
+      {
+        "name": "sumo",
+        "label": "🤼🧹",
+        "values": {
+          "hider": "sumo wrestler",
+          "cover": "broom"
+        },
+        "edits": []
+      },
+      {
+        "name": "giraffe",
+        "label": "🦙☂️",
+        "values": {
+          "hider": "round fluffy alpaca",
+          "cover": "umbrella"
+        },
+        "edits": [
+          {
+            "hider": "giraffe",
+            "cover": "umbrella"
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "series": "世界最爛躲法",
+      "medium": "3D animated comedy movie still",
+      "palette": "plain solid mint-green wall",
+      "light": "warm sunny side light",
+      "framing": "full body centered in the picture",
+      "anchor": "little kid in coral red pyjamas"
+    }
+  },
+  "approved_round": "pack:v2",
+  "approved_variants": [
+    "hippo",
+    "giraffe",
+    "bear",
+    "sumo"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r02_1.jpg",
+        "media/r06_1.jpg",
+        "media/r03_1.jpg",
+        "media/r04_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r02_1.jpg",
+        "media/r06_1.jpg",
+        "media/r03_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": 63
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "media/r02_1.jpg",
+        "media/r06_1.jpg",
+        "media/r03_1.jpg",
+        "media/r04_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "media/r02_1.jpg",
+        "media/r06_1.jpg",
+        "media/r03_1.jpg",
+        "media/r04_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_795524902323495": {
+      "media": [
+        "media/r02_1.jpg",
+        "media/r06_1.jpg",
+        "media/r03_1.jpg",
+        "media/r04_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_792222238781874": {
+      "media": [
+        "media/r02_1.jpg",
+        "media/r06_1.jpg",
+        "media/r03_1.jpg",
+        "media/r04_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "rejected",
+    "digest": "86f012f1627c",
+    "message_id": 1581954507045085234,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-14T08:42:24+00:00",
+    "by": "844044658216271904",
+    "reason": "你幫我填（以下為使用者語音原話，語音辨識轉寫）：如果是以這個躲貓貓的話，它的確是不合格的，但有沒有辦法再改？有，你可以把它躲的那個位置，其實你想要表達的是它躲在很細小的東西上面，是不是？然後裝作觀眾看不到它，那你就可以讓它是很 Q 版的表情，然後它躲的那個物品是完全一模一樣的顏色，但是很細小或者是細長，無法遮住它龐大的身軀。然後觀眾應該是在對象，就是有點好笑的是，對方明明就這麼大隻，它躲在這麼小的東西，雖然顏色一樣，但我怎麼可能沒發現它的那種錯愕和對比的反差萌、反差感。這個這樣子的話，應該就是一個比較好的圖片和比較有趣的畫面。",
+    "at": "2026-12-14T08:44:07+00:00"
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "title": "頭頂大事名畫 v2：被頭上的傢伙整到崩潰",
+  "created": "2026-12-13T13:10:05+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 9,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "A chubby corgi making a hilariously exaggerated freaked-out face: eyes bulging huge and crossed looking straight up, mouth stretched wide open in a howl, tongue flopping to one side, cheeks squashed, neck squished down. A live purple octopus has landed right on top of their hair and is wrestling with their head, gripping their face and ears, way bigger than the head. Formal 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure, white lace ruff collar with an ultramarine blue ribbon. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. The whole face and the whole thing fully inside the picture. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:10:27+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "A round-faced grandpa making a hilariously exaggerated freaked-out face: eyes bulging huge and crossed looking straight up, mouth stretched wide open in a howl, tongue flopping to one side, cheeks squashed, neck squished down. A furious flapping goose has landed right on top of their hair and is wrestling with their head, gripping their face and ears, way bigger than the head. Formal 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure, white lace ruff collar with an ultramarine blue ribbon. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. The whole face and the whole thing fully inside the picture. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:10:49+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandpa",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "A screaming chubby corgi with a hugely exaggerated cartoon face: mouth wide open as big as half the face, tongue sticking out, eyes popped enormous and crossed, eyebrows shot up, cheeks stretched. The chubby corgi is screaming because a live purple octopus is attacking from on top of the head, yanking the hair and biting the nose, bigger than the head. Dramatic Baroque oil painting with visible brush strokes and fine craquelure, white lace ruff collar with an ultramarine blue ribbon. Warm umber, cream linen and deep black with one ultramarine blue accent, harsh window light from the left, plain black background. The whole face and the whole thing fully inside the picture. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:11:25+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi",
+      "template_version": "v2"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "A screaming round-faced grandpa with a hugely exaggerated cartoon face: mouth wide open as big as half the face, tongue sticking out, eyes popped enormous and crossed, eyebrows shot up, cheeks stretched. The round-faced grandpa is screaming because a furious flapping goose is attacking from on top of the head, yanking the hair and biting the nose, bigger than the head. Dramatic Baroque oil painting with visible brush strokes and fine craquelure, white lace ruff collar with an ultramarine blue ribbon. Warm umber, cream linen and deep black with one ultramarine blue accent, harsh window light from the left, plain black background. The whole face and the whole thing fully inside the picture. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:11:46+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandpa",
+      "template_version": "v2"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "Funny fisheye close-up photo of a chubby corgi screaming its head off, mouth gaping wide open with tongue and throat showing, eyes bulging and popping wide, face stretched in total panic, while a live purple octopus is clamped on top of its head, flailing wildly and pulling its face. The live purple octopus is huge, bigger than the head, and very much in the middle of attacking. Glossy 1990s flash snapshot with soft film grain, harsh direct on-camera flash, a bright ultramarine blue seamless backdrop with warm orange accents, the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:12:20+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi",
+      "template_version": "v3"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "Funny fisheye close-up photo of a round-faced grandpa screaming its head off, mouth gaping wide open with tongue and throat showing, eyes bulging and popping wide, face stretched in total panic, while a furious flapping goose is clamped on top of its head, flailing wildly and pulling its face. The furious flapping goose is huge, bigger than the head, and very much in the middle of attacking. Glossy 1990s flash snapshot with soft film grain, harsh direct on-camera flash, a bright ultramarine blue seamless backdrop with warm orange accents, the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:12:46+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandpa",
+      "template_version": "v3"
+    },
+    {
+      "id": "r07",
+      "kind": "image",
+      "prompt": "Funny fisheye close-up photo of a howling open-mouthed corgi screaming its head off, mouth gaping wide open with tongue and throat showing, eyes bulging and popping wide, face stretched in total panic, while a live purple octopus is clamped on top of its head, flailing wildly and pulling its face. The live purple octopus is huge, bigger than the head, and very much in the middle of attacking. Glossy 1990s flash snapshot with soft film grain, harsh direct on-camera flash, a bright ultramarine blue seamless backdrop with warm orange accents, the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:16:57+00:00",
+      "samples": [
+        {
+          "file": "media/r07_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi",
+      "template_version": "v3"
+    },
+    {
+      "id": "r08",
+      "kind": "image",
+      "prompt": "Funny fisheye close-up photo of a wailing crying grandpa screaming its head off, mouth gaping wide open with tongue and throat showing, eyes bulging and popping wide, face stretched in total panic, while a furious flapping goose is clamped on top of its head, flailing wildly and pulling its face. The furious flapping goose is huge, bigger than the head, and very much in the middle of attacking. Glossy 1990s flash snapshot with soft film grain, harsh direct on-camera flash, a bright ultramarine blue seamless backdrop with warm orange accents, the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:17:18+00:00",
+      "samples": [
+        {
+          "file": "media/r08_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandpa",
+      "template_version": "v3"
+    },
+    {
+      "id": "r09",
+      "kind": "image",
+      "prompt": "Funny fisheye close-up photo of a sobbing grandpa, eyes shut tight screaming its head off, mouth gaping wide open with tongue and throat showing, eyes bulging and popping wide, face stretched in total panic, while a furious flapping goose is clamped on top of its head, flailing wildly and pulling its face. The furious flapping goose is huge, bigger than the head, and very much in the middle of attacking. Glossy 1990s flash snapshot with soft film grain, harsh direct on-camera flash, a bright ultramarine blue seamless backdrop with warm orange accents, the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:17:55+00:00",
+      "samples": [
+        {
+          "file": "media/r09_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandpa",
+      "template_version": "v3"
+    }
+  ],
+  "master_prompt": "",
+  "approved": [],
+  "copy": {},
+  "publish": [],
+  "pack": {
+    "slots": [
+      "sitter",
+      "thing"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "A <sitter> making a hilariously exaggerated freaked-out face: eyes bulging huge and crossed looking straight up, mouth stretched wide open in a howl, tongue flopping to one side, cheeks squashed, neck squished down. A <thing> has landed right on top of their hair and is wrestling with their head, gripping their face and ears, way bigger than the head. Formal 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure, white lace ruff collar with an ultramarine blue ribbon. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. The whole face and the whole thing fully inside the picture. No text, no lettering, no signature, no watermark."
+      },
+      {
+        "id": "v2",
+        "template": "A screaming <sitter> with a hugely exaggerated cartoon face: mouth wide open as big as half the face, tongue sticking out, eyes popped enormous and crossed, eyebrows shot up, cheeks stretched. The <sitter> is screaming because a <thing> is attacking from on top of the head, yanking the hair and biting the nose, bigger than the head. Dramatic Baroque oil painting with visible brush strokes and fine craquelure, white lace ruff collar with an ultramarine blue ribbon. Warm umber, cream linen and deep black with one ultramarine blue accent, harsh window light from the left, plain black background. The whole face and the whole thing fully inside the picture. No text, no lettering, no signature, no watermark."
+      },
+      {
+        "id": "v3",
+        "template": "Funny fisheye close-up photo of a <sitter> screaming its head off, mouth gaping wide open with tongue and throat showing, eyes bulging and popping wide, face stretched in total panic, while a <thing> is clamped on top of its head, flailing wildly and pulling its face. The <thing> is huge, bigger than the head, and very much in the middle of attacking. Glossy 1990s flash snapshot with soft film grain, harsh direct on-camera flash, a bright ultramarine blue seamless backdrop with warm orange accents, the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark."
+      }
+    ],
+    "fills": [
+      {
+        "name": "corgi",
+        "label": "🐶🐙",
+        "values": {
+          "sitter": "chubby corgi",
+          "thing": "live purple octopus"
+        },
+        "edits": [
+          {
+            "sitter": "chubby corgi",
+            "thing": "live purple octopus"
+          },
+          {
+            "sitter": "howling open-mouthed corgi",
+            "thing": "live purple octopus"
+          }
+        ]
+      },
+      {
+        "name": "grandpa",
+        "label": "👴🪿",
+        "values": {
+          "sitter": "sobbing grandpa, eyes shut tight",
+          "thing": "furious flapping goose"
+        },
+        "edits": [
+          {
+            "sitter": "round-faced grandpa",
+            "thing": "furious flapping goose"
+          },
+          {
+            "sitter": "wailing crying grandpa",
+            "thing": "furious flapping goose"
+          }
+        ]
+      },
+      {
+        "name": "cat",
+        "label": "🐱🦀",
+        "values": {
+          "sitter": "fluffy white cat",
+          "thing": "giant red crab"
+        },
+        "edits": []
+      },
+      {
+        "name": "grandma",
+        "label": "👵🐔",
+        "values": {
+          "sitter": "tiny grandma",
+          "thing": "angry rooster"
+        },
+        "edits": []
+      }
+    ],
+    "signature": {
+      "series": "頭上出大事",
+      "medium": "Glossy 1990s flash snapshot with soft film grain",
+      "palette": "warm orange accents",
+      "light": "harsh direct on-camera flash",
+      "framing": "the whole face and the whole thing inside the picture",
+      "anchor": "a bright ultramarine blue seamless backdrop"
+    }
+  }
+}

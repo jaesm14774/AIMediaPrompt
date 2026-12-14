@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "title": "凌晨三點暴衝軌跡",
+  "created": "2026-12-14T02:07:06+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 5,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "Long-exposure film photograph with visible soft grain, wide low shot from the foot of the bed, in a dark cozy bedroom at 3 a.m. A black cat wearing a glowing amber LED collar has been racing around the room, leaving one thick continuous ribbon of light behind it: the ribbon makes one big loop around the bedside lamp, shoots up the curtain, then swoops right across the face of a person sitting bolt upright in bed with wild bed hair, huge shocked eyes and a wide open mouth, their face brightly lit by the trail. The lamp is tipping over and pillow feathers hang in the air. At the bright end of the ribbon, large and sharp in the front corner, the black cat sits perfectly still, holding a rubber chicken in its mouth, staring at the camera with an innocent face. Deep navy blue shadows with one glowing amber-gold light trail, cool moonlight from a window on the left. No text, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T04:28:39+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "cat",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "Long-exposure film photograph with visible soft grain, wide low shot from the foot of the bed, in a dark cozy bedroom at 3 a.m. In the middle, a person sitting bolt upright in bed with wild bed hair is screaming in shock: mouth a huge wide open O, eyes popping wide, both hands thrown up in fright. In the front corner, large and sharp, a black cat sits perfectly still with a rubber chicken clamped crosswise between its jaws, looking at the camera with an innocent face. One thick continuous ribbon of light starts at the glowing amber collar on the neck of the black cat, runs back to the bedside lamp and loops once around it as the lamp falls sideways, climbs the curtain, then swoops straight across the screaming face. Pillow feathers burst into the air. Deep navy blue shadows with one glowing amber-gold light trail, cool moonlight from a window on the left. No text, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T04:29:12+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "cat",
+      "template_version": "v2"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "A front-flash snapshot with a long shutter and visible soft film grain, taken close from the foot of the bed at 3 a.m. Front and centre, big and sharp, a black cat sits on the blanket with a rubber chicken held crosswise in its mouth, round innocent eyes looking into the camera. Right behind it, filling the middle of the picture, a person sitting bolt upright in bed with wild bed hair screams in terror: enormous round open mouth, bulging eyes, eyebrows shot up, both hands clutching their own cheeks, face brightly lit by the flash. One thick glowing amber-gold light trail shows the pet's wild racing route through the air: loops around the toppling bedside lamp, swirls up the curtain, circles the screaming head and ends at the pet's collar. Pillow feathers fly everywhere. Deep navy blue shadows with one glowing amber-gold light trail, cool moonlight from a window on the left. No text, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T04:29:47+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "cat",
+      "template_version": "v3"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "A front-flash snapshot with a long shutter and visible soft film grain, taken close from the foot of the bed at 3 a.m. Front and centre, big and sharp, a black cat sits on the blanket with a rubber chicken held crosswise in its mouth, round innocent eyes looking into the camera. Right behind it, filling the middle of the picture, a person sitting bolt upright in bed with wild bed hair screams in terror: enormous round open mouth, bulging eyes, eyebrows shot up, both hands clutching their own cheeks, face brightly lit by the flash. One thick glowing amber-gold light trail shows the pet's wild racing route through the air: loops around the toppling bedside lamp, swirls up the curtain, circles the screaming head and ends at the pet's collar. Pillow feathers fly everywhere. Deep navy blue shadows with one glowing amber-gold light trail, cool moonlight from a window on the left. No text, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T04:31:16+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "cat",
+      "template_version": "v3"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "A front-flash snapshot with a long shutter and visible soft film grain, taken close from the foot of the bed at 3 a.m. Front and centre, big and sharp, a corgi sits on the blanket with a pink slipper held crosswise in its mouth, round innocent eyes looking into the camera. Right behind it, filling the middle of the picture, a person sitting bolt upright in bed with wild bed hair screams in terror: enormous round open mouth, bulging eyes, eyebrows shot up, both hands clutching their own cheeks, face brightly lit by the flash. One thick glowing amber-gold light trail shows the pet's wild racing route through the air: loops around the toppling bedside lamp, swirls up the curtain, circles the screaming head and ends at the pet's collar. Pillow feathers fly everywhere. Deep navy blue shadows with one glowing amber-gold light trail, cool moonlight from a window on the left. No text, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T04:31:35+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi",
+      "template_version": "v3"
+    }
+  ],
+  "master_prompt": "",
+  "approved": [],
+  "copy": {},
+  "publish": [],
+  "pack": {
+    "slots": [
+      "pet",
+      "loot"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "Long-exposure film photograph with visible soft grain, wide low shot from the foot of the bed, in a dark cozy bedroom at 3 a.m. A <pet> wearing a glowing amber LED collar has been racing around the room, leaving one thick continuous ribbon of light behind it: the ribbon makes one big loop around the bedside lamp, shoots up the curtain, then swoops right across the face of a person sitting bolt upright in bed with wild bed hair, huge shocked eyes and a wide open mouth, their face brightly lit by the trail. The lamp is tipping over and pillow feathers hang in the air. At the bright end of the ribbon, large and sharp in the front corner, the <pet> sits perfectly still, holding a <loot> in its mouth, staring at the camera with an innocent face. Deep navy blue shadows with one glowing amber-gold light trail, cool moonlight from a window on the left. No text, no watermark."
+      },
+      {
+        "id": "v2",
+        "template": "Long-exposure film photograph with visible soft grain, wide low shot from the foot of the bed, in a dark cozy bedroom at 3 a.m. In the middle, a person sitting bolt upright in bed with wild bed hair is screaming in shock: mouth a huge wide open O, eyes popping wide, both hands thrown up in fright. In the front corner, large and sharp, a <pet> sits perfectly still with a <loot> clamped crosswise between its jaws, looking at the camera with an innocent face. One thick continuous ribbon of light starts at the glowing amber collar on the neck of the <pet>, runs back to the bedside lamp and loops once around it as the lamp falls sideways, climbs the curtain, then swoops straight across the screaming face. Pillow feathers burst into the air. Deep navy blue shadows with one glowing amber-gold light trail, cool moonlight from a window on the left. No text, no watermark."
+      },
+      {
+        "id": "v3",
+        "template": "A front-flash snapshot with a long shutter and visible soft film grain, taken close from the foot of the bed at 3 a.m. Front and centre, big and sharp, a <pet> sits on the blanket with a <loot> held crosswise in its mouth, round innocent eyes looking into the camera. Right behind it, filling the middle of the picture, a person sitting bolt upright in bed with wild bed hair screams in terror: enormous round open mouth, bulging eyes, eyebrows shot up, both hands clutching their own cheeks, face brightly lit by the flash. One thick glowing amber-gold light trail shows the pet's wild racing route through the air: loops around the toppling bedside lamp, swirls up the curtain, circles the screaming head and ends at the pet's collar. Pillow feathers fly everywhere. Deep navy blue shadows with one glowing amber-gold light trail, cool moonlight from a window on the left. No text, no watermark."
+      }
+    ],
+    "fills": [
+      {
+        "name": "cat",
+        "label": "🐈‍⬛🐔",
+        "values": {
+          "pet": "black cat",
+          "loot": "rubber chicken"
+        },
+        "edits": []
+      },
+      {
+        "name": "corgi",
+        "label": "🐶🩴",
+        "values": {
+          "pet": "corgi",
+          "loot": "pink slipper"
+        },
+        "edits": []
+      },
+      {
+        "name": "husky",
+        "label": "🐺🧸",
+        "values": {
+          "pet": "husky puppy",
+          "loot": "teddy bear"
+        },
+        "edits": []
+      },
+      {
+        "name": "bunny",
+        "label": "🐰🥕",
+        "values": {
+          "pet": "white bunny",
+          "loot": "giant carrot"
+        },
+        "edits": []
+      }
+    ],
+    "signature": {
+      "series": "半夜暴衝紀錄",
+      "medium": "front-flash snapshot with a long shutter and visible soft film grain",
+      "palette": "Deep navy blue shadows with one glowing amber-gold light trail",
+      "light": "cool moonlight from a window on the left",
+      "framing": "taken close from the foot of the bed",
+      "anchor": "a person sitting bolt upright in bed with wild bed hair"
+    }
+  }
+}

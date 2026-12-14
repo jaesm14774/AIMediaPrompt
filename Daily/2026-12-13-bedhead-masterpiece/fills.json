@@ -1,0 +1,6 @@
+[
+ {"name":"grandpa","label":"👴⛵","values":{"sleeper":"round-faced grandpa","shape":"sailing ship"}},
+ {"name":"cat","label":"🐱🐚","values":{"sleeper":"very fluffy white cat","shape":"spiral seashell"}},
+ {"name":"girl","label":"👧🦢","values":{"sleeper":"sleepy little girl","shape":"swan"}},
+ {"name":"dog","label":"🐶🌵","values":{"sleeper":"shaggy sheepdog","shape":"cactus"}}
+]

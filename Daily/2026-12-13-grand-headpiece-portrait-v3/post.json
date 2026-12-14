@@ -1,0 +1,730 @@
+{
+  "version": 1,
+  "title": "頭上出大事",
+  "created": "2026-12-13T13:22:48+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 15,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still: a chubby corgi making a totally ridiculous panicked face, enormous crossed bulging eyes with tiny pupils, mouth wide open with tongue hanging out, eyebrows shot way up, because a huge purple octopus with its own big silly eyes is clinging on top of its head, squeezing and yanking its face. Extreme exaggerated cartoon expression, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:23:07+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still: a round-faced grandpa making a totally ridiculous panicked face, enormous crossed bulging eyes with tiny pupils, mouth wide open with tongue hanging out, eyebrows shot way up, because a huge furious goose with its own big silly eyes is clinging on top of its head, squeezing and yanking its face. Extreme exaggerated cartoon expression, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:23:45+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandpa",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still: a fluffy white cat making a totally ridiculous panicked face, enormous crossed bulging eyes with tiny pupils, mouth wide open with tongue hanging out, eyebrows shot way up, because a huge giant red crab with its own big silly eyes is clinging on top of its head, squeezing and yanking its face. Extreme exaggerated cartoon expression, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:25:00+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "cat",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still: a tiny grandma making a totally ridiculous panicked face, enormous crossed bulging eyes with tiny pupils, mouth wide open with tongue hanging out, eyebrows shot way up, because a huge angry rooster with its own big silly eyes is clinging on top of its head, squeezing and yanking its face. Extreme exaggerated cartoon expression, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:25:27+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandma",
+      "template_version": "v1"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still of a screaming chubby corgi: the mouth is a huge wide-open oval filling the lower half of the face, jaw dropped, big pink tongue and teeth showing, eyebrows shot way up, enormous crossed eyes with tiny pupils. A huge purple octopus with its own big silly eyes is clinging on top of the head, squeezing and yanking the face. Frozen mid-scream, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:32:11+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi",
+      "template_version": "v2"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still of a screaming round-faced grandpa: the mouth is a huge wide-open oval filling the lower half of the face, jaw dropped, big pink tongue and teeth showing, eyebrows shot way up, enormous crossed eyes with tiny pupils. A huge furious goose with its own big silly eyes is clinging on top of the head, squeezing and yanking the face. Frozen mid-scream, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:32:34+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.0,
+              "want_to_try": 7.0,
+              "craft": 7.2,
+              "prompt_fidelity": 5.8
+            },
+            "hard_fails": [],
+            "mean": 6.5,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.0 < 7.0",
+              "want_to_try 7.0 < 7.5",
+              "prompt_fidelity 5.8 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-13T13:40:17+00:00",
+            "fixes": [
+              {
+                "target": "fill:grandpa",
+                "replace": "furious goose",
+                "with": "goose biting and pulling his ear"
+              }
+            ],
+            "user_override": {
+              "by": "user",
+              "reason": "使用者於本次對話表示：請用krea2，嘗試到可以，或不一定要完全符合，圖像足夠滿意也可以接受。四張盲讀皆講中笑點。",
+              "ai_verdict": "reject",
+              "at": "2026-12-13T13:40:36+00:00"
+            }
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "grandpa",
+      "template_version": "v2"
+    },
+    {
+      "id": "r07",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still of a screaming fluffy white cat: the mouth is a huge wide-open oval filling the lower half of the face, jaw dropped, big pink tongue and teeth showing, eyebrows shot way up, enormous crossed eyes with tiny pupils. A huge giant red crab with its own big silly eyes is clinging on top of the head, squeezing and yanking the face. Frozen mid-scream, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:32:56+00:00",
+      "samples": [
+        {
+          "file": "media/r07_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.2,
+              "want_to_try": 7.5,
+              "craft": 8.4,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.53,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-13T13:40:18+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "cat",
+      "template_version": "v2"
+    },
+    {
+      "id": "r08",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still of a screaming tiny grandma: the mouth is a huge wide-open oval filling the lower half of the face, jaw dropped, big pink tongue and teeth showing, eyebrows shot way up, enormous crossed eyes with tiny pupils. A huge angry rooster with its own big silly eyes is clinging on top of the head, squeezing and yanking the face. Frozen mid-scream, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:33:19+00:00",
+      "samples": [
+        {
+          "file": "media/r08_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.6,
+              "want_to_try": 7.5,
+              "craft": 7.6,
+              "prompt_fidelity": 6.5
+            },
+            "hard_fails": [],
+            "mean": 7.05,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.6 < 7.0",
+              "prompt_fidelity 6.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-13T13:40:19+00:00",
+            "fixes": [
+              {
+                "target": "fill:grandma",
+                "replace": "angry rooster",
+                "with": "rooster pecking her nose"
+              }
+            ],
+            "user_override": {
+              "by": "user",
+              "reason": "使用者於本次對話表示：請用krea2，嘗試到可以，或不一定要完全符合，圖像足夠滿意也可以接受。四張盲讀皆講中笑點。",
+              "ai_verdict": "reject",
+              "at": "2026-12-13T13:40:36+00:00"
+            }
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "grandma",
+      "template_version": "v2"
+    },
+    {
+      "id": "r09",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still of a screaming chubby corgi: the mouth is a huge wide-open oval filling the lower half of the face, jaw dropped, big pink tongue and teeth showing, eyebrows shot way up, enormous crossed eyes with tiny pupils. A huge purple octopus with its own big silly eyes is clinging on top of the head, squeezing and yanking the face. Frozen mid-scream, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:34:06+00:00",
+      "samples": [
+        {
+          "file": "media/r09_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi",
+      "template_version": "v2"
+    },
+    {
+      "id": "r10",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still of a screaming terrified corgi: the mouth is a huge wide-open oval filling the lower half of the face, jaw dropped, big pink tongue and teeth showing, eyebrows shot way up, enormous crossed eyes with tiny pupils. A huge purple octopus with its own big silly eyes is clinging on top of the head, squeezing and yanking the face. Frozen mid-scream, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:34:37+00:00",
+      "samples": [
+        {
+          "file": "media/r10_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi",
+      "template_version": "v2"
+    },
+    {
+      "id": "r11",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still of a screaming chubby pink pig: the mouth is a huge wide-open oval filling the lower half of the face, jaw dropped, big pink tongue and teeth showing, eyebrows shot way up, enormous crossed eyes with tiny pupils. A huge purple octopus with its own big silly eyes is clinging on top of the head, squeezing and yanking the face. Frozen mid-scream, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:35:14+00:00",
+      "samples": [
+        {
+          "file": "media/r11_1.png",
+          "review": {
+            "scores": {
+              "wow": 6.8,
+              "want_to_try": 7.5,
+              "craft": 8.1,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.35,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.8 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-13T13:40:16+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "is clinging on top of the head, squeezing and yanking the face",
+                "with": "has latched onto the head and is reaching down into the face, gripping one cheek"
+              }
+            ],
+            "user_override": {
+              "by": "user",
+              "reason": "使用者於本次對話表示：請用krea2，嘗試到可以，或不一定要完全符合，圖像足夠滿意也可以接受。四張盲讀皆講中笑點。",
+              "ai_verdict": "reject",
+              "at": "2026-12-13T13:40:35+00:00"
+            }
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "pig",
+      "template_version": "v2"
+    },
+    {
+      "id": "r12",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still of a screaming chubby pink pig: the mouth is a huge wide-open oval filling the lower half of the face, jaw dropped, big pink tongue and teeth showing, eyebrows shot way up, enormous crossed eyes with tiny pupils. A huge octopus yanking its cheeks with its own big silly eyes is clinging on top of the head, squeezing and yanking the face. Frozen mid-scream, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:37:31+00:00",
+      "samples": [
+        {
+          "file": "media/r12_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "pig",
+      "template_version": "v2"
+    },
+    {
+      "id": "r13",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still of a screaming round-faced grandpa: the mouth is a huge wide-open oval filling the lower half of the face, jaw dropped, big pink tongue and teeth showing, eyebrows shot way up, enormous crossed eyes with tiny pupils. A huge goose biting and pulling his ear with its own big silly eyes is clinging on top of the head, squeezing and yanking the face. Frozen mid-scream, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:37:50+00:00",
+      "samples": [
+        {
+          "file": "media/r13_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandpa",
+      "template_version": "v2"
+    },
+    {
+      "id": "r14",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still of a screaming tiny grandma: the mouth is a huge wide-open oval filling the lower half of the face, jaw dropped, big pink tongue and teeth showing, eyebrows shot way up, enormous crossed eyes with tiny pupils. A huge angry rooster with its own big silly eyes is clinging on top of the head, squeezing and yanking the face. Frozen mid-scream, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:38:09+00:00",
+      "samples": [
+        {
+          "file": "media/r14_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandma",
+      "template_version": "v2"
+    },
+    {
+      "id": "r15",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still of a screaming tiny grandma: the mouth is a huge wide-open oval filling the lower half of the face, jaw dropped, big pink tongue and teeth showing, eyebrows shot way up, enormous crossed eyes with tiny pupils. A huge rooster pecking her nose with its own big silly eyes is clinging on top of the head, squeezing and yanking the face. Frozen mid-scream, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:38:35+00:00",
+      "samples": [
+        {
+          "file": "media/r15_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandma",
+      "template_version": "v2"
+    }
+  ],
+  "master_prompt": "3D animated comedy movie still of a screaming <sitter>: the mouth is a huge wide-open oval filling the lower half of the face, jaw dropped, big pink tongue and teeth showing, eyebrows shot way up, enormous crossed eyes with tiny pupils. A huge <thing> with its own big silly eyes is clinging on top of the head, squeezing and yanking the face. Frozen mid-scream, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark.",
+  "approved": [
+    "media/r07_1.png",
+    "media/r11_1.png",
+    "media/r08_1.png",
+    "media/r06_1.png"
+  ],
+  "copy": {
+    "hook": "😱🐙🐔 GET IT OFF MY HEAD!!",
+    "hashtags": [
+      "#Krea2",
+      "#AIart",
+      "#aiprompt"
+    ],
+    "x_text": "😱🐙🐔 GET IT OFF MY HEAD!!"
+  },
+  "publish": [
+    {
+      "platform": "facebook_profile",
+      "external_id": "30264793106524474",
+      "status": "published",
+      "verified": true,
+      "visibility": "public",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "",
+        "media_count": 5,
+        "audience": "所有人"
+      },
+      "at": "2026-12-13T13:59:26+00:00"
+    },
+    {
+      "platform": "twitter",
+      "external_id": "https://x.com/jaesm14774/status/2132113392832032998",
+      "status": "published",
+      "verified": true,
+      "visibility": "public",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://x.com/jaesm14774/status/2132113392832032998",
+        "media_count": 4,
+        "dropped_media": 0
+      },
+      "at": "2026-12-13T14:00:26+00:00"
+    },
+    {
+      "platform": "fbgroup_3208727879422567",
+      "external_id": "https://www.facebook.com/groups/3208727879422567/posts/4138190246476321/",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/groups/3208727879422567/posts/4138190246476321/",
+        "media_count": 5,
+        "group_id": "3208727879422567",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-13T14:00:51+00:00"
+    },
+    {
+      "platform": "fbgroup_592850912909945",
+      "external_id": "https://www.facebook.com/groups/592850912909945/posts/1552722733589420/",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/groups/592850912909945/posts/1552722733589420/",
+        "media_count": 5,
+        "group_id": "592850912909945",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-13T14:06:15+00:00"
+    },
+    {
+      "platform": "fbgroup_795524902323495",
+      "external_id": "https://www.facebook.com/photo.php?fbid=30264902786513506&set=gm.1485314853344493&type=3",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/photo.php?fbid=30264902786513506&set=gm.1485314853344493&type=3",
+        "media_count": 5,
+        "group_id": "795524902323495",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-13T14:11:40+00:00"
+    },
+    {
+      "platform": "fbgroup_792222238781874",
+      "external_id": "https://www.facebook.com/groups/aiartimagehub/posts/1675353297135426/",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/groups/aiartimagehub/posts/1675353297135426/",
+        "media_count": 5,
+        "group_id": "792222238781874",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-13T14:17:04+00:00"
+    }
+  ],
+  "pack": {
+    "slots": [
+      "sitter",
+      "thing"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "3D animated comedy movie still: a <sitter> making a totally ridiculous panicked face, enormous crossed bulging eyes with tiny pupils, mouth wide open with tongue hanging out, eyebrows shot way up, because a huge <thing> with its own big silly eyes is clinging on top of its head, squeezing and yanking its face. Extreme exaggerated cartoon expression, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark."
+      },
+      {
+        "id": "v2",
+        "template": "3D animated comedy movie still of a screaming <sitter>: the mouth is a huge wide-open oval filling the lower half of the face, jaw dropped, big pink tongue and teeth showing, eyebrows shot way up, enormous crossed eyes with tiny pupils. A huge <thing> with its own big silly eyes is clinging on top of the head, squeezing and yanking the face. Frozen mid-scream, soft detailed textures, bright ultramarine blue studio backdrop, warm orange rim light, centered close-up with the whole face and the whole thing inside the picture. No text, no lettering, no logo, no watermark."
+      }
+    ],
+    "fills": [
+      {
+        "name": "pig",
+        "label": "🐷🐙",
+        "values": {
+          "sitter": "chubby pink pig",
+          "thing": "purple octopus"
+        },
+        "edits": [
+          {
+            "sitter": "chubby pink pig",
+            "thing": "purple octopus"
+          },
+          {
+            "sitter": "chubby pink pig",
+            "thing": "octopus yanking its cheeks"
+          }
+        ]
+      },
+      {
+        "name": "grandpa",
+        "label": "👴🪿",
+        "values": {
+          "sitter": "round-faced grandpa",
+          "thing": "furious goose"
+        },
+        "edits": [
+          {
+            "sitter": "round-faced grandpa",
+            "thing": "furious goose"
+          },
+          {
+            "sitter": "round-faced grandpa",
+            "thing": "goose biting and pulling his ear"
+          }
+        ]
+      },
+      {
+        "name": "cat",
+        "label": "🐱🦀",
+        "values": {
+          "sitter": "fluffy white cat",
+          "thing": "giant red crab"
+        },
+        "edits": []
+      },
+      {
+        "name": "grandma",
+        "label": "👵🐔",
+        "values": {
+          "sitter": "tiny grandma",
+          "thing": "angry rooster"
+        },
+        "edits": [
+          {
+            "sitter": "tiny grandma",
+            "thing": "angry rooster"
+          },
+          {
+            "sitter": "tiny grandma",
+            "thing": "rooster pecking her nose"
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "series": "頭上出大事",
+      "medium": "3D animated comedy movie still",
+      "palette": "bright ultramarine blue studio backdrop",
+      "light": "warm orange rim light",
+      "framing": "centered close-up with the whole face and the whole thing inside the picture",
+      "anchor": "with its own big silly eyes"
+    },
+    "swapped": [
+      {
+        "name": "corgi",
+        "label": "🐶🐙",
+        "values": {
+          "sitter": "terrified corgi",
+          "thing": "purple octopus"
+        },
+        "replaced_by": "pig"
+      }
+    ]
+  },
+  "approved_round": "pack:v2",
+  "approved_variants": [
+    "cat",
+    "pig",
+    "grandma",
+    "grandpa"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r07_1.png",
+        "media/r11_1.png",
+        "media/r08_1.png",
+        "media/r06_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r07_1.png",
+        "media/r11_1.png",
+        "media/r08_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": 52
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "media/r07_1.png",
+        "media/r11_1.png",
+        "media/r08_1.png",
+        "media/r06_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "media/r07_1.png",
+        "media/r11_1.png",
+        "media/r08_1.png",
+        "media/r06_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_795524902323495": {
+      "media": [
+        "media/r07_1.png",
+        "media/r11_1.png",
+        "media/r08_1.png",
+        "media/r06_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_792222238781874": {
+      "media": [
+        "media/r07_1.png",
+        "media/r11_1.png",
+        "media/r08_1.png",
+        "media/r06_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "published",
+    "digest": "e6428fc90bbf",
+    "message_id": 1581667234374484082,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-13T13:40:50+00:00",
+    "by": "844044658216271904",
+    "accepted_at": "2026-12-13T13:58:55+00:00",
+    "at": "2026-12-13T14:17:04+00:00",
+    "receipts": [
+      {
+        "platform": "facebook_profile",
+        "status": "published",
+        "verified": true,
+        "url": null,
+        "error": null,
+        "reason": null,
+        "due": null
+      },
+      {
+        "platform": "twitter",
+        "status": "published",
+        "verified": true,
+        "url": null,
+        "error": null,
+        "reason": null,
+        "due": null
+      },
+      {
+        "platform": "fbgroup_3208727879422567",
+        "status": "published",
+        "verified": false,
+        "url": null,
+        "error": null,
+        "reason": null,
+        "due": null
+      },
+      {
+        "platform": "fbgroup_592850912909945",
+        "status": "published",
+        "verified": false,
+        "url": null,
+        "error": null,
+        "reason": null,
+        "due": null
+      },
+      {
+        "platform": "fbgroup_795524902323495",
+        "status": "published",
+        "verified": false,
+        "url": null,
+        "error": null,
+        "reason": null,
+        "due": null
+      },
+      {
+        "platform": "fbgroup_792222238781874",
+        "status": "published",
+        "verified": false,
+        "url": null,
+        "error": null,
+        "reason": null,
+        "due": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+[
+ {"name":"hippo","label":"🦛🪴","values":{"hider":"hippo","cover":"potted plant"}},
+ {"name":"bear","label":"🐻‍❄️💡","values":{"hider":"polar bear","cover":"floor lamp"}},
+ {"name":"sumo","label":"🤼🧹","values":{"hider":"sumo wrestler","cover":"broom"}},
+ {"name":"giraffe","label":"🦙☂️","values":{"hider":"round fluffy alpaca","cover":"umbrella"}}
+]

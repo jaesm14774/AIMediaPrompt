@@ -1,0 +1,6 @@
+[
+ {"name":"cat","label":"🐈‍⬛🐔","values":{"pet":"black cat","loot":"rubber chicken"}},
+ {"name":"corgi","label":"🐶🩴","values":{"pet":"corgi","loot":"pink slipper"}},
+ {"name":"husky","label":"🐺🧸","values":{"pet":"husky puppy","loot":"teddy bear"}},
+ {"name":"bunny","label":"🐰🥕","values":{"pet":"white bunny","loot":"giant carrot"}}
+]

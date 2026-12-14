@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "title": "起床頭名畫：睡出來的傑作",
+  "created": "2026-12-13T12:19:53+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 6,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "A 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure, centered head-and-shoulders portrait with generous dark space above the head. A round-faced grandpa has just woken up with spectacular bed head: all the hair on top of their own head has been slept into a giant sailing ship made entirely of their own hair, towering and leaning to one side, with messy flyaway strands around its edges. The round-faced grandpa has one eye half closed, a red pillow crease across one cheek and a dead serious noble expression, and clutches a rumpled white pillow against the chest. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T12:20:13+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandpa",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "A 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure, centered head-and-shoulders portrait with generous dark space above the head. A very fluffy white cat has just woken up with spectacular bed head: all the hair on top of their own head has been slept into a giant spiral seashell made entirely of their own hair, towering and leaning to one side, with messy flyaway strands around its edges. The very fluffy white cat has one eye half closed, a red pillow crease across one cheek and a dead serious noble expression, and clutches a rumpled white pillow against the chest. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T12:20:31+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "cat",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "On top of the head of a round-faced grandpa towers a giant sailing ship made entirely of messy slept-on hair, twice as tall as the face, leaning to one side with flyaway strands, instantly readable as a sailing ship. The round-faced grandpa has just woken up, one eye half closed, a red pillow crease on one cheek, a dead serious noble expression, and hugs a rumpled white pillow against the chest. 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. Wide framing, the whole towering hair shape fully inside the picture. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T12:22:23+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandpa",
+      "template_version": "v2"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "On top of the head of a very fluffy white cat towers a giant spiral seashell made entirely of messy slept-on hair, twice as tall as the face, leaning to one side with flyaway strands, instantly readable as a spiral seashell. The very fluffy white cat has just woken up, one eye half closed, a red pillow crease on one cheek, a dead serious noble expression, and hugs a rumpled white pillow against the chest. 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. Wide framing, the whole towering hair shape fully inside the picture. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T12:22:42+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "cat",
+      "template_version": "v2"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "A round-faced grandpa with an enormous bed-head hairstyle: their own hair or fur, same colour, thousands of visible strands, has been slept into the shape of a giant sailing ship, growing straight up out of the scalp, twice as tall as the face, fuzzy and lopsided with flyaways, a soft hair sculpture with only hair texture. The round-faced grandpa has just woken up, one eye half closed, a red pillow crease on one cheek, a dead serious noble expression, and hugs a rumpled white pillow against the chest. 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. Wide framing, the whole towering hair shape fully inside the picture. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T12:23:13+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandpa",
+      "template_version": "v3"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "A very fluffy white cat with an enormous bed-head hairstyle: their own hair or fur, same colour, thousands of visible strands, has been slept into the shape of a giant spiral seashell, growing straight up out of the scalp, twice as tall as the face, fuzzy and lopsided with flyaways, a soft hair sculpture with only hair texture. The very fluffy white cat has just woken up, one eye half closed, a red pillow crease on one cheek, a dead serious noble expression, and hugs a rumpled white pillow against the chest. 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. Wide framing, the whole towering hair shape fully inside the picture. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T12:23:32+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "cat",
+      "template_version": "v3"
+    }
+  ],
+  "master_prompt": "",
+  "approved": [],
+  "copy": {},
+  "publish": [],
+  "pack": {
+    "slots": [
+      "sleeper",
+      "shape"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "A 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure, centered head-and-shoulders portrait with generous dark space above the head. A <sleeper> has just woken up with spectacular bed head: all the hair on top of their own head has been slept into a giant <shape> made entirely of their own hair, towering and leaning to one side, with messy flyaway strands around its edges. The <sleeper> has one eye half closed, a red pillow crease across one cheek and a dead serious noble expression, and clutches a rumpled white pillow against the chest. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. No text, no lettering, no signature, no watermark."
+      },
+      {
+        "id": "v2",
+        "template": "On top of the head of a <sleeper> towers a giant <shape> made entirely of messy slept-on hair, twice as tall as the face, leaning to one side with flyaway strands, instantly readable as a <shape>. The <sleeper> has just woken up, one eye half closed, a red pillow crease on one cheek, a dead serious noble expression, and hugs a rumpled white pillow against the chest. 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. Wide framing, the whole towering hair shape fully inside the picture. No text, no lettering, no signature, no watermark."
+      },
+      {
+        "id": "v3",
+        "template": "A <sleeper> with an enormous bed-head hairstyle: their own hair or fur, same colour, thousands of visible strands, has been slept into the shape of a giant <shape>, growing straight up out of the scalp, twice as tall as the face, fuzzy and lopsided with flyaways, a soft hair sculpture with only hair texture. The <sleeper> has just woken up, one eye half closed, a red pillow crease on one cheek, a dead serious noble expression, and hugs a rumpled white pillow against the chest. 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. Wide framing, the whole towering hair shape fully inside the picture. No text, no lettering, no signature, no watermark."
+      }
+    ],
+    "fills": [
+      {
+        "name": "grandpa",
+        "label": "👴⛵",
+        "values": {
+          "sleeper": "round-faced grandpa",
+          "shape": "sailing ship"
+        },
+        "edits": []
+      },
+      {
+        "name": "cat",
+        "label": "🐱🐚",
+        "values": {
+          "sleeper": "very fluffy white cat",
+          "shape": "spiral seashell"
+        },
+        "edits": []
+      },
+      {
+        "name": "girl",
+        "label": "👧🦢",
+        "values": {
+          "sleeper": "sleepy little girl",
+          "shape": "swan"
+        },
+        "edits": []
+      },
+      {
+        "name": "dog",
+        "label": "🐶🌵",
+        "values": {
+          "sleeper": "shaggy sheepdog",
+          "shape": "cactus"
+        },
+        "edits": []
+      }
+    ],
+    "signature": {
+      "series": "起床頭名畫",
+      "medium": "17th-century Dutch master oil portrait with visible brush strokes and fine craquelure",
+      "palette": "Warm umber, cream linen and deep black with one ultramarine blue accent",
+      "light": "soft window light from the left",
+      "framing": "Wide framing, the whole towering hair shape fully inside the picture",
+      "anchor": "a rumpled white pillow against the chest"
+    }
+  }
+}

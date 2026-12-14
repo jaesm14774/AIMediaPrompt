@@ -13,6 +13,15 @@ description: 每日變現貼文主流程（v4）：選題公式 → 模板 + 4 �
 
 腳本入口：`python scripts/daily_post.py <new|pack-init|pack-version|pack-fill|pack-motion|pack-status|image|video|frames|review|approve|compile|compose|publish|discord|status>`（`PYTHONUTF8=1`）。規則集中在 `scripts/daily/manifest.py`、`pack.py`，不要在 skill 裡另外發明門檻。標準見 `rubric.md`（v4）。
 
+## 使用者要求 2026-12-14：先給他看、只改他指的地方
+
+審核門檻與 Discord 人工審核照下面原規定，不放寬。多加這幾步，讓使用者更早看到、更少重生：
+
+1. 先生 1 張就傳給使用者看（SendUserFile），他點頭或指出要改哪裡，才生其他 3 張。
+2. 他指出哪裡要改，就只改那一處、從現有版本出發。
+3. 審核沒過時，不自行重生、改模板或換題材：停下來，把現有圖和一句原因給使用者，由他決定。
+4. 排程執行（沒有人回覆）時：一個題材、4 張只生一次，全部傳給使用者。過關才送 Discord；沒過就停下來回報。
+
 ## 鐵則
 
 1. **成品是「模板包」**：圖片包＝一個模板（`<空格>`）+ ≥ 4 組填空 + 4 張同公式不同題材的圖；影片包＝圖片包再加一個**影片動作模板**（image-to-video，帶自己的影片填空如 `<action>`）+ **每一組填空各一支片段**（使用者 2026-12-10）。每個變體的 prompt 由「模板 + 填空」機械產生，不手寫（`image --variant`、`video --variant`）。
@@ -22,10 +31,10 @@ description: 每日變現貼文主流程（v4）：選題公式 → 模板 + 4 �
 5. 審核者不是寫 prompt 的人：派 `quality-reviewer` 子代理，用 `reviewer-brief.md`，分數原樣登記。
 6. 對外貼文以 emoji 與英文 prompt 為主，不寫中英對照長文；有出現中文時一律繁體、中文在前，compose 用 OpenCC 檢查簡體。
 7. **對外發布只有一條路：送進 Discord，由 `discord_review_allowed_user_ids` 內的人按「通過並發布」**（使用者 2026-12-08 指示，取代舊的「對話中同意再 submit」）。訊息裡附全部圖片 + FB/X 原文 + 指紋；內容送審後被改過，按鈕自動失效。**你自己不會、也不能按通過**；`publish --mode submit` 只在按鈕回呼裡執行。
-8. **生圖只用兩個模型：gflow `--model nano3` 或本機 `--backend krea`（Krea2），兩個都可以**（使用者 2026-12-10）。一包的全部變體用同一個後端；一個壞了可以整包改用另一個，兩個都壞就停下來回報。**不得改用 nano2／nano21／nano-pro／其他模型。** 影片用 gflow `veo-lite`（i2v），**花 Flow 點數**（2026-12-10 實測報價一支 10 點），起始圖必須先審過才生影片。
+8. **生圖只用兩個模型：gflow `--model nano3` 或本機 `--backend krea`（Krea2），兩個都可以**（使用者 2026-12-10）。一包的全部變體用同一個後端。**gflow 一張都沒生出來（額度用完、逾時等）時，`image` 指令會自動改用 Krea，之後同一篇都走 Krea**（使用者 2026-12-13）；切換後，這篇先前的 nano3 圖（即使已過關）不再算數；看到「整包要用同一個後端」警告，就把列出的變體用 `--backend krea` 重生。Krea 也失敗就停下來回報（它說要重啟 ComfyUI 時照實轉告，不自己重啟）。**不得改用 nano2／nano21／nano-pro／其他模型。** 影片用 gflow `veo-lite`（i2v），**花 Flow 點數**（2026-12-10 實測報價一支 10 點），起始圖必須先審過才生影片。
 9. **所有發布的圖片必須由公開的模板 + 公開的填空逐字產生**，不能私下改 prompt；發布前 `pack-verify` 必須 ok（publish 與送審也會自動檢查）。
 10. **hashtag 必須包含實際使用的模型並排在前 3 個**（krea2-turbo→#Krea2、nano3→#NanoBanana3；影片 veo-lite→#Veo3、omni→#GeminiOmni，影片包兩個模型標籤都要）；compose 會強制檢查。
-11. 生圖失敗不自動重試；不使用已退場模型 `omni-flash` / `veo-fast` / `veo-quality`。
+11. 生圖失敗不自動重試（上面第 8 條的自動改用 Krea 是唯一例外，不要再拿 gflow 重送）；不使用已退場模型 `omni-flash` / `veo-fast` / `veo-quality`。
 
 ## 流程
 

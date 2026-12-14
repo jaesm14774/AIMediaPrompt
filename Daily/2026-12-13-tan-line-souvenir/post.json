@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "title": "夏日紀念品：曬出來的形狀",
+  "created": "2026-12-13T12:10:14+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 4,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "A 1950s gouache travel-poster painting with visible dry brush strokes and paper grain, straight top-down view, one striped beach towel filling the frame. A chubby corgi has just woken from a long sunny nap, half sits up and holds a big crab up right beside their own bare belly. The whole belly, skin or fur, is sunburned bright coral red, except for one huge crisp cream-white tan line in the exact outline of that big crab, same pose and same size, like a missing puzzle piece. The chubby corgi stares down at the pale shape with wide eyes and a dropped jaw. Coral red, turquoise and cream with one sunny yellow accent, hard noon sun from the upper left with crisp short shadows, a small yellow sun umbrella edge in the top right corner. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T12:13:53+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "A 1950s gouache travel-poster painting with visible dry brush strokes and paper grain, straight top-down view, one striped beach towel filling the frame. A chubby corgi sits up from a long sunny nap with a completely bare, fully visible round belly painted solid sunburn coral red. Printed in the middle of that red belly is one huge flat cream-white silhouette shaped exactly like a big crab, a crisp untanned shape with sharp edges. With one arm stretched far out to the side, the chubby corgi holds the real big crab next to the body, away from the belly, and stares down at the white shape with wide eyes and a dropped jaw. Coral red, turquoise and cream with one sunny yellow accent, hard noon sun from the upper left with crisp short shadows, a small yellow sun umbrella edge in the top right corner. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T12:14:24+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi",
+      "template_version": "v2"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "A 1950s gouache travel-poster painting with visible dry brush strokes and paper grain, straight top-down view, one striped beach towel filling the frame. A chubby corgi lies on their back, face up toward the viewer, chin tucked, staring down at their own tummy with huge shocked eyes and a wide open mouth. The big round bare tummy is painted solid sunburn coral red, and printed in the middle of it is one huge flat cream-white silhouette shaped exactly like a big crab, a crisp untanned shape with sharp edges. The real big crab that made the mark sits on the towel right beside them, clearly separate from the body, same pose as the white shape. Coral red, turquoise and cream with one sunny yellow accent, hard noon sun from the upper left with crisp short shadows, a small yellow sun umbrella edge in the top right corner. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T12:14:51+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "corgi",
+      "template_version": "v3"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "A 1950s gouache travel-poster painting with visible dry brush strokes and paper grain, straight top-down view, one striped beach towel filling the frame. A pot-bellied grandpa lies on their back, face up toward the viewer, chin tucked, staring down at their own tummy with huge shocked eyes and a wide open mouth. The big round bare tummy is painted solid sunburn coral red, and printed in the middle of it is one huge flat cream-white silhouette shaped exactly like a stretched-out cat, a crisp untanned shape with sharp edges. The real stretched-out cat that made the mark sits on the towel right beside them, clearly separate from the body, same pose as the white shape. Coral red, turquoise and cream with one sunny yellow accent, hard noon sun from the upper left with crisp short shadows, a small yellow sun umbrella edge in the top right corner. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T12:15:17+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.png",
+          "review": null
+        }
+      ],
+      "passed": null,
+      "variant": "grandpa",
+      "template_version": "v3"
+    }
+  ],
+  "master_prompt": "",
+  "approved": [],
+  "copy": {},
+  "publish": [],
+  "pack": {
+    "slots": [
+      "sleeper",
+      "thing"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "A 1950s gouache travel-poster painting with visible dry brush strokes and paper grain, straight top-down view, one striped beach towel filling the frame. A <sleeper> has just woken from a long sunny nap, half sits up and holds a <thing> up right beside their own bare belly. The whole belly, skin or fur, is sunburned bright coral red, except for one huge crisp cream-white tan line in the exact outline of that <thing>, same pose and same size, like a missing puzzle piece. The <sleeper> stares down at the pale shape with wide eyes and a dropped jaw. Coral red, turquoise and cream with one sunny yellow accent, hard noon sun from the upper left with crisp short shadows, a small yellow sun umbrella edge in the top right corner. No text, no lettering, no signature, no watermark."
+      },
+      {
+        "id": "v2",
+        "template": "A 1950s gouache travel-poster painting with visible dry brush strokes and paper grain, straight top-down view, one striped beach towel filling the frame. A <sleeper> sits up from a long sunny nap with a completely bare, fully visible round belly painted solid sunburn coral red. Printed in the middle of that red belly is one huge flat cream-white silhouette shaped exactly like a <thing>, a crisp untanned shape with sharp edges. With one arm stretched far out to the side, the <sleeper> holds the real <thing> next to the body, away from the belly, and stares down at the white shape with wide eyes and a dropped jaw. Coral red, turquoise and cream with one sunny yellow accent, hard noon sun from the upper left with crisp short shadows, a small yellow sun umbrella edge in the top right corner. No text, no lettering, no signature, no watermark."
+      },
+      {
+        "id": "v3",
+        "template": "A 1950s gouache travel-poster painting with visible dry brush strokes and paper grain, straight top-down view, one striped beach towel filling the frame. A <sleeper> lies on their back, face up toward the viewer, chin tucked, staring down at their own tummy with huge shocked eyes and a wide open mouth. The big round bare tummy is painted solid sunburn coral red, and printed in the middle of it is one huge flat cream-white silhouette shaped exactly like a <thing>, a crisp untanned shape with sharp edges. The real <thing> that made the mark sits on the towel right beside them, clearly separate from the body, same pose as the white shape. Coral red, turquoise and cream with one sunny yellow accent, hard noon sun from the upper left with crisp short shadows, a small yellow sun umbrella edge in the top right corner. No text, no lettering, no signature, no watermark."
+      }
+    ],
+    "fills": [
+      {
+        "name": "grandpa",
+        "label": "👴🐈",
+        "values": {
+          "sleeper": "pot-bellied grandpa",
+          "thing": "stretched-out cat"
+        },
+        "edits": []
+      },
+      {
+        "name": "corgi",
+        "label": "🐶🦀",
+        "values": {
+          "sleeper": "chubby corgi",
+          "thing": "big crab"
+        },
+        "edits": []
+      },
+      {
+        "name": "dad",
+        "label": "🧔⭐",
+        "values": {
+          "sleeper": "big bearded dad",
+          "thing": "giant starfish"
+        },
+        "edits": []
+      },
+      {
+        "name": "grandma",
+        "label": "👵🐙",
+        "values": {
+          "sleeper": "grandma in a swimsuit",
+          "thing": "curly octopus"
+        },
+        "edits": []
+      }
+    ],
+    "signature": {
+      "series": "夏日紀念品",
+      "medium": "1950s gouache travel-poster painting with visible dry brush strokes and paper grain",
+      "palette": "Coral red, turquoise and cream with one sunny yellow accent",
+      "light": "hard noon sun from the upper left with crisp short shadows",
+      "framing": "straight top-down view, one striped beach towel filling the frame",
+      "anchor": "a small yellow sun umbrella edge in the top right corner"
+    }
+  }
+}

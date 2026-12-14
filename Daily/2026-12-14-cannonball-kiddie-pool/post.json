@@ -1,0 +1,540 @@
+{
+  "version": 1,
+  "title": "泳圈水爆彈",
+  "created": "2026-12-14T04:32:45+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 9,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "A 1960s sports-magazine colour photograph with saturated film grain, low wide-angle close view from pool level. A huge round hippo doing a cannonball fills most of the frame, whole body clearly visible in mid-air, knees hugged tight, grinning with joy, bottom just touching the water of a tiny bright red inflatable kiddie pool barely wider than its hips. A towering crown of water explodes upward and behind. In the near foreground a large bride on a lawn chair is hit by one solid sheet of water: hair blasted straight back, drink leaping out of the glass in a single arc, eyes bulging and mouth wide open in shock. Turquoise water, white spray and one cherry red accent, hard noon sun with sparkling backlit droplets. No text, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T04:33:07+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.png",
+          "review": {
+            "scores": {
+              "wow": 5.5,
+              "want_to_try": 5.5,
+              "craft": 5.5,
+              "prompt_fidelity": 4.0
+            },
+            "hard_fails": [],
+            "mean": 5.12,
+            "verdict": "reject",
+            "reasons": [
+              "wow 5.5 < 7.0",
+              "want_to_try 5.5 < 7.5",
+              "craft 5.5 < 7.0",
+              "prompt_fidelity 4.0 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T04:35:00+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "A 1960s sports-magazine colour photograph with saturated film grain, low wide-angle close view from pool level.",
+                "with": "A 1960s sports-magazine colour photograph with saturated film grain, low wide-angle close view from pool level, vintage printed-page look with coarse visible grain, warm rich Kodachrome dyes and soft analog focus, set on a sunny green backyard lawn with a wooden fence behind."
+              },
+              {
+                "target": "template",
+                "replace": "A huge round <jumper> doing a cannonball fills most of the frame, whole body clearly visible in mid-air, knees hugged tight, grinning with joy, bottom just touching the water of a tiny bright red inflatable kiddie pool barely wider than its hips.",
+                "with": "Right in front of the camera, a large <bystander> sits on a lawn chair on the grass, face and chest turned straight toward the viewer, soaked head to toe: hair plastered flat and dripping over the forehead, clothes dark and clinging wet, water streaming off nose and chin, a thick sheet of water crashing down over the head, drink leaping out of the glass, eyes bulging and mouth wide open in a huge shocked yell."
+              },
+              {
+                "target": "template",
+                "replace": "A towering crown of water explodes upward and behind.",
+                "with": "Just behind the chair, a huge round <jumper> doing a cannonball fills the upper half of the frame, whole body clearly visible in mid-air, curled into a ball and seen three-quarter from the side, knees hugged to the chest, head thrown back, laughing with a wide open mouth and happy squinting eyes, bottom plunging into a tiny bright red inflatable kiddie pool barely wider than its hips, the little pool resting on the lawn with green grass all around its rim."
+              },
+              {
+                "target": "template",
+                "replace": "In the near foreground a large <bystander> on a lawn chair is hit by one solid sheet of water: hair blasted straight back, drink leaping out of the glass in a single arc, eyes bulging and mouth wide open in shock.",
+                "with": "A towering crown of water bursts out of the little pool and arcs forward onto the person in the chair."
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "hippo",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "A 1960s sports-magazine colour photograph with saturated film grain, low wide-angle close view from pool level, vintage printed-page look with coarse visible grain, warm rich Kodachrome dyes and soft analog focus, set on a sunny green backyard lawn with a wooden fence behind, on the day a hippo went for a swim. Right in front of the camera, a large bride sits on a lawn chair on the grass, face and chest turned straight toward the viewer, soaked head to toe: hair plastered flat and dripping over the forehead, clothes dark and clinging wet, water streaming off nose and chin, a thick sheet of water crashing down over the head, drink leaping out of the glass, eyes bulging and mouth wide open in a huge shocked yell. Just behind the chair, a huge round hippo doing a cannonball fills the upper half of the frame, whole body clearly visible in mid-air, curled into a ball and seen three-quarter from the side, knees hugged to the chest, head thrown back, laughing with a wide open mouth and happy squinting eyes, bottom plunging into a tiny bright red inflatable kiddie pool barely wider than its hips, the little pool resting on the lawn with green grass all around its rim. A towering crown of water bursts out of the little pool and arcs forward onto the person in the chair. Turquoise water, white spray and one cherry red accent, hard noon sun with sparkling backlit droplets. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T04:59:22+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.5,
+              "want_to_try": 7.5,
+              "craft": 6.5,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.12,
+            "verdict": "reject",
+            "reasons": [
+              "craft 6.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T05:04:02+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "A 1960s sports-magazine colour photograph with saturated film grain, low wide-angle close view from pool level, vintage printed-page look with coarse visible grain, warm rich Kodachrome dyes and soft analog focus",
+                "with": "A full-bleed scan of a 1960s offset-printed sports photograph with large visible halftone dots, heavy clumpy film grain, faded warm Kodachrome dyes and soft analog focus, shot by a camera lying on the grass with a wide lens looking upward, the jumper towering against open sky above the fence line"
+              },
+              {
+                "target": "template",
+                "replace": "bottom plunging into a tiny bright red inflatable kiddie pool barely wider than its hips",
+                "with": "bottom just smashing through the water surface with water exploding from directly under its body, inside a thin single-ring bright red inflatable baby pool so small that its body bulges out past the rim on both sides"
+              },
+              {
+                "target": "template",
+                "replace": "whole body clearly visible in mid-air, curled into a ball",
+                "with": "upper body clearly visible at the instant of impact, folded tightly into a round ball"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "hippo",
+      "template_version": "v2"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "A 1960s sports-magazine colour photograph with saturated film grain, low wide-angle close view from pool level, vintage printed-page look with coarse visible grain, warm rich Kodachrome dyes and soft analog focus, set on a sunny green backyard lawn with a wooden fence behind, on the day a walrus went for a swim. Right in front of the camera, a large grandpa sits on a lawn chair on the grass, face and chest turned straight toward the viewer, soaked head to toe: hair plastered flat and dripping over the forehead, clothes dark and clinging wet, water streaming off nose and chin, a thick sheet of water crashing down over the head, drink leaping out of the glass, eyes bulging and mouth wide open in a huge shocked yell. Just behind the chair, a huge round walrus doing a cannonball fills the upper half of the frame, whole body clearly visible in mid-air, curled into a ball and seen three-quarter from the side, knees hugged to the chest, head thrown back, laughing with a wide open mouth and happy squinting eyes, bottom plunging into a tiny bright red inflatable kiddie pool barely wider than its hips, the little pool resting on the lawn with green grass all around its rim. A towering crown of water bursts out of the little pool and arcs forward onto the person in the chair. Turquoise water, white spray and one cherry red accent, hard noon sun with sparkling backlit droplets. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T05:01:49+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.2,
+              "want_to_try": 7.5,
+              "craft": 6.3,
+              "prompt_fidelity": 6.8
+            },
+            "hard_fails": [],
+            "mean": 6.95,
+            "verdict": "reject",
+            "reasons": [
+              "craft 6.3 < 7.0",
+              "prompt_fidelity 6.8 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T05:04:02+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "A 1960s sports-magazine colour photograph with saturated film grain, low wide-angle close view from pool level, vintage printed-page look with coarse visible grain, warm rich Kodachrome dyes and soft analog focus",
+                "with": "A full-bleed scan of a 1960s offset-printed sports photograph with large visible halftone dots, heavy clumpy film grain, faded warm Kodachrome dyes and soft analog focus, shot by a camera lying on the grass with a wide lens looking upward, the jumper towering against open sky above the fence line"
+              },
+              {
+                "target": "template",
+                "replace": "bottom plunging into a tiny bright red inflatable kiddie pool barely wider than its hips",
+                "with": "bottom just smashing through the water surface with water exploding from directly under its body, inside a thin single-ring bright red inflatable baby pool so small that its body bulges out past the rim on both sides"
+              },
+              {
+                "target": "template",
+                "replace": "A towering crown of water bursts out of the little pool and arcs forward onto the person in the chair.",
+                "with": "A thick, foamy, ragged wall of water bursts up from under the jumper and crashes forward in one unbroken stream onto the person in the chair."
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "walrus",
+      "template_version": "v2"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "A 1960s sports-magazine colour photograph with saturated film grain, low wide-angle close view from pool level, vintage printed-page look with coarse visible grain, warm rich Kodachrome dyes and soft analog focus, set on a sunny green backyard lawn with a wooden fence behind, on the day a panda went for a swim. Right in front of the camera, a large businessman sits on a lawn chair on the grass, face and chest turned straight toward the viewer, soaked head to toe: hair plastered flat and dripping over the forehead, clothes dark and clinging wet, water streaming off nose and chin, a thick sheet of water crashing down over the head, drink leaping out of the glass, eyes bulging and mouth wide open in a huge shocked yell. Just behind the chair, a huge round panda doing a cannonball fills the upper half of the frame, whole body clearly visible in mid-air, curled into a ball and seen three-quarter from the side, knees hugged to the chest, head thrown back, laughing with a wide open mouth and happy squinting eyes, bottom plunging into a tiny bright red inflatable kiddie pool barely wider than its hips, the little pool resting on the lawn with green grass all around its rim. A towering crown of water bursts out of the little pool and arcs forward onto the person in the chair. Turquoise water, white spray and one cherry red accent, hard noon sun with sparkling backlit droplets. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T05:01:49+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.4,
+              "want_to_try": 7.5,
+              "craft": 6.5,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.1,
+            "verdict": "reject",
+            "reasons": [
+              "craft 6.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T05:04:03+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "A 1960s sports-magazine colour photograph with saturated film grain, low wide-angle close view from pool level, vintage printed-page look with coarse visible grain, warm rich Kodachrome dyes and soft analog focus",
+                "with": "A full-bleed scan of a 1960s offset-printed sports photograph with large visible halftone dots, heavy clumpy film grain, faded warm Kodachrome dyes and soft analog focus, shot by a camera lying on the grass with a wide lens looking upward, the jumper towering against open sky above the fence line"
+              },
+              {
+                "target": "template",
+                "replace": "bottom plunging into a tiny bright red inflatable kiddie pool barely wider than its hips",
+                "with": "bottom just smashing through the water surface with water exploding from directly under its body, inside a thin single-ring bright red inflatable baby pool so small that its body bulges out past the rim on both sides"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "panda",
+      "template_version": "v2"
+    },
+    {
+      "id": "r05",
+      "kind": "image",
+      "prompt": "A 1960s sports-magazine colour photograph with saturated film grain, low wide-angle close view from pool level, vintage printed-page look with coarse visible grain, warm rich Kodachrome dyes and soft analog focus, set on a sunny green backyard lawn with a wooden fence behind, on the day a sumo wrestler went for a swim. Right in front of the camera, a large grandma sits on a lawn chair on the grass, face and chest turned straight toward the viewer, soaked head to toe: hair plastered flat and dripping over the forehead, clothes dark and clinging wet, water streaming off nose and chin, a thick sheet of water crashing down over the head, drink leaping out of the glass, eyes bulging and mouth wide open in a huge shocked yell. Just behind the chair, a huge round sumo wrestler doing a cannonball fills the upper half of the frame, whole body clearly visible in mid-air, curled into a ball and seen three-quarter from the side, knees hugged to the chest, head thrown back, laughing with a wide open mouth and happy squinting eyes, bottom plunging into a tiny bright red inflatable kiddie pool barely wider than its hips, the little pool resting on the lawn with green grass all around its rim. A towering crown of water bursts out of the little pool and arcs forward onto the person in the chair. Turquoise water, white spray and one cherry red accent, hard noon sun with sparkling backlit droplets. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T05:01:50+00:00",
+      "samples": [
+        {
+          "file": "media/r05_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 6.7,
+              "want_to_try": 7.5,
+              "craft": 6.5,
+              "prompt_fidelity": 7.2
+            },
+            "hard_fails": [],
+            "mean": 6.97,
+            "verdict": "reject",
+            "reasons": [
+              "wow 6.7 < 7.0",
+              "craft 6.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T05:04:04+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "A 1960s sports-magazine colour photograph with saturated film grain, low wide-angle close view from pool level, vintage printed-page look with coarse visible grain, warm rich Kodachrome dyes and soft analog focus",
+                "with": "A full-bleed scan of a 1960s offset-printed sports photograph with large visible halftone dots, heavy clumpy film grain, faded warm Kodachrome dyes and soft analog focus, shot by a camera lying on the grass with a wide lens looking upward, the jumper towering against open sky above the fence line"
+              },
+              {
+                "target": "template",
+                "replace": "bottom plunging into a tiny bright red inflatable kiddie pool barely wider than its hips",
+                "with": "bottom just smashing through the water surface with water exploding from directly under its body, inside a thin single-ring bright red inflatable baby pool so small that its body bulges out past the rim on both sides"
+              },
+              {
+                "target": "fill:sumo",
+                "replace": "sumo wrestler",
+                "with": "baby elephant"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "sumo",
+      "template_version": "v2"
+    },
+    {
+      "id": "r06",
+      "kind": "image",
+      "prompt": "A full-bleed scan of a 1960s offset-printed sports photograph with large visible halftone dots, heavy clumpy film grain, faded warm Kodachrome dyes and soft analog focus, shot by a camera lying on the grass with a wide lens looking upward, the jumper towering against open sky above the fence line, set on a sunny green backyard lawn with a wooden fence behind, on the day a hippo went for a swim. Right in front of the camera, a large bride sits on a lawn chair on the grass, face and chest turned straight toward the viewer, soaked head to toe: hair plastered flat and dripping over the forehead, clothes dark and clinging wet, water streaming off nose and chin, a thick sheet of water crashing down over the head, drink leaping out of the glass, eyes bulging and mouth wide open in a huge shocked yell. Just behind the chair, a huge round hippo doing a cannonball fills the upper half of the frame, upper body clearly visible at the instant of impact, folded tightly into a round ball and seen three-quarter from the side, knees hugged to the chest, head thrown back, laughing with a wide open mouth and happy squinting eyes, bottom just smashing through the water surface with water exploding from directly under its body, inside a thin single-ring bright red inflatable baby pool so small that its body bulges out past the rim on both sides, the little pool resting on the lawn with green grass all around its rim. A thick, foamy, ragged wall of water bursts up from under the jumper and crashes forward in one unbroken stream onto the person in the chair. Turquoise water, white spray and one cherry red accent, hard noon sun with sparkling backlit droplets. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T05:08:24+00:00",
+      "samples": [
+        {
+          "file": "media/r06_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.3,
+              "want_to_try": 7.5,
+              "craft": 6.2,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.0,
+            "verdict": "reject",
+            "reasons": [
+              "craft 6.2 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T05:10:27+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "A full-bleed scan of a 1960s offset-printed sports photograph with large visible halftone dots, heavy clumpy film grain, faded warm Kodachrome dyes and soft analog focus",
+                "with": "A flat scan of a page from a cheap 1960s sports magazine, the whole picture built from big coarse printed color dots clearly visible across the sky and skin, slightly misaligned red and cyan inks, yellowed paper and washed-out warm dyes"
+              },
+              {
+                "target": "template",
+                "replace": "sits on a lawn chair on the grass",
+                "with": "sits on a lawn chair with the chair legs and both bare feet standing on top of the grass in full view"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "hippo",
+      "template_version": "v3"
+    },
+    {
+      "id": "r07",
+      "kind": "image",
+      "prompt": "A full-bleed scan of a 1960s offset-printed sports photograph with large visible halftone dots, heavy clumpy film grain, faded warm Kodachrome dyes and soft analog focus, shot by a camera lying on the grass with a wide lens looking upward, the jumper towering against open sky above the fence line, set on a sunny green backyard lawn with a wooden fence behind, on the day a walrus went for a swim. Right in front of the camera, a large grandpa sits on a lawn chair on the grass, face and chest turned straight toward the viewer, soaked head to toe: hair plastered flat and dripping over the forehead, clothes dark and clinging wet, water streaming off nose and chin, a thick sheet of water crashing down over the head, drink leaping out of the glass, eyes bulging and mouth wide open in a huge shocked yell. Just behind the chair, a huge round walrus doing a cannonball fills the upper half of the frame, upper body clearly visible at the instant of impact, folded tightly into a round ball and seen three-quarter from the side, knees hugged to the chest, head thrown back, laughing with a wide open mouth and happy squinting eyes, bottom just smashing through the water surface with water exploding from directly under its body, inside a thin single-ring bright red inflatable baby pool so small that its body bulges out past the rim on both sides, the little pool resting on the lawn with green grass all around its rim. A thick, foamy, ragged wall of water bursts up from under the jumper and crashes forward in one unbroken stream onto the person in the chair. Turquoise water, white spray and one cherry red accent, hard noon sun with sparkling backlit droplets. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T05:08:24+00:00",
+      "samples": [
+        {
+          "file": "media/r07_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.4,
+              "want_to_try": 7.5,
+              "craft": 6.5,
+              "prompt_fidelity": 6.8
+            },
+            "hard_fails": [],
+            "mean": 7.05,
+            "verdict": "reject",
+            "reasons": [
+              "craft 6.5 < 7.0",
+              "prompt_fidelity 6.8 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T05:10:29+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "A full-bleed scan of a 1960s offset-printed sports photograph with large visible halftone dots, heavy clumpy film grain, faded warm Kodachrome dyes and soft analog focus",
+                "with": "A flat scan of a page from a cheap 1960s sports magazine, the whole picture built from big coarse printed color dots clearly visible across the sky and skin, slightly misaligned red and cyan inks, yellowed paper and washed-out warm dyes"
+              },
+              {
+                "target": "template",
+                "replace": "bottom just smashing through the water surface with water exploding from directly under its body",
+                "with": "lower half already sunk deep inside the red ring of the pool, water exploding up over the rim all around its hips"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "walrus",
+      "template_version": "v3"
+    },
+    {
+      "id": "r08",
+      "kind": "image",
+      "prompt": "A full-bleed scan of a 1960s offset-printed sports photograph with large visible halftone dots, heavy clumpy film grain, faded warm Kodachrome dyes and soft analog focus, shot by a camera lying on the grass with a wide lens looking upward, the jumper towering against open sky above the fence line, set on a sunny green backyard lawn with a wooden fence behind, on the day a panda went for a swim. Right in front of the camera, a large businessman sits on a lawn chair on the grass, face and chest turned straight toward the viewer, soaked head to toe: hair plastered flat and dripping over the forehead, clothes dark and clinging wet, water streaming off nose and chin, a thick sheet of water crashing down over the head, drink leaping out of the glass, eyes bulging and mouth wide open in a huge shocked yell. Just behind the chair, a huge round panda doing a cannonball fills the upper half of the frame, upper body clearly visible at the instant of impact, folded tightly into a round ball and seen three-quarter from the side, knees hugged to the chest, head thrown back, laughing with a wide open mouth and happy squinting eyes, bottom just smashing through the water surface with water exploding from directly under its body, inside a thin single-ring bright red inflatable baby pool so small that its body bulges out past the rim on both sides, the little pool resting on the lawn with green grass all around its rim. A thick, foamy, ragged wall of water bursts up from under the jumper and crashes forward in one unbroken stream onto the person in the chair. Turquoise water, white spray and one cherry red accent, hard noon sun with sparkling backlit droplets. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T05:08:24+00:00",
+      "samples": [
+        {
+          "file": "media/r08_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.6,
+              "want_to_try": 7.5,
+              "craft": 6.5,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.15,
+            "verdict": "reject",
+            "reasons": [
+              "craft 6.5 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T05:10:29+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "A full-bleed scan of a 1960s offset-printed sports photograph with large visible halftone dots, heavy clumpy film grain, faded warm Kodachrome dyes and soft analog focus",
+                "with": "A flat scan of a page from a cheap 1960s sports magazine, the whole picture built from big coarse printed color dots clearly visible across the sky and skin, slightly misaligned red and cyan inks, yellowed paper and washed-out warm dyes"
+              },
+              {
+                "target": "template",
+                "replace": "bottom just smashing through the water surface with water exploding from directly under its body",
+                "with": "lower half already sunk deep inside the red ring of the pool, water exploding up over the rim all around its hips"
+              },
+              {
+                "target": "template",
+                "replace": "crashes forward in one unbroken stream onto the person in the chair",
+                "with": "breaks directly over the top of the seated person's head, pouring down the face and shoulders"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "panda",
+      "template_version": "v3"
+    },
+    {
+      "id": "r09",
+      "kind": "image",
+      "prompt": "A full-bleed scan of a 1960s offset-printed sports photograph with large visible halftone dots, heavy clumpy film grain, faded warm Kodachrome dyes and soft analog focus, shot by a camera lying on the grass with a wide lens looking upward, the jumper towering against open sky above the fence line, set on a sunny green backyard lawn with a wooden fence behind, on the day a baby elephant went for a swim. Right in front of the camera, a large grandma sits on a lawn chair on the grass, face and chest turned straight toward the viewer, soaked head to toe: hair plastered flat and dripping over the forehead, clothes dark and clinging wet, water streaming off nose and chin, a thick sheet of water crashing down over the head, drink leaping out of the glass, eyes bulging and mouth wide open in a huge shocked yell. Just behind the chair, a huge round baby elephant doing a cannonball fills the upper half of the frame, upper body clearly visible at the instant of impact, folded tightly into a round ball and seen three-quarter from the side, knees hugged to the chest, head thrown back, laughing with a wide open mouth and happy squinting eyes, bottom just smashing through the water surface with water exploding from directly under its body, inside a thin single-ring bright red inflatable baby pool so small that its body bulges out past the rim on both sides, the little pool resting on the lawn with green grass all around its rim. A thick, foamy, ragged wall of water bursts up from under the jumper and crashes forward in one unbroken stream onto the person in the chair. Turquoise water, white spray and one cherry red accent, hard noon sun with sparkling backlit droplets. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T05:08:24+00:00",
+      "samples": [
+        {
+          "file": "media/r09_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.2,
+              "want_to_try": 7.5,
+              "craft": 6.3,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.0,
+            "verdict": "reject",
+            "reasons": [
+              "craft 6.3 < 7.0"
+            ],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T05:10:30+00:00",
+            "fixes": [
+              {
+                "target": "template",
+                "replace": "A full-bleed scan of a 1960s offset-printed sports photograph with large visible halftone dots, heavy clumpy film grain, faded warm Kodachrome dyes and soft analog focus",
+                "with": "A flat scan of a page from a cheap 1960s sports magazine, the whole picture built from big coarse printed color dots clearly visible across the sky and skin, slightly misaligned red and cyan inks, yellowed paper and washed-out warm dyes"
+              },
+              {
+                "target": "template",
+                "replace": "bottom just smashing through the water surface with water exploding from directly under its body",
+                "with": "lower half already sunk deep inside the red ring of the pool, water exploding up over the rim all around its hips"
+              }
+            ]
+          }
+        }
+      ],
+      "passed": false,
+      "variant": "sumo",
+      "template_version": "v3"
+    }
+  ],
+  "master_prompt": "",
+  "approved": [],
+  "copy": {},
+  "publish": [],
+  "pack": {
+    "slots": [
+      "jumper",
+      "bystander"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "A 1960s sports-magazine colour photograph with saturated film grain, low wide-angle close view from pool level. A huge round <jumper> doing a cannonball fills most of the frame, whole body clearly visible in mid-air, knees hugged tight, grinning with joy, bottom just touching the water of a tiny bright red inflatable kiddie pool barely wider than its hips. A towering crown of water explodes upward and behind. In the near foreground a large <bystander> on a lawn chair is hit by one solid sheet of water: hair blasted straight back, drink leaping out of the glass in a single arc, eyes bulging and mouth wide open in shock. Turquoise water, white spray and one cherry red accent, hard noon sun with sparkling backlit droplets. No text, no watermark."
+      },
+      {
+        "id": "v2",
+        "template": "A 1960s sports-magazine colour photograph with saturated film grain, low wide-angle close view from pool level, vintage printed-page look with coarse visible grain, warm rich Kodachrome dyes and soft analog focus, set on a sunny green backyard lawn with a wooden fence behind, on the day a <jumper> went for a swim. Right in front of the camera, a large <bystander> sits on a lawn chair on the grass, face and chest turned straight toward the viewer, soaked head to toe: hair plastered flat and dripping over the forehead, clothes dark and clinging wet, water streaming off nose and chin, a thick sheet of water crashing down over the head, drink leaping out of the glass, eyes bulging and mouth wide open in a huge shocked yell. Just behind the chair, a huge round <jumper> doing a cannonball fills the upper half of the frame, whole body clearly visible in mid-air, curled into a ball and seen three-quarter from the side, knees hugged to the chest, head thrown back, laughing with a wide open mouth and happy squinting eyes, bottom plunging into a tiny bright red inflatable kiddie pool barely wider than its hips, the little pool resting on the lawn with green grass all around its rim. A towering crown of water bursts out of the little pool and arcs forward onto the person in the chair. Turquoise water, white spray and one cherry red accent, hard noon sun with sparkling backlit droplets. No text, no watermark."
+      },
+      {
+        "id": "v3",
+        "template": "A full-bleed scan of a 1960s offset-printed sports photograph with large visible halftone dots, heavy clumpy film grain, faded warm Kodachrome dyes and soft analog focus, shot by a camera lying on the grass with a wide lens looking upward, the jumper towering against open sky above the fence line, set on a sunny green backyard lawn with a wooden fence behind, on the day a <jumper> went for a swim. Right in front of the camera, a large <bystander> sits on a lawn chair on the grass, face and chest turned straight toward the viewer, soaked head to toe: hair plastered flat and dripping over the forehead, clothes dark and clinging wet, water streaming off nose and chin, a thick sheet of water crashing down over the head, drink leaping out of the glass, eyes bulging and mouth wide open in a huge shocked yell. Just behind the chair, a huge round <jumper> doing a cannonball fills the upper half of the frame, upper body clearly visible at the instant of impact, folded tightly into a round ball and seen three-quarter from the side, knees hugged to the chest, head thrown back, laughing with a wide open mouth and happy squinting eyes, bottom just smashing through the water surface with water exploding from directly under its body, inside a thin single-ring bright red inflatable baby pool so small that its body bulges out past the rim on both sides, the little pool resting on the lawn with green grass all around its rim. A thick, foamy, ragged wall of water bursts up from under the jumper and crashes forward in one unbroken stream onto the person in the chair. Turquoise water, white spray and one cherry red accent, hard noon sun with sparkling backlit droplets. No text, no watermark."
+      }
+    ],
+    "fills": [
+      {
+        "name": "hippo",
+        "label": "🦛👰",
+        "values": {
+          "jumper": "hippo",
+          "bystander": "bride"
+        },
+        "edits": []
+      },
+      {
+        "name": "walrus",
+        "label": "🦭👴",
+        "values": {
+          "jumper": "walrus",
+          "bystander": "grandpa"
+        },
+        "edits": []
+      },
+      {
+        "name": "panda",
+        "label": "🐼💼",
+        "values": {
+          "jumper": "panda",
+          "bystander": "businessman"
+        },
+        "edits": []
+      },
+      {
+        "name": "sumo",
+        "label": "🐘👵",
+        "values": {
+          "jumper": "baby elephant",
+          "bystander": "grandma"
+        },
+        "edits": [
+          {
+            "jumper": "sumo wrestler",
+            "bystander": "grandma"
+          }
+        ]
+      }
+    ],
+    "signature": {
+      "series": "泳圈大爆炸",
+      "medium": "1960s offset-printed sports photograph with large visible halftone dots",
+      "palette": "Turquoise water, white spray and one cherry red accent",
+      "light": "hard noon sun with sparkling backlit droplets",
+      "framing": "camera lying on the grass with a wide lens looking upward",
+      "anchor": "bright red inflatable baby pool"
+    }
+  }
+}

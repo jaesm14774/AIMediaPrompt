@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "title": "頭頂大事名畫",
+  "created": "2026-12-13T13:01:12+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 4,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "A very serious chubby corgi wearing one gigantic stack of pancakes as a towering royal hat, three times bigger than the head, balanced on top and tied under the chin with an ultramarine blue ribbon. The chubby corgi glances sideways with dead serious noble pride. White lace ruff collar. 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. Wide framing, the whole towering hat fully inside the picture. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:01:32+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.3,
+              "want_to_try": 7.5,
+              "craft": 8.0,
+              "prompt_fidelity": 7.6
+            },
+            "hard_fails": [],
+            "mean": 7.6,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-13T13:03:49+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "corgi",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "A very serious fluffy white cat wearing one gigantic fried shrimp as a towering royal hat, three times bigger than the head, balanced on top and tied under the chin with an ultramarine blue ribbon. The fluffy white cat glances sideways with dead serious noble pride. White lace ruff collar. 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. Wide framing, the whole towering hat fully inside the picture. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:01:51+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.4,
+              "want_to_try": 7.5,
+              "craft": 7.7,
+              "prompt_fidelity": 7.0
+            },
+            "hard_fails": [],
+            "mean": 7.4,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-13T13:03:50+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "cat",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "A very serious round-faced grandpa wearing one gigantic sailing ship as a towering royal hat, three times bigger than the head, balanced on top and tied under the chin with an ultramarine blue ribbon. The round-faced grandpa glances sideways with dead serious noble pride. White lace ruff collar. 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. Wide framing, the whole towering hat fully inside the picture. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:02:22+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.1,
+              "want_to_try": 7.5,
+              "craft": 7.8,
+              "prompt_fidelity": 7.1
+            },
+            "hard_fails": [],
+            "mean": 7.38,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-13T13:03:50+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "grandpa",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "A very serious tiny grandma wearing one gigantic teapot as a towering royal hat, three times bigger than the head, balanced on top and tied under the chin with an ultramarine blue ribbon. The tiny grandma glances sideways with dead serious noble pride. White lace ruff collar. 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. Wide framing, the whole towering hat fully inside the picture. No text, no lettering, no signature, no watermark.",
+      "model": "krea2-turbo",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-13T13:02:45+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.png",
+          "review": {
+            "scores": {
+              "wow": 7.2,
+              "want_to_try": 7.5,
+              "craft": 8.3,
+              "prompt_fidelity": 7.7
+            },
+            "hard_fails": [],
+            "mean": 7.68,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-13T13:03:51+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "grandma",
+      "template_version": "v1"
+    }
+  ],
+  "master_prompt": "A very serious <sitter> wearing one gigantic <thing> as a towering royal hat, three times bigger than the head, balanced on top and tied under the chin with an ultramarine blue ribbon. The <sitter> glances sideways with dead serious noble pride. White lace ruff collar. 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. Wide framing, the whole towering hat fully inside the picture. No text, no lettering, no signature, no watermark.",
+  "approved": [
+    "media/r02_1.png",
+    "media/r01_1.png",
+    "media/r04_1.png",
+    "media/r03_1.png"
+  ],
+  "copy": {
+    "hook": "👑🍤🥞 Yes, this is my serious face.",
+    "hashtags": [
+      "#Krea2",
+      "#AIart",
+      "#aiprompt"
+    ],
+    "x_text": "👑🍤🥞 Yes, this is my serious face."
+  },
+  "publish": [],
+  "pack": {
+    "slots": [
+      "sitter",
+      "thing"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "A very serious <sitter> wearing one gigantic <thing> as a towering royal hat, three times bigger than the head, balanced on top and tied under the chin with an ultramarine blue ribbon. The <sitter> glances sideways with dead serious noble pride. White lace ruff collar. 17th-century Dutch master oil portrait with visible brush strokes and fine craquelure. Warm umber, cream linen and deep black with one ultramarine blue accent, soft window light from the left, plain black background. Wide framing, the whole towering hat fully inside the picture. No text, no lettering, no signature, no watermark."
+      }
+    ],
+    "fills": [
+      {
+        "name": "corgi",
+        "label": "🐶🥞",
+        "values": {
+          "sitter": "chubby corgi",
+          "thing": "stack of pancakes"
+        },
+        "edits": []
+      },
+      {
+        "name": "cat",
+        "label": "🐱🍤",
+        "values": {
+          "sitter": "fluffy white cat",
+          "thing": "fried shrimp"
+        },
+        "edits": []
+      },
+      {
+        "name": "grandpa",
+        "label": "👴⛵",
+        "values": {
+          "sitter": "round-faced grandpa",
+          "thing": "sailing ship"
+        },
+        "edits": []
+      },
+      {
+        "name": "grandma",
+        "label": "👵🫖",
+        "values": {
+          "sitter": "tiny grandma",
+          "thing": "teapot"
+        },
+        "edits": []
+      }
+    ],
+    "signature": {
+      "series": "頭頂大事名畫",
+      "medium": "17th-century Dutch master oil portrait with visible brush strokes and fine craquelure",
+      "palette": "Warm umber, cream linen and deep black with one ultramarine blue accent",
+      "light": "soft window light from the left",
+      "framing": "Wide framing, the whole towering hat fully inside the picture",
+      "anchor": "an ultramarine blue ribbon"
+    }
+  },
+  "approved_round": "pack:v1",
+  "approved_variants": [
+    "cat",
+    "corgi",
+    "grandma",
+    "grandpa"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r02_1.png",
+        "media/r01_1.png",
+        "media/r04_1.png",
+        "media/r03_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r02_1.png",
+        "media/r01_1.png",
+        "media/r04_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": 61
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "media/r02_1.png",
+        "media/r01_1.png",
+        "media/r04_1.png",
+        "media/r03_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "media/r02_1.png",
+        "media/r01_1.png",
+        "media/r04_1.png",
+        "media/r03_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_795524902323495": {
+      "media": [
+        "media/r02_1.png",
+        "media/r01_1.png",
+        "media/r04_1.png",
+        "media/r03_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_792222238781874": {
+      "media": [
+        "media/r02_1.png",
+        "media/r01_1.png",
+        "media/r04_1.png",
+        "media/r03_1.png",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    }
+  },
+  "review": {
+    "status": "rejected",
+    "digest": "0ae54b5a2382",
+    "message_id": 1581657996570656940,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-13T13:04:09+00:00",
+    "by": "844044658216271904",
+    "reason": "笑點不夠明確，只是把物品放在頭上並不會產生笑點，你要人物表情足夠搞怪，配上不相干但有趣的頭上物品可能會有笑料，但平鋪直敘擺起一起超無聊",
+    "at": "2026-12-13T13:08:15+00:00"
+  }
+}

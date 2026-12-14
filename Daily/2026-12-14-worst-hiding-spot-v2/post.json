@@ -1,0 +1,454 @@
+{
+  "version": 1,
+  "title": "全世界最爛的躲法 v2：同色偽裝",
+  "created": "2026-12-14T10:01:08+00:00",
+  "budget": {
+    "max_images": 48,
+    "max_videos": 1
+  },
+  "spent": {
+    "images": 4,
+    "videos": 0
+  },
+  "rounds": [
+    {
+      "id": "r01",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still in a super cute chibi style: a huge, very chubby hippo with round chibi proportions and big rosy cheeks is playing hide and seek, pressed behind a very skinny potted plant that is entirely the exact same colour and texture as the hippo, like perfect camouflage, yet so thin that almost the whole round body bulges out on both sides. The hippo holds its breath, eyes squeezed shut, cheeks puffed, completely sure it has vanished. Off to one side, the whole little kid in coral red pyjamas stands visible from head to bare feet, arms hanging, head turned toward the hippo with a flat baffled stare and one raised eyebrow, as if to say you are right there. Sunny living room with a plain solid mint-green wall, warm sunny side light, full body centered in the picture. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T10:04:18+00:00",
+      "samples": [
+        {
+          "file": "media/r01_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.0,
+              "want_to_try": 8.2,
+              "craft": 8.4,
+              "prompt_fidelity": 8.8
+            },
+            "hard_fails": [],
+            "mean": 8.35,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T10:04:47+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "hippo",
+      "template_version": "v1"
+    },
+    {
+      "id": "r02",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still in a super cute chibi style: a huge, very chubby polar bear with round chibi proportions and big rosy cheeks is playing hide and seek, pressed behind a very skinny floor lamp that is entirely the exact same colour and texture as the polar bear, like perfect camouflage, yet so thin that almost the whole round body bulges out on both sides. The polar bear holds its breath, eyes squeezed shut, cheeks puffed, completely sure it has vanished. Off to one side, the whole little kid in coral red pyjamas stands visible from head to bare feet, arms hanging, head turned toward the polar bear with a flat baffled stare and one raised eyebrow, as if to say you are right there. Sunny living room with a plain solid mint-green wall, warm sunny side light, full body centered in the picture. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T10:04:18+00:00",
+      "samples": [
+        {
+          "file": "media/r02_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 8.4,
+              "want_to_try": 8.5,
+              "craft": 8.5,
+              "prompt_fidelity": 9.0
+            },
+            "hard_fails": [],
+            "mean": 8.6,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T10:04:48+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "bear",
+      "template_version": "v1"
+    },
+    {
+      "id": "r03",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still in a super cute chibi style: a huge, very chubby sumo wrestler with round chibi proportions and big rosy cheeks is playing hide and seek, pressed behind a very skinny broom that is entirely the exact same colour and texture as the sumo wrestler, like perfect camouflage, yet so thin that almost the whole round body bulges out on both sides. The sumo wrestler holds its breath, eyes squeezed shut, cheeks puffed, completely sure it has vanished. Off to one side, the whole little kid in coral red pyjamas stands visible from head to bare feet, arms hanging, head turned toward the sumo wrestler with a flat baffled stare and one raised eyebrow, as if to say you are right there. Sunny living room with a plain solid mint-green wall, warm sunny side light, full body centered in the picture. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T10:04:18+00:00",
+      "samples": [
+        {
+          "file": "media/r03_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.6,
+              "want_to_try": 7.8,
+              "craft": 8.2,
+              "prompt_fidelity": 7.6
+            },
+            "hard_fails": [],
+            "mean": 7.8,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T10:04:49+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "sumo",
+      "template_version": "v1"
+    },
+    {
+      "id": "r04",
+      "kind": "image",
+      "prompt": "3D animated comedy movie still in a super cute chibi style: a huge, very chubby round fluffy alpaca with round chibi proportions and big rosy cheeks is playing hide and seek, pressed behind a very skinny umbrella that is entirely the exact same colour and texture as the round fluffy alpaca, like perfect camouflage, yet so thin that almost the whole round body bulges out on both sides. The round fluffy alpaca holds its breath, eyes squeezed shut, cheeks puffed, completely sure it has vanished. Off to one side, the whole little kid in coral red pyjamas stands visible from head to bare feet, arms hanging, head turned toward the round fluffy alpaca with a flat baffled stare and one raised eyebrow, as if to say you are right there. Sunny living room with a plain solid mint-green wall, warm sunny side light, full body centered in the picture. No text, no watermark.",
+      "model": "nano3",
+      "aspect": "3:4",
+      "reference": null,
+      "created": "2026-12-14T10:04:19+00:00",
+      "samples": [
+        {
+          "file": "media/r04_1.jpg",
+          "review": {
+            "scores": {
+              "wow": 7.7,
+              "want_to_try": 8.0,
+              "craft": 8.4,
+              "prompt_fidelity": 8.0
+            },
+            "hard_fails": [],
+            "mean": 8.03,
+            "verdict": "pass",
+            "reasons": [],
+            "notes": "",
+            "reviewer": "quality-reviewer",
+            "at": "2026-12-14T10:04:49+00:00",
+            "fixes": []
+          }
+        }
+      ],
+      "passed": true,
+      "variant": "alpaca",
+      "template_version": "v1"
+    }
+  ],
+  "master_prompt": "3D animated comedy movie still in a super cute chibi style: a huge, very chubby <hider> with round chibi proportions and big rosy cheeks is playing hide and seek, pressed behind a very skinny <cover> that is entirely the exact same colour and texture as the <hider>, like perfect camouflage, yet so thin that almost the whole round body bulges out on both sides. The <hider> holds its breath, eyes squeezed shut, cheeks puffed, completely sure it has vanished. Off to one side, the whole little kid in coral red pyjamas stands visible from head to bare feet, arms hanging, head turned toward the <hider> with a flat baffled stare and one raised eyebrow, as if to say you are right there. Sunny living room with a plain solid mint-green wall, warm sunny side light, full body centered in the picture. No text, no watermark.",
+  "approved": [
+    "media/r02_1.jpg",
+    "media/r01_1.jpg",
+    "media/r04_1.jpg",
+    "media/r03_1.jpg"
+  ],
+  "copy": {
+    "hook": "🦛🪴👀 bro thinks he's invisible",
+    "hashtags": [
+      "#NanoBanana3",
+      "#AIart",
+      "#aiprompt"
+    ],
+    "x_text": "🦛🪴👀 bro thinks he's invisible"
+  },
+  "publish": [
+    {
+      "platform": "facebook_profile",
+      "external_id": "30273089412361510",
+      "status": "published",
+      "verified": true,
+      "visibility": "public",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "",
+        "media_count": 5,
+        "audience": "所有人"
+      },
+      "at": "2026-12-14T10:05:48+00:00"
+    },
+    {
+      "platform": "twitter",
+      "external_id": "https://x.com/jaesm14774/status/2132416882317963760",
+      "status": "published",
+      "verified": true,
+      "visibility": "public",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://x.com/jaesm14774/status/2132416882317963760",
+        "media_count": 4,
+        "dropped_media": 0
+      },
+      "at": "2026-12-14T10:06:26+00:00"
+    },
+    {
+      "platform": "fbgroup_3208727879422567",
+      "status": "failed",
+      "verified": false,
+      "error": "HTTPConnectionPool(host='127.0.0.1', port=9225): Max retries exceeded with url: /publish (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=9225): Failed to establish a new connection: [WinError 10055] 因為系統缺乏足夠的緩衝區空間或因為佇列已滿，所以無法在通訊端上執行操作。\"))",
+      "at": "2026-12-14T10:06:26+00:00",
+      "note": "2026-12-14 使用者要求重發。改判依據：NewConnectionError（WinError 10055），連線未建立，請求沒有送到 bridge。"
+    },
+    {
+      "platform": "fbgroup_592850912909945",
+      "external_id": "https://www.facebook.com/groups/592850912909945/posts/1553612896833737/",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/groups/592850912909945/posts/1553612896833737/",
+        "media_count": 5,
+        "group_id": "592850912909945",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-14T10:11:48+00:00"
+    },
+    {
+      "platform": "fbgroup_795524902323495",
+      "external_id": "https://www.facebook.com/photo.php?fbid=30273182489018869&set=gm.1486111306598181&type=3",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/photo.php?fbid=30273182489018869&set=gm.1486111306598181&type=3",
+        "media_count": 5,
+        "group_id": "795524902323495",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-14T10:17:13+00:00"
+    },
+    {
+      "platform": "fbgroup_792222238781874",
+      "external_id": "https://www.facebook.com/groups/aiartimagehub/posts/1676160643721358/",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/groups/aiartimagehub/posts/1676160643721358/",
+        "media_count": 5,
+        "group_id": "792222238781874",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-14T10:22:40+00:00"
+    },
+    {
+      "platform": "fbgroup_3208727879422567",
+      "external_id": "https://www.facebook.com/groups/3208727879422567/posts/4139166749712004/",
+      "status": "published",
+      "verified": false,
+      "visibility": "group",
+      "details": {
+        "delivery": "chrome_cdp",
+        "post_url": "https://www.facebook.com/groups/3208727879422567/posts/4139166749712004/",
+        "media_count": 5,
+        "group_id": "3208727879422567",
+        "note": "Group posts may sit in an admin approval queue; confirm it is visible in the group."
+      },
+      "at": "2026-12-14T10:32:08+00:00"
+    }
+  ],
+  "pack": {
+    "slots": [
+      "hider",
+      "cover"
+    ],
+    "versions": [
+      {
+        "id": "v1",
+        "template": "3D animated comedy movie still in a super cute chibi style: a huge, very chubby <hider> with round chibi proportions and big rosy cheeks is playing hide and seek, pressed behind a very skinny <cover> that is entirely the exact same colour and texture as the <hider>, like perfect camouflage, yet so thin that almost the whole round body bulges out on both sides. The <hider> holds its breath, eyes squeezed shut, cheeks puffed, completely sure it has vanished. Off to one side, the whole little kid in coral red pyjamas stands visible from head to bare feet, arms hanging, head turned toward the <hider> with a flat baffled stare and one raised eyebrow, as if to say you are right there. Sunny living room with a plain solid mint-green wall, warm sunny side light, full body centered in the picture. No text, no watermark."
+      }
+    ],
+    "fills": [
+      {
+        "name": "hippo",
+        "label": "🦛🪴",
+        "values": {
+          "hider": "hippo",
+          "cover": "potted plant"
+        },
+        "edits": []
+      },
+      {
+        "name": "bear",
+        "label": "🐻‍❄️💡",
+        "values": {
+          "hider": "polar bear",
+          "cover": "floor lamp"
+        },
+        "edits": []
+      },
+      {
+        "name": "sumo",
+        "label": "🤼🧹",
+        "values": {
+          "hider": "sumo wrestler",
+          "cover": "broom"
+        },
+        "edits": []
+      },
+      {
+        "name": "alpaca",
+        "label": "🦙☂️",
+        "values": {
+          "hider": "round fluffy alpaca",
+          "cover": "umbrella"
+        },
+        "edits": []
+      }
+    ],
+    "signature": {
+      "series": "世界最爛躲法",
+      "medium": "3D animated comedy movie still in a super cute chibi style",
+      "palette": "plain solid mint-green wall",
+      "light": "warm sunny side light",
+      "framing": "full body centered in the picture",
+      "anchor": "little kid in coral red pyjamas"
+    }
+  },
+  "approved_round": "pack:v1",
+  "approved_variants": [
+    "bear",
+    "hippo",
+    "alpaca",
+    "sumo"
+  ],
+  "composed": {
+    "facebook_profile": {
+      "media": [
+        "media/r02_1.jpg",
+        "media/r01_1.jpg",
+        "media/r04_1.jpg",
+        "media/r03_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "twitter": {
+      "media": [
+        "media/r02_1.jpg",
+        "media/r01_1.jpg",
+        "media/r04_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": 63
+    },
+    "fbgroup_3208727879422567": {
+      "media": [
+        "media/r02_1.jpg",
+        "media/r01_1.jpg",
+        "media/r04_1.jpg",
+        "media/r03_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_592850912909945": {
+      "media": [
+        "media/r02_1.jpg",
+        "media/r01_1.jpg",
+        "media/r04_1.jpg",
+        "media/r03_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_795524902323495": {
+      "media": [
+        "media/r02_1.jpg",
+        "media/r01_1.jpg",
+        "media/r04_1.jpg",
+        "media/r03_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    },
+    "fbgroup_792222238781874": {
+      "media": [
+        "media/r02_1.jpg",
+        "media/r01_1.jpg",
+        "media/r04_1.jpg",
+        "media/r03_1.jpg",
+        "card/prompt_card.png"
+      ],
+      "weight": null
+    }
+  },
+  "repeat_warning": "這幾句跟最近的貼文一模一樣，建議換成自己的話：🦛🪴👀 bro thinks he's invisible",
+  "review": {
+    "status": "published",
+    "digest": "cf712dd31ff8",
+    "message_id": 1581981831371169874,
+    "channel_id": 1329830133506375722,
+    "sent_at": "2026-12-14T10:30:58+00:00",
+    "by": "844044658216271904",
+    "accepted_at": "2026-12-14T10:31:40+00:00",
+    "at": "2026-12-14T10:32:08+00:00",
+    "receipts": [
+      {
+        "platform": "facebook_profile",
+        "status": "skipped",
+        "verified": null,
+        "url": null,
+        "error": null,
+        "reason": "已有 published 收據，拒絕重發",
+        "due": null
+      },
+      {
+        "platform": "twitter",
+        "status": "skipped",
+        "verified": null,
+        "url": null,
+        "error": null,
+        "reason": "已有 published 收據，拒絕重發",
+        "due": null
+      },
+      {
+        "platform": "fbgroup_3208727879422567",
+        "status": "published",
+        "verified": false,
+        "url": null,
+        "error": null,
+        "reason": null,
+        "due": null
+      },
+      {
+        "platform": "fbgroup_592850912909945",
+        "status": "skipped",
+        "verified": null,
+        "url": null,
+        "error": null,
+        "reason": "已有 published 收據，拒絕重發",
+        "due": null
+      },
+      {
+        "platform": "fbgroup_795524902323495",
+        "status": "skipped",
+        "verified": null,
+        "url": null,
+        "error": null,
+        "reason": "已有 published 收據，拒絕重發",
+        "due": null
+      },
+      {
+        "platform": "fbgroup_792222238781874",
+        "status": "skipped",
+        "verified": null,
+        "url": null,
+        "error": null,
+        "reason": "已有 published 收據，拒絕重發",
+        "due": null
+      }
+    ]
+  }
+}

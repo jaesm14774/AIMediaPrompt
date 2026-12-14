@@ -1,0 +1,6 @@
+[
+ {"name":"corgi","label":"🐶🥞","values":{"sitter":"chubby corgi","thing":"stack of pancakes"}},
+ {"name":"cat","label":"🐱🍤","values":{"sitter":"fluffy white cat","thing":"fried shrimp"}},
+ {"name":"grandpa","label":"👴⛵","values":{"sitter":"round-faced grandpa","thing":"sailing ship"}},
+ {"name":"grandma","label":"👵🫖","values":{"sitter":"tiny grandma","thing":"teapot"}}
+]

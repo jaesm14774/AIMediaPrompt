@@ -180,6 +180,11 @@ def review_message(directory: Path) -> dict[str, Any]:
     override_line = "".join(
         f"⚠️ {r['name']}：AI 審核退回，由使用者指名放行（原因：{r['reason'][:120]}）\n"
         for r in (pack.overridden(data) if data.get("pack") else []))
+    # 精緻度提醒與「AI 沒過、交給你決定」（rubric v11：審核不退件，只把還差在哪寫清楚）
+    notes = (data.get("quality_notes") or []) if data.get("pack") else []
+    note_line = "".join(
+        (f"❓ {n['name']}：重抽兩輪仍沒過 AI 審核，送你決定｜{n['note'][:140]}\n" if n.get("needs_your_call")
+         else f"📝 {n['name']}：精緻度還差一點｜{n['note'][:140]}\n") for n in notes)
     sig = pack.signature_of(data) if data.get("pack") else None
     signature_line = (f"🎨 特色｜{sig['series']}：{sig['medium']}；{sig['palette']}；{sig['light']}；{sig['framing']}"[:400] + "\n"
                       if sig else "⚠️ 這包沒有特色卡（舊流程建立）\n" if data.get("pack") else "")
@@ -189,7 +194,7 @@ def review_message(directory: Path) -> dict[str, Any]:
     head = (
         f"**待審｜{data['title']}**　指紋 `{digest}`\n"
         f"{media_line}X 會發 {len(x['media'])} {unit}（{', '.join(x_names)}）。\n"
-        f"{signature_line}{group_lines}{override_line}{warn_line}{skip_line}"
+        f"{signature_line}{note_line}{group_lines}{override_line}{warn_line}{skip_line}"
         f"FB 全文與 X 全文見附檔 `facebook.txt`、`x.txt`（就是將要發出的原文）。\n\n")
     tail = f"按 ✅ 會立刻發到：{targets}；按 ❌ 退回並填原因。內容若在這之後被改過，按鈕會自動失效。"
     preview = f"**X 文案預覽**\n```\n{x['caption'][:700]}\n```\n"

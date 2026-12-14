@@ -109,7 +109,7 @@ def test_a_dropped_comfyui_connection_leaves_no_temp_folder(post, monkeypatch):
 def test_failed_nano3_tries_do_not_use_up_the_krea_redraws(post):
     _pack_post(post)
     name = manifest.load(post)["pack"]["fills"][0]["name"]
-    for _ in range(pack.MAX_TRIES_PER_VARIANT):
+    for _ in range(pack.MAX_BATCHES_PER_VARIANT):
         _pack_round(post, name, hard=["off_prompt"], fixes=FIX)
     data = manifest.load(post)
     for rnd in data["rounds"]:

@@ -32,6 +32,12 @@ DEFAULT_BUDGET = {"max_images": 12, "max_videos": 1}
 #   prompt_fidelity 核心視覺承諾與 LOCK 有沒有兌現
 MINIMUMS = {"wow": 7.0, "want_to_try": 7.5, "craft": 7.0, "prompt_fidelity": 7.0}
 DIMENSIONS = tuple(MINIMUMS)
+# 精緻度（rubric v11，使用者 2026-12-14：要像手繪同人圖那樣精緻，但「審核不能寫太難、一直狂退件」）。
+#   finish  全尺寸看：構圖留白、配色收斂（主色 + 一個重點色）、筆觸/質感一致、邊緣乾淨、光有方向
+# 這是「目標」不是「門檻」：低於 FINISH_TARGET 只會附上一句改進說明，照樣算過關、照樣送 Discord，
+# 由使用者決定。它不進平均、不觸發退件，所以審核者不會為了精緻度一直退。
+FINISH_TARGET = 8.0
+SOFT_TARGETS = {"finish": FINISH_TARGET}
 # 硬傷：出現任何一項直接 reject，不看分數。
 HARD_FAILS = ("anatomy_or_count", "garbled_text", "watermark_or_logo", "off_prompt", "ip_or_real_person")
 
@@ -161,8 +167,11 @@ def score_review(scores: dict[str, float], hard_fails: list[str]) -> dict[str, A
     for d, minimum in MINIMUMS.items():
         if float(scores[d]) < minimum:
             reasons.append(f"{d} {scores[d]} < {minimum}")
+    # 軟目標（finish）只產生提醒，不影響 verdict；舊紀錄沒有 finish 也照常運作
+    below_target = [f"{d} {scores[d]} < {target}" for d, target in SOFT_TARGETS.items()
+                    if d in scores and float(scores[d]) < target]
     return {"scores": scores, "hard_fails": hard_fails, "mean": mean, "verdict": "reject" if reasons else "pass",
-            "reasons": reasons}
+            "reasons": reasons, "below_target": below_target}
 
 
 def validate_fixes(fixes: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
@@ -188,6 +197,8 @@ def record_review(data: dict[str, Any], round_id: str, sample_index: int, scores
         raise ManifestError(f"sample 需在 1-{len(rnd['samples'])}")
     review = score_review(scores, hard_fails)
     review.update({"notes": notes, "reviewer": reviewer, "at": _now(), "fixes": validate_fixes(fixes)})
+    if review["below_target"]:  # 過關但沒到精緻度目標：留一句「還差在哪」給 Discord，不退件
+        review["quality_note"] = notes.strip()[:160] or "；".join(review["below_target"])
     if review["verdict"] == "reject" and not review["fixes"]:
         raise ManifestError("退回的樣本必須附至少一條可執行的 fix（原句→新句）；否則優化沒有方向。")
     rnd["samples"][sample_index - 1]["review"] = review

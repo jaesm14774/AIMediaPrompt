@@ -109,7 +109,7 @@ def test_a_dropped_comfyui_connection_leaves_no_temp_folder(post, monkeypatch):
 def test_failed_nano3_tries_do_not_use_up_the_krea_redraws(post):
     _pack_post(post)
     name = manifest.load(post)["pack"]["fills"][0]["name"]
-    for _ in range(pack.MAX_TRIES_PER_VARIANT):
+    for _ in range(pack.MAX_BATCHES_PER_VARIANT):
         _pack_round(post, name, hard=["off_prompt"], fixes=FIX)
     data = manifest.load(post)
     for rnd in data["rounds"]:
@@ -125,3 +125,35 @@ def test_a_busy_gflow_profile_does_not_switch_to_krea(post, monkeypatch, fake_kr
     with pytest.raises(manifest.ManifestError, match="未改用 Krea"):
         flow.generate_image(post, "a cat", count=1)
     assert not fake_krea and "image_backend" not in manifest.load(post)
+
+
+def test_gflow_makes_candidates_one_image_per_run(post, monkeypatch, fake_krea):
+    """使用者 2026-12-14：4 張候選要一張一張生（本機顯卡 8GB），不是一次要 4 張。"""
+    counts = []
+
+    def ok(argv):
+        from pathlib import Path
+        counts.append(argv[argv.index("--count") + 1])
+        (Path(argv[argv.index("--out") + 1]) / "g.png").write_bytes(b"png")
+        return 0
+
+    monkeypatch.setattr(flow, "_run", ok)
+    rnd = flow.generate_image(post, "a cat", count=4)
+    assert counts == ["1", "1", "1", "1"]
+    assert len(rnd["samples"]) == 4 and len(set(s["file"] for s in rnd["samples"])) == 4
+
+
+def test_gflow_keeps_the_images_it_got_when_a_later_run_fails(post, monkeypatch, fake_krea):
+    runs = []
+
+    def flaky(argv):
+        from pathlib import Path
+        runs.append(argv)
+        if len(runs) <= 2:
+            (Path(argv[argv.index("--out") + 1]) / "g.png").write_bytes(b"png")
+            return 0
+        return 6
+
+    monkeypatch.setattr(flow, "_run", flaky)
+    rnd = flow.generate_image(post, "a cat", count=4)
+    assert len(runs) == 3 and len(rnd["samples"]) == 2 and not fake_krea

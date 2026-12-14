@@ -51,7 +51,7 @@
 | 鍵 | 要決定什麼 | 他按讚的例子 |
 |---|---|---|
 | `series` | 系列名或編號，讓人記得、想收下一集 | 「夢幻貓咪 17」、「金花銀葉 Vol.2」、「極簡紙境系列」 |
-| `medium` | 具體畫材＋1–2 個看得見的表面特徵（不是 photo / illustration） | glazed cobalt porcelain with hairline cracks；layered torn cream paper with soft shadows；vintage storybook watercolor with colored-pencil edges |
+| `medium` | 具體畫材＋1–2 個看得見的表面特徵（不是 photo / illustration；只寫「3D animated comedy movie still」「flash snapshot」這類風格標籤會被 `pack-init` 擋下，要加筆觸、紙紋、顆粒、材質或線條，例如 3D animated movie still with soft subsurface clay-like skin and plush fur） | glazed cobalt porcelain with hairline cracks；layered torn cream paper with soft shadows；vintage storybook watercolor with colored-pencil edges |
 | `palette` | 主色（2–3 個）＋**一個**強調色 | 鈷藍白＋金；奶油色單色世界、只有角色是彩色；青／紅／黑＋金 |
 | `light` | 光的方向、軟硬、色溫 | soft white studio light from above；warm window light from the left |
 | `framing` | 固定的鏡頭、裁切或容器 | 每個角色都裝在打開的牛皮紙禮物盒裡（吉卜力小確幸）；centered three-quarter view, waist-up |

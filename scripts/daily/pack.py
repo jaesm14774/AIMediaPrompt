@@ -8,6 +8,9 @@
   審核者的建議必須指明 target（template / fill:<名稱>）與原句→新句，才能直接落地。
 * 模板最多 MAX_TEMPLATE_VERSIONS 版；用完就放棄這個公式。
 * 包通過 = 目前模板版本下，每個變體至少有一張樣本全過（沒有硬傷、四維都達標）。
+* 每個變體「先生 4 張挑最好的」（PACK_CANDIDATES），最多再一輪精修（REFINE_CANDIDATES 張），
+  之後就停：過關的照常送；沒過關、但沒有硬傷的最佳一張也送 Discord，標明「還差在哪」由使用者決定
+  （pass-with-notes，見 variant_status 的 fallback）。審核不會因為精緻度一直退件、一直重抽。
   「換 4 次填空公式仍成立」本身就是穩定性證明，所以每個變體只需 1 張，不必像單 prompt 要求 2 張。
 * 影片包（選配）= 圖片包通過後，再加一個「影片動作模板」：過關的圖當起始畫面（image-to-video），
   prompt 一樣由模板 + 填空機械產生、公開在貼文裡，不偷加任何字。影片模板可以多帶「影片專屬空格」
@@ -26,8 +29,16 @@ SLOT_RE = re.compile(r"<([a-z][a-z0-9_]{0,30})>")
 MIN_VARIANTS = 4
 MAX_TEMPLATE_VERSIONS = 3
 MAX_FILL_EDITS = 2
-MAX_TRIES_PER_VARIANT = 3  # 同一個 prompt（同模板版本 + 同填空）最多抽幾次
-PACK_IMAGE_BUDGET = 48  # 生圖免費（Flow 與 Krea），上限只是防止無限重抽
+# 生圖輪數上限（使用者 2026-12-14：要精緻，但不要審核一直狂退件）。同一模板版本下，每個變體：
+#   第 1 輪：生 PACK_CANDIDATES 張（一張一張生、共 4 次，見 flow.generate_image），審核者並排看、挑最好的一張評分（不必每張都評）
+#   第 2 輪（選用，最多一次）：精修或修正後再生 REFINE_CANDIDATES 張
+#     - 第 1 輪的最佳張已過關但精緻度沒到 8 → 以它為參考圖（--ref，限 gflow）同一個 prompt 精修
+#     - 第 1 輪全部沒過 → 依審核的 fix 改填空（或原樣）再生
+#   兩輪用完就停，不再重抽：用目前最好的一張送 Discord。
+PACK_CANDIDATES = 4
+REFINE_CANDIDATES = 2
+MAX_BATCHES_PER_VARIANT = 2
+PACK_IMAGE_BUDGET = 48  # 生圖免費（Flow 與 Krea），上限只是防止無限重抽；一版模板最多 4×(4+2)=24 張
 MAX_MOTION_ONLY_SLOTS = 2  # 影片專屬空格上限（影片模板總空格仍受 MAX_SLOTS 限制）
 MAX_MOTION_VERSIONS = 3
 MAX_TRIES_PER_CLIP = 2  # 影片花 Flow 點數：同一起始圖 + 同一 prompt 最多抽兩次
@@ -114,6 +125,17 @@ GENERIC_MEDIUMS = {
     "photorealistic", "photorealistic photo", "illustration", "an illustration", "image", "picture",
     "art", "digital art", "3d render", "render", "cartoon", "anime",
 }
+# 畫材要寫出「看得見的表面」：筆觸、紙紋、顆粒、材質、線條或邊緣處理（2026-12-14）。
+# 只寫風格標籤（"3D animated comedy movie still"、"flash snapshot"）模型會給平均值的成品，
+# 所以至少要有一個下列字根；這是寫模板時的檢查，不是審圖，不會造成重抽。
+SURFACE_CUES = (
+    "stroke", "brush", "grain", "paper", "textur", "ink", "pencil", "crayon", "pastel", "charcoal",
+    "watercolor", "watercolour", "gouache", "oil", "impasto", "craquelure", "halftone", "riso", "screen-print",
+    "screenprint", "linocut", "woodcut", "etching", "engraving", "clay", "plasticine", "felt", "wool", "knit",
+    "fabric", "porcelain", "ceramic", "glaz", "lacquer", "enamel", "resin", "vinyl", "plush", "fur",
+    "subsurface", "matte", "gloss", "satin", "metallic", "chrome", "wood", "paint", "wash", "line",
+    "outline", "cel", "edge", "dots", "speckl", "fiber", "fibre", "canvas", "stipple", "hatch",
+)
 
 
 def _norm(text: str) -> str:
@@ -136,10 +158,12 @@ def check_signature(template: str, signature: Any) -> dict[str, str]:
             raise manifest.ManifestError(f"特色卡 {key} 太長（{len(value)} 字 > {MAX_SIGNATURE_CHARS}）：寫一句關鍵描述就好。")
         if SLOT_RE.search(value):
             raise manifest.ManifestError(f"特色卡 {key} 不可含空格 <…>：特色要寫死，不給讀者換。")
-    if _norm(clean["medium"]) in GENERIC_MEDIUMS or len(clean["medium"].split()) < 3:
+    medium = _norm(clean["medium"])
+    if medium in GENERIC_MEDIUMS or len(clean["medium"].split()) < 3 or not any(c in medium for c in SURFACE_CUES):
         raise manifest.ManifestError(
-            f"畫材「{clean['medium']}」太空泛：要寫出具體媒材與 1–2 個看得見的表面特徵，"
-            "例如 'glazed cobalt-blue porcelain with hairline cracks'、'layered torn cream paper with soft shadows'。")
+            f"畫材「{clean['medium']}」太空泛：要寫出具體媒材與 1–2 個看得見的表面特徵（筆觸、紙紋、顆粒、材質、線條），"
+            "例如 'glazed cobalt-blue porcelain with hairline cracks'、'layered torn cream paper with soft shadows'、"
+            "'3D animated movie still with soft subsurface clay-like skin and plush fur'。")
     body = _norm(template)
     absent = [k for k in SIGNATURE_IN_TEMPLATE if _norm(clean[k]) not in body]
     if absent:
@@ -248,27 +272,47 @@ def variant_rounds(data: dict[str, Any], name: str) -> list[dict[str, Any]]:
             and r.get("template_version") == version and (not krea_only or r["model"] == "krea2-turbo")]
 
 
+def next_batch_size(data: dict[str, Any], name: str) -> int:
+    """這個變體下一輪該生幾張：第 1 輪 PACK_CANDIDATES，第 2 輪 REFINE_CANDIDATES。"""
+    return PACK_CANDIDATES if not variant_rounds(data, name) else REFINE_CANDIDATES
+
+
 def check_can_generate(data: dict[str, Any], name: str, count: int) -> str:
     prompt = variant_prompt(data, name)
     if data["spent"]["images"] + count > data["budget"]["max_images"]:
         raise manifest.ManifestError(
             f"圖片預算用盡：已用 {data['spent']['images']} + {count} > {data['budget']['max_images']}")
-    if variant_status(data, name)["passed"]:
-        raise manifest.ManifestError(f"{name} 在目前模板版本已有過關的樣本，不需要再生成。")
-    same = [r for r in variant_rounds(data, name) if r["prompt"] == prompt]
-    tries = sum(len(r["samples"]) for r in same)
-    if tries + count > MAX_TRIES_PER_VARIANT:
+    batches = variant_rounds(data, name)
+    if len(batches) >= MAX_BATCHES_PER_VARIANT:
         raise manifest.ManifestError(
-            f"{name} 同一個 prompt 已抽 {tries} 張仍未過：請依審核建議改填空或改模板，不要原樣重抽。")
+            f"{name} 在這個模板版本已生成 {len(batches)} 輪：不要原樣重抽。用目前最好的一張送 Discord"
+            "（沒過的會標明還差在哪，由使用者決定）；有硬傷才換題材或改模板。")
+    limit = next_batch_size(data, name)
+    if count > limit:
+        raise manifest.ManifestError(f"{name} 這一輪最多生 {limit} 張（第 1 輪挑 4 選 1，第 2 輪精修 2 張）。")
+    state = variant_status(data, name)
+    if state["passed"] and not state["best"]["review"].get("below_target"):
+        raise manifest.ManifestError(f"{name} 在目前模板版本已有過關且精緻度達標的樣本，不需要再生成。")
     return prompt
 
 
+def _rank(review: dict[str, Any]) -> tuple[float, float]:
+    """挑最好的一張：驚奇 + 精緻度（舊紀錄沒有 finish 就用 craft），同分再看驚奇。"""
+    scores = review["scores"]
+    return (float(scores["wow"]) + float(scores.get("finish", scores["craft"])), float(scores["wow"]))
+
+
 def variant_status(data: dict[str, Any], name: str) -> dict[str, Any]:
-    """目前模板版本、目前填空下，這個變體有沒有過關樣本；回傳最佳樣本。"""
+    """目前模板版本、目前填空下，這個變體有沒有過關樣本；回傳最佳樣本。
+
+    兩輪用完（或預算不夠再生一輪）仍沒有過關的變體，若有「沒有硬傷」的樣本，挑最好的一張當 fallback：
+    照樣送 Discord，標明 AI 覺得還差在哪，由使用者決定（pass-with-notes），不再無限重抽。"""
     prompt = variant_prompt(data, name)
     best = None
+    fallback = None
     reviewed = 0
-    for rnd in variant_rounds(data, name):
+    rounds = variant_rounds(data, name)
+    for rnd in rounds:
         if rnd["prompt"] != prompt:
             continue
         for sample in rnd["samples"]:
@@ -276,10 +320,28 @@ def variant_status(data: dict[str, Any], name: str) -> dict[str, Any]:
             if not review:
                 continue
             reviewed += 1
+            entry = {"file": sample["file"], "review": review, "round": rnd["id"]}
             passed = review["verdict"] == "pass" or bool(review.get("user_override"))  # 使用者指名放行（見 override）
-            if passed and (best is None or review["scores"]["wow"] > best["review"]["scores"]["wow"]):
-                best = {"file": sample["file"], "review": review, "round": rnd["id"]}
-    return {"name": name, "passed": best is not None, "best": best, "reviewed": reviewed}
+            if passed and (best is None or _rank(review) > _rank(best["review"])):
+                best = entry
+            if not review["hard_fails"] and (fallback is None or _rank(review) > _rank(fallback["review"])):
+                fallback = entry
+    out_of_room = data["spent"]["images"] + REFINE_CANDIDATES > data["budget"]["max_images"]
+    exhausted = best is None and (len(rounds) >= MAX_BATCHES_PER_VARIANT or out_of_room)
+    result = {"name": name, "passed": best is not None, "best": best, "reviewed": reviewed,
+              "batches": len(rounds), "exhausted": exhausted}
+    if best:
+        result["pick"] = best
+        result["note"] = best["review"].get("quality_note", "")
+    elif exhausted and fallback:
+        result["pick"] = fallback
+        result["needs_your_call"] = True
+        reasons = "；".join(fallback["review"]["reasons"])
+        result["note"] = (f"AI 審核沒過（{reasons}）" + (f"：{fallback['review']['notes'][:120]}"
+                                                       if fallback["review"].get("notes") else ""))
+    else:
+        result["pick"] = None
+    return result
 
 
 def override(data: dict[str, Any], name: str, round_id: str, sample_index: int, reason: str, *, by: str = "user") -> dict[str, Any]:
@@ -467,7 +529,11 @@ def status(data: dict[str, Any]) -> dict[str, Any]:
     names = [f["name"] for f in _pack(data)["fills"]]
     variants = [variant_status(data, n) for n in names]
     result = {"template_version": current_version(data)["id"], "variants": variants,
-              "passed": all(v["passed"] for v in variants)}
+              "passed": all(v["passed"] for v in variants),
+              # ready：每個變體都有要送的那張（過關的，或兩輪用完的最佳一張）→ 可以送 Discord 給使用者決定
+              "ready": all(v["pick"] for v in variants),
+              "notes": [{"name": v["name"], "note": v["note"], "needs_your_call": bool(v.get("needs_your_call"))}
+                        for v in variants if v.get("note")]}
     if signature_of(data):
         result["signature"] = signature_of(data)
     if is_video(data):
@@ -478,13 +544,16 @@ def status(data: dict[str, Any]) -> dict[str, Any]:
 
 def approve(data: dict[str, Any]) -> list[str]:
     state = status(data)
-    if not state["passed"]:
-        todo = [v["name"] for v in state["variants"] if not v["passed"]]
+    if not state["ready"]:
+        todo = [v["name"] for v in state["variants"] if not v["pick"]]
         note = "（這篇已改用 Krea，只算 --backend krea 的圖）" if data.get("image_backend") == "krea" else ""
-        raise manifest.ManifestError(f"模板包尚未通過：這些變體還沒有過關樣本 {todo}{note}")
-    ranked = sorted(state["variants"], key=lambda v: v["best"]["review"]["scores"]["wow"], reverse=True)
+        raise manifest.ManifestError(
+            f"模板包還不能送審：這些變體既沒有過關樣本、也還沒用完兩輪（或只有硬傷樣本）{todo}{note}")
+    ranked = sorted(state["variants"], key=lambda v: (not v.get("needs_your_call"), v["pick"]["review"]["scores"]["wow"]),
+                    reverse=True)
     data["master_prompt"] = current_version(data)["template"]
-    data["approved"] = [v["best"]["file"] for v in ranked]
+    data["approved"] = [v["pick"]["file"] for v in ranked]
+    data["quality_notes"] = state["notes"]  # 送審訊息會逐條列出（精緻度沒到 8／AI 沒過、交給使用者決定）
     data["approved_round"] = f"pack:{state['template_version']}"
     data["approved_variants"] = [v["name"] for v in ranked]
     data.pop("approved_clips", None)  # 圖換了，影片要重新核准
@@ -500,9 +569,9 @@ def assert_publishable(data: dict[str, Any]) -> None:
     if data["approved_round"] != f"pack:{version['id']}" or data["master_prompt"] != version["template"]:
         raise manifest.ManifestError("核准後模板又被改過：禁止發布，請重新核准。")
     state = status(data)
-    if not state["passed"]:
-        raise manifest.ManifestError("模板包目前不是全數過關：禁止發布。")
-    by_file = {v["best"]["file"]: v["name"] for v in state["variants"]}
+    if not state["ready"]:
+        raise manifest.ManifestError("模板包目前有變體沒有可送的樣本：禁止發布。")
+    by_file = {v["pick"]["file"]: v["name"] for v in state["variants"]}
     for f in data["approved"]:
         if f not in by_file:
             raise manifest.ManifestError(f"{f} 不是目前模板與填空下的過關樣本。")

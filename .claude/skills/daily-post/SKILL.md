@@ -11,7 +11,7 @@ description: 每日變現貼文主流程（v4）：選題公式 → 模板 + 4 �
 
 **方向（使用者 2026-12-10）：受眾是全世界。** 只看圖或影片就懂：幽默、有趣、漂亮、有美感，沒有語言隔閡（Bug Capoo 只是「不靠文字」的比喻，**不做固定角色或吉祥物**）。本頁是 AI media prompt 教學，**圖片 prompt 和影片 prompt 都教**：畫面講笑話，文字只留可複製的模板與填空。Kirby 系列已停止發到個人專案。
 
-腳本入口：`python scripts/daily_post.py <new|pack-init|pack-version|pack-fill|pack-motion|pack-status|image|video|frames|review|approve|compile|compose|publish|discord|status>`（`PYTHONUTF8=1`）。規則集中在 `scripts/daily/manifest.py`、`pack.py`，不要在 skill 裡另外發明門檻。標準見 `rubric.md`（v4）。
+腳本入口：`python scripts/daily_post.py <new|pack-init|pack-version|pack-fill|pack-motion|pack-status|image|video|frames|review|approve|compile|compose|publish|discord|status>`（`PYTHONUTF8=1`）。規則集中在 `scripts/daily/manifest.py`、`pack.py`，不要在 skill 裡另外發明門檻。標準見 `rubric.md`（最新 v11）。
 
 ## 使用者要求 2026-12-14：先給他看、只改他指的地方
 
@@ -20,7 +20,7 @@ description: 每日變現貼文主流程（v4）：選題公式 → 模板 + 4 �
 1. 先生 1 張就傳給使用者看（SendUserFile），他點頭或指出要改哪裡，才生其他 3 張。
 2. 他指出哪裡要改，就只改那一處、從現有版本出發。
 3. 審核沒過時，不自行重生、改模板或換題材：停下來，把現有圖和一句原因給使用者，由他決定。
-4. 排程執行（沒有人回覆）時：一個題材、4 張只生一次，全部傳給使用者。過關才送 Discord；沒過就停下來回報。
+4. 排程執行（沒有人回覆）時：每個變體照 rubric v11 最多兩輪（4 選 1，再精修一輪），全部傳給使用者。兩輪後仍沒過、但沒有硬傷的，照樣送 Discord 並標 ❓ 與原因，由他決定（使用者 2026-12-14 改）；只有硬傷的不送，停下來回報。
 
 ## 鐵則
 
@@ -57,15 +57,20 @@ description: 每日變現貼文主流程（v4）：選題公式 → 模板 + 4 �
 ### 3. 生成 → 審核 → 優化
 **審核分兩段，順序不能顛倒：**
 - **審核只看手機大小**（使用者 2026-12-10：只擋醜、平淡、沒亮點、不吸引人；放大才看得到的不管）：A、B 兩段都給縮圖，`ffmpeg -y -v error -i <原圖> -vf scale=480:-2 <暫存資料夾>/1.jpg`。
+- **精緻度另外看全尺寸**（rubric v11）：B 段同時給原圖路徑，只用來打 `finish`。`finish` 不到 8 只寫 `--notes`，不退件、不重抽到過為止。
 - **A. 無字盲讀**：縮圖放暫存資料夾、命名 `1.jpg`、`2.jpg`（原路徑會透露題材），只給 `quality-reviewer` 圖片路徑與 `reviewer-brief.md` 的「第一段」，不給標題、模板、prompt。
 - **B. 完整評分**：另派一次，依「第二段」給模板與 prompt。A 的盲讀沒講中預期笑點的變體，`wow` 上限 6.5（未過 7.0 即退回），並附模板級或填空級 fix。
 ```
-image <post> --variant <name> --backend gflow --model nano3   # 每個變體 1 張
+image <post> --variant <name> --backend gflow --model nano3   # 第 1 輪：自動生 4 張（一張一張生，共 4 次；4 選 1）
 #   或 image <post> --variant <name> --backend krea            # 整包同一個後端；影片包兩者都要加 --aspect 9:16
-→ A 無字盲讀 → B quality-reviewer 評分（附 fixes）
-→ review <post> --round rNN --sample 1 --scores '{...}' --hard-fail <代碼> --fixes '[{...}]' --reviewer quality-reviewer
-→ 套用 fixes：fill:<名稱> → pack-fill；template → pack-version（全變體重生）
-→ 全部變體過關：approve <post> --pack
+→ A 無字盲讀 → B quality-reviewer 並排挑最好的一張評分（含 finish；沒過的附 fixes）
+→ review <post> --round rNN --sample <挑到的那張> --scores '{...,"finish":7.4}' --hard-fail <代碼> --fixes '[{...}]' --notes '還差在哪' --reviewer quality-reviewer
+→ 最多再一輪（自動 2 張）：
+#   過關但 finish < 8 → image <post> --variant <name> --ref media/rNN_k.png   # 以最佳張精修（只有 gflow；Krea 就原樣再生 2 張）
+#   4 張都沒過 → 套用 fixes（fill:<名稱> → pack-fill；template → pack-version，全變體重生、輪數重算）再生
+→ pack-status 的 ready=true（每個變體都有要送的那張）：approve <post> --pack → 送 Discord
+#   兩輪後仍沒過、沒有硬傷的變體會以最佳張送出，訊息標 ❓ 與原因；精緻度不到 8 的標 📝。使用者決定，不再重抽。
+#   互動時（使用者在線）審核沒過，照上方第 3 點先問他，不自動跑第 2 輪。
 ```
 
 ### 3b. 影片包（每週二、五；圖片包四張全過之後才做）

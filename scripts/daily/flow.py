@@ -119,8 +119,20 @@ def generate_image(directory: Path, prompt: str, *, model: str = "nano3", aspect
     tmp.mkdir(parents=True, exist_ok=True)
     fallback = ""
     if backend == "gflow":
-        code = _run(build_image_argv(prompt, model=model, aspect=aspect, count=count, out_dir=tmp,
-                                     reference=ref_path, project=project or os.getenv("GFLOW_PROJECT", "")))
+        # 一張一張生（使用者 2026-12-14）：4 張候選是 4 次各 1 張，不是一次要 4 張；
+        # 某一次沒產出就停在這裡，只登記已收到的（一張都沒有才走下面的 Krea 備援）。
+        code = 0
+        for i in range(1, count + 1):
+            part = tmp / f"_g{i}"
+            part.mkdir(parents=True, exist_ok=True)
+            code = _run(build_image_argv(prompt, model=model, aspect=aspect, count=1, out_dir=part,
+                                         reference=ref_path, project=project or os.getenv("GFLOW_PROJECT", "")))
+            got = _images_in(part)
+            for src in got:
+                src.replace(tmp / f"g{i}_{src.name}")
+            shutil.rmtree(part, ignore_errors=True)
+            if not got:
+                break
         if not _images_in(tmp):
             if code == GFLOW_SETUP_EXIT:
                 shutil.rmtree(tmp, ignore_errors=True)

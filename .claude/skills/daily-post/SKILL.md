@@ -20,7 +20,7 @@ description: 每日變現貼文主流程（v4）：選題公式 → 模板 + 4 �
 1. 先生 1 張就傳給使用者看（SendUserFile），他點頭或指出要改哪裡，才生其他 3 張。
 2. 他指出哪裡要改，就只改那一處、從現有版本出發。
 3. 審核沒過時，不自行重生、改模板或換題材：停下來，把現有圖和一句原因給使用者，由他決定。
-4. 排程執行（沒有人回覆）時：一個題材、4 張只生一次，全部傳給使用者。過關才送 Discord；沒過就停下來回報。
+4. 排程執行（沒有人回覆）時：每個變體照 rubric v11 最多兩輪（4 選 1，再精修一輪），全部傳給使用者。兩輪後仍沒過、但沒有硬傷的，照樣送 Discord 並標 ❓ 與原因，由他決定（使用者 2026-12-14 改）；只有硬傷的不送，停下來回報。
 
 ## 鐵則
 
@@ -61,7 +61,7 @@ description: 每日變現貼文主流程（v4）：選題公式 → 模板 + 4 �
 - **A. 無字盲讀**：縮圖放暫存資料夾、命名 `1.jpg`、`2.jpg`（原路徑會透露題材），只給 `quality-reviewer` 圖片路徑與 `reviewer-brief.md` 的「第一段」，不給標題、模板、prompt。
 - **B. 完整評分**：另派一次，依「第二段」給模板與 prompt。A 的盲讀沒講中預期笑點的變體，`wow` 上限 6.5（未過 7.0 即退回），並附模板級或填空級 fix。
 ```
-image <post> --variant <name> --backend gflow --model nano3   # 第 1 輪：自動生 4 張（4 選 1）
+image <post> --variant <name> --backend gflow --model nano3   # 第 1 輪：自動生 4 張（一張一張生，共 4 次；4 選 1）
 #   或 image <post> --variant <name> --backend krea            # 整包同一個後端；影片包兩者都要加 --aspect 9:16
 → A 無字盲讀 → B quality-reviewer 並排挑最好的一張評分（含 finish；沒過的附 fixes）
 → review <post> --round rNN --sample <挑到的那張> --scores '{...,"finish":7.4}' --hard-fail <代碼> --fixes '[{...}]' --notes '還差在哪' --reviewer quality-reviewer
@@ -70,8 +70,7 @@ image <post> --variant <name> --backend gflow --model nano3   # 第 1 輪：自�
 #   4 張都沒過 → 套用 fixes（fill:<名稱> → pack-fill；template → pack-version，全變體重生、輪數重算）再生
 → pack-status 的 ready=true（每個變體都有要送的那張）：approve <post> --pack → 送 Discord
 #   兩輪後仍沒過、沒有硬傷的變體會以最佳張送出，訊息標 ❓ 與原因；精緻度不到 8 的標 📝。使用者決定，不再重抽。
-#   與上方「使用者要求 2026-12-14」那一節衝突時，以那一節為準（例：排程執行時沒過就停下來回報，不送 ❓；
-#   互動時審核沒過先問使用者，不自動跑第 2 輪）。
+#   互動時（使用者在線）審核沒過，照上方第 3 點先問他，不自動跑第 2 輪。
 ```
 
 ### 3b. 影片包（每週二、五；圖片包四張全過之後才做）

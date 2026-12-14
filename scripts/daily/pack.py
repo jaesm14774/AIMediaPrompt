@@ -30,7 +30,7 @@ MIN_VARIANTS = 4
 MAX_TEMPLATE_VERSIONS = 3
 MAX_FILL_EDITS = 2
 # 生圖輪數上限（使用者 2026-12-14：要精緻，但不要審核一直狂退件）。同一模板版本下，每個變體：
-#   第 1 輪：一次生 PACK_CANDIDATES 張，審核者並排看、挑最好的一張評分（不必每張都評）
+#   第 1 輪：生 PACK_CANDIDATES 張（一張一張生、共 4 次，見 flow.generate_image），審核者並排看、挑最好的一張評分（不必每張都評）
 #   第 2 輪（選用，最多一次）：精修或修正後再生 REFINE_CANDIDATES 張
 #     - 第 1 輪的最佳張已過關但精緻度沒到 8 → 以它為參考圖（--ref，限 gflow）同一個 prompt 精修
 #     - 第 1 輪全部沒過 → 依審核的 fix 改填空（或原樣）再生

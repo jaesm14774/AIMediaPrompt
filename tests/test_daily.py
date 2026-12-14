@@ -1259,3 +1259,138 @@ def test_cli_pack_init_requires_a_signature_file(capsys):
     with pytest.raises(SystemExit):  # argparse 在碰任何檔案之前就擋下
         daily_post.main(["pack-init", "x", "--template-file", "t", "--fills-file", "f"])
     assert "--signature-file" in capsys.readouterr().err
+
+
+# ---- 精緻度（rubric v11，使用者 2026-12-14：要精緻，但審核不能寫太難、一直狂退件）----
+
+FINE = dict(GOOD, finish=8.5)
+
+
+def _batch(post, name, reviews):
+    """模擬一輪生成 len(reviews) 張，依序登記審核；reviews 的元素是 (scores, hard_fails) 或 None（不評）。"""
+    data = manifest.load(post)
+    prompt = pack.check_can_generate(data, name, len(reviews))
+    n = len(data["rounds"]) + 1
+    files = []
+    for i in range(1, len(reviews) + 1):
+        f = f"media/r{n:02d}_{i}.png"
+        (post / f).write_bytes(b"png")
+        files.append(f)
+    rnd = manifest.add_round(data, kind="image", prompt=prompt, model="krea2-turbo", aspect="3:4", files=files,
+                             extra={"variant": name, "template_version": pack.current_version(data)["id"]})
+    for i, review in enumerate(reviews, 1):
+        if review:
+            scores, hard = review
+            manifest.record_review(data, rnd["id"], i, dict(scores), list(hard), notes="邊緣有點糊", fixes=FIX)
+    manifest.save(post, data)
+    return rnd["id"]
+
+
+def test_finish_below_target_is_a_note_not_a_reject():
+    review = manifest.score_review(dict(GOOD, finish=6.0), [])
+    assert review["verdict"] == "pass"
+    assert review["below_target"] == ["finish 6.0 < 8.0"]
+    assert manifest.score_review(dict(GOOD), [])["below_target"] == []  # 舊紀錄沒有 finish 照常
+
+
+def test_a_passing_sample_below_the_finish_target_carries_the_reviewers_note(post):
+    _pack_post(post)
+    _batch(post, "f1", [(dict(GOOD, finish=7.0), [])])
+    state = pack.variant_status(manifest.load(post), "f1")
+    assert state["passed"] and state["note"] == "邊緣有點糊"
+
+
+def test_first_batch_is_four_candidates_then_at_most_one_refine_of_two(post):
+    _pack_post(post)
+    data = manifest.load(post)
+    assert pack.next_batch_size(data, "f1") == pack.PACK_CANDIDATES == 4
+    with pytest.raises(manifest.ManifestError, match="最多生 4 張"):
+        pack.check_can_generate(data, "f1", 5)
+    # 4 張挑 1：只評最好的那張，它過關但精緻度不到 8 → 可以再精修一輪 2 張
+    _batch(post, "f1", [(dict(GOOD, finish=7.0), []), None, None, None])
+    data = manifest.load(post)
+    assert pack.next_batch_size(data, "f1") == pack.REFINE_CANDIDATES == 2
+    with pytest.raises(manifest.ManifestError, match="最多生 2 張"):
+        pack.check_can_generate(data, "f1", 3)
+    _batch(post, "f1", [(FINE, []), None])
+    data = manifest.load(post)
+    best = pack.variant_status(data, "f1")["best"]
+    assert best["review"]["scores"]["finish"] == 8.5  # 精修過的那張勝出
+    with pytest.raises(manifest.ManifestError, match="不要原樣重抽"):
+        pack.check_can_generate(data, "f1", 1)
+
+
+def test_no_refine_when_the_pick_already_meets_the_finish_target(post):
+    _pack_post(post)
+    _batch(post, "f1", [(FINE, [])])
+    with pytest.raises(manifest.ManifestError, match="精緻度達標"):
+        pack.check_can_generate(manifest.load(post), "f1", 2)
+
+
+def test_after_two_batches_the_best_clean_sample_goes_to_discord_with_a_note(post):
+    _pack_post(post)
+    for name in ("f1", "f2", "f3"):
+        _batch(post, name, [(FINE, [])])
+    weak = dict(GOOD, wow=6.0, finish=7.0)
+    _batch(post, "f4", [(weak, []), (dict(GOOD), ["garbled_text"]), None, None])
+    data = manifest.load(post)
+    assert not pack.status(data)["ready"]  # 還有第 2 輪可用：先不送
+    with pytest.raises(manifest.ManifestError, match="還不能送審"):
+        pack.approve(data)
+    _batch(post, "f4", [(dict(GOOD, wow=6.5, finish=7.5), []), None])
+    data = manifest.load(post)
+    state = pack.status(data)
+    assert state["ready"] and not state["passed"]
+    f4 = next(v for v in state["variants"] if v["name"] == "f4")
+    assert f4["needs_your_call"] and "wow 6.5 < 7.0" in f4["note"]
+    pack.approve(data)
+    assert len(data["approved"]) == 4 and data["approved"][-1] == f4["pick"]["file"]  # 待決定的排最後
+    assert data["quality_notes"] == [{"name": "f4", "note": f4["note"], "needs_your_call": True}]
+    pack.assert_publishable(data)  # 使用者在 Discord 按 ✅ 才會真的發
+
+
+def test_a_variant_with_only_hard_fails_is_never_sent(post):
+    _pack_post(post)
+    for name in ("f1", "f2", "f3"):
+        _batch(post, name, [(FINE, [])])
+    _batch(post, "f4", [(dict(GOOD), ["ip_or_real_person"])])
+    _batch(post, "f4", [(dict(GOOD), ["watermark_or_logo"])])
+    state = pack.status(manifest.load(post))
+    assert not state["ready"]  # 只能換題材或改模板
+
+
+@pytest.mark.parametrize("medium, ok", [
+    ("3D animated comedy movie still", False),          # 只有風格標籤
+    ("1990s flash snapshot", False),
+    ("3D animated movie still with soft subsurface clay-like skin and plush fur", True),
+    ("1970s Kodachrome snapshot with warm film grain", True),
+    ("1950s gouache travel-poster painting with visible dry brush strokes", True),
+])
+def test_medium_must_name_a_visible_surface(post, medium, ok):
+    template = SIG_TEMPLATE.replace("glazed cobalt porcelain figurine with hairline cracks", medium)
+    data = manifest.load(post)
+    signature = {**SIGNATURE, "medium": medium}
+    if ok:
+        pack.init(data, template, _sig_fills(), signature)
+    else:
+        with pytest.raises(manifest.ManifestError, match="太空泛"):
+            pack.init(data, template, _sig_fills(), signature)
+
+
+def test_discord_review_message_lists_finish_notes_and_variants_left_to_the_user(post, tmp_path, monkeypatch):
+    _pack_post(post)
+    _batch(post, "f1", [(dict(GOOD, finish=7.0), [])])
+    for name in ("f2", "f3"):
+        _batch(post, name, [(FINE, [])])
+    weak = dict(GOOD, wow=6.0, finish=7.0)
+    _batch(post, "f4", [(weak, []), None, None, None])
+    _batch(post, "f4", [(weak, []), None])
+    data = manifest.load(post)
+    pack.approve(data)
+    manifest.save(post, data)
+    (post / "copy.json").write_text(json.dumps(_pack_copy(), ensure_ascii=False), encoding="utf-8")
+    compose.compose(post)
+    monkeypatch.setattr(publish, "MEDIAOVERLOAD_ROOT", tmp_path / "mo")
+    content = dr.review_message(post)["content"]
+    assert "📝 f1：精緻度還差一點｜邊緣有點糊" in content
+    assert "❓ f4：重抽兩輪仍沒過 AI 審核，送你決定" in content and "wow 6.0 < 7.0" in content

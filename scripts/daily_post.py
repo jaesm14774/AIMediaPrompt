@@ -57,8 +57,9 @@ def main(argv: list[str] | None = None) -> int:
         if name == "image":
             p.add_argument("-n", "--count", type=int, default=manifest.SAMPLES_PER_ROUND)
             p.add_argument("--backend", choices=["gflow", "krea"], default="gflow")
-            p.add_argument("--ref")
-            p.add_argument("--variant", help="模板包的變體名稱：prompt 由模板+填空產生，不接受手寫")
+            p.add_argument("--ref", help="參考圖（i2i，只有 gflow）；模板包第 2 輪用它以第 1 輪最佳張精修")
+            p.add_argument("--variant", help="模板包的變體名稱：prompt 由模板+填空產生，不接受手寫；"
+                                             "沒給 -n 時第 1 輪生 4 張、第 2 輪生 2 張")
         else:
             p.add_argument("--start-frame")
             p.add_argument("--variant", help="模板包的變體名稱：起始圖與 prompt 由工作區決定")
@@ -197,7 +198,9 @@ def main(argv: list[str] | None = None) -> int:
                 args.prompt = args.prompt_file = None
             rnd = flow.generate_image(
                 directory, "" if args.variant else _prompt(args), model=args.model or "nano3", aspect=args.aspect or flow.DEFAULT_ASPECT,
-                count=1 if args.variant and args.count == manifest.SAMPLES_PER_ROUND else args.count,
+                # 模板包：沒指定 -n 就照輪次決定張數（第 1 輪 4 張挑 1，第 2 輪精修 2 張）
+                count=pack.next_batch_size(data, args.variant) if args.variant and args.count == manifest.SAMPLES_PER_ROUND
+                else args.count,
                 reference=args.ref, project=args.project, backend=args.backend, variant=args.variant)
             print(json.dumps(rnd, ensure_ascii=False, indent=2))
         elif args.cmd == "video":

@@ -97,7 +97,8 @@ def _images_in(folder: Path) -> list[Path]:
 
 def generate_image(directory: Path, prompt: str, *, model: str = "nano3", aspect: str = DEFAULT_ASPECT,
                    count: int = manifest.SAMPLES_PER_ROUND, reference: str | None = None,
-                   project: str = "", backend: str = "gflow", variant: str | None = None) -> dict[str, Any]:
+                   project: str = "", backend: str = "gflow", variant: str | None = None,
+                   import_dir: str | None = None) -> dict[str, Any]:
     data = manifest.load(directory)
     extra: dict[str, Any] = {}
     if variant:  # 模板包：prompt 一律由「模板 + 填空」機械產生，不接受手寫
@@ -118,7 +119,19 @@ def generate_image(directory: Path, prompt: str, *, model: str = "nano3", aspect
     tmp = directory / "media" / f"_{round_id}"
     tmp.mkdir(parents=True, exist_ok=True)
     fallback = ""
-    if backend == "gflow":
+    if import_dir:
+        # 使用者在 Flow 網頁用同一段 prompt 生好的圖（gflow 被擋時的路徑）：只換「圖從哪來」，登記與關卡不變。
+        src_dir = Path(import_dir)
+        if not src_dir.is_dir() or ref_path:
+            shutil.rmtree(tmp, ignore_errors=True)
+            raise manifest.ManifestError("--import-dir 需要是存在的資料夾，且不能和 --ref 併用。")
+        if model != "nano3":
+            shutil.rmtree(tmp, ignore_errors=True)
+            raise manifest.ManifestError("匯入的圖只登記為 nano3（Flow 網頁預設模型）。")
+        for i, src in enumerate(_images_in(src_dir), 1):
+            shutil.copy2(src, tmp / f"w{i}_{src.name}")
+        print(f"[import] 從 {src_dir} 匯入 {len(_images_in(tmp))} 張（Flow 網頁，nano3）", file=sys.stderr)
+    elif backend == "gflow":
         # 一張一張生（使用者 2026-12-14）：4 張候選是 4 次各 1 張，不是一次要 4 張；
         # 某一次沒產出就停在這裡，只登記已收到的（一張都沒有才走下面的 Krea 備援）。
         code = 0
@@ -145,7 +158,7 @@ def generate_image(directory: Path, prompt: str, *, model: str = "nano3", aspect
             print(f"[WARN] {fallback}，改用 Krea。", file=sys.stderr)
             data["image_backend"] = "krea"  # 跟著本次 round 一起存檔；Krea 也失敗就不會記
             backend = "krea"
-    if backend == "krea":
+    if backend == "krea" and not import_dir:
         if ref_path:
             raise manifest.ManifestError("Krea 後端目前只支援文字生圖（不支援 --ref）。")
         from . import krea
@@ -205,8 +218,10 @@ def generate_video(directory: Path, prompt: str, *, start_frame: str, model: str
 
 
 def generate_clip(directory: Path, variant: str, *, model: str = PACK_VIDEO_MODEL, seconds: int = 8,
-                  resolution: str = "720p", project: str = "") -> dict[str, Any]:
-    """模板包影片：過關的圖當起始畫面，prompt = 動作模板 + 填空（逐字，不加料）。"""
+                  resolution: str = "720p", project: str = "", import_file: str | None = None) -> dict[str, Any]:
+    """模板包影片：過關的圖當起始畫面，prompt = 動作模板 + 填空（逐字，不加料）。
+
+    import_file：使用者在 Flow 網頁用同一段 prompt 生好的 mp4（gflow 被擋時的路徑）；預算照算。"""
     from . import pack
     data = manifest.load(directory)
     plan = pack.check_can_generate_clip(data, variant)
@@ -223,7 +238,15 @@ def generate_clip(directory: Path, variant: str, *, model: str = PACK_VIDEO_MODE
     data["pack"].setdefault("clip_attempts", []).append(
         {"variant": variant, "prompt": plan["prompt"], "start_frame": plan["start_frame"]})
     manifest.save(directory, data)
-    code = _run(argv)
+    if import_file:
+        src = Path(import_file)
+        if not src.is_file() or src.suffix.lower() != ".mp4":
+            raise manifest.ManifestError(f"--import-file 需要是存在的 mp4：{src}（已算一次嘗試）")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, target)
+        code = 0
+    else:
+        code = _run(argv)
     if code != 0 or not target.is_file():
         raise manifest.ManifestError(
             f"gflow 影片失敗（exit {code}）；沒有片段可登記，但已算一次嘗試。請用 gflow credits 確認有沒有扣點。")

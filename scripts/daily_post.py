@@ -57,12 +57,16 @@ def main(argv: list[str] | None = None) -> int:
         if name == "image":
             p.add_argument("-n", "--count", type=int, default=manifest.SAMPLES_PER_ROUND)
             p.add_argument("--backend", choices=["gflow", "krea"], default="gflow")
+            p.add_argument("--import-dir", help="匯入使用者在 Flow 網頁（nano3）用同一段 prompt 生好的圖片資料夾；"
+                                                "不呼叫 gflow／Krea，其餘輪數、預算、審核關卡完全相同")
             p.add_argument("--ref", help="參考圖（i2i，只有 gflow）；模板包第 2 輪用它以第 1 輪最佳張精修")
             p.add_argument("--variant", help="模板包的變體名稱：prompt 由模板+填空產生，不接受手寫；"
                                              "沒給 -n 時第 1 輪生 4 張、第 2 輪生 2 張")
         else:
             p.add_argument("--start-frame")
             p.add_argument("--variant", help="模板包的變體名稱：起始圖與 prompt 由工作區決定")
+            p.add_argument("--import-file", help="匯入使用者在 Flow 網頁用同一段 prompt（veo-lite i2v）生好的 mp4；"
+                                                 "不呼叫 gflow，預算與審核關卡完全相同")
             p.add_argument("--seconds", type=int, default=8)
             p.add_argument("--resolution", help="只有 omni 有效；模板包預設 720p，其他 360p")
 
@@ -201,13 +205,14 @@ def main(argv: list[str] | None = None) -> int:
                 # 模板包：沒指定 -n 就照輪次決定張數（第 1 輪 4 張挑 1，第 2 輪精修 2 張）
                 count=pack.next_batch_size(data, args.variant) if args.variant and args.count == manifest.SAMPLES_PER_ROUND
                 else args.count,
-                reference=args.ref, project=args.project, backend=args.backend, variant=args.variant)
+                reference=args.ref, project=args.project, backend=args.backend, variant=args.variant,
+                import_dir=args.import_dir)
             print(json.dumps(rnd, ensure_ascii=False, indent=2))
         elif args.cmd == "video":
             if args.variant:
                 rnd = flow.generate_clip(
                     directory, args.variant, model=args.model or flow.PACK_VIDEO_MODEL, seconds=args.seconds,
-                    resolution=args.resolution or "720p", project=args.project)
+                    resolution=args.resolution or "720p", project=args.project, import_file=args.import_file)
             else:
                 if not args.start_frame:
                     raise manifest.ManifestError("需要 --variant（模板包）或 --start-frame")

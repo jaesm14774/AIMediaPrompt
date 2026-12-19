@@ -67,6 +67,19 @@
 - 改寫前：`Funny bright photo of a home-made police evidence press conference in a sunny living room … cheerful colours, no text.`（沒有畫材、沒有配色規則、光線交給模型）
 - 改寫後特色卡：`{"series": "客廳刑事組", "medium": "1990s flash-lit 35mm snapshot with soft grain", "palette": "beige carpet, wood paneling and one police-blue accent", "light": "harsh on-camera flash with hard shadows on the wall", "framing": "straight-on wide shot at table height, evidence table across the lower third", "anchor": "a folding table with evidence tags and a tiny microphone stand"}`
 
+## 風格配方 → 模板（2026-12-18）
+
+每天的風格與版型從 `data/inspiration/styles.json` 挑（簡報 3b、3c），完整做法見 `style-bible.md`。寫進模板時：
+
+- **`medium`／`palette`／`light` 逐字用配方的句子**（放在「材質與光」「鏡頭與色調」兩段），簡報靠 `medium` 認出你用了哪個風格；`framing`：構圖可換的配方用 3c 版型的 `framing` 取代（版型是範本，可微調或自創；鎖定構圖的配方照配方的）；`anchor` 依概念微調，仍要逐字寫進模板。
+- **字數預算（英文字數）**：配方五項合計約 57–79 個英文字（平均 69），模板上限約 200 字、目標 150 字內（這是寫作準則，程式不檢查），所以主體、笑點、動作與 LOCK 只剩約 80–130 字。版型的 `framing` 是取代配方的 `framing`（字數相近，不是另外加）；要縮就縮 `anchor`，不要縮 `medium`（那是風格的本體）。
+- **重點色 = 笑點**：配方 `palette` 的那一個重點色，指給「原因物」或主角，不要落在背景。（已發布的紅傘、黃色派對帽、霓虹綠光帶、朱紅火焰都是這樣。）
+- **收尾裝置寫成具體的非文字物件**（紙邊、柔邊暈開、細金邊框、套印記號）。LOCK 一律寫 no text anywhere，並避開配方 `avoid` 點名的位置（招牌、包裝、標籤）。
+- **避免沒有設計的置中大頭照**：挑一個 3c 版型的 `framing`（範本，可微調或自創；鎖定構圖的配方用自己的）。四張共用同一個 `framing`，相機位置相同本來就是公式；要有變化放在空格（主體、動作），不靠換構圖。
+- **加強構圖用攝影語彙或明寫比例，不要只加形容詞**（版型試做，2026-12-19）：`huge` 只被畫成主角的 1.3 倍、`tilted horizon` 被畫成水平；改用 `bigger than its body`、`Dutch angle` 這類具體說法較可能有效（這兩個改寫尚未驗證，見版型的 `framing_alt`）。配方裡的具體光源（例如左邊窗光）會被畫成亮窗搶焦點，小事要讓主角比它亮；主角很小的版型，紅色物件要夠大或帶光暈，縮圖上的小紅點會消失（見 `style-bible.md` 第五節）。
+- **完成度句（選用、未驗證）**：`one named key light with soft atmosphere, fine detail only around the subject and calm simplified shapes elsewhere`（約 19 個英文字，放在 LOCK 前）。先生 1 張，比較加與不加；字數緊就不加，不要為了它砍 `medium`。
+- **影片的跨媒材公式**（未驗證，見 `style-bible.md` 十二）：起始圖就是「畫」，影片只寫一個動作與它的後果，頭尾不同、鏡頭固定。
+
 ## 可替換模板（讓讀者收藏後能套用）
 
 寫完 master prompt 後，抽出 2-3 個變數做成模板的 `<空格>`：

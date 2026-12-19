@@ -141,6 +141,21 @@ def pick_least_used(items: List[Dict], corpus: List[Dict], rng: random.Random, k
     return chosen
 
 
+def _style_section(today: date) -> List[str]:
+    """風格輪替（3b）與版型（3c）段落（data/inspiration/styles.json）；讀不到就各留一行說明，不讓整份簡報壞掉。"""
+    try:
+        from daily import styles
+        posts = _daily_posts()
+        lines = styles.render_section(posts, today)
+    except Exception as exc:  # noqa: BLE001 - 簡報是輔助工具，任何失敗都只提示
+        return ["## 3b. 風格輪替 / Style rotation", "", f"- 風格庫讀取失敗：{exc}", ""]
+    try:
+        lines += styles.render_layout_section(posts, today)
+    except Exception as exc:  # noqa: BLE001
+        lines += ["## 3c. 版型 / Layout", "", f"- 版型庫讀取失敗：{exc}", ""]
+    return lines
+
+
 def build(today: date, seeds: int, lookahead: int) -> str:
     axes = load("axes.json")
     corpus = prompt_corpus()
@@ -192,6 +207,8 @@ def build(today: date, seeds: int, lookahead: int) -> str:
     L.append("")
     L.append("> 種子只是起手式：每組要再追問「第二層是什麼」，並通過 skill 內的 Imitation Bait Test。")
     L.append("")
+
+    L += _style_section(today)
 
     L += ["## 4. 你的收件匣 / Inbox（research/inbox/，近 14 天）", ""]
     L += [f"- {x}" for x in inbox_items(today)] or ["- 空。看到有感的 Reel/貼文/新聞，丟一個 .md 到 `research/inbox/`（一行連結＋一句為什麼有感）即可。"]

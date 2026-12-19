@@ -92,7 +92,7 @@ image <post> --variant <name> --backend gflow --model nano3   # 第 1 輪：自�
 - **原創性（2026-12-12）**：Meta 會降觸及「重複、微改」的內容，同一段話貼五個地方最容易被判成重複。`compose` 會擋：
   - `hook` 與社團開頭不能英文先講；中文或 emoji 先講（個人頁 `hook` 用 emoji 起頭時，後面可接那句很短的英文反應；社團開頭的英文字母超過一半就退回），英文 Prompt 留在模板區和最後一張卡。
   - `my_take`（選填）：使用者自己的一句話，排在 hook 下面。只用使用者說過的話或他當天的反應；沒有就不寫，**不要替他編**。
-  - `group_hooks`（選填）：四個社團各一行不同的開頭（換掉第一行，模板、填空、圖片不變，Group C 要的完整 Prompt 仍在內文）。寫了就四個都要寫、彼此不同、也不同於個人頁 hook。沒寫時社團照舊用個人頁全文。
+  - `group_hooks`（選填）：每個社團各一行不同的開頭（換掉第一行，模板、填空、圖片不變，完整 Prompt 仍在內文；key 用 `config/daily_groups.json` 的 short）。寫了就每個社團都要寫、彼此不同、也不同於個人頁 hook。沒寫時社團照舊用個人頁全文。
   - 範本空話（`compose.BANNED_PHRASES`，例如「不看後悔」「史上最強」）出現就退回。
   - 跟最近 5 則貼文一字不差的 hook／cta 句子不擋，但會寫進審核訊息提醒換掉。
 - **不用投票式、「留言 X 才給」、按讚分享換東西的 CTA**：Meta 內容營利政策把這類互動誘餌列為不可營利（<https://www.facebook.com/business/help/1348682518563619>）。預設不放 `cta`。
@@ -111,7 +111,7 @@ python scripts/daily_post.py discord send --send <post>      # 送審後結束�
 - 重啟後 `discord serve` 會把 `post.json` 裡 `review.status=pending` 的貼文按鈕重新掛上，晚按也有效。
 - **被退回且附原因時，直接重做重送（2026-12-09 起）**：使用者在 Discord 按 ❌ 並填原因後，不必再問，直接依原因重做：新工作區 `<原 slug>-v2`（同公式改寫或換公式），走第 2–5 步重新審核、送審。原貼文的 rejected 紀錄保留；同一個原貼文最多重做 2 次，第 3 次仍被退回就停下來請使用者決定方向。退回沒附原因時不重做。重做版同樣只由使用者按「通過並發布」發布。
 - 收據寫入 `post.json` 與 `Daily/ledger.jsonl`；`unconfirmed` 要人工到帳號確認，絕不重發。
-- **社團（2026-12-10 起社團規則改了）**：`compose` 會一併產出社團版（`out/group.txt`）。四個社團（Group A、Group B、Group C、Group D）與個人專頁發**同一份內容**：同樣的 FB 長文（Prompt 模板直接放內文）、同樣的圖片與順序（Prompt 卡最後一張）；只有 X 用短文。社團清單與 id 在 `publish.GROUPS`（檔名安全的平台鍵 `fbgroup_<id>`，各自獨立收據）；舊貼文沒有社團版時只發個人頁與 X。**已經發出過的貼文不補發社團**（使用者 2026-12-10）：事後 `compose-groups` 或新增社團都不會送出，只有當批試過但失敗的社團能重試；因每日上限延後、或批次中途中斷而沒輪到的也不補。社團之間隔 `GROUP_GAP_SECONDS`（5 分鐘），每個社團一天最多 2 則。**個人頁先發、社團隔幾小時（選用，預設關閉）**：設 `DAILY_GROUP_STAGGER_HOURS=3` 後，按 ✅ 當下只發個人頁與 X，四個社團記成排程（每個晚 3 小時），由排程器每 15 分鐘跑一次 `python scripts/daily_post.py publish-due` 送出；只發同一次 Discord 核准、內容指紋沒變的版本，過期超過 24 小時就放棄（不補發）。**要先把 `publish-due` 排進工作排程器再打開**，否則社團永遠不會發。有 `group_hooks` 時各社團的全文在 `out/fbgroup_<id>.txt`，審核附檔是合併的 `groups_review.txt`。**不得在文案放連結或宣傳**（社團都禁止；compose 會擋網址）。社團發文橋接在 mediaoverload（`facebook_group` + 數字 group_id），改了橋接要重啟。社團是主要觀眾來源（2026-12-10 實測約九成瀏覽）；**社團最多就這四個，不要再加**（使用者 2026-12-10：再多會被降觸及）；版規見 `Daily/groups.md`。Group C、Group D 尚未實際發過：第一則貼文送審前先跑 `publish <post> --mode check`。
+- **社團（2026-12-10 起社團規則改了）**：`compose` 會一併產出社團版（`out/group.txt`）。社團（清單在本機 `config/daily_groups.json`，不進 git）與個人專頁發**同一份內容**：同樣的 FB 長文（Prompt 模板直接放內文）、同樣的圖片與順序（Prompt 卡最後一張）；只有 X 用短文。社團清單與 id 由 `publish.load_groups()` 讀本機設定檔（檔名安全的平台鍵 `fbgroup_<id>`，各自獨立收據）；舊貼文沒有社團版時只發個人頁與 X。**已經發出過的貼文不補發社團**（使用者 2026-12-10）：事後 `compose-groups` 或新增社團都不會送出，只有當批試過但失敗的社團能重試；因每日上限延後、或批次中途中斷而沒輪到的也不補。社團之間隔 `GROUP_GAP_SECONDS`（5 分鐘），每個社團一天最多 2 則。**個人頁先發、社團隔幾小時（選用，預設關閉）**：設 `DAILY_GROUP_STAGGER_HOURS=3` 後，按 ✅ 當下只發個人頁與 X，四個社團記成排程（每個晚 3 小時），由排程器每 15 分鐘跑一次 `python scripts/daily_post.py publish-due` 送出；只發同一次 Discord 核准、內容指紋沒變的版本，過期超過 24 小時就放棄（不補發）。**要先把 `publish-due` 排進工作排程器再打開**，否則社團永遠不會發。有 `group_hooks` 時各社團的全文在 `out/fbgroup_<id>.txt`，審核附檔是合併的 `groups_review.txt`。**不得在文案放連結或宣傳**（社團都禁止；compose 會擋網址）。社團發文橋接在 mediaoverload（`facebook_group` + 數字 group_id），改了橋接要重啟。社團是主要觀眾來源（2026-12-10 實測約九成瀏覽）；**社團最多就這四個，不要再加**（使用者 2026-12-10：再多會被降觸及）；版規見本機 `Daily/groups.md`。新加入、尚未實際發過的社團：第一則貼文送審前先跑 `publish <post> --mode check`。
 - YouTube 尚未接上（需 `mediaoverload/utils/generate_youtube_token.py`）。**影片貼文的上傳尚未實際發過**：橋接會直接上傳 mp4，送審前先跑 `publish <post> --mode check`（只填不送）；失敗就回報，不要改用別的方式發。
 
 ### 6. 回饋（每週）

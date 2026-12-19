@@ -9,9 +9,6 @@
   "x_text": "同 hook 的寫法，一行；總長含 3 個 hashtag 要 ≤ 280 加權字",
   "my_take": "（選填）你自己的一句話：你的反應、你為什麼做這張。一行、≤ 60 字、中文。沒有就不要寫，不要替使用者編",
   "group_hooks": {
-    "Group A": "（選填）四個社團各寫一行不同的開頭，≤ 40 字、中文或 emoji 先講",
-    "Group B": "…",
-    "Group C": "…",
-    "Group D": "…"
+    "<社團 short 名稱>": "（選填）每個社團各寫一行不同的開頭，≤ 40 字、中文或 emoji 先講；名稱照 config/daily_groups.json 的 short"
   }
 }

@@ -42,7 +42,43 @@ Local_Media/
 research/
 config/tmp/
 
-# Daily post workspaces: keep post.json/copy/out, ignore heavy media
-Daily/*/media/
-Daily/*/card/
-Daily/.discord_listener.json
+# 每日貼文：整個 Daily/ 只留在本機，不進 git（貼文原文、社團清單、收據、媒體、ledger 全部不上傳）
+Daily/
+.discord_listener.json
+
+# 通用忽略：發文成品、社團清單、收據，不論放在哪個資料夾都不上傳
+fbgroup_*.txt
+groups_review.txt
+**/out/facebook.txt
+**/out/x.txt
+**/out/group*.txt
+*.receipt.json
+*-receipt*.json
+
+# 通用忽略：媒體檔（需要進版控的圖請用 git add -f 明確加入）
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.mp4
+*.mov
+*.webm
+*.bundle
+
+# 通用忽略：憑證與本機設定
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+**/credentials/*.env
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/
+
+# 通用忽略：相依套件與暫存
+node_modules/
+.pytest_cache/
+.mypy_cache/
+*.bak

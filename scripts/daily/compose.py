@@ -215,7 +215,7 @@ def render_group(profile_caption: str, opening: str | None = None) -> str:
     """社團貼文 = 個人專頁全文（使用者 2026-12-10：提示詞直接放內文）。
 
     opening：這個社團自己的一行開頭（copy.json 的 group_hooks），換掉第一行；其餘內容（模板、填空、圖序）不變，
-    Group C 版規要的完整 Prompt 仍在內文。社團禁止連結／網址。
+    完整 Prompt 仍在內文。社團禁止連結／網址。
     """
     text = profile_caption
     if opening:

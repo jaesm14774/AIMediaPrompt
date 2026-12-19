@@ -1,0 +1,20 @@
+"""測試用的假社團：真正的社團清單在不進 git 的 config/daily_groups.json，測試不讀它。"""
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+from daily import publish  # noqa: E402
+
+TEST_GROUPS = {
+    f"fbgroup_100000000000000{i}": {"id": f"100000000000000{i}", "name": f"Group {c}", "short": f"Group {c}"}
+    for i, c in enumerate("ABCD", 1)
+}
+
+
+@pytest.fixture(autouse=True)
+def _fake_groups(monkeypatch):
+    monkeypatch.setattr(publish, "GROUPS", dict(TEST_GROUPS))
+    monkeypatch.setattr(publish, "ALL_PLATFORMS", publish.PLATFORMS + tuple(TEST_GROUPS))

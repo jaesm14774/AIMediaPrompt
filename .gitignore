@@ -74,6 +74,7 @@ groups_review.txt
 *.key
 **/credentials/*.env
 CLAUDE.local.md
+config/daily_groups.json
 .claude/settings.local.json
 .claude/worktrees/
 

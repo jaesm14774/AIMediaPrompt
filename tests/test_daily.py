@@ -1071,7 +1071,7 @@ def test_video_models_get_a_video_hashtag(post):
 
 # ---- 原創性（2026-12-12）：中文先講、自己的一句話、社團各自的開頭、空話與重複句 ----
 
-GROUP_OPENINGS = {"Group A": "咒語公社的朋友，這招兩個詞就能換", "Group B": "詠唱師們，今天換你出題",
+GROUP_OPENINGS = {"Group A": "A 社的朋友，這招兩個詞就能換", "Group B": "B 社的朋友，今天換你出題",
                   "Group C": "完整模板在下面，直接複製", "Group D": "同一個模板，四種現場"}
 
 

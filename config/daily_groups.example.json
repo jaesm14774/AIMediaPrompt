@@ -1,0 +1,25 @@
+{
+  "_comment": "複製成 daily_groups.json 後填入自己的社團（id 只能是數字）。daily_groups.json 已被 .gitignore 忽略，不會上傳。",
+  "groups": [
+    {
+      "id": "1000000000000001",
+      "name": "Example Group A",
+      "short": "Group A"
+    },
+    {
+      "id": "1000000000000002",
+      "name": "Example Group B",
+      "short": "Group B"
+    },
+    {
+      "id": "1000000000000003",
+      "name": "Example Group C",
+      "short": "Group C"
+    },
+    {
+      "id": "1000000000000004",
+      "name": "Example Group D",
+      "short": "Group D"
+    }
+  ]
+}

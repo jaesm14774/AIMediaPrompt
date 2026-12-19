@@ -32,18 +32,32 @@ from . import manifest
 BRIDGE_URL = os.getenv("BROWSER_CDP_BRIDGE_URL", "http://127.0.0.1:9225").rstrip("/")
 MEDIAOVERLOAD_ROOT = Path(os.getenv("MEDIAOVERLOAD_ROOT", r"C:\Users\jaesm14774\Desktop\self_project\mediaoverload"))
 PLATFORMS = ("facebook_profile", "twitter")
-# 允許發文的社團（帳號必須已是成員）。key 即平台鍵；id 只能是數字，橋接程式也會再驗一次。
-GROUPS: dict[str, dict[str, str]] = {
-    "fbgroup_1000000000000001": {"id": "1000000000000001", "name": "Group A", "short": "Group A"},
-    "fbgroup_1000000000000002": {"id": "1000000000000002", "short": "Group B",
-                                "name": "Group B"},
-    "fbgroup_1000000000000003": {"id": "1000000000000003", "name": "Group C", "short": "Group C"},
-    "fbgroup_1000000000000004": {"id": "1000000000000004", "name": "Group D", "short": "Group D"},
-}
+# 允許發文的社團（帳號必須已是成員）。清單放在不進 git 的 config/daily_groups.json（範例：daily_groups.example.json），
+# 也可用環境變數 DAILY_GROUPS_FILE 指定路徑。檔案不存在就等於沒有社團，只發個人頁與 X。
+GROUPS_FILE = Path(os.getenv("DAILY_GROUPS_FILE") or Path(__file__).resolve().parents[2] / "config" / "daily_groups.json")
+
+
+def load_groups(path: Path | None = None) -> dict[str, dict[str, str]]:
+    """讀本機社團清單。key 即平台鍵 fbgroup_<id>；id 只能是數字，橋接程式也會再驗一次。"""
+    path = path or GROUPS_FILE
+    if not path.is_file():
+        return {}
+    rows = json.loads(path.read_text(encoding="utf-8")).get("groups", [])
+    groups: dict[str, dict[str, str]] = {}
+    for row in rows:
+        gid = str(row.get("id", "")).strip()
+        if not gid.isdigit():
+            raise ValueError(f"{path}: 社團 id 必須是數字：{gid!r}")
+        short = str(row.get("short") or row.get("name") or gid)
+        groups[f"fbgroup_{gid}"] = {"id": gid, "name": str(row.get("name") or short), "short": short}
+    return groups
+
+
+GROUPS: dict[str, dict[str, str]] = load_groups()
 ALL_PLATFORMS = PLATFORMS + tuple(GROUPS)
 # 社團只發這幾個（使用者 2026-12-10：再多會被降觸及）。社團禁止洗版；兩個社團之間至少隔這麼久才送下一個。
 GROUP_GAP_SECONDS = int(os.getenv("DAILY_GROUP_GAP_SECONDS", "300"))
-GROUP_DAILY_LIMIT = 2  # Group B規定一天至多 3 則；保守留 1 則餘裕
+GROUP_DAILY_LIMIT = 2  # 有社團規定一天至多 3 則；保守留 1 則餘裕
 # 0 = 舊行為（按 ✅ 當下全部發完）。設成 3 就是個人頁先發，社團每隔 3 小時一個。要先把 publish-due 排進排程器再打開。
 GROUP_STAGGER_HOURS = float(os.getenv("DAILY_GROUP_STAGGER_HOURS", "0"))
 GROUP_SCHEDULE_GRACE_HOURS = 24  # 排程過期太久（電腦關機、排程器沒跑）就不發：跟「不補發」同一個精神

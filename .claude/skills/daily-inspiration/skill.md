@@ -41,7 +41,7 @@ export PYTHONIOENCODING=utf-8
 python scripts/inspiration_brief.py
 ```
 
-產出 `research/daily/<日期>-brief.md`：時節雷達、避雷清單（最常用題材 + 被退回原因）、5 組碰撞種子（題材 × 機制 × 媒材 × 情緒 × 模仿格，偏向 repo 用最少的組合）、收件匣、外部偵察查詢。
+產出 `research/daily/<日期>-brief.md`：時節雷達、避雷清單（最常用題材 + 被退回原因）、5 組碰撞種子（題材 × 機制 × 媒材 × 情緒 × 模仿格，偏向 repo 用最少的組合）、風格輪替與版型（近 7 包用過的風格 + 今日 3 個沒用過的候選；近 7 包的 framing 原文 + 今日 4 個版型候選（範本，附試做成品位置）；選好機制後從這裡挑風格與版型，見 `daily-post/style-bible.md`）、收件匣、外部偵察查詢。
 
 ### Step 2：外部偵察（L2 + L3，平行 WebSearch）
 

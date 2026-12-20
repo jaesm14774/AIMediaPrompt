@@ -1,98 +1,96 @@
-# AI Prompt Generation Workflow
+# Daily Template Pack Workflow
 
-完整的 AI Prompt 生成流程，以 `/full-pipeline` 為主。
+本文件是 `AIMediaPrompt` 現行每日模板包流程的快速對照。完整運作規範以 [daily-post/SKILL.md](daily-post/SKILL.md) 與 `scripts/daily/` 實作為準。
 
-## 唯一標準流程
+## 流程總覽
 
-`/full-pipeline` 的終點一律是 **媒體上傳完成**，不是自動發布。
+```text
+Stage 0：環境預檢（唯讀）
+  gflow auth status / ComfyUI :8188 / CDP Bridge :9225
 
-```
-Phase 1：內容創作
-/research-keyword
-  → /generate-prompt
-  → /evaluate-prompt
-  → 未達 S 級：優化後重評，最多 3 次
-  → 達 S 級：/create-tutorial
+Stage 1：選題、風格與版型輪替
+  python scripts/inspiration_brief.py
+  → 讀簡報 3b（風格輪替）與 3c（版型），避開近 7 包風格與近期機制
+  → 選出 1 個主公式 + 2 個備胎（全球無字、原創主體、空格 ≤ 3）
 
-Phase 2：媒體生成
-/imagine-prompt
-  → image：產生 4 個 Prompt
-  → video：產生 2 個 Prompt
-  → image：python scripts/generate_media_gemini.py × 4，接受部分成功
-  → video：先生 2 張 reference 圖，再生 2 支影片；若只有部分 reference 圖成功，就只繼續成功的項目
+Stage 2：建立工作區與模板包
+  python scripts/daily_post.py new <slug> --title "標題"
+  python scripts/daily_post.py pack-init <post> --template-file ... --fills-file ... --signature-file ...
 
-Phase 3：成品評估 + 品質關卡 + 媒體上傳
-python scripts/evaluate_media_output.py Local_Media/<YYYY-MM-DD-TemplateName>
-  → 記錄成品分數（不阻擋流程）
-  → reuse_components / reject_components 自動更新 template_components/library.json
-/viral-score
-  → 未達 S 級：停止，不進入上傳
-  → 達 S 級：python scripts/auto_upload_media.py
+Stage 3：生圖、兩段盲審與核准
+  python scripts/daily_post.py image <post> --variant <name> --backend gflow --model nano3
+    （或 --backend krea，或 Flow 網頁 --import-dir）
+  → 480px 縮圖無字盲讀（Stage A）→ quality-reviewer 完整評分（Stage B）
+  → python scripts/daily_post.py review <post> --round rNN --sample K --scores '{...}' ...
+  → 未過或需精修：pack-fill / pack-version / image --ref（每變體最多 2 輪：4 + 2 張）
+  → python scripts/daily_post.py approve <post> --pack
 
-手動發布
-python scripts/publish_to_social.py
-```
+Stage 3b（選配）：影片包（圖片包須為 9:16 且四張全過，Flow 點數 ≥ 60）
+  python scripts/daily_post.py pack-motion <post> --template-file motion.txt --fills-file video-fills.json
+  python scripts/daily_post.py video <post> --variant <name>
+  python scripts/daily_post.py frames <post> --round rNN --out <tmp_dir>
+  → 6 格影格兩段盲審 → review → approve --video → compile（產出 media/final.mp4 ≤ 9.5MB）
 
-## Phase 定義
+Stage 4：組裝文案與 Prompt Card
+  撰寫 copy.json → python scripts/daily_post.py compose <post>
+  python scripts/daily_post.py pack-verify <post>
 
-| Phase | 內容 | 結束條件 |
-|------|------|---------|
-| Phase 1 | 研究、生成、評估、教學文產出 | 產出 `Post/Test/` 教學文 |
-| Phase 2 | 以 `imagine-prompt` 依類型產生 Prompt；圖片流程生成 4 張圖，影片流程先生 2 張 reference 圖再生成 2 支影片 | `Local_Media/<YYYY-MM-DD-TemplateName>/` 內有對應媒體 |
-| Phase 3 | `evaluate_media_output.py` 成品評估 → `viral-score` → `auto_upload_media.py` 上傳 | URL 寫回檔案，評估報告輸出到 `logs/media_evaluations/` |
-| 手動發布 | 使用者自行執行 `publish_to_social.py` | 發布到目標平台 |
-
-## 一鍵自動化
-
-| 使用情境 | 推薦指令 |
-|---------|---------|
-| 完整主流程：研究到媒體上傳 | `/full-pipeline "主題" --platforms fb` |
-| 只生成內容 | `/auto-produce-prompt "主題"` |
-| 手動發布已完成內容 | `python scripts/publish_to_social.py "PostFileName" --template "TemplateName" --platforms fb` |
-| 批次發布已準備好的內容 | `python scripts/daily_publish.py --platforms fb` |
-
-## 快速參考
-
-| 使用情境 | 推薦指令 |
-|---------|---------|
-| 研究關鍵字（IP / 角色） | `/research-keyword "主題"` |
-| 研究爆量趨勢題材 | `python scripts/synthesize_trend_research.py "主題" --source research/templates/viral-source-template.md` |
-| 生成 Prompt Template（手工） | `/generate-prompt [類型] [主題]` |
-| 生成 Prompt Template（元件組裝） | `python scripts/assemble_prompt_template.py --name "名稱" --media-type image --scene [id] ...` |
-| 列出可用元件 | `python scripts/assemble_prompt_template.py --list-components` |
-| 評估 Prompt Template | `/evaluate-prompt "檔案名稱"` |
-| 生成教學文 | `/create-tutorial "Template名稱"` |
-| 產生衍生 Prompt | `/imagine-prompt "template.md"` |
-| 生成圖片 | `python scripts/generate_media_gemini.py --prompt "..." --template "Name" --index 1 --type image` |
-| 生成影片（需 reference 圖） | `python scripts/generate_media_gemini.py --prompt "..." --template "Name" --index 1 --type video --reference-image "Local_Media/YYYY-MM-DD-Name/01.png"` |
-| **評估實際成品** | `python scripts/evaluate_media_output.py Local_Media/YYYY-MM-DD-模板名稱 --prompt-file Prompt/Image/模板名稱.md` |
-| 評估病毒潛力 | `/viral-score "Post/Test/檔案.md" --type image/video --platform fb` |
-| 上傳媒體 | `python scripts/auto_upload_media.py "YYYY-MM-DD-名稱" --env prod --type image` |
-| 手動發布 | `python scripts/publish_to_social.py "PostFileName" --template "TemplateName" --platforms fb` |
-
-## 進階回饋迴圈（三工具串聯）
-
-這條路線讓 repo 從「寫 prompt」進化為「累積自己的題材判斷與視覺語法資產」：
-
-```
-1. 手動填入觀察 → research/templates/viral-source-template.md
-2. synthesize_trend_research.py → 抽出爆量共通模式與 5 個可開發概念
-3. assemble_prompt_template.py --research-note "..." → 把研究洞察直接壓進模板
-4. /evaluate-prompt + 媒體生成
-5. evaluate_media_output.py → 得出 reuse_components / reject_components
-6. 自動更新 template_components/library.json → 淘汰低分元件，固化高勝率語法，加入新創意
+Stage 5：Discord 人工審核與發布（唯一對外出口）
+  python scripts/daily_post.py discord ensure
+  python scripts/daily_post.py discord send --send <post>
+  → 允許名單內的使用者按 ✅ → 自動執行 publish --mode submit --confirm <digest>
+  →（若開啟 DAILY_GROUP_STAGGER_HOURS > 0，排程器每 15 分鐘跑 publish-due）
 ```
 
-每跑一次，元件庫就更精準一點；這是 `/full-pipeline` 沒有的橫向積累能力。
+## 階段對照表
 
-## 強制規則
+| 階段 | 核心任務 | 完成條件 |
+|------|----------|----------|
+| Stage 0 預檢 | 確認 ComfyUI、gflow、CDP bridge 可用 | 所需服務回應正常 |
+| Stage 1 選題 | 跑靈感簡報，挑點子機制、風格配方與構圖版型 | 選定未重複機制、風格與版型 |
+| Stage 2 建包 | 建立 `Daily/<日期-slug>/`，寫入模板、4 組填空與 6 欄特色卡 | `pack-init` 驗證通過 |
+| Stage 3 圖片審核 | 逐變體生圖（4 選 1 + 選配精修 2 張）並經 `quality-reviewer` 兩段盲審 | `pack-status` 顯示 `ready=true` 並完成 `approve --pack` |
+| Stage 3b 影片（選配） | 登記動作模板、逐組生片、抽 6 格盲審並接片 | `approve --video` 並產出已鎖定指紋的 `media/final.mp4` |
+| Stage 4 組裝 | 寫 `copy.json`，產出個人 FB、X、社團文案與 Prompt Card | `compose` 與 `pack-verify` 全數通過 |
+| Stage 5 送審發布 | 啟動常駐 Discord 監聽並送審，由人工按鈕核准 | Discord 按 ✅ 後寫入 `post.json` 與 `Daily/ledger.jsonl` 收據 |
 
-1. `full-pipeline` 一律只到媒體上傳，不自動發布。
-2. `viral-score` 必須達到 S 級（9.0+ 且通過 `/viral-score` 硬門檻）才可繼續上傳。
-3. `evaluate-prompt` 的 S 級也不是只有 9.0+，還必須通過概念與強烈印象的硬門檻。
-4. `imagine-prompt` 在圖片流程固定產生 4 個 Prompt，在影片流程固定產生 2 個 Prompt。
-5. `auto-produce-prompt` 固定產生 2 個主題，不是 3 個。
-6. 教學文一律先輸出到 `Post/Test/`。
-7. `/指令` 是 Claude skill 呼叫，`python scripts/...` 是直接執行腳本，兩者角色不同，不互相衝突。
-8. `--type video` 不可直接用文字生影片，必須先生圖片，再用圖片當 reference。
-9. 媒體生成遇到 API 不穩、限速或單筆失敗時，不要回頭重生失敗項；保留成功項繼續，僅在同一階段全部失敗時才再嘗試或標記人工介入。
+## 常用指令速查
+
+Windows 執行前先設定 UTF-8：`$env:PYTHONUTF8="1"`（PowerShell）或 `export PYTHONUTF8=1`（bash）。
+
+| 使用情境 | 指令 |
+|----------|------|
+| 產出今日靈感與風格／版型簡報 | `python scripts/inspiration_brief.py` |
+| 建立每日工作區 | `python scripts/daily_post.py new <slug> --title "標題"` |
+| 初始化模板包 | `python scripts/daily_post.py pack-init <post> --template-file t.txt --fills-file f.json --signature-file s.json` |
+| 生成圖片候選（gflow / Krea） | `python scripts/daily_post.py image <post> --variant <name> --backend gflow --model nano3` |
+| 從 Flow 網頁資料夾匯入圖片 | `python scripts/daily_post.py image <post> --variant <name> --import-dir <dir>` |
+| 修改單一填空 / 升級模板版號 | `python scripts/daily_post.py pack-fill <post> <name> --values '{...}'` / `pack-version <post> --template-file t2.txt` |
+| 登記 AI 審核結果 | `python scripts/daily_post.py review <post> --round r01 --sample 1 --scores '{...}' --reviewer quality-reviewer` |
+| 核准圖片包 / 檢視狀態 | `python scripts/daily_post.py approve <post> --pack` / `pack-status <post>` |
+| 登記影片動作模板 / 退回圖片包 | `python scripts/daily_post.py pack-motion <post> --template-file m.txt --fills-file vf.json` / `pack-motion <post> --drop` |
+| 生成影片 / 抽 6 格 / 核准 / 接片 | `video <post> --variant <name>` / `frames <post> --round rNN --out <dir>` / `approve <post> --video` / `compile <post>` |
+| 組裝文案與驗證一致性 | `python scripts/daily_post.py compose <post>` / `pack-verify <post>` |
+| 預覽文案指紋 / 橋接不送出預檢 | `python scripts/daily_post.py publish <post> --mode preview` / `--mode check` |
+| 啟動 Discord 監聽並送審 | `python scripts/daily_post.py discord ensure` / `discord send --send <post>` |
+| 送出到期排程社團貼文 | `python scripts/daily_post.py publish-due` |
+| 執行單元測試 | `pytest -q` |
+
+## 不可違反的硬規則
+
+1. **逐字一致**：所有發布圖片與影片必須由公開模板與公開填空機械產生，不可手寫覆蓋 prompt。
+2. **單一後端**：同一包的圖片必須維持同一個後端（`nano3` 或 `krea2-turbo`）；`gflow` 產出 0 張自動切 Krea 後，同包舊 `nano3` 圖須改用 `--backend krea` 重生。
+3. **停用退場模型**：禁止使用 `omni-flash`、`veo-fast`、`veo-quality`，生圖不得擅自換成 `nano2`、`nano21` 或 `nano-pro`。
+4. **Discord 為唯一發布關卡**：代理不得自行點擊通過或直接呼叫 `publish --mode submit`；送審後改動內容會使按鈕指紋失效。
+5. **不重發、不補發**：已有 `published` 或 `unconfirmed` 收據的平台一律拒絕重發；已發布貼文不補發社團。
+6. **繁體中文與原創性**：全中文強制繁體（OpenCC 檢查），社團禁止網址與英文先講，示範圖預設使用原創主體不放 IP。
+
+## 相關規格文件
+
+- [daily-post/SKILL.md](daily-post/SKILL.md)：完整執行規則與排程說明
+- [daily-post/rubric.md](daily-post/rubric.md)：審核維度、硬傷定義與 v12 校準規則
+- [daily-post/style-bible.md](daily-post/style-bible.md)：風格配色、18 款版型與完成度檢核
+- [daily-post/prompt-craft.md](daily-post/prompt-craft.md)：無字笑點、特色卡與影片動作模板寫作指南
+- [daily-post/reviewer-brief.md](daily-post/reviewer-brief.md)：`quality-reviewer` 兩段盲審簡報範本
+- [daily-inspiration/skill.md](daily-inspiration/skill.md)：五層靈感引擎與想模仿測試
+- [ai-radar/SKILL.md](ai-radar/SKILL.md)：AI 影像／影視新知與技巧雷達

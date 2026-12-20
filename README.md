@@ -1,363 +1,332 @@
 # AIMediaPrompt
 
-`AIMediaPrompt` 用 Claude skills 與本機 Python 腳本，把一個主題一路轉成 `Prompt`、`Post`、圖片或影片、雲端 URL，最後再手動發布到社群平台。
-
-這份 README 是專案的單一入口。你可以用它快速理解三件事：什麼時候該用 `/skill`、什麼時候該跑 `python scripts/...`、以及檔案會在專案中如何流動。
-
-## 先看最重要的 6 件事
-
-- `/full-pipeline` 是標準主流程，負責從主題走到**媒體上傳完成**。
-- `/full-pipeline` 的終點**不是自動發布**。發布要另外執行 `python scripts/publish_to_social.py`。
-- `/xxx` 是在 Cursor / Claude 內執行的 **skill**。`python scripts/...` 是本機直接執行的 **腳本**。
-- 圖片流程固定產生 **4 個** imagine prompts；影片流程固定產生 **2 個** imagine prompts。
-- 影片不可直接文字生影片。標準做法是 **先生成 reference 圖，再用圖生影片**。
-- 品質門檻以 **S 級 9.0+** 為準。未達標就繼續優化，不直接發布。
+`AIMediaPrompt` 是一套用 Claude Code skills 與本機 Python CLI 驅動的每日 AI 媒體內容產線。它負責把靈感變成「好套用、無語言隔閡」的圖片或影片 Prompt 模板包，經過兩段式 AI 盲審與 Discord 人工按鈕核准後，自動發布到個人 Facebook、Facebook 社團與 X。
 
 ## 目錄
 
-- [先選擇你要走哪一條入口](#先選擇你要走哪一條入口)
-- [用 5 分鐘完成環境設定](#用-5-分鐘完成環境設定)
-- [理解完整流程最不容易用錯](#理解完整流程最不容易用錯)
-- [在 Cursor 中使用這些 skills](#在-cursor-中使用這些-skills)
-- [直接執行這些 Python 腳本](#直接執行這些-python-腳本)
-- [知道資料夾如何流動最不容易出錯](#知道資料夾如何流動最不容易出錯)
-- [遵守這些品質與命名規則](#遵守這些品質與命名規則)
-- [支援格式與服務限制](#支援格式與服務限制)
-- [常見問題先從這裡排查](#常見問題先從這裡排查)
+- [核心概念：模板包](#核心概念模板包)
+- [完整工作流程](#完整工作流程)
+- [環境準備與設定](#環境準備與設定)
+- [日常操作步驟](#日常操作步驟)
+- [CLI 指令速查](#cli-指令速查)
+- [品質把關與發布防呆](#品質把關與發布防呆)
+- [專案結構與文件索引](#專案結構與文件索引)
+- [測試與常見排查](#測試與常見排查)
 
-## 先選擇你要走哪一條入口
+## 核心概念：模板包
 
-先決定你現在要解的是哪一類問題，再選指令會最快。
+這套流程產出的不是單張作品，而是讀者可以直接複製改填的 **Prompt 模板包（Template Pack）**：
 
-| 你的目標 | 建議入口 | 你會得到什麼 |
-|------|------|------|
-| 從主題一路做到媒體上傳 | `/full-pipeline "主題"` | 研究、Prompt、Post、媒體、URL |
-| 只先把內容做出來 | `/auto-produce-prompt "主題"` | 2 個達標主題與教學文 |
-| 已有 Template，想展開成多個生成 prompt | `/imagine-prompt "Template.md"` | 圖片 4 個 / 影片 2 個衍生 prompt |
-| 已有 prompt，想直接生圖或生影片 | `python scripts/generate_media_gemini.py ...` | `Local_Media/<Template>/` 下的媒體 |
-| 已有媒體，想把 URL 寫回 Prompt | `python scripts/auto_upload_media.py ...` | 上傳後的雲端 URL |
-| 已有 Post 與媒體，想發布到社群 | `python scripts/publish_to_social.py ...` | 發布結果與 shared 歸檔 |
-| 想同步 Prompt 到 Notion | `python scripts/sync_to_notion.py` | Notion 資料庫或頁面內容 |
+- **圖片包（預設）**：1 份英文模板（含 `<slot>` 空格）+ 1 張模板特色卡 + 至少 4 組短詞填空 + 4 張同公式、不同題材的示範圖。
+- **影片包（選配）**：在 4 張 `9:16` 圖片全部過關後，外加 1 份 image-to-video 動作模板與各組影片填空，為每組各生成 1 支片段並硬切接成發布用 `media/final.mp4`。
+- **模板與成品逐字一致**：每個變體的生圖與生片 prompt 都由腳本依「模板 + 填空」機械組裝，不接受手寫覆蓋；送審與發布前會由 `pack-verify` 驗證公開貼文與實際產圖 prompt 完全吻合。
+- **全球無字與原創主體**：畫面不靠文字就能看懂，示範圖一律使用原創主體（預設不用 IP 角色），降低版權與原創性風險。
 
-## 用 5 分鐘完成環境設定
+## 完整工作流程
 
-先安裝依賴，再把需要的設定檔複製出來。
+```mermaid
+flowchart TD
+    A["1. 每日靈感與風格輪替<br/>inspiration_brief.py"] --> B["2. 建立工作區與模板包<br/>new / pack-init"]
+    B --> C["3. 生成圖片候選<br/>gflow nano3 或本機 Krea2"]
+    C --> D["4. AI 兩段盲審<br/>縮圖盲讀 → 完整評分 → review"]
+    D -- 未過且未滿兩輪 --> E["套用 fixes 改填空或改模板<br/>pack-fill / pack-version"]
+    E --> C
+    D -- 達標或兩輪定案 --> F["approve --pack"]
+    F --> G{"是否製作影片包"}
+    G -- 是 --> H["pack-motion → video → frames 審核<br/>approve --video → compile"]
+    G -- 否 --> I["5. 組裝文案與 Prompt Card<br/>compose"]
+    H --> I
+    I --> J["6. 送進 Discord 人工審核<br/>discord ensure / discord send"]
+    J -- 人工按通過並發布 --> K["自動執行 publish --mode submit<br/>個人 FB / X / FB 社團"]
+    J -- 人工按退回並填原因 --> L["寫入 post.json 供下版修正"]
+```
+
+整個流程只有一個對外發布出口：**Discord 審核訊息上的「通過並發布」按鈕**。AI 代理與排程任務只做到送審為止，不會自行點擊通過或直接執行 `submit`。
+
+## 環境準備與設定
+
+### 1. 安裝 Python 套件
 
 ```bash
 pip install -r requirements.txt
-
-cp config/imgbb_config.example.json config/imgbb_config.json
-cp config/cloudinary_config.example.json config/cloudinary_config.json
-cp config/notion_config.example.json config/notion_config.json
-cp config/gemini_config.example.json config/gemini_config.json
 ```
 
-把設定檔中的範例值改成真實金鑰後，再開始跑流程。
+若要在本機啟動 Discord 審核監聽程式（`daily_post.py discord`），執行環境另需安裝 `discord.py` 與 `psutil`。
 
-### 你需要準備哪些金鑰
+### 2. 設定終端機編碼（Windows）
 
-| 功能 | 設定檔或來源 | 必要欄位 |
-|------|------|------|
-| Gemini 圖片 / 影片生成 | `config/gemini_config.json` 或 `GEMINI_API_KEY` 環境變數 | `api_key` |
-| 圖片上傳到 ImgBB | `config/imgbb_config.json` | `api_key` |
-| 影片上傳到 Cloudinary | `config/cloudinary_config.json` | `cloud_name`、`api_key`、`api_secret` |
-| Notion 同步 | `config/notion_config.json` | `api_key`、`database_id` 或 `page_id` |
-
-### Windows 使用者先設定 UTF-8 會比較穩
-
-Windows 執行 Python 腳本時，建議先設定 UTF-8，避免繁體中文輸出遇到編碼問題。
+Windows 執行腳本前先開啟 UTF-8，避免繁體中文輸出亂碼：
 
 ```powershell
-$env:PYTHONIOENCODING="utf-8"
+$env:PYTHONUTF8="1"
 ```
-
-如果你使用 bash，等價做法如下：
 
 ```bash
-export PYTHONIOENCODING=utf-8
+export PYTHONUTF8=1
 ```
 
-## 理解完整流程最不容易用錯
+### 3. 外部工具與本機服務
 
-`/full-pipeline` 是專案的主流程。它負責把主題變成可用內容與媒體，但**社群發布仍是手動步驟**。
+| 元件 | 用途 | 備註 |
+|------|------|------|
+| `gflow-cli` | 圖片（`nano3`）與影片（`veo-lite` i2v）生成 | `nano3` 需 `gflow-cli >= 0.116.0`；`veo-lite` 每支 10 Flow 點數 |
+| ComfyUI（Krea 2 Turbo） | 本機免費生圖後端（`krea2-turbo`） | 可主動用 `--backend krea`，或在 `gflow` 產出 0 張時自動備援 |
+| `ffmpeg` / `ffprobe` | 審核縮圖、影片抽 6 格影格、硬切接片 | 須在 `PATH` 中 |
+| Chrome CDP Publishing Bridge | 將文案與媒體發送到個人 FB、X 與 FB 社團 | 預設 `http://127.0.0.1:9225` |
+| Discord Bot | 傳送待審訊息並監聽核准／退回按鈕 | 僅白名單使用者可操作按鈕 |
 
-```mermaid
-graph TD
-    A[輸入主題] --> B[/research-keyword]
-    B --> C[/generate-prompt]
-    C --> D{/evaluate-prompt<br/>是否達 9.0+}
-    D -- 否 --> E[依建議優化後重跑<br/>最多 3 次]
-    E --> D
-    D -- 是 --> F[/create-tutorial]
-    F --> G[/imagine-prompt]
-    G --> H{媒體類型}
-    H -- image --> I[generate_media_gemini.py x 4]
-    H -- video --> J[先生成 2 張 reference 圖]
-    J --> K[再生成 2 支影片]
-    I --> L[/viral-score]
-    K --> L
-    L --> M[auto_upload_media.py]
-    M --> N[手動執行 publish_to_social.py]
+### 4. 設定檔與環境變數
+
+Facebook 社團清單不會進版控。需要同步發到社團時，先複製範例檔並填入數字社團 ID：
+
+```bash
+cp config/daily_groups.example.json config/daily_groups.json
 ```
 
-### Phase 1 先把內容做對
+若 `config/daily_groups.json` 不存在，流程會略過社團，只發布到個人 Facebook 與 X。
 
-Phase 1 的責任是產出高品質 Prompt 與教學文。
+常用環境變數如下（未設定時使用預設值）：
 
-1. `/research-keyword` 研究主題，必要時將結果存到 `research/<keyword>/<date>.md`。
-2. `/generate-prompt` 產出 Prompt Template。
-3. `/evaluate-prompt` 評估 Template。未達 S 級就優化，最多 3 次。
-4. `/create-tutorial` 把達標內容整理成 Post / 教學文。
+| 環境變數 | 說明 | 預設值 |
+|------|------|------|
+| `GFLOW_PROJECT` | `gflow-cli` 預設專案名稱 | 空 |
+| `COMFYUI_URL` | 本機 ComfyUI API 位址 | `http://127.0.0.1:8188` |
+| `KREA2_WORKFLOW` | Krea 2 Turbo ComfyUI workflow JSON 路徑 | 同級 `mediaoverload` 內 workflow |
+| `KREA2_SIZE` | 覆寫 Krea 輸出解析度（格式 `WxH`） | 依比例決定（`3:4` 為 `768x1024`） |
+| `BROWSER_CDP_BRIDGE_URL` | 本機發文橋接服務位址 | `http://127.0.0.1:9225` |
+| `BROWSER_CDP_BRIDGE_TOKEN` | 發文橋接 Bearer Token（選填） | 空 |
+| `MEDIAOVERLOAD_ROOT` | 橋接媒體暫存根目錄（寫入其 `output/ai_art_lab/`） | 同級 `mediaoverload` 目錄 |
+| `MEDIAOVERLOAD_ENV` | Discord 審核設定檔路徑（讀 `discord_review_bot_token`、`discord_review_channel_id`、`discord_review_allowed_user_ids`） | 同級 `mediaoverload/media_overload.env` |
+| `DAILY_GROUPS_FILE` | 自訂 FB 社團清單 JSON 路徑 | `config/daily_groups.json` |
+| `DAILY_GROUP_GAP_SECONDS` | 兩次社團發文之間的冷卻秒數 | `300` |
+| `DAILY_GROUP_STAGGER_HOURS` | 個人頁先發後，各社團錯開的小時數（`0` 表示不排程、當下依序發送） | `0` |
 
-如果你不想手動逐步跑，直接用 `/auto-produce-prompt "主題"` 即可。這個 skill 會自動生成 **2 個差異明顯的主題方向**，並各自完成評估與優化。
+### 5. 開始前的服務健康檢查
 
-### Phase 2 再把媒體做出來
+```bash
+gflow auth status
+curl http://127.0.0.1:8188/system_stats
+curl http://127.0.0.1:9225/health
+```
 
-Phase 2 的責任是把 Template 展開成可直接餵給模型的生成 prompt，並產出媒體。
+## 日常操作步驟
 
-- 圖片流程：`/imagine-prompt` 固定生成 **4 個** prompt，再執行 `generate_media_gemini.py` 四次。
-- 影片流程：`/imagine-prompt` 固定生成 **2 個** prompt，先生成 **2 張 reference 圖**，再各自生成 **2 支影片**。
-- `generate_media_gemini.py --type video` 必須搭配 reference image。腳本也會檢查這件事。
+### 步驟 1：產生每日靈感與風格／版型簡報
 
-### Phase 3 先過品質關卡，再寫回 URL
+```bash
+python scripts/inspiration_brief.py
+```
 
-Phase 3 會評估 Post 的社群潛力，再把媒體上傳並回填 URL。
+腳本會離線讀取 `data/inspiration/`（時節日曆、碰撞軸、18 款風格配方與 18 款構圖版型）及歷史貼文與退回紀錄，將簡報寫入 `research/daily/<YYYY-MM-DD>-brief.md`。簡報中的 **3b. 風格輪替** 與 **3c. 版型** 會排除近 7 包用過的風格並提供今日候選。
 
-- `/viral-score` 評估的是 **Post 成品**，不是 Prompt Template。
-- `auto_upload_media.py` 會把圖片上傳到 ImgBB、影片上傳到 Cloudinary，然後把 URL 插回對應 Prompt 檔。
-- README 以專案品質規則為準：**S 級內容才是正式發布標準**。
+### 步驟 2：建立工作區並初始化模板包
 
-### 媒體流程允許部分成功
+```bash
+# 建立 Daily/<YYYY-MM-DD>-<slug>/ 工作區
+python scripts/daily_post.py new <slug> --title "貼文標題"
 
-媒體生成遇到 API 限速、暫時錯誤或單筆失敗時，流程不應回頭卡死。
+# 寫入模板、4 組填空與特色卡（6 欄必填，後 5 欄需逐字出現於模板內）
+python scripts/daily_post.py pack-init <post> \
+  --template-file template.txt \
+  --fills-file fills.json \
+  --signature-file signature.json
+```
 
-- 圖片流程只要有部分圖片成功，就保留成功結果並繼續。
-- 影片流程只要有部分 reference 圖成功，就只對成功的項目繼續生影片。
-- 只有當前階段**全部失敗**時，才需要重試或改為人工介入。
+### 步驟 3：生圖、兩段盲審與核准
 
-## 在 Cursor 中使用這些 skills
+```bash
+# 每個變體第 1 輪預設生成 4 張候選（一張一張生，4 選 1）；第 2 輪預設生成 2 張
+python scripts/daily_post.py image <post> --variant <name> --backend gflow --model nano3
+# 或指定本機 Krea 2 Turbo（整包須維持同一個後端）
+python scripts/daily_post.py image <post> --variant <name> --backend krea
 
-如果你主要在 Cursor / Claude 內工作，先記住下表就夠了。
+# 登記獨立審核結果（4 維分數 + 軟目標 finish + 可落地 fixes）
+python scripts/daily_post.py review <post> \
+  --round r01 --sample 1 \
+  --scores '{"wow":7.5,"want_to_try":8.0,"craft":7.5,"prompt_fidelity":8.0,"finish":8.0}' \
+  --reviewer quality-reviewer
 
-| Skill | 用途 | 典型輸入 | 典型輸出 |
-|------|------|------|------|
-| `/research-keyword` | 研究主題、整理背景資訊 | 主題或 IP | `research/` 研究筆記 |
-| `/generate-prompt` | 產出 Prompt Template | 類型 + 主題 | Template 草稿 |
-| `/evaluate-prompt` | 評估 Template 品質 | Template 檔名 | 分數與優化建議 |
-| `/create-tutorial` | 產出教學文 / Post | 達標 Template | `Post/` 內容 |
-| `/auto-produce-prompt` | 自動跑完研究到教學文 | 主題 | 2 個達標方向 |
-| `/imagine-prompt` | 只替換 Template 佔位符 | `Template.md` | 圖片 4 個 / 影片 2 個 prompt |
-| `/viral-score` | 評估 Post 的傳播潛力 | `Post/...md` | S/A/B/C/D 分級 |
-| `/full-pipeline` | 跑完整主流程到媒體上傳 | 主題 | Prompt、Post、媒體、URL |
-| `/video-frames` | 用 ffmpeg 抽幀或短片段 | 影片檔案 | 影格或片段 |
+# 視需要調整單一填空、換掉變體、改版模板，或以最佳張精修（--ref 僅限 gflow）
+python scripts/daily_post.py pack-fill <post> <name> --values '{"subject":"..."}'
+python scripts/daily_post.py image <post> --variant <name> --ref media/r01_1.png
 
-### 另外還有幾個輔助型 skill
+# 確認 4 個變體皆就緒後核准圖片包
+python scripts/daily_post.py pack-status <post>
+python scripts/daily_post.py approve <post> --pack
+```
 
-這些 skill 不是每天都會用到，但在補流程或維運時很有幫助。
+後端備援與網頁匯入規則：
+- **自動備援**：使用 `--backend gflow` 時若產出 0 張圖（例如額度用完或逾時，但不含本機設定錯誤 exit 11 或 `--ref`），腳本會自動切換成 `krea2-turbo` 並鎖定該貼文後續圖片都走 Krea；同包先前的 `nano3` 圖需用 `--backend krea` 重生以保持畫風一致。
+- **Flow 網頁匯入**：若改在 Flow 網頁以同一段 prompt 生圖或生片，可用 `image <post> --variant <name> --import-dir <dir>` 或 `video <post> --variant <name> --import-file <mp4>` 匯入，輪數、預算與審核關卡完全相同。
 
-| Skill | 主要用途 |
+### 步驟 4（選配）：製作影片包
+
+製作影片包時，步驟 3 的圖片需以 `--aspect 9:16` 生成且四張皆過關，並確認 `gflow credits list` 至少有 60 點（4 支 × 10 點加上 2 支重抽緩衝）：
+
+```bash
+# 登記影片動作模板與各組專屬填空（固定 4 組、總空格 ≤ 3、須含 no speech）
+python scripts/daily_post.py pack-motion <post> \
+  --template-file motion.txt \
+  --fills-file video-fills.json
+
+# 逐一生成影片片段（建議先生 1 支審過再生其餘 3 支）
+python scripts/daily_post.py video <post> --variant <name>
+
+# 抽出 6 格影格供盲審，登記 review 後核准並接片成 media/final.mp4（≤ 9.5MB）
+python scripts/daily_post.py frames <post> --round r05 --out <tmp_dir>
+python scripts/daily_post.py approve <post> --video
+python scripts/daily_post.py compile <post>
+```
+
+若影片效果不理想或點數不足，可執行 `python scripts/daily_post.py pack-motion <post> --drop` 退回圖片包發布。
+
+### 步驟 5：組裝文案、送進 Discord 人工審核
+
+在貼文工作區撰寫 `copy.json`（欄位範本見 `.claude/skills/daily-post/copy-template.json`），接著組裝並送審：
+
+```bash
+# 產出 out/facebook.txt、out/x.txt、Prompt Card 與社團文案，並驗證繁體與規則
+python scripts/daily_post.py compose <post>
+python scripts/daily_post.py pack-verify <post>
+
+# 選用：離線預覽完整內容與指紋，或跑橋接不送出預檢
+python scripts/daily_post.py publish <post> --mode preview
+python scripts/daily_post.py publish <post> --mode check
+
+# 啟動常駐監聽程式並送出審核訊息
+python scripts/daily_post.py discord ensure
+python scripts/daily_post.py discord send --send <post>
+```
+
+當允許名單內的使用者在 Discord 按下 **✅ 通過並發布**，常駐監聽程式會自動重新驗算內容指紋並執行發布，再將收據寫入 `post.json` 與 `Daily/ledger.jsonl`。
+
+若啟用了 `DAILY_GROUP_STAGGER_HOURS > 0`（個人頁先發、社團隔數小時再發），需在系統排程器每 15 分鐘執行一次：
+
+```bash
+python scripts/daily_post.py publish-due
+```
+
+## CLI 指令速查
+
+### `scripts/daily_post.py`
+
+| 指令 | 用途 |
 |------|------|
-| `/generate-image` | 從描述或檔案自動產圖，必要時再接影片流程 |
-| `publish_to_social.py` | 手動發布已完成內容到社群平台（需先通過 viral-score S 級） |
-| `/auto-daily-publish` | 處理待發布內容的篩選、評分與發布流程 |
-| `/health` | 檢查專案的 Claude Code 設定健康度 |
+| `new <slug> --title "..."` | 在 `Daily/<YYYY-MM-DD>-<slug>/` 建立貼文工作區與 `post.json` |
+| `pack-init <post> --template-file ... --fills-file ... --signature-file ...` | 初始化模板包並檢查空格數、字數與特色卡 |
+| `pack-version <post> --template-file ...` | 升級模板版本（最多 3 版），需維持原空格與特色卡 |
+| `pack-fill <post> <name> --values '{...}'` | 修改單一變體的圖片或影片填空（圖片填空最多改 2 次） |
+| `pack-swap <post> <old> --fill-file ...` | 替換尚未過關的變體題材 |
+| `pack-override <post> <variant> --round rNN --sample K --reason "..."` | 由使用者指名放行被 AI 退回的樣本（送審訊息會公開揭露） |
+| `pack-motion <post> --template-file ... --fills-file ...` | 登記或改版影片動作模板；加 `--drop` 可退回圖片包 |
+| `pack-status <post>` / `pack-verify <post>` | 檢視各變體進度／驗證圖片、公開模板與填空逐字一致 |
+| `image <post> --variant <name>` | 生成圖片候選（支援 `--backend gflow\|krea`、`--aspect`、`--ref`、`--import-dir`） |
+| `video <post> --variant <name>` | 生成影片片段（支援 `--model veo-lite`、`--import-file`） |
+| `frames <post> --round rNN --out <dir>` | 從影片抽出 6 格順序影格供審核 |
+| `compile <post>` | 將核准片段硬切接成 `media/final.mp4` 並記錄 SHA-256 |
+| `review <post> --round rNN --sample K --scores '{...}'` | 登記審核分數、硬傷代碼、`--fixes` 與 `--notes` |
+| `approve <post> --pack` / `--video` | 鎖定核准的圖片包或影片片段清單 |
+| `compose <post>` / `compose-groups <post>` | 組裝各平台文案與 Prompt Card（含 OpenCC 簡體檢查與原創性驗證） |
+| `publish <post> --mode preview\|check\|submit` | 預覽、橋接預檢或提交發布（`submit` 僅由 Discord 按鈕回呼執行） |
+| `publish-due` | 排程器專用，送出已到期且仍在 24 小時內的排程社團貼文 |
+| `discord ensure\|send\|serve` | 管理常駐 Discord 審核監聽程式與送審訊息 |
+| `status <post>` | 印出預算消耗、各 round 狀態、模板包進度與發布紀錄 |
 
-### `imagine-prompt` 的規則要特別記住
-
-`/imagine-prompt` 不是重寫整份 Template，而是**只替換佔位符**。
-
-- 來源在 `Prompt/Image*` 時，固定產生 4 個不同方向的 prompt。
-- 來源在 `Prompt/Video*` 時，固定產生 2 個不同方向的 prompt。
-- Template 中佔位符以外的固定文字，應維持不變。
-
-### `viral-score` 和 `evaluate-prompt` 不是同一件事
-
-這兩個 skill 很容易混淆，但職責不同。
-
-| Skill | 評估對象 | 所在階段 | 核心問題 |
-|------|------|------|------|
-| `/evaluate-prompt` | Prompt Template | Phase 1 | 這個 Template 能不能穩定產出好作品 |
-| `/viral-score` | Post 成品 | Phase 3 | 這篇內容發出去有沒有擴散潛力 |
-
-## 直接執行這些 Python 腳本
-
-如果你已經知道自己要做哪一步，直接跑腳本通常最快。
-
-### 用 `generate_media_gemini.py` 生成圖片或影片
-
-這支腳本會使用 Gemini 生成圖片，或使用 Veo 類模型生成影片。
+### `scripts/inspiration_brief.py`
 
 ```bash
-# 生成圖片
-python scripts/generate_media_gemini.py --prompt "..." --template "TemplateName" --index 1 --type image
-
-# 先有 reference 圖後，再生成影片
-python scripts/generate_media_gemini.py --prompt "..." --template "TemplateName" --index 1 --type video --reference-image "Local_Media/TemplateName/01.png"
+python scripts/inspiration_brief.py [--date YYYY-MM-DD] [--seeds 5] [--lookahead 28] [--no-write]
 ```
 
-重點規則如下：
+## 品質把關與發布防呆
 
-- `--template` 會自動把輸出放到 `Local_Media/<TemplateName>/`。
-- 圖片預設輸出為 `01.png`、`02.png` 這種序號命名。
-- 影片預設輸出為 `01.mp4`、`02.mp4`。
-- 若沒有 reference image，影片生成會直接報錯停止。
+所有機械規則集中在 [scripts/daily/manifest.py](scripts/daily/manifest.py)、[scripts/daily/pack.py](scripts/daily/pack.py)、[scripts/daily/compose.py](scripts/daily/compose.py) 與 [scripts/daily/publish.py](scripts/daily/publish.py)。
 
-### 用 `auto_upload_media.py` 把 URL 寫回 Prompt
+### 1. 模板包與風格設計
 
-```bash
-# 正式環境：若來源在 Test/，需要指定 --type 才能移到 Prompt/
-python scripts/auto_upload_media.py "TemplateName" --env prod --type image --folder "TemplateName"
+| 規則項目 | 現行標準 |
+|------|------|
+| 空格與填空長度 | 空格 ≤ `3` 個（`<小寫_底線>`）、每格填空 ≤ `32` 字元，確保讀者輕鬆套用 |
+| 變體數量 | 圖片包 ≥ `4` 組；影片包固定 `4` 組 |
+| 模板特色卡 | 必填 `series`、`medium`、`palette`、`light`、`framing`、`anchor`；後 5 項逐字寫入模板且每欄 ≤ `120` 字元 |
+| 風格與版型輪替 | 內建 `18` 款風格與 `18` 款版型（`data/inspiration/styles.json`），近 `7` 包不重複同風格 |
+| 模板與填空上限 | 圖片／影片模板各最多 `3` 版；單一變體圖片填空最多改 `2` 次；每變體同模板版本最多 `2` 輪（第 1 輪 4 張、第 2 輪 2 張） |
 
-# 測試環境：只更新 Test/ 內檔案，不移動
-python scripts/auto_upload_media.py "TemplateName" --env test --type video --folder "TemplateName"
-```
+### 2. AI 兩段盲審（rubric v12）
 
-這支腳本的行為重點如下：
+- **第一段（無字盲讀）**：提供 480px 寬縮圖且隱藏標題、模板與原路徑，確認外國陌生人只看圖就能理解笑點或亮點。
+- **第二段（完整評分）**：四維各自達標（不看平均）且無硬傷才通過；退回時必須附可落地 `--fixes`（指向 `template` 或 `fill:<名稱>` 的逐字替換）。
 
-- 圖片上傳到 ImgBB，影片上傳到 Cloudinary。
-- `--folder` 很重要。它能把操作範圍限制在 `Local_Media/<folder>/`，避免不同 Template 互相干擾。
-- `--env prod` 且來源檔在 `Test/` 時，必須加 `--type image` 或 `--type video`，腳本才能決定移到哪個目錄。
-- 這支腳本會把 URL 插入檔案，但不以「清空整個 `Local_Media/`」為前提。
+| 指標 | 門檻／性質 | 說明 |
+|------|------|------|
+| `wow` | `≥ 7.0`（門檻） | 第一眼衝擊力與驚奇點；盲讀未講中預期笑點時上限 `6.5` |
+| `want_to_try` | `≥ 7.5`（門檻） | 填空輕鬆度與換填後效果一致性 |
+| `craft` | `≥ 7.0`（門檻） | 手機動態牆尺寸下無破壞驚奇的瑕疵，且符合特色卡 |
+| `prompt_fidelity` | `≥ 7.0`（門檻） | 核心視覺承諾與 LOCK 兌現程度 |
+| `finish` | 目標 `8.0`（軟目標） | 全尺寸精緻度檢查；低於 8 不退件，僅附說明（📝）給 Discord 參考 |
+| 硬傷代碼 | 任一即退件 | `anatomy_or_count`、`garbled_text`、`watermark_or_logo`、`off_prompt`、`ip_or_real_person` |
 
-### 用 `publish_to_social.py` 手動發布到社群
+兩輪用完仍未通過但**沒有硬傷**的變體，會挑最佳張送進 Discord 並標示 ❓ 與原因，由人工最終拍板。
 
-```bash
-# 推薦：用 --template 鎖定對應媒體資料夾
-python scripts/publish_to_social.py "2026-04-03-Kirby-越南大戰坦克兵" --template "Kirby-越南大戰坦克兵" --platforms fb
+### 3. 文案驗證與對外發布安全
 
-# 同時發 Facebook 與 Twitter
-python scripts/publish_to_social.py "PostFile" --template "TemplateName" --platforms fb,twitter
+- **語言與標籤**：全中文強制繁體（OpenCC 檢查）；實際使用的模型 hashtag（如 `#NanoBanana3`、`#Krea2`、`#Veo3`）必須排在前 3 個；X 文案加權長度 ≤ `280`。
+- **原創性與社團規範**：禁止範本空話；社團開頭不可英文先講、不可放網址連結；`my_take` 僅放使用者本人說過的話。
+- **指紋鎖定**：送審後若修改任何圖檔或文案，SHA-256 指紋會改變，舊按鈕自動失效。
+- **防重發與防洗版**：已有 `published` 或 `unconfirmed` 收據的平台一律拒絕重發；已發布貼文不補發社團；每個社團每日最多 `2` 則，跨社團與跨貼文強制間隔冷卻時間。
 
-# 先看結果，不實際發布
-python scripts/publish_to_social.py "PostFile" --template "TemplateName" --dry-run
-```
-
-這支腳本的行為重點如下：
-
-- 預設平台是 `fb,twitter`。
-- `--template` 優先於 `--media-dir`，也是更安全的寫法。
-- 發布成功後，只會清理指定 Template 對應的媒體資料夾，不會動到其他 Template 的媒體。
-- 若未指定 `--no-move`，發布後會把 Post / Prompt 移到對應的 `shared/` 目錄。
-
-### 用 `sync_to_notion.py` 同步 Prompt 到 Notion
-
-```bash
-# 增量同步
-python scripts/sync_to_notion.py
-
-# 完整同步
-python scripts/sync_to_notion.py --full
-```
-
-第一次接 Notion 時，先確認目標頁面或資料庫已經加上你的 Integration。
-
-## 知道資料夾如何流動最不容易出錯
-
-專案最常見的錯誤不是指令寫錯，而是搞錯檔案現在應該在哪裡。
-
-### 核心資料夾
+## 專案結構與文件索引
 
 ```text
 AIMediaPrompt/
-├── Prompt/
-│   ├── Image/
-│   ├── Video/
-│   ├── Image/shared/
-│   └── Video/shared/
-├── Post/
-│   ├── Test/
-│   └── shared/
-├── Test/
-├── Local_Media/
-├── research/
 ├── scripts/
+│   ├── daily_post.py            # 每日模板包主 CLI 入口
+│   ├── inspiration_brief.py     # 每日靈感、風格與版型輪替簡報
+│   └── daily/                   # 核心模組（manifest / pack / flow / krea / styles / video / compose / publish / discord_review）
+├── data/
+│   └── inspiration/             # calendar.json、axes.json、styles.json（18 風格 + 18 版型）
 ├── config/
-└── .claude/skills/
+│   └── daily_groups.example.json # FB 社團清單範例（實際 daily_groups.json 不進版控）
+├── tests/                       # pytest 單元測試（規則、備援、風格與版型輪替）
+├── .claude/
+│   ├── agents/                  # quality-reviewer 等子代理規格
+│   └── skills/
+│       ├── WORKFLOW.md          # 日常流程與規則速查
+│       ├── daily-post/          # 主流程完整規格、rubric、風格聖經、寫作與審核範本
+│       ├── daily-inspiration/   # 五層靈感引擎 skill
+│       └── ai-radar/            # AI 影像／影視情報雷達 skill
+├── Daily/                       # [git-ignored] 本機工作區、post.json、媒體、文案、ledger.jsonl
+├── CLAUDE.md                    # Claude Code 專案規則
+└── AGENTS.md                    # 跨 Agent 專案規則
 ```
 
-### 檔案在流程中如何移動
+### 進階文件索引
 
-| 類型 | 起點 | 後續位置 | 說明 |
-|------|------|------|------|
-| 研究結果 | `research/<keyword>/<date>.md` | 通常保留原地 | 提供後續生成參考 |
-| Prompt Template 測試稿 | `Test/*.md` | `Prompt/Image/` 或 `Prompt/Video/` | `auto_upload_media.py --env prod --type ...` 會處理移動 |
-| 媒體檔 | `Local_Media/<TemplateName>/` | 依流程上傳 / 發布後清理 | 建議每個 Template 分資料夾 |
-| Post | `Post/*.md` 或 `Post/Test/*.md` | `Post/shared/` | 發布成功後歸檔 |
-| 已發布 Prompt | `Prompt/Image/*.md` 或 `Prompt/Video/*.md` | 對應 `shared/` | 發布成功後歸檔 |
+| 文件 | 內容 |
+|------|------|
+| [.claude/skills/daily-post/SKILL.md](.claude/skills/daily-post/SKILL.md) | 每日模板包完整操作規範與排程規則 |
+| [.claude/skills/daily-post/rubric.md](.claude/skills/daily-post/rubric.md) | 審核標準與校準演進（v12） |
+| [.claude/skills/daily-post/style-bible.md](.claude/skills/daily-post/style-bible.md) | 風格配色、18 款版型與視覺完成度指南 |
+| [.claude/skills/daily-post/prompt-craft.md](.claude/skills/daily-post/prompt-craft.md) | 無字笑點、特色卡與影片動作模板寫法 |
+| [.claude/skills/daily-post/reviewer-brief.md](.claude/skills/daily-post/reviewer-brief.md) | 派給 `quality-reviewer` 的兩段盲審簡報範本 |
+| [.claude/skills/daily-inspiration/skill.md](.claude/skills/daily-inspiration/skill.md) | 五層靈感引擎與「想模仿測試」 |
+| [.claude/skills/ai-radar/SKILL.md](.claude/skills/ai-radar/SKILL.md) | AI 模型、優惠與影視技巧情報蒐集流程 |
+| [.claude/skills/WORKFLOW.md](.claude/skills/WORKFLOW.md) | 精簡版每日流程與不變量對照表 |
 
-## 遵守這些品質與命名規則
+## 測試與常見排查
 
-這些規則不是裝飾。它們會直接影響檔案命名、skill 行為和發布品質。
+### 執行測試
 
-### 內容品質以 S 級為準
+```bash
+pytest -q
+```
 
-- Prompt 評估門檻：`9.0+`
-- Viral Score 門檻：`9.0+`
-- 單一主題最多優化：`3` 次
-- 未達標時：繼續優化，必要時標記人工介入
+測試涵蓋模板包驗證、風格與版型輪替、`gflow` → `krea` 備援、文案原創性檢查、Discord 按鈕指紋驗證與排程社團發布，均不依賴外部網路。
 
-### 檔名與語言要一致
+### 常見排查
 
-- 所有中文輸出一律使用**繁體中文**。
-- Post 檔名格式：`YYYY-MM-DD-[Name].md`
-- Prompt 與 Post 的檔名語言要一致，不要一個中文、一個英文。
-- Template 預設應保留 `[IP角色]` 這種可替換寫法。只有當主題與某個 IP 高度綁定時，才直接寫死角色。
-
-### 發布節奏也有規則
-
-- 預設 Facebook 粉專名稱：`AI Art Lab`
-- 每日建議發布量：`3-5` 篇
-- 兩篇之間至少間隔：`30` 分鐘
-
-## 支援格式與服務限制
-
-| 類型 | 支援格式 | 主要服務 | 備註 |
-|------|------|------|------|
-| 圖片 | `png`、`jpg`、`jpeg`、`webp` | ImgBB | 單檔建議小於 32MB |
-| 影片 | `mp4`、`webm`、`mov` | Cloudinary | 影片上傳需先完成本機生成 |
-
-影片生成的實務建議如下：
-
-- 優先使用 `mp4`
-- 解析度控制在 `1080p` 以下會更穩
-- 長度以 `5-10 秒` 最容易控場
-
-## 常見問題先從這裡排查
-
-### 找不到 Gemini API Key
-
-先檢查以下兩件事：
-
-1. 是否已設定 `GEMINI_API_KEY`
-2. 或是否已建立 `config/gemini_config.json` 並填入 `api_key`
-
-### 影片生成一直失敗
-
-先確認這幾件事：
-
-- 是否真的有 reference image
-- `--reference-image` 路徑是否正確
-- `Local_Media/<TemplateName>/01.png` 之類的圖檔是否已存在
-
-如果 reference 圖只有部分成功，不需要整批重跑。只繼續成功的項目即可。
-
-### `auto_upload_media.py` 找不到 Prompt
-
-常見原因有三個：
-
-- 檔案其實在 `Test/`，但你用的是 `prod` 流程卻沒加 `--type`
-- 檔名少了空格或標點
-- 你以為檔案還在 `Prompt/`，但其實已經被移到 `shared/`
-
-### Notion 回傳 404 或 Unauthorized
-
-先檢查以下兩件事：
-
-1. Notion Integration 是否已加到目標頁面或資料庫的 `Connections`
-2. `config/notion_config.json` 中是否提供了正確的 `database_id` 或 `page_id`
-
-### 社群發布後媒體被清掉了
-
-這通常不是 bug，而是正常行為。`publish_to_social.py` 會清理你指定的 Template 媒體資料夾。
-
-如果你只想測試流程，先加 `--dry-run`。如果你只想保留檔案不搬移，再加 `--no-move`。
+- **Discord 按鈕失效或 `discord ensure` 回報 `stale`**：代表常駐監聽程式是在 `scripts/daily/` 修改前啟動的，請依提示結束該 PID 後重新執行 `python scripts/daily_post.py discord ensure`。
+- **`gflow` 回傳 exit 11 且沒有切換成 Krea**：exit 11 表示本機 gflow profile 被佔用或設定異常，屬於本機衝突而非生圖失敗，等前一個 gflow 結束後重跑即可。
+- **影片生成被拒絕**：確認起始圖已過關、模型使用 `veo-lite`（已退場的 `omni-flash`、`veo-fast`、`veo-quality` 會直接被擋下），且 `gflow credits list` 餘額足夠。
+- **發布收據出現 `unconfirmed`**：代表橋接請求在送出階段逾時或回傳異常，無法確認平台是否已發文。請先到該帳號手動確認，切勿強制重發。
+- **開啟 `DAILY_GROUP_STAGGER_HOURS` 後社團沒有自動發文**：確認系統排程器已固定每 15 分鐘執行 `python scripts/daily_post.py publish-due`，且沒有超過 24 小時寬限期。

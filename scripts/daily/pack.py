@@ -20,25 +20,28 @@
 from __future__ import annotations
 
 import re
+from pathlib import Path
 from datetime import datetime, timezone
 from typing import Any
 
 from . import manifest
 
 SLOT_RE = re.compile(r"<([a-z][a-z0-9_]{0,30})>")
-MIN_VARIANTS = 4
+MIN_VARIANTS = 4  # 圖片包：4 組不同範例填空，每組 1 張圖
+VIDEO_VARIANTS = 2  # 影片包（使用者 2026-12-20）：2 組填空 = 2 張首幀 → Discord 驗證 → 2 支片 → Discord 終審
 MAX_TEMPLATE_VERSIONS = 3
 MAX_FILL_EDITS = 2
-# 生圖輪數上限（使用者 2026-12-14：要精緻，但不要審核一直狂退件）。同一模板版本下，每個變體：
-#   第 1 輪：生 PACK_CANDIDATES 張（一張一張生、共 4 次，見 flow.generate_image），審核者並排看、挑最好的一張評分（不必每張都評）
-#   第 2 輪（選用，最多一次）：精修或修正後再生 REFINE_CANDIDATES 張
-#     - 第 1 輪的最佳張已過關但精緻度沒到 8 → 以它為參考圖（--ref，限 gflow）同一個 prompt 精修
-#     - 第 1 輪全部沒過 → 依審核的 fix 改填空（或原樣）再生
-#   兩輪用完就停，不再重抽：用目前最好的一張送 Discord。
-PACK_CANDIDATES = 4
-REFINE_CANDIDATES = 2
+# 生圖上限（使用者 2026-12-20：人看得一定比 AI 準；AI 頂多審一次、多生一次，不允許第二次，否則就是無限跳針）。
+# 每個變體：
+#   第 1 批：PACK_CANDIDATES 張（圖片包 = 4 組各 1 張；影片包 = 2 組各 1 張首幀）。圖片包由 AI 審核一次（影片包不做 AI 審核）。
+#   第 2 批（最多一次）：AI 審核沒過、依它的 fix 改了再生 REFINE_CANDIDATES 張；這一批不再經 AI，直接交給人（pack-pick）。
+#   批數跨模板版本一起算（pack-version 不會重置，否則 v1→v2→v3 會繞過上限）。
+#   人在 Discord 退回首幀並附原因，才多給一批（見 batch_allowance）：那是人的決定，不是 AI 迴圈。
+PACK_CANDIDATES = 1
+REFINE_CANDIDATES = 1
 MAX_BATCHES_PER_VARIANT = 2
-PACK_IMAGE_BUDGET = 48  # 生圖免費（Flow 與 Krea），上限只是防止無限重抽；一版模板最多 4×(4+2)=24 張
+PACK_IMAGE_BUDGET = 12  # 生圖免費（Flow 與 Krea），但 Flow 同一個 project 約 7–9 張就會 403，上限要小
+VIDEO_PACK_IMAGE_BUDGET = 8
 MAX_MOTION_ONLY_SLOTS = 2  # 影片專屬空格上限（影片模板總空格仍受 MAX_SLOTS 限制）
 MAX_MOTION_VERSIONS = 3
 MAX_TRIES_PER_CLIP = 2  # 影片花 Flow 點數：同一起始圖 + 同一 prompt 最多抽兩次
@@ -176,13 +179,31 @@ def signature_of(data: dict[str, Any]) -> dict[str, str] | None:
     return (data.get("pack") or {}).get("signature")
 
 
+def kind_of(data: dict[str, Any]) -> str:
+    """"image"（圖片包，≥4 組、每組 1 張）或 "video"（影片包，剛好 2 組：2 張首幀 → 2 支片）。舊紀錄沒有這欄就是圖片包。"""
+    return (data.get("pack") or {}).get("kind", "image")
+
+
+def is_video_kind(data: dict[str, Any]) -> bool:
+    return kind_of(data) == "video"
+
+
+def min_variants(data: dict[str, Any]) -> int:
+    return VIDEO_VARIANTS if is_video_kind(data) else MIN_VARIANTS
+
+
 def init(data: dict[str, Any], template: str, fills: list[dict[str, Any]],
-         signature: dict[str, Any] | None = None) -> None:
+         signature: dict[str, Any] | None = None, *, kind: str = "image") -> None:
     if data.get("pack"):
         raise manifest.ManifestError("模板包已存在；要改模板請用 new-version。")
+    if kind not in {"image", "video"}:
+        raise manifest.ManifestError(f"未知的模板包種類：{kind}")
     check_simple_fills(template, fills)
     clean_signature = check_signature(template, signature) if signature is not None else None
-    if len(fills) < MIN_VARIANTS:
+    if kind == "video" and len(fills) != VIDEO_VARIANTS:
+        raise manifest.ManifestError(
+            f"影片包剛好 {VIDEO_VARIANTS} 組填空（2 張首幀 → 2 支片），現在是 {len(fills)} 組。")
+    if kind == "image" and len(fills) < MIN_VARIANTS:
         raise manifest.ManifestError(f"至少 {MIN_VARIANTS} 個填空變體（讀者要看到同一公式換題材仍成立）。")
     names = [f["name"] for f in fills]
     if len(set(names)) != len(names):
@@ -192,11 +213,12 @@ def init(data: dict[str, Any], template: str, fills: list[dict[str, Any]],
         render(template, fill["values"])  # 驗證；失敗會丟錯
         clean.append({"name": fill["name"], "label": fill.get("label", fill["name"]),
                       "values": dict(fill["values"]), "edits": []})
-    data["pack"] = {"slots": slots_of(template),
+    data["pack"] = {"slots": slots_of(template), "kind": kind,
                     "versions": [{"id": "v1", "template": template.strip()}], "fills": clean}
     if clean_signature:
         data["pack"]["signature"] = clean_signature
-    data["budget"]["max_images"] = max(data["budget"]["max_images"], PACK_IMAGE_BUDGET)
+    budget = VIDEO_PACK_IMAGE_BUDGET if kind == "video" else PACK_IMAGE_BUDGET
+    data["budget"]["max_images"] = max(data["budget"]["max_images"], budget)
 
 
 def new_version(data: dict[str, Any], template: str, signature: dict[str, Any] | None = None) -> str:
@@ -272,9 +294,28 @@ def variant_rounds(data: dict[str, Any], name: str) -> list[dict[str, Any]]:
             and r.get("template_version") == version and (not krea_only or r["model"] == "krea2-turbo")]
 
 
+def all_variant_rounds(data: dict[str, Any], name: str, *, any_backend: bool = False) -> list[dict[str, Any]]:
+    """這個變體所有生過的圖片批次，不分模板版本：生圖上限看這個，pack-version 不能把它歸零。
+    gflow 失敗、整包被迫改用 Krea 時，之前其他模型的批次不算生圖上限（搬家重生）；
+    但 AI 審核次數一律看 any_backend=True：不管換了哪個後端，同一個變體 AI 只審一次。"""
+    krea_only = data.get("image_backend") == "krea" and not any_backend
+    return [r for r in data["rounds"] if r["kind"] == "image" and r.get("variant") == name
+            and (not krea_only or r["model"] == "krea2-turbo")]
+
+
+def ai_reviewed(data: dict[str, Any], name: str) -> bool:
+    """這個變體（任何後端、任何模板版本）是否已經被 AI 審過。"""
+    return any(s["review"] for r in all_variant_rounds(data, name, any_backend=True) for s in r["samples"])
+
+
+def batch_allowance(data: dict[str, Any]) -> int:
+    """每個變體最多幾批：AI 審一次 + 多生一次（MAX_BATCHES_PER_VARIANT）；使用者在 Discord 退回首幀並附原因才多給一批。"""
+    return MAX_BATCHES_PER_VARIANT + len(_pack(data).get("rejections", []))
+
+
 def next_batch_size(data: dict[str, Any], name: str) -> int:
-    """這個變體下一輪該生幾張：第 1 輪 PACK_CANDIDATES，第 2 輪 REFINE_CANDIDATES。"""
-    return PACK_CANDIDATES if not variant_rounds(data, name) else REFINE_CANDIDATES
+    """這個變體下一批該生幾張：第 1 批 PACK_CANDIDATES，之後 REFINE_CANDIDATES（目前都是 1）。"""
+    return PACK_CANDIDATES if not all_variant_rounds(data, name) else REFINE_CANDIDATES
 
 
 def check_can_generate(data: dict[str, Any], name: str, count: int) -> str:
@@ -282,17 +323,16 @@ def check_can_generate(data: dict[str, Any], name: str, count: int) -> str:
     if data["spent"]["images"] + count > data["budget"]["max_images"]:
         raise manifest.ManifestError(
             f"圖片預算用盡：已用 {data['spent']['images']} + {count} > {data['budget']['max_images']}")
-    batches = variant_rounds(data, name)
-    if len(batches) >= MAX_BATCHES_PER_VARIANT:
+    batches = all_variant_rounds(data, name)
+    if len(batches) >= batch_allowance(data):
         raise manifest.ManifestError(
-            f"{name} 在這個模板版本已生成 {len(batches)} 輪：不要原樣重抽。用目前最好的一張送 Discord"
-            "（沒過的會標明還差在哪，由使用者決定）；有硬傷才換題材或改模板。")
+            f"{name} 已生成 {len(batches)} 批（不分模板版本一起算）：AI 頂多審一次、多生一次，不要原樣重抽。"
+            "用 pack-pick 選一張交給使用者在 Discord 決定；人退回並附原因才會多給一批。")
     limit = next_batch_size(data, name)
     if count > limit:
-        raise manifest.ManifestError(f"{name} 這一輪最多生 {limit} 張（第 1 輪挑 4 選 1，第 2 輪精修 2 張）。")
-    state = variant_status(data, name)
-    if state["passed"] and not state["best"]["review"].get("below_target"):
-        raise manifest.ManifestError(f"{name} 在目前模板版本已有過關且精緻度達標的樣本，不需要再生成。")
+        raise manifest.ManifestError(f"{name} 這一批最多生 {limit} 張。")
+    if not is_video_kind(data) and variant_status(data, name)["passed"]:
+        raise manifest.ManifestError(f"{name} 在目前模板版本已有 AI 過關的樣本，不需要再生成。")
     return prompt
 
 
@@ -302,46 +342,115 @@ def _rank(review: dict[str, Any]) -> tuple[float, float]:
     return (float(scores["wow"]) + float(scores.get("finish", scores["craft"])), float(scores["wow"]))
 
 
-def variant_status(data: dict[str, Any], name: str) -> dict[str, Any]:
-    """目前模板版本、目前填空下，這個變體有沒有過關樣本；回傳最佳樣本。
+def _human_review(note: str) -> dict[str, Any]:
+    """人看的樣本沒有 AI 分數：給下游（approve、Discord）一個形狀相同、分數為 0 的紀錄，verdict 明講是 human。"""
+    return {"verdict": "human", "scores": {"wow": 0.0, "craft": 0.0}, "hard_fails": [], "reasons": [],
+            "notes": note, "quality_note": note, "human_pick": True}
 
-    兩輪用完（或預算不夠再生一輪）仍沒有過關的變體，若有「沒有硬傷」的樣本，挑最好的一張當 fallback：
-    照樣送 Discord，標明 AI 覺得還差在哪，由使用者決定（pass-with-notes），不再無限重抽。"""
+
+def human_pick_entry(data: dict[str, Any], name: str) -> dict[str, Any] | None:
+    """作者（我）選來交給使用者看的那一張；只認「目前模板版本與目前填空」逐字產生的。"""
+    mine = (_pack(data).get("human_picks") or {}).get(name)
+    if not mine:
+        return None
+    prompt = variant_prompt(data, name)
+    for rnd in variant_rounds(data, name):
+        if rnd["id"] == mine["round"] and rnd["prompt"] == prompt and 1 <= mine["sample"] <= len(rnd["samples"]):
+            return {"file": rnd["samples"][mine["sample"] - 1]["file"], "round": rnd["id"],
+                    "review": _human_review(mine.get("note", ""))}
+    return None
+
+
+def variant_status(data: dict[str, Any], name: str) -> dict[str, Any]:
+    """這個變體現在有沒有要交出去的那一張。
+
+    * 圖片包：第 1 批 AI 審核過關的最佳張（pick = best）；沒過就等人選（pack-pick），交給使用者決定（needs_your_call）。
+    * 影片包：不做 AI 審核，只認 pack-pick 選出的首幀。
+    AI 不再有第二次審核；舊版「兩輪用完自動挑 fallback」已移除，一律要明確 pack-pick。"""
     prompt = variant_prompt(data, name)
     best = None
-    fallback = None
     reviewed = 0
     rounds = variant_rounds(data, name)
-    for rnd in rounds:
-        if rnd["prompt"] != prompt:
-            continue
-        for sample in rnd["samples"]:
-            review = sample["review"]
-            if not review:
+    if not is_video_kind(data):
+        for rnd in rounds:
+            if rnd["prompt"] != prompt:
                 continue
-            reviewed += 1
-            entry = {"file": sample["file"], "review": review, "round": rnd["id"]}
-            passed = review["verdict"] == "pass" or bool(review.get("user_override"))  # 使用者指名放行（見 override）
-            if passed and (best is None or _rank(review) > _rank(best["review"])):
-                best = entry
-            if not review["hard_fails"] and (fallback is None or _rank(review) > _rank(fallback["review"])):
-                fallback = entry
+            for sample in rnd["samples"]:
+                review = sample["review"]
+                if not review:
+                    continue
+                reviewed += 1
+                entry = {"file": sample["file"], "review": review, "round": rnd["id"]}
+                passed = review["verdict"] == "pass" or bool(review.get("user_override"))  # 使用者指名放行（見 override）
+                if passed and (best is None or _rank(review) > _rank(best["review"])):
+                    best = entry
+    human = human_pick_entry(data, name)
+    total = len(all_variant_rounds(data, name))
+    allowance = batch_allowance(data)
     out_of_room = data["spent"]["images"] + REFINE_CANDIDATES > data["budget"]["max_images"]
-    exhausted = best is None and (len(rounds) >= MAX_BATCHES_PER_VARIANT or out_of_room)
     result = {"name": name, "passed": best is not None, "best": best, "reviewed": reviewed,
-              "batches": len(rounds), "exhausted": exhausted}
+              "batches": total, "exhausted": best is None and human is None and (total >= allowance or out_of_room)}
     if best:
         result["pick"] = best
         result["note"] = best["review"].get("quality_note", "")
-    elif exhausted and fallback:
-        result["pick"] = fallback
+    elif human:
+        result["pick"] = human
         result["needs_your_call"] = True
-        reasons = "；".join(fallback["review"]["reasons"])
-        result["note"] = (f"AI 審核沒過（{reasons}）" + (f"：{fallback['review']['notes'][:120]}"
-                                                       if fallback["review"].get("notes") else ""))
+        result["note"] = human["review"]["quality_note"]
     else:
         result["pick"] = None
     return result
+
+
+def human_pick(data: dict[str, Any], name: str, round_id: str, sample_index: int, note: str = "") -> dict[str, Any]:
+    """選一張交給使用者（人）看，不經 AI 評分。圖片包：AI 沒過的變體才需要；影片包：每個首幀都要。"""
+    pk = _pack(data)
+    if name not in [f["name"] for f in pk["fills"]]:
+        raise manifest.ManifestError(f"沒有這個變體：{name}")
+    prompt = variant_prompt(data, name)
+    rnd = next((r for r in variant_rounds(data, name) if r["id"] == round_id), None)
+    if rnd is None or rnd["prompt"] != prompt:
+        raise manifest.ManifestError("這個 round 不是目前模板與填空逐字產生的：不能選。")
+    if not 1 <= sample_index <= len(rnd["samples"]):
+        raise manifest.ManifestError("樣本編號不存在。")
+    if not is_video_kind(data):
+        if variant_status(data, name)["best"]:
+            raise manifest.ManifestError(f"{name} 已有 AI 過關的樣本，不需要另外選。")
+        if not ai_reviewed(data, name):
+            raise manifest.ManifestError(
+                f"{name} 還沒有經過 AI 審核：圖片包每個變體要先讓 AI 審第 1 批（review），沒過才多生一張、再交人（pack-pick）。")
+    note = note.strip()
+    if not note:
+        reviewed = [s["review"] for r in all_variant_rounds(data, name, any_backend=True)
+                    for s in r["samples"] if s["review"]]
+        if is_video_kind(data):
+            note = "首幀未經 AI 審核，請你驗證"
+        else:
+            reasons = "；".join(r for rv in reviewed for r in rv.get("reasons", []))[:140]
+            note = f"AI 審核一次沒過（{reasons}），依它的建議重生一次後交你決定"
+    pk.setdefault("human_picks", {})[name] = {"round": round_id, "sample": sample_index, "note": note,
+                                              "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    return human_pick_entry(data, name)
+
+
+def check_can_review(data: dict[str, Any], round_id: str) -> None:
+    """AI 審核只准一次（使用者 2026-12-20）：影片包完全不做 AI 審核；圖片包只審每個變體的第 1 批。"""
+    if not data.get("pack"):
+        return
+    rnd = next((r for r in data["rounds"] if r["id"] == round_id), None)
+    if rnd is None:
+        return
+    if is_video_kind(data):
+        raise manifest.ManifestError("影片包不做 AI 審核：首幀與影片都由使用者在 Discord 決定。")
+    if rnd["kind"] != "image" or not rnd.get("variant"):
+        return
+    if any(s["review"] for s in rnd["samples"]):
+        raise manifest.ManifestError(f"{rnd['variant']} 這一批已經 AI 審過：AI 只審一次，不能重審或改分。")
+    order = [r["id"] for r in all_variant_rounds(data, rnd["variant"], any_backend=True)]
+    if round_id in order and order.index(round_id) >= 1:
+        raise manifest.ManifestError(
+            f"{rnd['variant']} 的第 {order.index(round_id) + 1} 批不再經 AI 審核：AI 頂多審一次，"
+            "用 pack-pick 選一張交給使用者在 Discord 決定。")
 
 
 def override(data: dict[str, Any], name: str, round_id: str, sample_index: int, reason: str, *, by: str = "user") -> dict[str, Any]:
@@ -411,8 +520,10 @@ def set_motion(data: dict[str, Any], template: str,
     extra = [s for s in slots if s not in pk["slots"]]
     if not template.strip():
         raise manifest.ManifestError("動作模板是空的")
-    if len(names) != MIN_VARIANTS:  # 一組一支，組數固定點數上限才固定
-        raise manifest.ManifestError(f"影片包固定 {MIN_VARIANTS} 組填空（一組一支），這包有 {len(names)} 組。")
+    if not is_video_kind(data):
+        raise manifest.ManifestError("影片動作模板只能加在影片包：請用 pack-init --video 建立（2 組填空、2 張首幀、2 支片）。")
+    if len(names) != VIDEO_VARIANTS:  # 一組一支，組數固定點數上限才固定
+        raise manifest.ManifestError(f"影片包固定 {VIDEO_VARIANTS} 組填空（一組一支），這包有 {len(names)} 組。")
     if len(slots) > MAX_SLOTS or not 1 <= len(extra) <= MAX_MOTION_ONLY_SLOTS:
         raise manifest.ManifestError(
             f"影片模板最多 {MAX_SLOTS} 個空格，其中要有 1–{MAX_MOTION_ONLY_SLOTS} 個影片專屬空格"
@@ -473,9 +584,62 @@ def _clip_rounds(data: dict[str, Any], name: str, start_frame: str) -> list[dict
             and r.get("motion_version") == version and r["prompt"] == prompt and r["reference"] == start_frame]
 
 
+def frames_plan(data: dict[str, Any]) -> list[dict[str, str]]:
+    """要送 Discord 驗證的首幀：每組填空一張（作者用 pack-pick 選的那張）、它的圖片 prompt 與影片 prompt。"""
+    rows = []
+    for fill in _pack(data)["fills"]:
+        pick = variant_status(data, fill["name"])["pick"]
+        if not pick:
+            raise manifest.ManifestError(f"{fill['name']} 還沒有選好的首幀：先生圖，再用 pack-pick 選一張。")
+        rows.append({"variant": fill["name"], "file": pick["file"], "round": pick["round"],
+                     "prompt": variant_prompt(data, fill["name"]),
+                     "motion_prompt": motion_prompt(data, fill["name"]) if _pack(data).get("motion") else ""})
+    return rows
+
+
+def file_sha256(directory: Path, rel: str) -> str:
+    import hashlib
+    return hashlib.sha256((Path(directory) / rel).read_bytes()).hexdigest()
+
+
+def frames_accepted(data: dict[str, Any], *, motion: bool = True, directory: Path | None = None) -> bool:
+    """使用者是否已在 Discord 接受「目前」這組首幀。
+
+    motion=True（生影片前）：首幀檔案、圖片 prompt、影片 prompt 都要和使用者看到的一樣，才准花點數。
+    motion=False（核准、發布）：只比首幀圖本身；影片 prompt 後來有沒有改，由每支片段自己的檢查負責（會作廢那支）。"""
+    review = data.get("frames_review") or {}
+    if review.get("status") != "accepted":
+        return False
+    keys = ("variant", "file", "round", "prompt") + (("motion_prompt",) if motion else ())
+    try:
+        accepted = [{k: row[k] for k in keys} for row in review.get("frames", [])]
+        if accepted != [{k: row[k] for k in keys} for row in frames_plan(data)]:
+            return False
+        if directory is not None:  # 首幀檔案內容被換掉（同檔名）也要作廢
+            return all(row.get("sha256") == file_sha256(directory, row["file"]) for row in review.get("frames", []))
+        return True
+    except (KeyError, TypeError, OSError, manifest.ManifestError):
+        return False
+
+
+def record_frames_rejection(data: dict[str, Any], reason: str, by: str, at: str) -> None:
+    """使用者退回首幀：原因必填；這是人的決定，所以每個變體多給一批生圖額度（batch_allowance）。"""
+    if not reason.strip():
+        raise manifest.ManifestError("退回首幀必須附原因。")
+    _pack(data).setdefault("rejections", []).append({"stage": "frames", "reason": reason.strip(), "by": by, "at": at})
+
+
 def clip_status(data: dict[str, Any], name: str) -> dict[str, Any]:
     image = variant_status(data, name)
     best = None
+    if is_video_kind(data):  # 影片包不做 AI 審核：最新那支就是要交給使用者看的
+        pick = image["pick"]
+        if pick:
+            rounds = _clip_rounds(data, name, pick["file"])
+            if rounds:
+                last = rounds[-1]
+                best = {"file": last["samples"][0]["file"], "review": None, "round": last["id"]}
+        return {"name": name, "passed": best is not None, "best": best}
     if image["passed"]:
         for rnd in _clip_rounds(data, name, image["best"]["file"]):
             for sample in rnd["samples"]:
@@ -486,17 +650,31 @@ def clip_status(data: dict[str, Any], name: str) -> dict[str, Any]:
     return {"name": name, "passed": best is not None, "best": best}
 
 
-def check_can_generate_clip(data: dict[str, Any], name: str) -> dict[str, Any]:
-    """生影片前的守門（影片花點數）：圖要先過關、比例要能直接當影片、預算與重抽次數有上限。"""
+def check_can_generate_clip(data: dict[str, Any], name: str, directory: Path | None = None) -> dict[str, Any]:
+    """生影片前的守門（影片花點數）。影片包：首幀要先經使用者在 Discord 接受；預算與重抽次數有上限。
+    directory 給了就連首幀檔案內容也比對（接受後被換檔就要重新驗證）。"""
+    if not is_video_kind(data):
+        raise manifest.ManifestError(
+            "這包不是影片包（舊版 4 組影片包已停用，沒有首幀驗證）：用 pack-init --video 重建 2 組的影片包。")
     prompt = motion_prompt(data, name)
     image = variant_status(data, name)
-    if not image["passed"]:
-        raise manifest.ManifestError(f"{name} 的起始圖還沒過關：先把圖片審到過，再花點數做影片。")
-    start = image["best"]["file"]
-    aspect = next(r["aspect"] for r in data["rounds"] if r["id"] == image["best"]["round"])
+    if is_video_kind(data):
+        if not image["pick"]:
+            raise manifest.ManifestError(f"{name} 還沒有選好的首幀（pack-pick）。")
+        if not frames_accepted(data, directory=directory):
+            raise manifest.ManifestError(
+                "首幀還沒經你在 Discord 接受（或接受後首幀／prompt 又改過）：先 discord send --stage frames，"
+                "等使用者按通過，才花影片點數。")
+        start = image["pick"]["file"]
+        aspect = next(r["aspect"] for r in data["rounds"] if r["id"] == image["pick"]["round"])
+    else:
+        if not image["passed"]:
+            raise manifest.ManifestError(f"{name} 的起始圖還沒過關：先把圖片審到過，再花點數做影片。")
+        start = image["best"]["file"]
+        aspect = next(r["aspect"] for r in data["rounds"] if r["id"] == image["best"]["round"])
     if aspect not in VIDEO_ASPECTS:
         raise manifest.ManifestError(f"起始圖比例是 {aspect}：影片只支援 {VIDEO_ASPECTS}，影片包的圖要用 --aspect 9:16 生成。")
-    if clip_status(data, name)["passed"]:
+    if not is_video_kind(data) and clip_status(data, name)["passed"]:
         raise manifest.ManifestError(f"{name} 已有過關的影片，不需要再生成。")
     if data["spent"]["videos"] + 1 > data["budget"]["max_videos"]:
         raise manifest.ManifestError(
@@ -528,7 +706,7 @@ def is_video(data: dict[str, Any]) -> bool:
 def status(data: dict[str, Any]) -> dict[str, Any]:
     names = [f["name"] for f in _pack(data)["fills"]]
     variants = [variant_status(data, n) for n in names]
-    result = {"template_version": current_version(data)["id"], "variants": variants,
+    result = {"kind": kind_of(data), "template_version": current_version(data)["id"], "variants": variants,
               "passed": all(v["passed"] for v in variants),
               # ready：每個變體都有要送的那張（過關的，或兩輪用完的最佳一張）→ 可以送 Discord 給使用者決定
               "ready": all(v["pick"] for v in variants),
@@ -536,14 +714,19 @@ def status(data: dict[str, Any]) -> dict[str, Any]:
                         for v in variants if v.get("note")]}
     if signature_of(data):
         result["signature"] = signature_of(data)
+    if is_video_kind(data):
+        result["frames_review"] = (data.get("frames_review") or {}).get("status", "not_sent")
+        result["frames_accepted"] = frames_accepted(data)
     if is_video(data):
         result["motion_version"] = current_motion(data)["id"]
         result["clips"] = [clip_status(data, n) for n in names]
     return result
 
 
-def approve(data: dict[str, Any]) -> list[str]:
+def approve(data: dict[str, Any], directory: Path | None = None) -> list[str]:
     state = status(data)
+    if is_video(data) and is_video_kind(data) and not frames_accepted(data, motion=False, directory=directory):
+        raise manifest.ManifestError("影片包的首幀還沒經使用者在 Discord 接受：不能核准。")
     if not state["ready"]:
         todo = [v["name"] for v in state["variants"] if not v["pick"]]
         note = "（這篇已改用 Krea，只算 --backend krea 的圖）" if data.get("image_backend") == "krea" else ""
@@ -553,7 +736,8 @@ def approve(data: dict[str, Any]) -> list[str]:
                     reverse=True)
     data["master_prompt"] = current_version(data)["template"]
     data["approved"] = [v["pick"]["file"] for v in ranked]
-    data["quality_notes"] = state["notes"]  # 送審訊息會逐條列出（精緻度沒到 8／AI 沒過、交給使用者決定）
+    # 送審訊息會逐條列出（精緻度沒到 8／AI 沒過、交給使用者決定）；影片包的首幀使用者已在首幀階段看過，不重複列
+    data["quality_notes"] = [] if is_video_kind(data) else state["notes"]
     data["approved_round"] = f"pack:{state['template_version']}"
     data["approved_variants"] = [v["name"] for v in ranked]
     data.pop("approved_clips", None)  # 圖換了，影片要重新核准
@@ -575,8 +759,10 @@ def assert_publishable(data: dict[str, Any]) -> None:
     for f in data["approved"]:
         if f not in by_file:
             raise manifest.ManifestError(f"{f} 不是目前模板與填空下的過關樣本。")
-    if len(data["approved"]) < MIN_VARIANTS:
-        raise manifest.ManifestError(f"發布媒體少於 {MIN_VARIANTS} 張。")
+    if len(data["approved"]) < min_variants(data):
+        raise manifest.ManifestError(f"發布媒體少於 {min_variants(data)} 張。")
+    if is_video(data) and is_video_kind(data) and not frames_accepted(data, motion=False):
+        raise manifest.ManifestError("影片包的首幀沒有使用者在 Discord 接受的紀錄：禁止發布。")
     if is_video(data):
         clips = data.get("approved_clips") or []
         if [c["variant"] for c in clips] != data["approved_variants"]:

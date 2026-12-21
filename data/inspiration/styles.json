@@ -335,6 +335,159 @@
       "checks": ["四張的房間角落與光線一模一樣，只有角色不同", "有窗光與葉子形狀的影子", "米色與鼠尾草綠，只有一個青綠色重點", "角色在做一件日常小事"],
       "suits": "固定舞台換演員（刷牙、洗臉、伸懶腰）；是最好模仿的框架，空格只有『角色』和『小動作』。",
       "avoid": "四張的鏡位要一致才像系列；不要中途換房間或換光。"
+    },
+    {
+      "id": "faceted-low-poly",
+      "zh": "低多邊形折面雕塑",
+      "family": "sculpt",
+      "status": "untested",
+      "proven_in": [],
+      "match": ["low-poly", "faceted"],
+      "look": "角色與整個世界都由霧面三角折面拼成，不靠平滑曲面，靠硬折邊的受光面與冷暖反光撐出高級立體雕塑感。",
+      "medium": "matte low-poly faceted paper-sculpture world with crisp triangular planes, sharp fold edges and soft matte surface",
+      "palette": "soft blush pink, deep twilight indigo and warm peach with one tiny glittering prism-gold accent",
+      "palette_alts": [
+        "warm sandstone peach, clear sky blue and cool violet shadows with one crisp crimson accent",
+        "deep burnt amber, charcoal brown and glowing cream with one ember-orange accent"
+      ],
+      "light": "strong directional sunlight sculpting bright and shadowed triangular facets with a clean rim glow",
+      "framing": "Vertical wide view with the faceted subject centred among towering angular clouds or rock cliffs",
+      "anchor": "tiny floating diamond-shaped faceted glints scattered sparsely in the air",
+      "checks": [
+        "看得到清楚的三角折面與硬折邊，不是平滑 3D",
+        "亮面與暗面有明確冷暖色溫反差",
+        "空氣中有少量細小幾何星芒光點",
+        "表面是霧面紙或陶質感，沒有塑膠油亮反光"
+      ],
+      "suits": "奇幻景觀、療癒漂浮、動物與小世界；想做立體感但避開模型預設 3D 味時的王牌選擇。",
+      "avoid": "不要寫平滑漸層或真實皮膚毛髮（會破折面）；背景元素保持大塊幾何形，不要細碎雜亂。"
+    },
+    {
+      "id": "lineless-dappled-gouache",
+      "zh": "無描邊日光水粉",
+      "family": "painted",
+      "status": "untested",
+      "proven_in": [],
+      "match": ["lineless", "dappled"],
+      "look": "完全拿掉黑色描邊，用多角形平筆水粉色塊拼出葉片與花叢，再用銳利的斑駁樹影切出清爽的午後日光。",
+      "medium": "lineless blocky gouache illustration with chunky flat-brush dabs, crisp dappled leaf shadows and matte paper texture",
+      "palette": "deep garden green, warm vermilion wood and dusty slate-blue with one bright cream-white flower accent",
+      "palette_alts": [
+        "fresh cerulean sky, soft meadow green and cream clouds with one warm lemon-yellow accent"
+      ],
+      "light": "bright afternoon sun filtering through overhead leaves, casting crisp cut-out dappled shadow patches",
+      "framing": "Slightly elevated front view of the subject resting quietly against a rich blocky foliage wall",
+      "anchor": "a handful of tiny drifting white petals and crisp sunlit spots on the ground",
+      "checks": [
+        "全圖完全沒有黑色外框線",
+        "葉片與背景是方塊或多角形平筆水粉筆觸",
+        "看得到銳利斑駁的樹影與日光切塊",
+        "只有 2–3 個主色加一個淺色亮點"
+      ],
+      "suits": "午後小憩、花園與街道日常、輕盈可愛的治癒題材；比有線繪本更像現代設計插畫。",
+      "avoid": "不要加上細碎黑線描邊；葉片色塊保持簡化大筆觸，不要畫成寫實植物照片。"
+    },
+    {
+      "id": "sunlit-water-gouache",
+      "zh": "水光反光水粉",
+      "family": "painted",
+      "status": "untested",
+      "proven_in": [],
+      "match": ["water-bounce", "specular glints"],
+      "look": "豪邁的扁筆厚塗水紋，頂部受暖陽光、腹部與下緣被強烈水藍反光打亮，灑上幾點星芒水珠高光。",
+      "medium": "luminous painterly gouache with bold flat-brush water ripples, vivid water-bounce glow and crisp specular glints",
+      "palette": "clear turquoise sea, warm sand beige and sunlit apricot with one sparkling sky-cyan underside glow",
+      "palette_alts": [
+        "cerulean stream, fresh moss green and sunlit cream with one crisp amber-gold rim accent"
+      ],
+      "light": "warm overhead sun on the back contrasted with bright cyan bounce light reflected up onto the underside",
+      "framing": "Low front-angle view across shallow rippling water, the subject striding toward us with wet footprints ahead",
+      "anchor": "tiny star-shaped specular sparkles on flying water drops and wet footprints in the sand",
+      "checks": [
+        "主體頂部暖光與底面青藍水光反光分明",
+        "水面看得到豪邁的扁平筆觸而不是照片波紋",
+        "水珠上有少量銳利星芒高光",
+        "前景有濕潤倒影或腳印定錨"
+      ],
+      "suits": "海邊、溪水、雨後積水、充滿生命力的動態瞬間；冷暖反光一秒拉高畫作完成度。",
+      "avoid": "星芒高光不要灑滿整張畫面；水藍反光要明確打在主體下緣，不是背景而已。"
+    },
+    {
+      "id": "stippled-pastel-gouache",
+      "zh": "網點高光粉彩",
+      "family": "doodle",
+      "status": "untested",
+      "proven_in": [],
+      "match": ["stippled", "canvas-weave"],
+      "look": "去黑線的低飽和莫蘭迪粉彩平塗，受光面覆蓋細碎帆布網點高光與奶油光澤，像可口的甜點插畫。",
+      "medium": "outline-free muted pastel gouache with chalky stippled canvas-weave highlights and smooth glossy drips",
+      "palette": "dusty blush pink, warm cocoa taupe and cream white with one deep berry-indigo accent",
+      "palette_alts": [
+        "soft matcha green, butter cream and warm biscuit beige with one ripe strawberry-red accent"
+      ],
+      "light": "even soft bakery daylight with chalky stippled light patches on every rounded curve",
+      "framing": "Tight edge-to-edge close crop packed with plump soft shapes and a thin clean white margin",
+      "anchor": "a crisp narrow white frame around the edge and delicate glossy white cream drips",
+      "checks": [
+        "沒有黑色粗外框線",
+        "受光面看得到細碎網點或帆布紋高光顆粒",
+        "配色是柔和低飽和粉彩加一個深莓果重點色",
+        "四周有乾淨細白邊收尾"
+      ],
+      "suits": "甜點與食物擬物、圓滾滾物件擠在一起的療癒特寫、可愛小物收藏圖。",
+      "avoid": "不要用高飽和螢光色或立體塑膠光；網點高光留在受光側就好，不要鋪滿暗部。"
+    },
+    {
+      "id": "ink-hatch-mineral-wash",
+      "zh": "鋼筆排線礦物淡彩",
+      "family": "ink",
+      "status": "untested",
+      "proven_in": [],
+      "match": ["cross-hatching", "mineral washes"],
+      "look": "極細均勻的黑墨輪廓與緻密岩石排線，覆蓋青瓷、霧藍與赭黃礦物淡彩，印在微黃古紙紋上。",
+      "medium": "fine black-ink linework with dense parallel cross-hatching and muted mineral washes on aged vellum paper",
+      "palette": "aged parchment cream, muted celadon jade and misty slate-blue with one warm cinnabar-ochre accent",
+      "palette_alts": [
+        "aged vellum beige, dusty indigo and moss green with one warm sunset-gold accent"
+      ],
+      "light": "soft high-altitude daylight with a warm pale-gold glow along the distant horizon",
+      "framing": "Elevated cliffside view overlooking a sea of layered clouds, the subject sweeping across the middle",
+      "anchor": "fine mossy rock cross-hatching in the dark foreground corner framing the open sky",
+      "checks": [
+        "看得到細緻均勻的黑色鋼筆輪廓與平行排線陰影",
+        "色彩是柔和霧面的礦物淡彩，不是飽和厚塗",
+        "紙面有淡淡泛黃的古紙纖維質感",
+        "前景岩石深、遠方雲海淡，層次分明"
+      ],
+      "suits": "雲海、奇幻山谷、飛行與遠行、自然探索；把細膩手繪漫畫感與東方山水意境合在一起。",
+      "avoid": "不要加上現代數位發光濾鏡或文字落款；排線集中在岩石與陰影面，天空留給淡彩呼吸。"
+    },
+    {
+      "id": "continuous-line-hand",
+      "zh": "純色單線與畫筆手",
+      "family": "mixed",
+      "status": "untested",
+      "locked_framing": true,
+      "proven_in": [],
+      "match": ["continuous white line"],
+      "look": "整張只有飽和純色底與一條不斷的白色連續線條小人，畫面上緣伸出一隻真實人手握白鉛筆現場改寫世界。",
+      "medium": "one continuous white line drawing on a flat matte colour field with a lifelike human hand holding a white pencil",
+      "palette": "deep crimson solid background and crisp pure white line with one tiny bright red accent",
+      "palette_alts": [
+        "deep royal-violet solid background and crisp pure white line with one bright orange accent",
+        "vivid cobalt-blue solid background and crisp pure white line with one warm yellow accent"
+      ],
+      "light": "flat even graphic colour field with soft natural daylight only on the entering human hand",
+      "framing": "Wide minimalist view, a single white horizon line across the lower third, the hand reaching down from the top edge",
+      "anchor": "the white ground line unbroken from left edge to right edge forming the character itself",
+      "checks": [
+        "背景是完全乾淨的單一飽和純色",
+        "地平線與小人由同一條白色連續細線構成",
+        "畫面上緣伸入的真實人手與平面白線反差明顯",
+        "沒有多餘場景雜物或文字"
+      ],
+      "suits": "創作者與角色鬥嘴、被突然畫出障礙或禮物的極簡幽默；跨媒材反差與極致留白。",
+      "avoid": "背景不要加漸層或雜物；線條小人保持極簡輪廓，不要畫成精細上色插畫。"
     }
   ],
   "_layouts_note": "版型庫（2026-12-19）：整張圖怎麼排。只用自己的話描述構圖，不放圖、不寫來源與作者。framing 是逐字寫進模板與特色卡的那一句英文（≤120 字元、不含 <…>）；其餘欄位給選題與審核者看。這些是範本、不是限制：可以挑任何一個，依概念微調 framing（仍要逐字寫進模板與特色卡），或自己設計新的排法（要說得出視線怎麼走）。構圖可換的風格用它取代預設 framing，locked_framing 的風格不配版型。每天的候選不看歷史：沿清單等距取 4 個、每天往後移一格（相鄰兩天不重複）；用過哪個由簡報 3c 列出的近 7 包 framing 原文判斷。四張共用同一個 framing，相機位置相同本來就是公式的一部分，想要變化放在空格。tried_in 指到試做資料夾（2026-12-19 用 gouache-storybook 風格、nano3 各生 1 張，報告見 Daily/layout-trials-2026-12-19/report.md，圖片在 media/ 不進 git）：寫模板前先看 media/ 裡以版型 id 命名的圖；沒有 tried_in 的版型沒試做過，第一次用先生 1 張看手感，生不出來就換下一個。framing_alt 是試做後想到、尚未驗證的改寫，選它就先生 1 張。",
@@ -389,6 +542,17 @@
       "checks": ["排列錯位而且滿版", "表情各不相同", "只有一個換了顏色"]
     },
     {
+      "id": "totem-stack",
+      "zh": "疊羅漢高塔",
+      "framing": "Four round figures stacked vertically in a tall central tower, squished at the base, diagonal shooting trails behind",
+      "look": "四五個圓滾滾角色從大到小垂直疊成中軸高塔，最底下的被壓扁閉眼、最上面的得意張望，背後幾道斜飛的星星或流線尾跡。",
+      "eye_path": "眼睛順著直立高塔從壓扁的底座一路往上讀到頂端，再被斜向尾跡帶出動感。",
+      "accent": "重點色放在最頂端最小的那一位，或背後最亮的一道星軌。",
+      "suits": "多人互動、團體默契、誰在最底下撐著的喜劇反差；直式畫面極具存在感。",
+      "avoid": "塔不要歪到倒出畫面；每個疊在一起的角色表情都要不同，最底下那位要有被壓扁的物理形變。",
+      "checks": ["縮成拇指大小一眼看得出垂直疊高塔輪廓", "最底下有被壓扁的形變、每層表情不同", "背後有斜向尾跡打破單調對稱"]
+    },
+    {
       "id": "colossal-above",
       "zh": "巨物壓頂",
       "framing": "A colossal shape fills the upper two thirds and is cropped by the frame, the tiny subject stands at its foot",
@@ -436,6 +600,17 @@
       "avoid": "一致性風險：十個要像同一個主角，先生 1 張看手感；旁邊不要加小標籤字。",
       "tried_in": ["layout-trials-2026-12-19"],
       "checks": ["十個小版本像同一個角色", "中央那個稍大且最亮", "有大片安靜的底色留白"]
+    },
+    {
+      "id": "hanging-from-top",
+      "zh": "頂部垂吊懸空",
+      "framing": "One vertical tether drops from the top edge into a calm empty field, suspending the subject dangling near lower centre",
+      "look": "大片乾淨柔和的單色或漸層底，一條長長的垂直繫帶（絲帶、黑墨、藤蔓、繩子）從畫面上緣筆直垂下，吊著主角懸在偏下方中央。",
+      "eye_path": "眼睛沿著上方垂落的垂直線一路滑下來，穩穩停在懸空擺盪的主角表情上。",
+      "accent": "重點色放在主角眼睛、領結或垂吊物末端，背景維持極簡留白。",
+      "suits": "手機桌布、惡作劇登場、被拎起來或倒吊賣萌；極致留白讓一個姿勢撐住全場。",
+      "avoid": "繫帶必須真的連到畫面上緣被切出框外（不要憑空浮著）；四周留白至少佔畫面一半以上。",
+      "checks": ["垂直繫帶從畫面上緣直接延伸下來", "主角懸空在偏下中央、有明確重力感", "縮圖看四周有大片乾淨留白"]
     },
     {
       "id": "frame-in-frame",
@@ -486,6 +661,17 @@
       "checks": ["臉被畫面切掉一部分、不置中", "眼睛完整在畫面內", "左上角的小東西與臉形成大小對比"]
     },
     {
+      "id": "ghost-reaction-overlay",
+      "zh": "靈魂出竅疊影",
+      "framing": "Small full-body mishap low in the foreground with a huge faint semi-transparent close-up face floating behind it",
+      "look": "前景下方是全身入鏡、正被物件夾住或陷入窘境的小主角；正後方浮現一顆半透明淡化的巨大正面放空臉疊影。",
+      "eye_path": "先被背後那顆巨大的放空臉吸住，再往下看到前景正在發生的身體慘案，一秒讀懂內心死機。",
+      "accent": "重點色放在前景造成窘境的物件（閘門、杯子、繩子），背後大頭保持淡化低飽和。",
+      "suits": "日常翻車、通勤窘境、期待落空、身體受困但靈魂已離線的雙層無字喜劇。",
+      "avoid": "背後大頭不要畫得跟前景一樣實（要明顯半透明淡化），否則會像兩個實體角色；表情要極度放空。",
+      "checks": ["縮圖一眼看得到大淡影與小實景的雙層疊加", "前景小全身清楚交代受困原因", "背後大頭明顯淡化且呈現放空表情"]
+    },
+    {
       "id": "ring-looking-in",
       "zh": "一圈圍觀",
       "framing": "A ring of curious faces crowds the edges of the frame, all looking inward at the small subject in the bright centre",
@@ -522,6 +708,17 @@
       "checks": ["兩格的相機與背景幾乎一樣", "兩格只差一件事", "結果那格的重點色更強"]
     },
     {
+      "id": "three-beat-stumble",
+      "zh": "無格線三連拍",
+      "framing": "Three borderless sequential poses stacked top to bottom on open ground, growing larger as the action escalates",
+      "look": "純素背景不畫漫畫框線，垂直由上到下排三個連續瞬間，主角尺寸逐拍變大，從起跑、失衡到最下方特寫大摔跤。",
+      "eye_path": "視線自然由上往下讀三拍節奏，尺寸逐拍放大把喜劇高潮推到最底端。",
+      "accent": "重點色跟隨主角身上的配件或動作線，最下方第三拍面積最大最醒目。",
+      "suits": "奔跑絆倒、越幫越忙、東西越疊越歪的三拍失控遞進；不靠格線與文字也能講小短劇。",
+      "avoid": "不要畫出黑框線或對話框；三個瞬間必須明顯是同一個角色、同一套衣著，且最下面那拍要比上面大。",
+      "checks": ["沒有漫畫格框線，三個瞬間由上往下排開", "第三拍明顯放大且動作失控最誇張", "縮圖就能看出三段連續姿勢遞進"]
+    },
+    {
       "id": "fixed-stage",
       "zh": "固定舞台",
       "framing": "Locked eye-level view of one small room corner with a window on the left, the character centred and facing us",
@@ -556,6 +753,17 @@
       "avoid": "剪影邊緣要乾淨、輪廓一眼認得出；裡面的世界只用 2–3 色，不要塞滿。小人物要在畫面底部、畫大一點，並在小事裡明寫；試做時他們被畫進手心小鎮的街上，縮圖看不到。",
       "tried_in": ["layout-trials-2026-12-19"],
       "checks": ["剪影輪廓縮圖也認得出", "裡面的世界比外面亮、色彩 2–3 種", "底部有小人物當尺度"]
+    },
+    {
+      "id": "diagonal-split-secret",
+      "zh": "斜切雙區祕密",
+      "framing": "A sharp diagonal splits a warm lit doorway on the left from a dark cosy hideout with one tiny glow on the right",
+      "look": "一條銳利的斜線把畫面切成左右兩區：左側是開門探頭的暖光走廊，右側是暗藍被窩或角落裡偷偷發光的小祕密。",
+      "eye_path": "斜切線讓冷暖兩區瞬間對比，眼睛先看探頭的巡查者，再落到暗處微光下的小動作。",
+      "accent": "重點色是暗區裡那一小塊發光物（螢幕、點心、燈火），與門外暖光形成故事張力。",
+      "suits": "半夜偷玩、偷嚐宵夜、老闆探頭摸魚；一格同時演出「巡查者」與「偷做小事」的雙重張力。",
+      "avoid": "分割線要俐落明確，兩邊的色溫與明暗要拉開；不要畫成複雜的多格漫畫頁。",
+      "checks": ["一條銳利斜線把畫面分成明暗兩區", "縮圖一眼分得出暖光區與冷暗區", "暗區裡有唯一一個小發光點交代祕密"]
     }
   ],
   "legacy": [

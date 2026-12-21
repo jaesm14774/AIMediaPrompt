@@ -268,9 +268,9 @@ def _fills(n=4):
             for i in range(1, n + 1)]
 
 
-def _pack_post(post, n=4):
+def _pack_post(post, n=4, kind="image"):
     data = manifest.load(post)
-    pack.init(data, TEMPLATE, _fills(n))
+    pack.init(data, TEMPLATE, _fills(n), kind=kind)
     manifest.save(post, data)
     return post
 
@@ -566,11 +566,14 @@ def test_a_published_post_can_never_be_recomposed_or_resent_for_review(post, tmp
 
 # ---- 社團發文（Group A等）：與個人專頁同一份文案與圖序、每個社團獨立收據 ----
 
-def test_group_post_is_identical_to_the_profile_post(post, tmp_path, monkeypatch):
+def test_group_post_is_the_profile_post_except_the_last_image_is_the_group_formula_card(post, tmp_path, monkeypatch):
     _sent_pack(post, tmp_path, monkeypatch)
     composed = manifest.load(post)["composed"]
+    profile = composed["facebook_profile"]["media"]
+    assert profile[-1] == "card/prompt_card.png"
     for key in publish.GROUPS:
-        assert composed[key]["media"] == composed["facebook_profile"]["media"]
+        assert composed[key]["media"] == profile[:-1] + ["card/group_card.png"]
+        assert (post / "card" / "group_card.png").is_file()
     group = (post / "out" / "group.txt").read_text(encoding="utf-8")
     assert group == (post / "out" / "facebook.txt").read_text(encoding="utf-8")
 
@@ -588,7 +591,7 @@ def test_each_group_has_its_own_filename_safe_key_and_is_part_of_the_digest(post
     for key, group in publish.GROUPS.items():
         assert ":" not in key and key in built["platforms"]
         assert built["platforms"][key]["group_id"] == group["id"] and group["id"].isdigit()
-        assert Path(built["platforms"][key]["media"][-1]).name == f"{key}_prompt_card.png"
+        assert Path(built["platforms"][key]["media"][-1]).name == f"{key}_group_card.png"
     before = built["digest"]
     g = post / "out" / "group.txt"
     g.write_text(g.read_text(encoding="utf-8") + "!", encoding="utf-8")
@@ -858,41 +861,74 @@ import subprocess  # noqa: E402
 from daily import video  # noqa: E402
 
 MOTION = "<sun> slowly <action> out of <sea> inside <vessel> and splashes over the rim. No speech, no text."
-NAMES = ("f1", "f2", "f3", "f4")
+NAMES = ("f1", "f2")  # 影片包剛好 2 組：2 張首幀 → 2 支片
 ACTIONS = {name: {"action": f"move {i}"} for i, name in enumerate(NAMES, 1)}
 HAS_FFMPEG = bool(_shutil.which("ffmpeg") and _shutil.which("ffprobe"))
 
 
-def _video_pack(post, aspect="9:16"):
-    """四張起始圖過關 + 登記動作模板。"""
-    _pack_post(post)
-    for name in ("f1", "f2", "f3", "f4"):
-        _pack_round(post, name)
-        data = manifest.load(post)
-        data["rounds"][-1]["aspect"] = aspect
-        manifest.save(post, data)
+def _frame_round(post, name, aspect="9:16"):
+    """影片包的首幀：生一張、不評分（影片包不做 AI 審核），再由作者 pack-pick 選出來給使用者看。"""
     data = manifest.load(post)
-    pack.approve(data)
+    prompt = pack.check_can_generate(data, name, 1)
+    n = len(data["rounds"]) + 1
+    f = f"media/r{n:02d}_1.png"
+    (post / f).write_bytes(b"png")
+    rnd = manifest.add_round(data, kind="image", prompt=prompt, model="krea2-turbo", aspect=aspect, files=[f],
+                             extra={"variant": name, "template_version": pack.current_version(data)["id"]})
+    pack.human_pick(data, name, rnd["id"], 1)
+    manifest.save(post, data)
+    return rnd["id"]
+
+
+def _accept_frames(post):
+    """使用者在 Discord 接受首幀（走真正的 decide_frames，不是直接改欄位）。"""
+    data = manifest.load(post)
+    dr.mark_frames_sent(post, digest=dr.frames_digest(post, data), message_id=7, channel_id=8)
+    r = dr.decide(post, action=dr.FRAMES_ACCEPT, user_id="111", allowed=ALLOWED,
+                  button_digest=dr.frames_digest(post, manifest.load(post)),
+                  publisher=lambda *a, **k: pytest.fail("首幀階段絕不能發布"))
+    assert r["status"] == "frames_accepted"
+
+
+def _video_pack(post, aspect="9:16", accept=True):
+    """2 張首幀（使用者已接受）+ 登記動作模板 + 核准。"""
+    _pack_post(post, n=2, kind="video")
+    for name in NAMES:
+        _frame_round(post, name, aspect)
+    data = manifest.load(post)
     pack.set_motion(data, MOTION, ACTIONS)
     manifest.save(post, data)
+    if accept:
+        _accept_frames(post)
+        data = manifest.load(post)
+        pack.approve(data)
+        manifest.save(post, data)
 
 
-def _clip_round(post, name, scores=GOOD, content=b"mp4"):
+def _clip_round(post, name, content=b"mp4"):
     data = manifest.load(post)
     plan = pack.check_can_generate_clip(data, name)
     f = f"media/r{len(data['rounds']) + 1:02d}_1.mp4"
     (post / f).write_bytes(content)
-    rnd = manifest.add_round(data, kind="video", prompt=plan["prompt"], model="veo-lite", aspect=plan["aspect"],
-                             files=[f], reference=plan["start_frame"],
-                             extra={"variant": name, "template_version": "v1",
-                                    "motion_version": pack.current_motion(data)["id"]})
-    manifest.record_review(data, rnd["id"], 1, dict(scores), [], fixes=FIX)
+    manifest.add_round(data, kind="video", prompt=plan["prompt"], model="veo-lite", aspect=plan["aspect"],
+                       files=[f], reference=plan["start_frame"],
+                       extra={"variant": name, "template_version": "v1",
+                              "motion_version": pack.current_motion(data)["id"]})
     manifest.save(post, data)
     return f
 
 
+def test_a_video_pack_has_exactly_two_fills_and_an_image_pack_never_gets_a_video(post):
+    data = manifest.load(post)
+    with pytest.raises(manifest.ManifestError, match="剛好 2 組"):
+        pack.init(data, TEMPLATE, _fills(4), kind="video")
+    _pack_post(post, n=4)  # 圖片包：4 組
+    with pytest.raises(manifest.ManifestError, match="pack-init --video"):
+        pack.set_motion(manifest.load(post), MOTION, ACTIONS)
+
+
 def test_video_prompt_sent_to_flow_is_exactly_the_public_motion_template(post, monkeypatch):
-    # Given 影片包；When 花點數生一支片段
+    # Given 影片包（首幀已被使用者接受）；When 花點數生一支片段
     _video_pack(post)
     calls = []
 
@@ -917,8 +953,116 @@ def test_credits_are_never_spent_on_a_start_frame_that_cannot_become_a_video(pos
         pack.check_can_generate_clip(manifest.load(post), "f1")
 
 
-def test_every_variant_needs_its_own_video_fill(post):
+def test_no_credits_are_spent_before_the_user_accepts_the_frames(post, monkeypatch):
+    _video_pack(post, accept=False)
+    monkeypatch.setattr(flow, "_run", lambda argv: pytest.fail("首幀還沒被接受，不能花點數"))
+    with pytest.raises(manifest.ManifestError, match="首幀還沒經你在 Discord 接受"):
+        flow.generate_clip(post, "f1")
+    with pytest.raises(manifest.ManifestError, match="首幀還沒經使用者"):
+        pack.approve(manifest.load(post))  # 也不能核准
+
+
+def test_accepting_the_frames_unlocks_video_but_never_publishes(post):
+    _video_pack(post, accept=False)
+    spy = Spy()
+    data = manifest.load(post)
+    dr.mark_frames_sent(post, digest=dr.frames_digest(post, data), message_id=7, channel_id=8)
+    assert [f["stage"] for f in dr.pending_posts(post.parent)] == ["frames"]  # 重啟後會掛回首幀按鈕
+    r = dr.decide(post, action=dr.FRAMES_ACCEPT, user_id="111", allowed=ALLOWED,
+                  button_digest=dr.frames_digest(post, data), publisher=spy)
+    assert r["status"] == "frames_accepted" and spy.calls == []
+    after = manifest.load(post)
+    assert not after.get("review") and not after.get("publish")  # 沒有任何發布紀錄
+    assert pack.frames_accepted(after) and pack.check_can_generate_clip(after, "f1")["aspect"] == "9:16"
+
+
+def test_changing_a_frame_after_it_was_accepted_locks_the_video_again(post):
+    _video_pack(post)
+    data = manifest.load(post)
+    _frame_round(post, "f1")  # 第 2 批：換了一張首幀（沒有重新驗證）
+    data = manifest.load(post)
+    assert not pack.frames_accepted(data)
+    with pytest.raises(manifest.ManifestError, match="首幀還沒經你在 Discord 接受"):
+        pack.check_can_generate_clip(data, "f1")
+
+
+def test_rejecting_frames_needs_a_reason_and_allows_one_more_batch(post):
+    _video_pack(post, accept=False)
+    data = manifest.load(post)
+    digest = dr.frames_digest(post, data)
+    dr.mark_frames_sent(post, digest=digest, message_id=7, channel_id=8)
+    before = pack.batch_allowance(data)
+    r = dr.decide(post, action=dr.FRAMES_REJECT, user_id="111", allowed=ALLOWED, button_digest=digest, reason="  ")
+    assert r["status"] == "reason_required"
+    assert manifest.load(post)["frames_review"]["status"] == "pending"  # 沒原因就什麼都不改
+    r = dr.decide(post, action=dr.FRAMES_REJECT, user_id="111", allowed=ALLOWED, button_digest=digest,
+                  reason="第 2 張的小動物太小了")
+    assert r["status"] == "frames_rejected"
+    after = manifest.load(post)
+    assert after["frames_review"]["reason"] == "第 2 張的小動物太小了" and not pack.frames_accepted(after)
+    assert pack.batch_allowance(after) == before + 1  # 人退回才多給一批，不是 AI 迴圈
+    pack.check_can_generate(after, "f2", 1)
+
+
+def test_unauthorized_users_cannot_decide_the_frames(post):
+    _video_pack(post, accept=False)
+    digest = dr.frames_digest(post, manifest.load(post))
+    dr.mark_frames_sent(post, digest=digest, message_id=7, channel_id=8)
+    r = dr.decide(post, action=dr.FRAMES_ACCEPT, user_id="999", allowed=ALLOWED, button_digest=digest)
+    assert r["status"] == "unauthorized" and manifest.load(post)["frames_review"]["status"] == "pending"
+
+
+def test_the_final_rejection_also_needs_a_reason(post, tmp_path, monkeypatch):
+    digest = _sent_pack(post, tmp_path, monkeypatch)
+    r = dr.decide(post, action=dr.REJECT, user_id="111", allowed=ALLOWED, button_digest=digest, reason="")
+    assert r["status"] == "reason_required" and manifest.load(post)["review"]["status"] == "pending"
+
+
+def test_video_packs_get_no_ai_review_at_all(post):
+    _video_pack(post, accept=False)
+    data = manifest.load(post)
+    with pytest.raises(manifest.ManifestError, match="影片包不做 AI 審核"):
+        pack.check_can_review(data, data["rounds"][0]["id"])
+
+
+def test_swapping_an_accepted_frame_file_locks_the_video_again(post, monkeypatch):
+    _video_pack(post)
+    (post / "media" / "r01_1.png").write_bytes(b"different picture, same file name")
+    monkeypatch.setattr(flow, "_run", lambda argv: pytest.fail("首幀內容被換掉，不能花點數"))
+    with pytest.raises(manifest.ManifestError, match="首幀還沒經你在 Discord 接受"):
+        flow.generate_clip(post, "f1")
+
+
+def test_a_pack_without_the_video_kind_never_gets_a_paid_clip(post):
+    _pack_post(post, n=4)  # 舊版影片包沒有 kind：不能繞過首幀驗證直接花點數
+    data = manifest.load(post)
+    data["pack"]["motion"] = {"versions": []}
+    with pytest.raises(manifest.ManifestError, match="pack-init --video"):
+        pack.check_can_generate_clip(data, "f1")
+
+
+def test_ai_reviews_a_sample_only_once_and_never_after_a_backend_switch(post):
     _pack_post(post)
+    rid = _batch(post, "f1", [(dict(GOOD, wow=6.0), [])])
+    with pytest.raises(manifest.ManifestError, match="AI 審過"):
+        pack.check_can_review(manifest.load(post), rid)  # 同一張不能重審改分
+    data = manifest.load(post)
+    data["rounds"][-1]["model"] = "nano3"
+    data["image_backend"] = "krea"  # gflow 失敗改 Krea：換了後端也不算 AI 的新機會
+    second = _batch_krea(post, "f1")
+    with pytest.raises(manifest.ManifestError, match="不再經 AI 審核"):
+        pack.check_can_review(manifest.load(post), second)
+
+
+def test_a_variant_must_be_reviewed_by_the_ai_once_before_it_goes_to_the_human(post):
+    _pack_post(post)
+    rid = _batch(post, "f1", [None])
+    with pytest.raises(manifest.ManifestError, match="還沒有經過 AI 審核"):
+        pack.human_pick(manifest.load(post), "f1", rid, 1)
+
+
+def test_every_variant_needs_its_own_video_fill(post):
+    _pack_post(post, n=2, kind="video")
     data = manifest.load(post)
     with pytest.raises(manifest.ManifestError, match="影片填空"):
         pack.set_motion(data, MOTION, {"f1": {"action": "jumps"}})
@@ -932,7 +1076,7 @@ def test_every_variant_needs_its_own_video_fill(post):
 
 
 def test_video_blanks_never_change_the_image_prompts(post):
-    _pack_post(post)
+    _pack_post(post, n=2, kind="video")
     data = manifest.load(post)
     before = [pack.variant_prompt(data, n) for n in NAMES]
     pack.set_motion(data, MOTION, ACTIONS)
@@ -942,12 +1086,11 @@ def test_video_blanks_never_change_the_image_prompts(post):
     assert pack.fill_of(data, "f2")["edits"] == []  # 影片填空不佔圖片修改次數
 
 
-def test_every_fill_needs_a_passing_clip_before_publishing(post):
+def test_every_fill_needs_a_clip_before_publishing(post):
     _video_pack(post)
-    for name in NAMES[:3]:
-        _clip_round(post, name)
+    _clip_round(post, "f1")
     data = manifest.load(post)
-    with pytest.raises(manifest.ManifestError, match="f4"):
+    with pytest.raises(manifest.ManifestError, match="f2"):
         pack.approve_video(data)
     with pytest.raises(manifest.ManifestError, match="approve --video"):
         pack.assert_publishable(data)
@@ -959,8 +1102,8 @@ def test_changing_one_video_fill_voids_only_that_clip(post):
         _clip_round(post, name)
     data = manifest.load(post)
     pack.approve_video(data)
-    pack.edit_fill(data, "f3", {"action": "spins"})
-    assert [c["passed"] for c in pack.status(data)["clips"]] == [True, True, False, True]
+    pack.edit_fill(data, "f2", {"action": "spins"})
+    assert [c["passed"] for c in pack.status(data)["clips"]] == [True, False]
     with pytest.raises(manifest.ManifestError, match="重新核准"):
         pack.assert_publishable(data)
 
@@ -972,7 +1115,7 @@ def test_changing_the_motion_template_voids_all_approved_clips(post):
     data = manifest.load(post)
     pack.approve_video(data)
     pack.set_motion(data, "<sun> <action> into <sea>. No speech.")  # 空格相同：沿用影片填空
-    assert [c["passed"] for c in pack.status(data)["clips"]] == [False] * 4
+    assert [c["passed"] for c in pack.status(data)["clips"]] == [False] * 2
     with pytest.raises(manifest.ManifestError, match="重新核准"):
         pack.assert_publishable(data)
 
@@ -985,7 +1128,7 @@ def test_a_pack_refuses_handwritten_video_prompts(post, monkeypatch):
 
 
 def test_a_swapped_variant_cannot_reuse_another_video_prompt(post):
-    _pack_post(post)
+    _pack_post(post, n=2, kind="video")
     data = manifest.load(post)
     pack.set_motion(data, "A cat <action>. No speech.", ACTIONS)
     fill = {"name": "f9", "values": dict(data["pack"]["fills"][0]["values"]), "motion_values": {"action": "move 2"}}
@@ -1000,7 +1143,7 @@ def test_a_video_pack_can_fall_back_to_an_image_pack(post):
     _video_pack(post)
     data = manifest.load(post)
     pack.drop_motion(data)
-    # Then 圖片包照樣可發，而且不能偷偷重開影片
+    # Then 照樣可發，而且不能偷偷重開影片
     pack.assert_publishable(data)
     assert not pack.is_video(data)
     with pytest.raises(manifest.ManifestError, match="放棄影片"):
@@ -1009,9 +1152,9 @@ def test_a_video_pack_can_fall_back_to_an_image_pack(post):
 
 @pytest.mark.skipif(not HAS_FFMPEG, reason="需要 ffmpeg")
 def test_video_pack_publishes_one_stitched_clip_with_both_prompts_public(post, tmp_path, monkeypatch):
-    # Given 每組填空各一支過審片段（真的 mp4，本機 ffmpeg 產生）
+    # Given 每組填空各一支片段（真的 mp4，本機 ffmpeg 產生）
     _video_pack(post)
-    for name, color in zip(NAMES, ("red", "blue", "green", "yellow")):
+    for name, color in zip(NAMES, ("red", "blue")):
         clip = tmp_path / f"{color}.mp4"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color={color}:s=180x320:d=1:r=24",
                         "-f", "lavfi", "-i", "sine=duration=1", "-shortest", "-pix_fmt", "yuv420p", str(clip)],
@@ -1034,9 +1177,9 @@ def test_video_pack_publishes_one_stitched_clip_with_both_prompts_public(post, t
     assert [Path(p).name for p in built["twitter"]["media"]] == ["twitter_final.mp4"]
     fb = built["facebook_profile"]["caption"]
     assert MOTION in fb and TEMPLATE in fb
-    assert all(f"<action> = move {i}" in fb for i in range(1, 5))  # 影片填空也公開
+    assert all(f"<action> = move {i}" in fb for i in range(1, 3))  # 影片填空也公開
     assert pack.verify(manifest.load(post), fb)
-    assert 3.6 < video.probe(post / "media" / "final.mp4")["duration"] < 4.6
+    assert 1.6 < video.probe(post / "media" / "final.mp4")["duration"] < 2.6
     assert [Path(p).suffix for p in dr.review_message(post)["images"]] == [".mp4"]
     assert len(video.extract_frames(post / "media" / "final.mp4", tmp_path / "frames")) == video.FRAMES_PER_CLIP
     # And 影片檔事後被換掉就拒絕發布
@@ -1266,7 +1409,7 @@ def test_cli_pack_init_requires_a_signature_file(capsys):
 FINE = dict(GOOD, finish=8.5)
 
 
-def _batch(post, name, reviews):
+def _batch(post, name, reviews, model="krea2-turbo"):
     """模擬一輪生成 len(reviews) 張，依序登記審核；reviews 的元素是 (scores, hard_fails) 或 None（不評）。"""
     data = manifest.load(post)
     prompt = pack.check_can_generate(data, name, len(reviews))
@@ -1276,7 +1419,7 @@ def _batch(post, name, reviews):
         f = f"media/r{n:02d}_{i}.png"
         (post / f).write_bytes(b"png")
         files.append(f)
-    rnd = manifest.add_round(data, kind="image", prompt=prompt, model="krea2-turbo", aspect="3:4", files=files,
+    rnd = manifest.add_round(data, kind="image", prompt=prompt, model=model, aspect="3:4", files=files,
                              extra={"variant": name, "template_version": pack.current_version(data)["id"]})
     for i, review in enumerate(reviews, 1):
         if review:
@@ -1284,6 +1427,13 @@ def _batch(post, name, reviews):
             manifest.record_review(data, rnd["id"], i, dict(scores), list(hard), notes="邊緣有點糊", fixes=FIX)
     manifest.save(post, data)
     return rnd["id"]
+
+
+def _batch_krea(post, name):
+    data = manifest.load(post)
+    data["image_backend"] = "krea"
+    manifest.save(post, data)
+    return _batch(post, name, [None], model="krea2-turbo")
 
 
 def test_finish_below_target_is_a_note_not_a_reject():
@@ -1300,63 +1450,73 @@ def test_a_passing_sample_below_the_finish_target_carries_the_reviewers_note(pos
     assert state["passed"] and state["note"] == "邊緣有點糊"
 
 
-def test_first_batch_is_four_candidates_then_at_most_one_refine_of_two(post):
+def test_each_variant_gets_one_image_then_at_most_one_regeneration(post):
     _pack_post(post)
     data = manifest.load(post)
-    assert pack.next_batch_size(data, "f1") == pack.PACK_CANDIDATES == 4
-    with pytest.raises(manifest.ManifestError, match="最多生 4 張"):
-        pack.check_can_generate(data, "f1", 5)
-    # 4 張挑 1：只評最好的那張，它過關但精緻度不到 8 → 可以再精修一輪 2 張
-    _batch(post, "f1", [(dict(GOOD, finish=7.0), []), None, None, None])
+    assert pack.next_batch_size(data, "f1") == pack.PACK_CANDIDATES == 1
+    with pytest.raises(manifest.ManifestError, match="最多生 1 張"):
+        pack.check_can_generate(data, "f1", 2)
+    _batch(post, "f1", [(dict(GOOD, wow=6.0), [])])  # AI 審核一次，沒過
     data = manifest.load(post)
-    assert pack.next_batch_size(data, "f1") == pack.REFINE_CANDIDATES == 2
-    with pytest.raises(manifest.ManifestError, match="最多生 2 張"):
-        pack.check_can_generate(data, "f1", 3)
-    _batch(post, "f1", [(FINE, []), None])
+    assert not pack.variant_status(data, "f1")["passed"] and pack.next_batch_size(data, "f1") == 1
+    _batch(post, "f1", [None])  # 依它的建議多生一次：這一批不再經 AI
+    with pytest.raises(manifest.ManifestError, match="不要原樣重抽"):
+        pack.check_can_generate(manifest.load(post), "f1", 1)  # 沒有第三批
+
+
+def test_changing_the_template_does_not_reset_the_generation_cap(post):
+    # v1→v2→v3 每版都生一批，就是舊流程繞過上限的路：現在批數跨版本一起算
+    _pack_post(post)
+    _batch(post, "f1", [(dict(GOOD, wow=6.0), [])])
     data = manifest.load(post)
-    best = pack.variant_status(data, "f1")["best"]
-    assert best["review"]["scores"]["finish"] == 8.5  # 精修過的那張勝出
+    pack.new_version(data, TEMPLATE + " Soft light.")
+    manifest.save(post, data)
+    _batch(post, "f1", [None])
+    data = manifest.load(post)
+    pack.new_version(data, TEMPLATE + " Soft light. Warm tones.")
     with pytest.raises(manifest.ManifestError, match="不要原樣重抽"):
         pack.check_can_generate(data, "f1", 1)
 
 
-def test_no_refine_when_the_pick_already_meets_the_finish_target(post):
+def test_an_ai_passed_variant_is_not_regenerated_even_when_finish_is_low(post):
     _pack_post(post)
-    _batch(post, "f1", [(FINE, [])])
-    with pytest.raises(manifest.ManifestError, match="精緻度達標"):
-        pack.check_can_generate(manifest.load(post), "f1", 2)
+    _batch(post, "f1", [(dict(GOOD, finish=7.0), [])])  # 精緻度只是備註，不再多生一輪精修
+    with pytest.raises(manifest.ManifestError, match="AI 過關"):
+        pack.check_can_generate(manifest.load(post), "f1", 1)
 
 
-def test_after_two_batches_the_best_clean_sample_goes_to_discord_with_a_note(post):
+def test_the_regenerated_image_skips_the_ai_and_goes_to_the_human(post):
     _pack_post(post)
     for name in ("f1", "f2", "f3"):
         _batch(post, name, [(FINE, [])])
     weak = dict(GOOD, wow=6.0, finish=7.0)
-    _batch(post, "f4", [(weak, []), (dict(GOOD), ["garbled_text"]), None, None])
+    _batch(post, "f4", [(weak, [])])
+    second = _batch(post, "f4", [None])
     data = manifest.load(post)
-    assert not pack.status(data)["ready"]  # 還有第 2 輪可用：先不送
+    with pytest.raises(manifest.ManifestError, match="不再經 AI 審核"):
+        pack.check_can_review(data, second)  # AI 不能審第二次
+    assert not pack.status(data)["ready"]  # 還沒選：不會自動挑一張送出去
     with pytest.raises(manifest.ManifestError, match="還不能送審"):
         pack.approve(data)
-    _batch(post, "f4", [(dict(GOOD, wow=6.5, finish=7.5), []), None])
-    data = manifest.load(post)
+    pack.human_pick(data, "f4", second, 1)
     state = pack.status(data)
     assert state["ready"] and not state["passed"]
     f4 = next(v for v in state["variants"] if v["name"] == "f4")
-    assert f4["needs_your_call"] and "wow 6.5 < 7.0" in f4["note"]
+    assert f4["needs_your_call"] and "AI 審核一次沒過" in f4["note"] and "wow 6.0 < 7.0" in f4["note"]
     pack.approve(data)
     assert len(data["approved"]) == 4 and data["approved"][-1] == f4["pick"]["file"]  # 待決定的排最後
     assert data["quality_notes"] == [{"name": "f4", "note": f4["note"], "needs_your_call": True}]
     pack.assert_publishable(data)  # 使用者在 Discord 按 ✅ 才會真的發
 
 
-def test_a_variant_with_only_hard_fails_is_never_sent(post):
+def test_a_variant_without_a_pick_is_never_sent(post):
     _pack_post(post)
     for name in ("f1", "f2", "f3"):
         _batch(post, name, [(FINE, [])])
     _batch(post, "f4", [(dict(GOOD), ["ip_or_real_person"])])
-    _batch(post, "f4", [(dict(GOOD), ["watermark_or_logo"])])
+    _batch(post, "f4", [None])
     state = pack.status(manifest.load(post))
-    assert not state["ready"]  # 只能換題材或改模板
+    assert not state["ready"]  # 一定要作者明確 pack-pick，不會自動把硬傷的那張送出去
 
 
 @pytest.mark.parametrize("medium, ok", [
@@ -1383,9 +1543,10 @@ def test_discord_review_message_lists_finish_notes_and_variants_left_to_the_user
     for name in ("f2", "f3"):
         _batch(post, name, [(FINE, [])])
     weak = dict(GOOD, wow=6.0, finish=7.0)
-    _batch(post, "f4", [(weak, []), None, None, None])
-    _batch(post, "f4", [(weak, []), None])
+    _batch(post, "f4", [(weak, [])])
+    second = _batch(post, "f4", [None])
     data = manifest.load(post)
+    pack.human_pick(data, "f4", second, 1)
     pack.approve(data)
     manifest.save(post, data)
     (post / "copy.json").write_text(json.dumps(_pack_copy(), ensure_ascii=False), encoding="utf-8")
@@ -1393,4 +1554,146 @@ def test_discord_review_message_lists_finish_notes_and_variants_left_to_the_user
     monkeypatch.setattr(publish, "MEDIAOVERLOAD_ROOT", tmp_path / "mo")
     content = dr.review_message(post)["content"]
     assert "📝 f1：精緻度還差一點｜邊緣有點糊" in content
-    assert "❓ f4：重抽兩輪仍沒過 AI 審核，送你決定" in content and "wow 6.0 < 7.0" in content
+    assert "❓ f4：AI 審核一次沒過" in content and "送你決定" in content and "wow 6.0 < 7.0" in content
+
+
+# ---- 社團輪替與社團專用圖解卡（原創性：同一組素材不要在所有社團重複出現） ----
+
+def _rotating(monkeypatch, per_pack=2):
+    monkeypatch.setattr(publish, "GROUPS_PER_PACK", per_pack)
+
+
+def _hooks_for(*shorts):
+    return {s: GROUP_OPENINGS[s] for s in shorts}
+
+
+def test_rotation_sends_each_pack_to_only_some_groups_and_never_backfills_the_rest(post, tmp_path, monkeypatch):
+    _rotating(monkeypatch)
+    monkeypatch.setattr(publish, "LEDGER", tmp_path / "ledger.jsonl")
+    _sent_pack(post, tmp_path, monkeypatch)
+    data = manifest.load(post)
+    chosen = data["group_rotation"]
+    assert len(chosen) == 2 and chosen == [k for k in publish.GROUPS if k in chosen]
+    assert {k for k in data["composed"] if k.startswith("fbgroup_")} == set(chosen)
+    assert set(publish.plan(post)["platforms"]) == {"facebook_profile", "twitter", *chosen}
+    skipped = next(k for k in publish.GROUPS if k not in chosen)
+    with pytest.raises(manifest.ManifestError, match="compose"):
+        publish.plan(post, (skipped,))
+    assert skipped not in publish.default_platforms(data)
+    before = list(chosen)
+    compose.compose(post)  # 重新 compose 不會換人
+    assert manifest.load(post)["group_rotation"] == before
+
+
+def test_rotation_prefers_groups_that_posted_least_recently(post, tmp_path, monkeypatch):
+    _rotating(monkeypatch)
+    ledger = tmp_path / "ledger.jsonl"
+    monkeypatch.setattr(publish, "LEDGER", ledger)
+    now = datetime.now(timezone.utc)
+    keys = list(publish.GROUPS)
+    rows = [{"post": "x", "platform": keys[0], "status": "published", "at": (now - timedelta(days=1)).isoformat()},
+            {"post": "x", "platform": keys[1], "status": "published", "at": (now - timedelta(days=2)).isoformat()},
+            {"post": "x", "platform": keys[1], "status": "published", "at": (now - timedelta(days=3)).isoformat()}]
+    ledger.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+    assert publish.select_groups(post, manifest.load(post)) == (keys[2], keys[3])
+    # 兩個沒發過的社團用掉之後，下一包輪到發得最少、最久沒發的
+    rows += [{"post": "y", "platform": k, "status": "published", "at": now.isoformat()} for k in keys[2:]]
+    ledger.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+    assert publish.select_groups(post, manifest.load(post)) == (keys[0], keys[2])
+
+
+def test_a_pack_already_waiting_to_post_holds_its_groups_so_the_next_pack_picks_others(post, tmp_path, monkeypatch):
+    _rotating(monkeypatch)
+    monkeypatch.setattr(publish, "LEDGER", tmp_path / "ledger.jsonl")
+    keys = list(publish.GROUPS)
+    other = manifest.create("other", "另一包", date="2026-12-07", root=tmp_path)
+    data = manifest.load(other)
+    data["group_rotation"] = keys[:2]
+    manifest.save(other, data)
+    assert publish.select_groups(post, manifest.load(post)) == tuple(keys[2:])
+
+
+def test_group_hooks_only_have_to_cover_the_groups_in_todays_rotation():
+    keys = list(publish.GROUPS)
+    shorts = [publish.GROUPS[k]["short"] for k in keys]
+    today = tuple(keys[:2])
+    ok = {**_pack_copy(), "group_hooks": _hooks_for(*shorts[:2])}
+    assert compose.validate_copy(ok, pack=True, groups=today) == []
+    errors = compose.validate_copy({**_pack_copy(), "group_hooks": _hooks_for(shorts[0], shorts[2])}, pack=True, groups=today)
+    assert any("輪到" in e and shorts[1] in e for e in errors)
+    assert any("缺" in e for e in compose.validate_copy(ok, pack=True))  # 沒指定輪替＝舊規則：全部社團都要寫
+
+
+def test_group_card_is_drawn_by_code_deterministically_and_differs_from_the_profile_card(post, tmp_path, monkeypatch):
+    from PIL import Image
+    _sent_pack(post, tmp_path, monkeypatch)
+    data = manifest.load(post)
+    for i, f in enumerate(data["approved"]):  # 換成真的圖，驗證縮圖與對照路徑
+        Image.new("RGB", (300, 400), (40 * (i + 1), 90, 160)).save(post / f)
+    compose.render_group_card(data, post, post / "card" / "a.png")
+    compose.render_group_card(data, post, post / "card" / "b.png")
+    a, b = (post / "card" / "a.png").read_bytes(), (post / "card" / "b.png").read_bytes()
+    assert a == b  # 沒有時間戳或亂數：指紋才能在核准到排程之間保持一致
+    assert a != (post / "card" / "prompt_card.png").read_bytes()
+    with Image.open(post / "card" / "a.png") as im:
+        assert im.size == (1080, 1350)
+
+
+def test_group_card_fails_loudly_and_only_costs_the_group_version_when_a_fill_will_not_fit(post, tmp_path, monkeypatch):
+    _sent_pack(post, tmp_path, monkeypatch)
+    data = manifest.load(post)
+    data["pack"]["fills"][0]["values"]["vessel"] = "word " * 300
+    with pytest.raises(manifest.ManifestError, match="圖解卡"):
+        compose.render_group_card(data, post, post / "card" / "x.png")
+
+
+def test_rotation_keeps_the_approval_digest_valid_for_scheduled_groups(post, tmp_path, monkeypatch):
+    _rotating(monkeypatch)
+    digest, calls = _staggered(post, tmp_path, monkeypatch)
+    chosen = manifest.load(post)["group_rotation"]
+    assert len(chosen) == 2
+    dr.decide(post, action=dr.ACCEPT, user_id="1", allowed={"1"}, button_digest=digest)
+    dues = [datetime.fromisoformat(i["due"]) for i in manifest.load(post)["group_schedule"]]
+    assert [i["platform"] for i in manifest.load(post)["group_schedule"]] == chosen
+    got = publish.run_due(post, now=dues[-1] + timedelta(minutes=1), sleep=lambda s: None)  # 指紋對得上才會發
+    assert [r["platform"] for r in got] == chosen
+    assert [c[0] for c in calls] == ["facebook_profile", "twitter", *chosen]
+
+
+def test_review_message_tells_the_reviewer_about_rotation_and_attaches_the_group_card(post, tmp_path, monkeypatch):
+    _rotating(monkeypatch)
+    _sent_pack(post, tmp_path, monkeypatch)
+    msg = dr.review_message(post)
+    assert "輪替" in msg["content"] and "2／4" in msg["content"]
+    assert msg["images"][-1].name.endswith("group_card.png") and len(msg["images"]) == 6
+
+
+def test_group_card_still_fits_five_fills(post, tmp_path, monkeypatch):
+    _sent_pack(post, tmp_path, monkeypatch)
+    data = manifest.load(post)
+    fills = data["pack"]["fills"]
+    for i in range(5, 6):
+        fills.append({**fills[0], "name": f"f{i}", "label": f"填空{i}"})
+    data["approved_variants"] = [f["name"] for f in fills]
+    data["approved"] = (data["approved"] * 2)[: len(fills)]
+    compose.render_group_card(data, post, post / "card" / "many.png")
+    assert (post / "card" / "many.png").is_file()
+
+
+def test_a_failed_group_card_keeps_the_rotation_and_leaves_the_profile_post_alone(post, tmp_path, monkeypatch):
+    _rotating(monkeypatch)
+    monkeypatch.setattr(publish, "LEDGER", tmp_path / "ledger.jsonl")
+    _sent_pack(post, tmp_path, monkeypatch)
+    first = manifest.load(post)["group_rotation"]
+    monkeypatch.setattr(compose, "render_group_card", lambda *a, **k: (_ for _ in ()).throw(OSError("disk full")))
+    compose.compose(post)  # 不會整個 compose 失敗
+    data = manifest.load(post)
+    assert "group_warning" in data and not [k for k in data["composed"] if k.startswith("fbgroup_")]
+    assert data["group_rotation"] == first and "facebook_profile" in data["composed"]
+
+
+def test_group_text_cannot_be_changed_while_groups_are_scheduled(post, tmp_path, monkeypatch):
+    digest, _ = _staggered(post, tmp_path, monkeypatch)
+    dr.decide(post, action=dr.ACCEPT, user_id="1", allowed={"1"}, button_digest=digest)
+    with pytest.raises(manifest.ManifestError, match="排程"):
+        compose.compose_groups(post)

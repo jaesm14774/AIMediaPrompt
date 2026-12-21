@@ -115,11 +115,11 @@ def _one_line_hook_errors(label: str, text: str) -> list[str]:
     return errors
 
 
-def validate_originality(copy: dict[str, Any]) -> list[str]:
+def validate_originality(copy: dict[str, Any], groups: tuple[str, ...] | None = None) -> list[str]:
     """原創性的機械檢查：社團各自的開頭、使用者自己的一句話、範本空話。
 
-    group_hooks（選填）：{社團簡稱或平台鍵: 一行開頭}。寫了就要四個社團都寫、彼此不同、也不同於個人頁的 hook；
-    沒寫時社團沿用個人頁全文（使用者 2026-12-10 的規則）。
+    group_hooks（選填）：{社團簡稱或平台鍵: 一行開頭}。寫了就要涵蓋「這一包輪到的社團」（groups；None＝全部社團）、
+    彼此不同、也不同於個人頁的 hook；多寫沒輪到的社團沒關係。沒寫時社團沿用個人頁全文（使用者 2026-12-10 的規則）。
     my_take（選填）：使用者自己的一句話（他的反應、他為什麼做這張），一行、要有中文。
     """
     from . import publish
@@ -139,9 +139,11 @@ def validate_originality(copy: dict[str, Any]) -> list[str]:
                 errors.append(f"group_hooks 裡的社團不在發文名單：{name}")
                 continue
             mapped[key] = str(line).strip()
-        missing = [publish.GROUPS[k]["short"] for k in publish.GROUPS if k not in mapped]
+        needed = tuple(publish.GROUPS) if groups is None else groups
+        missing = [publish.GROUPS[k]["short"] for k in needed if k not in mapped]
         if missing and len(mapped) == len(hooks):
-            errors.append(f"group_hooks 要四個社團都寫，缺：{'、'.join(missing)}")
+            scope = "每個社團都要寫" if groups is None else "這一包輪到的社團都要寫"
+            errors.append(f"group_hooks {scope}，缺：{'、'.join(missing)}")
         for key, line in mapped.items():
             errors += _one_line_hook_errors(f"group_hooks[{publish.GROUPS[key]['short']}]", line)
         lines = [hook, *mapped.values()]
@@ -171,7 +173,7 @@ def repeated_lines(copy: dict[str, Any], directory: Path, root: Path | None = No
     return [line for line in mine if line in seen]
 
 
-def validate_copy(copy: dict[str, Any], *, pack: bool = False) -> list[str]:
+def validate_copy(copy: dict[str, Any], *, pack: bool = False, groups: tuple[str, ...] | None = None) -> list[str]:
     errors: list[str] = []
     for key in (PACK_COPY_KEYS if pack else REQUIRED_COPY_KEYS):
         if not copy.get(key):
@@ -185,7 +187,7 @@ def validate_copy(copy: dict[str, Any], *, pack: bool = False) -> list[str]:
         emoji_first = unicodedata.category(hook[:1] or " ") == "So"
         if latin_share(hook) > HOOK_LATIN_MAX and not emoji_first:
             errors.append("hook 不能英文先講：開頭用中文或 emoji，英文 Prompt 留在模板區和最後一張卡")
-        errors += validate_originality(copy)
+        errors += validate_originality(copy, groups)
     elif len(copy["why_it_works"]) < 3:
         errors.append("why_it_works 至少 3 點（設計巧思是收藏率的來源）")
     tags = copy["hashtags"]
@@ -345,9 +347,130 @@ def render_prompt_card(master_prompt: str, out_path: Path, *, title: str = "COPY
     return out_path
 
 
+PROMPT_CARD = "card/prompt_card.png"
+GROUP_CARD = "card/group_card.png"
+_SLOT_SPLIT = re.compile(r"(<[a-z][a-z0-9_]*>)")
+_SLOT_COLORS = ((255, 196, 61), (120, 220, 170), (130, 170, 255), (255, 140, 170), (200, 160, 255), (255, 170, 90))
+GROUP_CARD_MAX_THUMB = 208
+
+
+def _flow_template(draw, text: str, font, x0: int, y: int, max_width: int, line_height: int,
+                   colors: dict[str, tuple[int, int, int]]) -> int:
+    """逐字排版模板：<slot> 用該空格的顏色塗底。draw=None 只量高度。回傳下一行的 y。"""
+    space = font.getlength(" ")
+    for para in text.split(NL):
+        x = x0
+        for word in para.split(" "):
+            pieces = [p for p in _SLOT_SPLIT.split(word) if p]
+            width = sum(font.getlength(p) for p in pieces)
+            if x > x0 and x + width > x0 + max_width:
+                x, y = x0, y + line_height
+            for piece in pieces:
+                w = font.getlength(piece)
+                slot = _SLOT_SPLIT.fullmatch(piece)
+                if draw is not None:
+                    if slot:
+                        draw.rounded_rectangle([x - 4, y - 2, x + w + 4, y + line_height - 8], radius=8,
+                                               fill=colors.get(piece[1:-1], (255, 255, 255)))
+                        draw.text((x, y), piece, font=font, fill=(14, 16, 24))
+                    else:
+                        draw.text((x, y), piece, font=font, fill=(226, 232, 255))
+                x += w
+            x += space
+        y += line_height
+    return y
+
+
+def _card_label(label: Any) -> str:
+    """卡上的字型沒有 emoji 字形（會變方框）：標籤只留文字，emoji 留在貼文內文。"""
+    text = "".join(c for c in str(label) if unicodedata.category(c) not in {"So", "Cs", "Cf", "Mn"}).strip()
+    return text or str(label)
+
+
+def render_group_card(data: dict[str, Any], directory: Path, out_path: Path, *, brand: str = "AI Art Lab") -> Path:
+    """社團專用圖解卡（1080x1350）：模板的空格上色 → 每張圖與它的填空值對照。
+
+    純程式繪製、沒有時間戳或亂數，同樣的包永遠畫出同樣的位元組。圖解多出來的是「公式怎麼套」這層新資訊，
+    不是把已發的圖再貼一次。放不下就報錯（只影響社團版），不縮到看不見。
+    """
+    from PIL import Image, ImageDraw, ImageOps
+
+    pk = data["pack"]
+    template = pk["versions"][-1]["template"]
+    colors = {slot: _SLOT_COLORS[i % len(_SLOT_COLORS)] for i, slot in enumerate(pk["slots"])}
+    fills = {f["name"]: f for f in pk["fills"]}
+    rows = [(name, fills[name], file) for name, file in zip(data["approved_variants"], data["approved"]) if name in fills]
+    if not rows:
+        raise manifest.ManifestError("沒有可對照的填空：圖解卡畫不出來。")
+
+    width, height, margin = 1080, 1350, 72
+    img = Image.new("RGB", (width, height), (14, 16, 24))
+    draw = ImageDraw.Draw(img)
+    for y in range(height):
+        shade = int(14 + 22 * y / height)
+        draw.line([(0, y), (width, y)], fill=(shade, shade + 2, shade + 14))
+    draw.rectangle([margin, 96, margin + 8, 168], fill=(255, 196, 61))
+    draw.text((margin + 28, 98), "公式拆解｜How this prompt works", font=_font("cjk", 44), fill=(255, 255, 255))
+    draw.line([(margin, 200), (width - margin, 200)], fill=(70, 76, 98), width=2)
+
+    usable = width - 2 * margin
+    top, template_bottom = 224, 224 + 330
+    for size in range(30, 17, -1):
+        font = _font("mono", size)
+        line_height = int(size * 1.5)
+        if _flow_template(None, template, font, margin, top, usable, line_height, colors) <= template_bottom:
+            break
+    else:
+        raise manifest.ManifestError("模板太長，圖解卡放不下；請精簡模板。")
+    y = _flow_template(draw, template, font, margin, top, usable, line_height, colors) + 8
+    draw.line([(margin, y + 6), (width - margin, y + 6)], fill=(70, 76, 98), width=2)
+    y += 24
+
+    thumb_col = int(GROUP_CARD_MAX_THUMB * 0.75)
+    text_x = margin + thumb_col + 28
+    body_bottom = height - 130
+    pitch = min((body_bottom - y) // len(rows), GROUP_CARD_MAX_THUMB + 16)
+    for value_size, line_h, label_h, label_size in ((24, 30, 42, 28), (21, 26, 36, 25), (18, 23, 31, 22)):  # 填空多就縮字
+        value_font, label_font = _font("mono", value_size), _font("cjk", label_size)
+        text_h = max(label_h + sum(line_h * len(_wrap_px(f"<{slot}> = {fill['values'][slot]}", value_font,
+                                                          width - margin - text_x)) for slot in pk["slots"])
+                     for _, fill, _ in rows)
+        if pitch >= text_h + 12:
+            break
+    else:
+        raise manifest.ManifestError("填空太多或太長，圖解卡放不下；請精簡填空。")
+    thumb_h = pitch - 16
+    thumb_w = int(thumb_h * 0.75)
+    badge = _font("cjk", 26)
+    for i, (_, fill, file) in enumerate(rows, 1):
+        try:
+            with Image.open(directory / file) as src:
+                thumb = ImageOps.fit(src.convert("RGB"), (thumb_w, thumb_h), Image.LANCZOS)
+        except Exception:  # noqa: BLE001 — 縮圖失敗就留空框，不讓圖解卡整張畫不出來
+            thumb = Image.new("RGB", (thumb_w, thumb_h), (40, 44, 60))
+        img.paste(thumb, (margin, y))
+        draw.ellipse([margin + 6, y + 6, margin + 42, y + 42], fill=(255, 196, 61))
+        draw.text((margin + 24, y + 24), str(i), font=badge, fill=(14, 16, 24), anchor="mm")
+        draw.text((text_x, y), _card_label(fill["label"]), font=label_font, fill=(255, 255, 255))
+        ty = y + label_h
+        for slot in pk["slots"]:
+            for line in _wrap_px(f"<{slot}> = {fill['values'][slot]}", value_font, width - margin - text_x):
+                draw.text((text_x, ty), line, font=value_font, fill=colors[slot])
+                ty += line_h
+        y += pitch
+    draw.text((margin, height - 96), f"{brand}  ·  換掉上色的空格，同一個模板長出不同畫面", font=_font("cjk", 28),
+              fill=(255, 196, 61))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_path)
+    return out_path
+
+
 def group_media(data: dict[str, Any]) -> list[str]:
-    """社團圖序與個人專頁相同（圖片在前、Prompt 卡最後）。"""
-    return list(data["composed"]["facebook_profile"]["media"])
+    """社團圖序與個人專頁相同（圖片在前），但最後一張換成社團專用圖解卡（若有）；不重複貼一次同一張 Prompt 卡。"""
+    media = list(data["composed"]["facebook_profile"]["media"])
+    if data.get("group_card"):
+        media = [data["group_card"] if m == PROMPT_CARD else m for m in media]
+    return media
 
 
 def group_openings(copy: dict[str, Any]) -> dict[str, str]:
@@ -371,14 +494,31 @@ def _clear_group_files(directory: Path) -> None:
 
 
 def _apply_groups(directory: Path, data: dict[str, Any]) -> str:
+    """只產生這一包輪到的社團（publish.select_groups，結果存在 data["group_rotation"]）；沒輪到的社團這一包不發。"""
     from . import publish
     profile = directory / "out" / "facebook.txt"
     if not profile.is_file() or "facebook_profile" not in (data.get("composed") or {}):
         raise manifest.ManifestError("缺少個人專頁版本：請先 compose。")
+    chosen = publish.select_groups(directory, data)
+    if not chosen:
+        raise manifest.ManifestError("沒有設定任何社團：不產生社團版。")
+    data["group_rotation"] = list(chosen)  # 先記下：圖解卡畫失敗時下次 compose 也不會換社團
     base = profile.read_text(encoding="utf-8")
     openings = group_openings(data.get("copy") or {})
-    texts = {key: render_group(base, openings.get(key)) for key in publish.GROUPS}
+    texts = {key: render_group(base, openings.get(key)) for key in chosen}
+    pk = data.get("pack")
+    data.pop("group_card", None)
+    if pk and not pk.get("motion"):  # 圖片包：社團多一張「公式怎麼套」的圖解卡，取代重複的 Prompt 卡
+        try:
+            render_group_card(data, directory, directory / GROUP_CARD)
+        except manifest.ManifestError:
+            raise
+        except Exception as exc:  # noqa: BLE001 — 繪圖的任何錯誤只影響社團版，個人頁與 X 照常
+            raise manifest.ManifestError(f"社團圖解卡畫不出來：{exc}") from exc
+        data["group_card"] = GROUP_CARD
     _clear_group_files(directory)
+    for key in [k for k in data["composed"] if k.startswith("fbgroup_")]:
+        del data["composed"][key]  # 上一次挑到、這次沒輪到的社團不能留著
     if openings:  # 各社團自己的開頭：每個社團一個檔；審核用一個合併檔（Discord 附件上限 10 個）
         review = []
         for key, text in texts.items():
@@ -387,7 +527,7 @@ def _apply_groups(directory: Path, data: dict[str, Any]) -> str:
         (directory / "out" / "groups_review.txt").write_text(NL.join(review), encoding="utf-8")
     else:
         (directory / "out" / "group.txt").write_text(next(iter(texts.values())), encoding="utf-8")
-    for key in publish.GROUPS:
+    for key in chosen:
         data["composed"][key] = {"media": group_media(data), "weight": None}
     return NL.join(texts.values()) if openings else next(iter(texts.values()))
 
@@ -400,12 +540,15 @@ def compose_groups(directory: Path) -> dict[str, Any]:
              and r.get("status") in {"published", "unconfirmed"}]
     if prior:
         raise manifest.ManifestError("社團已有發布（或待確認）收據：不能再改社團文案。")
+    if any(not item.get("done") for item in data.get("group_schedule", [])):
+        raise manifest.ManifestError("社團已在排程中（核准時定案）：不能再改社團文案，否則指紋不符、排程會被擋住。")
     copy_path = directory / "copy.json"
     if copy_path.is_file():  # 只吃 copy.json 裡社團用的欄位（group_hooks）；個人頁與 X 不動
         import json
         fresh = json.loads(copy_path.read_text(encoding="utf-8"))
         merged = {**(data.get("copy") or {}), "group_hooks": fresh.get("group_hooks")}
-        errors = validate_originality(merged)
+        from . import publish
+        errors = validate_originality(merged, publish.select_groups(directory, data))
         if errors:
             raise manifest.ManifestError("；".join(errors))
         data["copy"] = {k: v for k, v in merged.items() if v is not None}
@@ -425,7 +568,8 @@ def compose(directory: Path) -> dict[str, Any]:
         raise manifest.ManifestError(f"缺少 {copy_path}；請先依 skill 撰寫文案。")
     import json
     copy = json.loads(copy_path.read_text(encoding="utf-8"))
-    errors = validate_copy(copy, pack=bool(data.get("pack")))
+    from . import publish
+    errors = validate_copy(copy, pack=bool(data.get("pack")), groups=publish.select_groups(directory, data))
     if not errors:
         errors = check_model_tags(copy, required_model_tags(data))
     if errors:

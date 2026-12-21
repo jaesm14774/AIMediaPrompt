@@ -61,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
                                                 "不呼叫 gflow／Krea，其餘輪數、預算、審核關卡完全相同")
             p.add_argument("--ref", help="參考圖（i2i，只有 gflow）；模板包第 2 輪用它以第 1 輪最佳張精修")
             p.add_argument("--variant", help="模板包的變體名稱：prompt 由模板+填空產生，不接受手寫；"
-                                             "沒給 -n 時第 1 輪生 4 張、第 2 輪生 2 張")
+                                             "每個變體 1 張，AI 審核沒過才多生 1 張（跨模板版本一起算）")
         else:
             p.add_argument("--start-frame")
             p.add_argument("--variant", help="模板包的變體名稱：起始圖與 prompt 由工作區決定")
@@ -89,6 +89,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--fills-file", required=True, help="JSON：[{name,label,values:{slot:value}}]")
     p.add_argument("--signature-file", required=True,
                    help="JSON 特色卡：{series,medium,palette,light,framing,anchor}；後五項要逐字寫在模板裡")
+    p.add_argument("--video", action="store_true",
+                   help="建立影片包：剛好 2 組填空（2 張首幀 → Discord 驗證 → 2 支片 → Discord 終審）；沒加就是圖片包（≥4 組）")
 
     p = sub.add_parser("pack-version")
     p.add_argument("post")
@@ -105,6 +107,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("old")
     p.add_argument("--fill-file", required=True, help="JSON：{name,label,values}")
 
+    p = sub.add_parser("pack-pick", help="選一張交給使用者在 Discord 看（不經 AI 評分）：AI 沒過、重生後的那張；影片包的每張首幀")
+    p.add_argument("post")
+    p.add_argument("variant")
+    p.add_argument("--round", required=True)
+    p.add_argument("--sample", type=int, default=1)
+    p.add_argument("--note", default="", help="給使用者看的一句話；沒寫就自動帶 AI 沒過的原因")
+
     p = sub.add_parser("pack-override", help="使用者指名放行一張被 AI 審核退回的樣本（需附原因，送審時會公開）")
     p.add_argument("post")
     p.add_argument("variant")
@@ -118,6 +127,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("discord")
     p.add_argument("action", choices=["serve", "send", "ensure"])
     p.add_argument("--send", help="要送審的貼文工作區（serve 或 send 用）")
+    p.add_argument("--stage", choices=["final", "frames"], default="final",
+                   help="frames＝影片包的首幀驗證（使用者接受才准生影片）；final＝終審（通過才發布）")
 
     p = sub.add_parser("review")
     p.add_argument("post")
@@ -132,8 +143,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("approve")
     p.add_argument("post")
     p.add_argument("--round")
-    p.add_argument("--pack", action="store_true", help="核准模板包（4 個變體都過關）")
-    p.add_argument("--video", action="store_true", help="核准影片（每一組填空的片段都過關）")
+    p.add_argument("--pack", action="store_true", help="核准模板包（每個變體都有要送的那張；影片包要首幀已被使用者接受）")
+    p.add_argument("--video", action="store_true", help="核准影片（每一組填空都有片段）")
 
     for name in ("compose", "compose-groups", "status"):
         sub.add_parser(name).add_argument("post")
@@ -160,7 +171,7 @@ def main(argv: list[str] | None = None) -> int:
             elif args.action == "send":
                 if not args.send:
                     raise manifest.ManifestError("send 需要 --send <貼文>")
-                discord_review.serve(manifest.post_dir(args.send), listen=False)  # 送完就結束；常駐程序 20 秒內掛上按鈕
+                discord_review.serve(manifest.post_dir(args.send), listen=False, stage=args.stage)  # 送完就結束；常駐程序 20 秒內掛上按鈕
             else:
                 discord_review.serve(manifest.post_dir(args.send) if args.send else None)
             return 0
@@ -169,7 +180,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "pack-init":
             fills = json.loads(Path(args.fills_file).read_text(encoding="utf-8"))
             signature = json.loads(Path(args.signature_file).read_text(encoding="utf-8"))
-            pack.init(data, Path(args.template_file).read_text(encoding="utf-8").strip(), fills, signature)
+            pack.init(data, Path(args.template_file).read_text(encoding="utf-8").strip(), fills, signature,
+                      kind="video" if args.video else "image")
             manifest.save(directory, data)
             print(json.dumps({"slots": data["pack"]["slots"], "variants": [f["name"] for f in data["pack"]["fills"]]},
                              ensure_ascii=False))
@@ -183,6 +195,10 @@ def main(argv: list[str] | None = None) -> int:
             pack.edit_fill(data, args.name, json.loads(args.values))
             manifest.save(directory, data)
             print(pack.variant_prompt(data, args.name))
+        elif args.cmd == "pack-pick":
+            print(json.dumps(pack.human_pick(data, args.variant, args.round, args.sample, args.note),
+                             ensure_ascii=False, indent=2))
+            manifest.save(directory, data)
         elif args.cmd == "pack-override":
             print(json.dumps(pack.override(data, args.variant, args.round, args.sample, args.reason),
                              ensure_ascii=False, indent=2))
@@ -202,7 +218,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.prompt = args.prompt_file = None
             rnd = flow.generate_image(
                 directory, "" if args.variant else _prompt(args), model=args.model or "nano3", aspect=args.aspect or flow.DEFAULT_ASPECT,
-                # 模板包：沒指定 -n 就照輪次決定張數（第 1 輪 4 張挑 1，第 2 輪精修 2 張）
+                # 模板包：沒指定 -n 就照批次決定張數（每個變體第 1 批 1 張、AI 沒過才多生 1 張）
                 count=pack.next_batch_size(data, args.variant) if args.variant and args.count == manifest.SAMPLES_PER_ROUND
                 else args.count,
                 reference=args.ref, project=args.project, backend=args.backend, variant=args.variant,
@@ -237,6 +253,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.cmd == "compile":
             print(json.dumps(video.compile_post(directory), ensure_ascii=False, indent=2))
         elif args.cmd == "review":
+            pack.check_can_review(data, args.round)  # AI 頂多審一次：第 2 批起、影片包一律不收 AI 審核
             review = manifest.record_review(data, args.round, args.sample, json.loads(args.scores), args.hard_fail,
                                             args.notes, args.reviewer, json.loads(args.fixes))
             manifest.save(directory, data)
@@ -245,7 +262,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.video:
                 files = pack.approve_video(data)
             else:
-                files = pack.approve(data) if args.pack else manifest.approve_round(data, args.round)
+                files = pack.approve(data, directory) if args.pack else manifest.approve_round(data, args.round)
             manifest.save(directory, data)
             print(json.dumps({"approved": files, "master_prompt": data["master_prompt"]}, ensure_ascii=False, indent=2))
         elif args.cmd == "compose":

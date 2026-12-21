@@ -48,9 +48,9 @@ Stage 5：Discord 人工審核與發布（唯一對外出口）
 |------|----------|----------|
 | Stage 0 預檢 | 確認 ComfyUI、gflow、CDP bridge 可用 | 所需服務回應正常 |
 | Stage 1 選題 | 跑靈感簡報，挑點子機制、風格配方與構圖版型 | 選定未重複機制、風格與版型 |
-| Stage 2 建包 | 建立 `Daily/<日期-slug>/`，寫入模板、4 組填空與 6 欄特色卡 | `pack-init` 驗證通過 |
-| Stage 3 圖片審核 | 逐變體生圖（4 選 1 + 選配精修 2 張）並經 `quality-reviewer` 兩段盲審 | `pack-status` 顯示 `ready=true` 並完成 `approve --pack` |
-| Stage 3b 影片（選配） | 登記動作模板、逐組生片、抽 6 格盲審並接片 | `approve --video` 並產出已鎖定指紋的 `media/final.mp4` |
+| Stage 2 建包 | 建立 `Daily/<日期-slug>/`，寫入模板、填空（圖片包 4 組／影片包 `--video` 剛好 2 組）與 6 欄特色卡 | `pack-init` 驗證通過 |
+| Stage 3 圖片 | 每個變體生 1 張；`quality-reviewer` 最多審一次，沒過最多多生 1 張，第 2 張起不再經 AI，用 `pack-pick` 交給人在 Discord 決定 | `pack-status` 顯示 `ready=true` 並完成 `approve --pack` |
+| Stage 3b 影片（選配） | 2 張首幀 → Discord 首幀驗證（接受／退回＋必填原因）→ 用同一個動作模板、只換填空生 2 支片 → 接片（影片包不做 AI 審核） | 首幀被接受後才花點數；`approve --video` 並產出已鎖定指紋的 `media/final.mp4`；終審退回同樣必填原因 |
 | Stage 4 組裝 | 寫 `copy.json`，產出個人 FB、X、社團文案與 Prompt Card | `compose` 與 `pack-verify` 全數通過 |
 | Stage 5 送審發布 | 啟動常駐 Discord 監聽並送審，由人工按鈕核准 | Discord 按 ✅ 後寫入 `post.json` 與 `Daily/ledger.jsonl` 收據 |
 
@@ -66,7 +66,9 @@ Windows 執行前先設定 UTF-8：`$env:PYTHONUTF8="1"`（PowerShell）或 `exp
 | 生成圖片候選（gflow / Krea） | `python scripts/daily_post.py image <post> --variant <name> --backend gflow --model nano3` |
 | 從 Flow 網頁資料夾匯入圖片 | `python scripts/daily_post.py image <post> --variant <name> --import-dir <dir>` |
 | 修改單一填空 / 升級模板版號 | `python scripts/daily_post.py pack-fill <post> <name> --values '{...}'` / `pack-version <post> --template-file t2.txt` |
-| 登記 AI 審核結果 | `python scripts/daily_post.py review <post> --round r01 --sample 1 --scores '{...}' --reviewer quality-reviewer` |
+| 登記 AI 審核結果（每變體僅第 1 批） | `python scripts/daily_post.py review <post> --round r01 --sample 1 --scores '{...}' --reviewer quality-reviewer` |
+| 選出要交給人決定的那張（AI 沒過、多生的那張） | `python scripts/daily_post.py pack-pick <post> <name> --round r02 --sample 1 --note "..."` |
+| 影片包：建立／送首幀驗證 | `pack-init <post> ... --video` / `python scripts/daily_post.py discord send --send <post> --stage frames` |
 | 核准圖片包 / 檢視狀態 | `python scripts/daily_post.py approve <post> --pack` / `pack-status <post>` |
 | 登記影片動作模板 / 退回圖片包 | `python scripts/daily_post.py pack-motion <post> --template-file m.txt --fills-file vf.json` / `pack-motion <post> --drop` |
 | 生成影片 / 抽 6 格 / 核准 / 接片 | `video <post> --variant <name>` / `frames <post> --round rNN --out <dir>` / `approve <post> --video` / `compile <post>` |

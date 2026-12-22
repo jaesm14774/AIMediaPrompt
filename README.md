@@ -17,8 +17,8 @@
 
 這套流程產出的不是單張作品，而是讀者可以直接複製改填的 **Prompt 模板包（Template Pack）**：
 
-- **圖片包（預設）**：1 份英文模板（含 `<slot>` 空格）+ 1 張模板特色卡 + 至少 4 組短詞填空 + 4 張同公式、不同題材的示範圖。
-- **影片包（選配）**：在 4 張 `9:16` 圖片全部過關後，外加 1 份 image-to-video 動作模板與各組影片填空，為每組各生成 1 支片段並硬切接成發布用 `media/final.mp4`。
+- **圖片包（預設）**：1 份英文模板（含 `<slot>` 空格）+ 1 張模板特色卡 + 至少 4 組短詞填空 + 4 張同公式、不同題材的示範圖（每組 1 張）。
+- **影片包（選配，`pack-init --video`）**：剛好 2 組填空、2 張 `9:16` 首幀，外加 1 份 image-to-video 動作模板與各組影片填空。流程是「2 張首幀 → Discord 首幀驗證（接受／退回＋必填原因）→ 用同一個動作模板、只換填空生 2 支片 → 硬切接成 `media/final.mp4` → Discord 終審（退回同樣必填原因）→ 通過才發各社群」。影片包不做 AI 審核。
 - **模板與成品逐字一致**：每個變體的生圖與生片 prompt 都由腳本依「模板 + 填空」機械組裝，不接受手寫覆蓋；送審與發布前會由 `pack-verify` 驗證公開貼文與實際產圖 prompt 完全吻合。
 - **全球無字與原創主體**：畫面不靠文字就能看懂，示範圖一律使用原創主體（預設不用 IP 角色），降低版權與原創性風險。
 
@@ -27,13 +27,13 @@
 ```mermaid
 flowchart TD
     A["1. 每日靈感與風格輪替<br/>inspiration_brief.py"] --> B["2. 建立工作區與模板包<br/>new / pack-init"]
-    B --> C["3. 生成圖片候選<br/>gflow nano3 或本機 Krea2"]
-    C --> D["4. AI 兩段盲審<br/>縮圖盲讀 → 完整評分 → review"]
-    D -- 未過且未滿兩輪 --> E["套用 fixes 改填空或改模板<br/>pack-fill / pack-version"]
+    B --> C["3. 每個變體生 1 張圖<br/>gflow nano3 或本機 Krea2"]
+    C --> D["4. AI 最多審一次<br/>縮圖盲讀 → 完整評分 → review"]
+    D -- 未過（最多多生 1 張，不再經 AI） --> E["套用 fixes 改填空或改模板<br/>pack-fill / pack-version → pack-pick 交給人"]
     E --> C
-    D -- 達標或兩輪定案 --> F["approve --pack"]
+    D -- 過關或已交給人 --> F["approve --pack"]
     F --> G{"是否製作影片包"}
-    G -- 是 --> H["pack-motion → video → frames 審核<br/>approve --video → compile"]
+    G -- 是 --> H["pack-motion → 首幀 Discord 驗證<br/>→ video ×2 → approve --video → compile"]
     G -- 否 --> I["5. 組裝文案與 Prompt Card<br/>compose"]
     H --> I
     I --> J["6. 送進 Discord 人工審核<br/>discord ensure / discord send"]
@@ -97,6 +97,7 @@ cp config/daily_groups.example.json config/daily_groups.json
 | `BROWSER_CDP_BRIDGE_TOKEN` | 發文橋接 Bearer Token（選填） | 空 |
 | `MEDIAOVERLOAD_ROOT` | 橋接媒體暫存根目錄（寫入其 `output/ai_art_lab/`） | 同級 `mediaoverload` 目錄 |
 | `MEDIAOVERLOAD_ENV` | Discord 審核設定檔路徑（讀 `discord_review_bot_token`、`discord_review_channel_id`、`discord_review_allowed_user_ids`） | 同級 `mediaoverload/media_overload.env` |
+| `DAILY_GROUPS_PER_PACK` | 每包貼文輪替進幾個社團（0＝全部） | `2` |
 | `DAILY_GROUPS_FILE` | 自訂 FB 社團清單 JSON 路徑 | `config/daily_groups.json` |
 | `DAILY_GROUP_GAP_SECONDS` | 兩次社團發文之間的冷卻秒數 | `300` |
 | `DAILY_GROUP_STAGGER_HOURS` | 個人頁先發後，各社團錯開的小時數（`0` 表示不排程、當下依序發送） | `0` |
@@ -125,17 +126,17 @@ python scripts/inspiration_brief.py
 # 建立 Daily/<YYYY-MM-DD>-<slug>/ 工作區
 python scripts/daily_post.py new <slug> --title "貼文標題"
 
-# 寫入模板、4 組填空與特色卡（6 欄必填，後 5 欄需逐字出現於模板內）
+# 寫入模板、填空與特色卡（圖片包 4 組；影片包加 --video 且剛好 2 組；6 欄必填，後 5 欄需逐字出現於模板內）
 python scripts/daily_post.py pack-init <post> \
   --template-file template.txt \
   --fills-file fills.json \
   --signature-file signature.json
 ```
 
-### 步驟 3：生圖、兩段盲審與核准
+### 步驟 3：生圖、AI 審一次與核准
 
 ```bash
-# 每個變體第 1 輪預設生成 4 張候選（一張一張生，4 選 1）；第 2 輪預設生成 2 張
+# 每個變體第 1 批生成 1 張；AI 沒過最多再生 1 張（這張不再經 AI，用 pack-pick 交給人決定）
 python scripts/daily_post.py image <post> --variant <name> --backend gflow --model nano3
 # 或指定本機 Krea 2 Turbo（整包須維持同一個後端）
 python scripts/daily_post.py image <post> --variant <name> --backend krea
@@ -146,9 +147,9 @@ python scripts/daily_post.py review <post> \
   --scores '{"wow":7.5,"want_to_try":8.0,"craft":7.5,"prompt_fidelity":8.0,"finish":8.0}' \
   --reviewer quality-reviewer
 
-# 視需要調整單一填空、換掉變體、改版模板，或以最佳張精修（--ref 僅限 gflow）
+# 視需要調整單一填空、換掉變體、改版模板；多生的那張用 pack-pick 選出（批數跨模板版本一起算）
 python scripts/daily_post.py pack-fill <post> <name> --values '{"subject":"..."}'
-python scripts/daily_post.py image <post> --variant <name> --ref media/r01_1.png
+python scripts/daily_post.py pack-pick <post> <name> --round r02 --sample 1
 
 # 確認 4 個變體皆就緒後核准圖片包
 python scripts/daily_post.py pack-status <post>
@@ -161,19 +162,26 @@ python scripts/daily_post.py approve <post> --pack
 
 ### 步驟 4（選配）：製作影片包
 
-製作影片包時，步驟 3 的圖片需以 `--aspect 9:16` 生成且四張皆過關，並確認 `gflow credits list` 至少有 60 點（4 支 × 10 點加上 2 支重抽緩衝）：
+影片包以 `pack-init --video` 建立（剛好 2 組填空），首幀以 `--aspect 9:16` 生成，並確認 `gflow credits list` 至少有 40 點（2 支 × 10 點加上 2 次重抽緩衝）。**首幀沒被使用者在 Discord 接受之前，不會花任何 Flow 點數**：
 
 ```bash
-# 登記影片動作模板與各組專屬填空（固定 4 組、總空格 ≤ 3、須含 no speech）
+# 登記影片動作模板與各組專屬填空（2 組、總空格 ≤ 3、須含 no speech）
 python scripts/daily_post.py pack-motion <post> \
   --template-file motion.txt \
   --fills-file video-fills.json
 
-# 逐一生成影片片段（建議先生 1 支審過再生其餘 3 支）
+# 兩張首幀選定後送 Discord 首幀驗證（接受才解鎖影片；退回必須附原因）
+python scripts/daily_post.py image <post> --variant <name> --aspect 9:16
+python scripts/daily_post.py pack-pick <post> <name> --round r01 --sample 1
+python scripts/daily_post.py discord ensure
+python scripts/daily_post.py discord send --send <post> --stage frames
+
+# 首幀被接受後，同一個動作模板、只換填空，逐一生成 2 支（建議先生 1 支確認有效）
 python scripts/daily_post.py video <post> --variant <name>
 
-# 抽出 6 格影格供盲審，登記 review 後核准並接片成 media/final.mp4（≤ 9.5MB）
+# 抽影格自己先看一次，再核准並接片成 media/final.mp4（≤ 9.5MB），最後 Discord 終審
 python scripts/daily_post.py frames <post> --round r05 --out <tmp_dir>
+python scripts/daily_post.py approve <post> --pack
 python scripts/daily_post.py approve <post> --video
 python scripts/daily_post.py compile <post>
 ```
@@ -247,12 +255,12 @@ python scripts/inspiration_brief.py [--date YYYY-MM-DD] [--seeds 5] [--lookahead
 | 規則項目 | 現行標準 |
 |------|------|
 | 空格與填空長度 | 空格 ≤ `3` 個（`<小寫_底線>`）、每格填空 ≤ `32` 字元，確保讀者輕鬆套用 |
-| 變體數量 | 圖片包 ≥ `4` 組；影片包固定 `4` 組 |
+| 變體數量 | 圖片包 ≥ `4` 組；影片包固定 `2` 組 |
 | 模板特色卡 | 必填 `series`、`medium`、`palette`、`light`、`framing`、`anchor`；後 5 項逐字寫入模板且每欄 ≤ `120` 字元 |
 | 風格與版型輪替 | 內建 `18` 款風格與 `18` 款版型（`data/inspiration/styles.json`），近 `7` 包不重複同風格 |
-| 模板與填空上限 | 圖片／影片模板各最多 `3` 版；單一變體圖片填空最多改 `2` 次；每變體同模板版本最多 `2` 輪（第 1 輪 4 張、第 2 輪 2 張） |
+| 模板與填空上限 | 圖片／影片模板各最多 `3` 版；單一變體圖片填空最多改 `2` 次；每變體（跨所有模板版本）最多 `2` 批、每批 `1` 張：第 1 張 AI 審一次，第 2 張起交給人；人在首幀關卡退回才多給 1 批 |
 
-### 2. AI 兩段盲審（rubric v12）
+### 2. AI 兩段盲審（rubric v13：每個變體最多審一次）
 
 - **第一段（無字盲讀）**：提供 480px 寬縮圖且隱藏標題、模板與原路徑，確認外國陌生人只看圖就能理解笑點或亮點。
 - **第二段（完整評分）**：四維各自達標（不看平均）且無硬傷才通過；退回時必須附可落地 `--fixes`（指向 `template` 或 `fill:<名稱>` 的逐字替換）。
@@ -266,7 +274,7 @@ python scripts/inspiration_brief.py [--date YYYY-MM-DD] [--seeds 5] [--lookahead
 | `finish` | 目標 `8.0`（軟目標） | 全尺寸精緻度檢查；低於 8 不退件，僅附說明（📝）給 Discord 參考 |
 | 硬傷代碼 | 任一即退件 | `anatomy_or_count`、`garbled_text`、`watermark_or_logo`、`off_prompt`、`ip_or_real_person` |
 
-兩輪用完仍未通過但**沒有硬傷**的變體，會挑最佳張送進 Discord 並標示 ❓ 與原因，由人工最終拍板。
+AI 審過一次未通過、多生一張後仍有疑慮但**沒有硬傷**的變體，會把 `pack-pick` 選出的那張送進 Discord 並標示 ❓ 與原因，由人工最終拍板；AI 不會審第二次。影片包完全不經 AI，首幀與終審都由人決定，兩關退回都必須附原因。
 
 ### 3. 文案驗證與對外發布安全
 

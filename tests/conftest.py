@@ -18,3 +18,4 @@ TEST_GROUPS = {
 def _fake_groups(monkeypatch):
     monkeypatch.setattr(publish, "GROUPS", dict(TEST_GROUPS))
     monkeypatch.setattr(publish, "ALL_PLATFORMS", publish.PLATFORMS + tuple(TEST_GROUPS))
+    monkeypatch.setattr(publish, "GROUPS_PER_PACK", 0)  # 舊測試假設每包進全部社團；輪替由專屬測試打開

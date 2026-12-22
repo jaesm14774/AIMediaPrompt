@@ -20,7 +20,7 @@ The sole active production workflow is the **Daily Template Pack** pipeline:
 
 - **Template Pack format**:
   - Image pack: 1 English template (`<lowercase_underscore>` slots, `≤ 3` slots, each fill `≤ 32` chars) + 6-field Signature Card (`series`, `medium`, `palette`, `light`, `framing`, `anchor`, with the latter 5 verbatim in the template) + `≥ 4` fill variants.
-  - Video pack (optional, requires `9:16` approved images and `≥ 60` Flow credits): adds 1 motion template (`pack-motion`, fixed 4 variants, total slots `≤ 3` with 1 to 2 motion-only slots, must include `no speech`) + 1 clip per variant concatenated into `media/final.mp4` (`≤ 9.5MB`).
+  - Video pack (optional, `pack-init --video`, exactly `2` fills, `9:16` start frames, `≥ 40` Flow credits): adds 1 motion template (`pack-motion`, total slots `≤ 3` with 1 to 2 motion-only slots, must include `no speech`). Flow: generate 2 start frames → **Discord frames gate** (`discord send --send <post> --stage frames`; accept, or reject with a mandatory reason; ✅ only unlocks video, never publishes) → 1 clip per fill from the same motion template, only fills differ (`video --variant`) → stitched into `media/final.mp4` (`≤ 9.5MB`) → **Discord final review** (reject also needs a reason) → publish. Video packs get no AI review.
 - **Mechanical fidelity**: Every variant image/video prompt MUST be rendered verbatim from the public template and public fills (`image --variant`, `video --variant`). `pack-verify` must pass before review and publishing.
 - **Original subjects & global appeal**: Demo images use original subjects, not IP characters (avoid copyright and Meta originality risk). Use IP characters only when explicitly requested by the user for a non-monetized run. Avoid on-image text so posts work across languages.
 - **Style & layout rotation**: Run `python scripts/inspiration_brief.py` before choosing a topic, and rotate across `data/inspiration/styles.json` (18 styles, 18 layouts) respecting the 7-pack style cooldown.
@@ -43,8 +43,9 @@ Delegate reviews to `quality-reviewer` following `.claude/skills/daily-post/revi
 | Hard fails | `anatomy_or_count`, `garbled_text`, `watermark_or_logo`, `off_prompt`, `ip_or_real_person` (visible at mobile size) | Immediate reject; never send hard-failed variants |
 | Soft target | `finish ≥ 8.0` (full-size check) | Notes only (📝); never rejects or triggers fixes |
 
-- **Iteration limits**: Max `3` template versions, max `2` image-fill edits per variant, max `2` image batches per variant (Round 1: 4 candidates, Round 2: 2 candidates).
-- Record reviewer scores verbatim; never inflate scores. If a variant finishes 2 rounds without passing and has no hard fails, send the best candidate to Discord marked ❓ with the reason for human decision.
+- **Iteration limits (v13)**: each variant gets 1 image; AI reviews it at most **once**, then at most **one** regeneration that is never AI-reviewed again (a second AI review is an endless loop). Batches are counted across template versions (`pack-version` does not reset them). Max `3` template versions, max `2` image-fill edits per variant. A human rejection with a reason on the frames gate grants one extra batch.
+- Record reviewer scores verbatim; never inflate scores. After the regeneration, pick the image with `pack-pick` and send it to Discord marked ❓ with the reason for human decision. Humans judge better than AI: do not keep regenerating to chase AI scores.
+- Every Discord rejection (frames gate or final) must carry a reason (`decide()` enforces it).
 
 ## Copy, Privacy & Publishing Gate
 
@@ -53,6 +54,7 @@ Delegate reviews to `quality-reviewer` following `.claude/skills/daily-post/revi
   - Send composed posts via `daily_post.py discord ensure` and `daily_post.py discord send --send <post>`.
   - Only users in `discord_review_allowed_user_ids` may click ✅ to trigger `publish --mode submit --confirm <digest>`.
   - Agents MUST NOT click approve or run `publish --mode submit` directly.
+- **Group rotation & originality**: Each pack goes to only `DAILY_GROUPS_PER_PACK` groups (default `2`, `0` = all), chosen deterministically at `compose` (least recently posted first) and stored in `post.json` (`group_rotation`); groups not chosen never get that pack (no backfill). Image-pack group posts replace the profile Prompt Card with a code-drawn formula card (`card/group_card.png`).
 - **Idempotency & group safety**: Never auto-repost any platform with `published` or `unconfirmed` receipts; never backfill groups for already-published posts. Respect group daily limit (`2`/day) and gap (`DAILY_GROUP_GAP_SECONDS`, default `300`s). Enable `DAILY_GROUP_STAGGER_HOURS` only after scheduling `publish-due`.
 - **Workspace & secrets**: `Daily/` and `config/daily_groups.json` are git-ignored. Read Discord settings from `MEDIAOVERLOAD_ENV` at runtime only; never copy or print tokens, credentials, or private local paths.
 

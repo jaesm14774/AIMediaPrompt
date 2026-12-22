@@ -224,7 +224,7 @@ def generate_clip(directory: Path, variant: str, *, model: str = PACK_VIDEO_MODE
     import_file：使用者在 Flow 網頁用同一段 prompt 生好的 mp4（gflow 被擋時的路徑）；預算照算。"""
     from . import pack
     data = manifest.load(directory)
-    plan = pack.check_can_generate_clip(data, variant)
+    plan = pack.check_can_generate_clip(data, variant, directory)
     start = directory / plan["start_frame"]
     if not start.is_file():
         raise manifest.ManifestError(f"起始圖不存在：{start}")

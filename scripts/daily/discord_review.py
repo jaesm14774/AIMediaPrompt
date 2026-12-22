@@ -9,6 +9,13 @@
 * 通過 → 先把狀態搶占成 publishing（防連點、防重複發），再呼叫 publish.run(mode="submit", confirm=指紋)。
 * 逾時不會自動發（按鈕不會過期，但沒有人按就什麼都不會發）；退回會把原因記進 post.json。
 * 邏輯（decide）與 Discord 傳輸分開，測試不需要連線。
+
+影片包有兩道人工關卡（使用者 2026-12-20）：
+1. 首幀階段（stage=frames，狀態存在 post.json 的 `frames_review`）：送 2 張首幀 + 各自的影片 prompt，
+   使用者按「接受」才准花 Flow 點數生影片；按「退回」必須附原因，原因寫進 `frames_review` 並多給一批生圖額度。
+   這一階段的 ✅ 只寫下 `frames_review`，**絕不會**呼叫 publish.run。
+2. 終審階段（stage=final，沿用原本的 `review`）：2 支影片接成的成品，通過才發各社群；退回同樣必須附原因。
+兩個階段的按鈕用不同動作碼（fa／fr 與 a／r），舊的待審貼文重啟後照常掛回按鈕。
 """
 from __future__ import annotations
 
@@ -23,6 +30,8 @@ from . import manifest, pack, publish
 ENV_FILE = Path(os.getenv(
     "MEDIAOVERLOAD_ENV", r"C:\Users\jaesm14774\Desktop\self_project\mediaoverload\media_overload.env"))
 ACCEPT, REJECT = "a", "r"
+FRAMES_ACCEPT, FRAMES_REJECT = "fa", "fr"  # 首幀階段的按鈕
+REASON_REQUIRED = "退回必須附原因（說哪裡不對、想要什麼），沒有原因不處理。"
 NOTHING_LEFT = "這則貼文沒有可發的平台（已有發布收據；已發布過的貼文不補發社團），不能再送審。"
 DISCORD_FILE_LIMIT = 10_000_000
 
@@ -81,19 +90,106 @@ def mark_sent(directory: Path, *, digest: str, message_id: int, channel_id: int)
 
 
 def pending_posts(root: Path | None = None) -> list[dict[str, Any]]:
-    """開機時要重新掛上按鈕的貼文（status=pending）。"""
+    """開機時要重新掛上按鈕的貼文：終審（review）與首幀驗證（frames_review）各自 status=pending 的都要。"""
     found = []
     for path in sorted((root or manifest.DAILY_ROOT).glob("*/post.json")):
         directory = path.parent
-        review = manifest.load(directory).get("review") or {}
+        data = manifest.load(directory)
+        review = data.get("review") or {}
         if review.get("status") == "pending":
-            found.append({"directory": directory, **review})
+            found.append({"directory": directory, "stage": "final", **review})
+        frames = data.get("frames_review") or {}
+        if frames.get("status") == "pending":
+            found.append({"directory": directory, "stage": "frames", **frames})
     return found
+
+
+def frames_digest(directory: Path, data: dict[str, Any]) -> str:
+    """首幀階段的指紋：每張首幀的檔案內容 + 圖片 prompt + 影片 prompt。不走 publish.plan（那要求整包已核准）。"""
+    import hashlib
+    h = hashlib.sha256()
+    for row in pack.frames_plan(data):
+        h.update((directory / row["file"]).read_bytes())
+        h.update(row["prompt"].encode("utf-8"))
+        h.update(row["motion_prompt"].encode("utf-8"))
+    return h.hexdigest()[:12]
+
+
+def mark_frames_sent(directory: Path, *, digest: str, message_id: int, channel_id: int) -> None:
+    data = manifest.load(directory)
+    data["frames_review"] = {"status": "pending", "digest": digest, "message_id": message_id,
+                             "channel_id": channel_id, "sent_at": _now()}
+    manifest.save(directory, data)
+
+
+def decide_frames(directory: Path, *, action: str, user_id: str, allowed: set[str], button_digest: str,
+                  reason: str = "") -> dict[str, Any]:
+    """首幀階段的按鈕。接受只寫 frames_review（解鎖影片生成），不發布任何東西；退回必須附原因。"""
+    if str(user_id) not in allowed:
+        return {"ok": False, "status": "unauthorized", "message": "你不在允許的審核者名單內。"}
+    data = manifest.load(directory)
+    review = data.get("frames_review") or {}
+    if review.get("status") != "pending":
+        return {"ok": False, "status": review.get("status", "none"), "message": "這批首幀已處理過或沒有待審紀錄。"}
+    if button_digest != review.get("digest"):
+        return {"ok": False, "status": "stale", "message": "這顆按鈕屬於舊版首幀；請看最新一則審核訊息。"}
+    if action == FRAMES_REJECT:
+        if not reason.strip():
+            return {"ok": False, "status": "reason_required", "message": REASON_REQUIRED}
+        pack.record_frames_rejection(data, reason, str(user_id), _now())
+        review.update({"status": "rejected", "by": str(user_id), "reason": reason.strip(), "at": _now()})
+        data["frames_review"] = review
+        manifest.save(directory, data)
+        return {"ok": True, "status": "frames_rejected", "reason": review["reason"]}
+    if action != FRAMES_ACCEPT:
+        return {"ok": False, "status": "error", "message": f"未知動作：{action}"}
+    try:
+        current = frames_digest(directory, data)
+    except (manifest.ManifestError, OSError) as exc:
+        return {"ok": False, "status": "blocked", "message": str(exc)}
+    if current != button_digest:
+        return {"ok": False, "status": "stale",
+                "message": f"首幀在送審後被改過（{button_digest} → {current}）；請重新送審。"}
+    frames = [{**row, "sha256": pack.file_sha256(directory, row["file"])} for row in pack.frames_plan(data)]
+    review.update({"status": "accepted", "by": str(user_id), "accepted_at": _now(), "frames": frames})
+    data["frames_review"] = review
+    manifest.save(directory, data)
+    return {"ok": True, "status": "frames_accepted"}
+
+
+def frames_message(directory: Path) -> dict[str, Any]:
+    """首幀驗證訊息：2 張首幀（依序）+ 各自的影片 prompt。"""
+    data = manifest.load(directory)
+    if not pack.is_video_kind(data) or not (data.get("pack") or {}).get("motion"):
+        raise ReviewError("只有已登記影片動作模板的影片包才能送首幀驗證（pack-init --video、pack-motion）。")
+    plan = pack.frames_plan(data)
+    digest = frames_digest(directory, data)
+    labels = {f["name"]: f.get("label", f["name"]) for f in data["pack"]["fills"]}
+    notes = {v["name"]: v["note"] for v in pack.status(data)["variants"] if v.get("note")}
+    lines = "".join(
+        f"{i}. {labels[r['variant']]}（{r['variant']}）\n　影片動作：{r['motion_prompt'][:260]}\n"
+        + (f"　📝 {notes[r['variant']][:120]}\n" if r["variant"] in notes else "")
+        for i, r in enumerate(plan, 1))
+    head = f"**首幀驗證｜{data['title']}**　指紋 `{digest}`\n{lines}\n"
+    tail = ("按 ✅ 接受這幾張首幀，我才會花 Flow 點數生影片；按 ❌ 退回並填原因（哪一張、哪裡不對、想要什麼）。"
+            "首幀若在這之後被改過，按鈕會自動失效。")
+    out = directory / "out"
+    out.mkdir(parents=True, exist_ok=True)
+    detail = out / "frames_review.txt"
+    detail.write_text(
+        "圖片模板：\n" + pack.current_version(data)["template"] + "\n\n影片動作模板：\n" + pack.current_motion(data)["template"]
+        + "\n\n" + "\n".join(f"[{r['variant']}]\n圖片 prompt：{r['prompt']}\n影片 prompt：{r['motion_prompt']}\n" for r in plan),
+        encoding="utf-8")
+    return {"digest": digest, "content": (head + tail)[:1990], "images": [directory / r["file"] for r in plan],
+            "texts": [detail]}
 
 
 def decide(directory: Path, *, action: str, user_id: str, allowed: set[str], button_digest: str,
            reason: str = "", publisher: Callable[..., dict[str, Any]] = publish.run) -> dict[str, Any]:
     """處理一次按鈕。回傳 {ok, status, ...}；任何拒絕都不會改動貼文狀態。"""
+    if action in (FRAMES_ACCEPT, FRAMES_REJECT):  # 首幀階段：絕不進入發布
+        return decide_frames(directory, action=action, user_id=user_id, allowed=allowed,
+                             button_digest=button_digest, reason=reason)
     if str(user_id) not in allowed:
         return {"ok": False, "status": "unauthorized", "message": "你不在允許的審核者名單內。"}
     data = manifest.load(directory)
@@ -104,6 +200,8 @@ def decide(directory: Path, *, action: str, user_id: str, allowed: set[str], but
         return {"ok": False, "status": "stale", "message": "這顆按鈕屬於舊版內容；請看最新一則審核訊息。"}
 
     if action == REJECT:
+        if not reason.strip():  # 不只靠 Discord 視窗的必填：這裡擋，任何呼叫路徑都一樣
+            return {"ok": False, "status": "reason_required", "message": REASON_REQUIRED}
         review.update({"status": "rejected", "by": str(user_id), "reason": reason.strip(), "at": _now()})
         data["review"] = review
         manifest.save(directory, data)
@@ -165,6 +263,14 @@ def review_message(directory: Path) -> dict[str, Any]:
         names = "、".join(publish.GROUPS[k]["short"] for k in groups)
         timing = (f"個人頁先發，社團每隔 {publish.GROUP_STAGGER_HOURS:g} 小時一個（publish-due 送出）"
                   if publish.GROUP_STAGGER_HOURS > 0 else f"社團之間隔 {publish.GROUP_GAP_SECONDS // 60} 分鐘送出")
+        if len(groups) < len(publish.GROUPS):  # 輪替：這一包只進部分社團，其餘社團這一包不發
+            timing += f"；輪替：這包只進 {len(groups)}／{len(publish.GROUPS)} 個社團，其餘不發"
+        if sample["media"][-1].endswith("group_card.png"):
+            timing += "；最後一張換成社團專用公式圖解卡（附圖最後一張）"
+            card_path = Path(sample["media"][-1])
+            if card_path.stat().st_size > DISCORD_FILE_LIMIT:
+                raise ReviewError(f"附件超過 Discord 上限 {DISCORD_FILE_LIMIT} bytes：{[card_path.name]}")
+            order = order + [card_path]
         if own:
             openings = "".join(f"　{publish.GROUPS[k]['short']}：{v['caption'].split(chr(10), 1)[0][:60]}\n"
                                for k, v in groups.items())
@@ -183,7 +289,7 @@ def review_message(directory: Path) -> dict[str, Any]:
     # 精緻度提醒與「AI 沒過、交給你決定」（rubric v11：審核不退件，只把還差在哪寫清楚）
     notes = (data.get("quality_notes") or []) if data.get("pack") else []
     note_line = "".join(
-        (f"❓ {n['name']}：重抽兩輪仍沒過 AI 審核，送你決定｜{n['note'][:140]}\n" if n.get("needs_your_call")
+        (f"❓ {n['name']}：{n['note'][:160]}（送你決定）\n" if n.get("needs_your_call")
          else f"📝 {n['name']}：精緻度還差一點｜{n['note'][:140]}\n") for n in notes)
     sig = pack.signature_of(data) if data.get("pack") else None
     signature_line = (f"🎨 特色｜{sig['series']}：{sig['medium']}；{sig['palette']}；{sig['light']}；{sig['framing']}"[:400] + "\n"
@@ -267,7 +373,7 @@ def ensure_listener() -> dict[str, Any]:
     raise ReviewError(f"監聽程式沒有在 30 秒內就緒，請看 {LOG_FILE}")
 
 
-def serve(send: Path | None = None, listen: bool = True) -> None:  # pragma: no cover — 需要真的 Discord 連線
+def serve(send: Path | None = None, listen: bool = True, stage: str = "final") -> None:  # pragma: no cover — 需要真的 Discord 連線
     import discord
     import json
 
@@ -278,13 +384,15 @@ def serve(send: Path | None = None, listen: bool = True) -> None:  # pragma: no 
     client = discord.Client(intents=intents)
 
     class ReviewView(discord.ui.View):
-        def __init__(self, directory: Path, digest: str):
+        def __init__(self, directory: Path, digest: str, stage: str = "final"):
             super().__init__(timeout=None)  # 按鈕不過期；沒人按就不會發
-            self.directory, self.digest = directory, digest
-            accept = discord.ui.Button(label="通過並發布", emoji="✅", style=discord.ButtonStyle.green,
-                                       custom_id=custom_id(directory, digest, ACCEPT))
-            reject = discord.ui.Button(label="退回", emoji="❌", style=discord.ButtonStyle.red,
-                                       custom_id=custom_id(directory, digest, REJECT))
+            self.directory, self.digest, self.stage = directory, digest, stage
+            frames = stage == "frames"
+            accept = discord.ui.Button(label="接受首幀，開始生影片" if frames else "通過並發布", emoji="✅",
+                                       style=discord.ButtonStyle.green,
+                                       custom_id=custom_id(directory, digest, FRAMES_ACCEPT if frames else ACCEPT))
+            reject = discord.ui.Button(label="退回首幀" if frames else "退回", emoji="❌", style=discord.ButtonStyle.red,
+                                       custom_id=custom_id(directory, digest, FRAMES_REJECT if frames else REJECT))
             accept.callback, reject.callback = self.on_accept, self.on_reject
             self.add_item(accept)
             self.add_item(reject)
@@ -294,15 +402,16 @@ def serve(send: Path | None = None, listen: bool = True) -> None:  # pragma: no 
                 await interaction.response.send_message("你不在允許的審核者名單內。", ephemeral=True)
                 return
             await interaction.response.defer()
-            try:
-                await interaction.channel.send(
-                    "⏳ 發布中：個人 FB → X → 各社團（社團之間會等幾分鐘，避免被當洗版），結果會回報在這裡。")
-            except Exception:  # noqa: BLE001
-                pass
+            if self.stage == "final":
+                try:
+                    await interaction.channel.send(
+                        "⏳ 發布中：個人 FB → X → 各社團（社團之間會等幾分鐘，避免被當洗版），結果會回報在這裡。")
+                except Exception:  # noqa: BLE001
+                    pass
             loop = asyncio.get_running_loop()
             result = await loop.run_in_executor(None, lambda: decide(
-                self.directory, action=ACCEPT, user_id=str(interaction.user.id), allowed=config["allowed"],
-                button_digest=self.digest))
+                self.directory, action=FRAMES_ACCEPT if self.stage == "frames" else ACCEPT,
+                user_id=str(interaction.user.id), allowed=config["allowed"], button_digest=self.digest))
             await self._finish(interaction, result)
 
         async def on_reject(self, interaction: discord.Interaction) -> None:
@@ -311,26 +420,31 @@ def serve(send: Path | None = None, listen: bool = True) -> None:  # pragma: no 
                 return
             view = self
 
-            class ReasonModal(discord.ui.Modal, title="退回原因（會用來改下一版）"):
+            class ReasonModal(discord.ui.Modal, title="退回原因（必填，會用來改下一版）"):
                 reason = discord.ui.TextInput(label="哪裡不夠好？想要什麼？", style=discord.TextStyle.paragraph,
                                               required=True, max_length=800)
 
                 async def on_submit(self, modal_interaction: discord.Interaction) -> None:
                     await modal_interaction.response.defer()
-                    result = decide(view.directory, action=REJECT, user_id=str(modal_interaction.user.id),
+                    result = decide(view.directory, action=FRAMES_REJECT if view.stage == "frames" else REJECT,
+                                    user_id=str(modal_interaction.user.id),
                                     allowed=config["allowed"], button_digest=view.digest, reason=str(self.reason))
                     await view._finish(modal_interaction, result)
 
             await interaction.response.send_modal(ReasonModal())
 
         async def _finish(self, interaction: discord.Interaction, result: dict[str, Any]) -> None:
-            if result["status"] in {"published", "needs_attention", "failed", "rejected"}:
+            if result["status"] in {"published", "needs_attention", "failed", "rejected", "frames_accepted", "frames_rejected"}:
                 try:
                     await interaction.message.edit(view=None)
                 except Exception:  # noqa: BLE001
                     pass
             if result["status"] == "rejected":
                 text = f"❌ 已退回，原因已記錄：{result['reason']}"
+            elif result["status"] == "frames_rejected":
+                text = f"❌ 首幀已退回，原因已記錄（會依它重生、再送你驗證）：{result['reason']}"
+            elif result["status"] == "frames_accepted":
+                text = f"✅ 首幀已接受：{self.directory.name}。接下來才會花點數生影片，生好會再送你終審。"
             elif result["status"] in {"published", "needs_attention"}:
                 lines = [f"{'✅ 已發布' if result['ok'] else '⚠️ 需要人工確認'}：{self.directory.name}"]
                 for r in result["receipts"]:
@@ -358,7 +472,8 @@ def serve(send: Path | None = None, listen: bool = True) -> None:  # pragma: no 
             for item in pending_posts():
                 mid = int(item["message_id"])
                 if mid not in registered:
-                    client.add_view(ReviewView(item["directory"], item["digest"]), message_id=mid)
+                    client.add_view(ReviewView(item["directory"], item["digest"], item.get("stage", "final")),
+                                    message_id=mid)
                     registered.add(mid)
                     count += 1
             return count
@@ -378,13 +493,14 @@ def serve(send: Path | None = None, listen: bool = True) -> None:  # pragma: no 
         print(f"[discord] 已登入，重新掛上 {register_pending() if listen else 0} 則待審貼文", flush=True)
         if send is not None:
             channel = await client.fetch_channel(config["channel_id"])
-            msg = review_message(send)
+            msg = frames_message(send) if stage == "frames" else review_message(send)
             files = [discord.File(str(p), filename=f"{i + 1}_{p.name.split('_', 1)[-1]}") for i, p in enumerate(msg["images"])]
             files += [discord.File(str(p)) for p in msg["texts"]]
-            view = ReviewView(send, msg["digest"])
+            view = ReviewView(send, msg["digest"], stage)
             sent = await channel.send(content=msg["content"], files=files, view=view,
                                       allowed_mentions=discord.AllowedMentions.none())
-            mark_sent(send, digest=msg["digest"], message_id=sent.id, channel_id=channel.id)
+            (mark_frames_sent if stage == "frames" else mark_sent)(
+                send, digest=msg["digest"], message_id=sent.id, channel_id=channel.id)
             client.add_view(view, message_id=sent.id)
             print(f"[discord] 已送審：{send.name}（指紋 {msg['digest']}）", flush=True)
             if not listen:

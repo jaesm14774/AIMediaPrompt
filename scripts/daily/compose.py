@@ -381,10 +381,11 @@ def _flow_template(draw, text: str, font, x0: int, y: int, max_width: int, line_
     return y
 
 
-def _card_label(label: Any) -> str:
-    """卡上的字型沒有 emoji 字形（會變方框）：標籤只留文字，emoji 留在貼文內文。"""
-    text = "".join(c for c in str(label) if unicodedata.category(c) not in {"So", "Cs", "Cf", "Mn"}).strip()
-    return text or str(label)
+def _card_label(fill: dict[str, Any]) -> str:
+    """卡上的字型沒有 emoji 字形（會變方框）：標籤只留文字，emoji 留在貼文內文；純 emoji 標籤改用填空的 name。"""
+    text = "".join(c for c in str(fill["label"]) if unicodedata.category(c) not in {"So", "Cs", "Cf", "Mn", "Me"}
+                   and not "\U0001F3FB" <= c <= "\U0001F3FF").strip()  # 膚色修飾符是 Sk，不在上面的分類裡
+    return text if any(c.isalnum() for c in text) else str(fill["name"])
 
 
 def render_group_card(data: dict[str, Any], directory: Path, out_path: Path, *, brand: str = "AI Art Lab") -> Path:
@@ -451,7 +452,7 @@ def render_group_card(data: dict[str, Any], directory: Path, out_path: Path, *, 
         img.paste(thumb, (margin, y))
         draw.ellipse([margin + 6, y + 6, margin + 42, y + 42], fill=(255, 196, 61))
         draw.text((margin + 24, y + 24), str(i), font=badge, fill=(14, 16, 24), anchor="mm")
-        draw.text((text_x, y), _card_label(fill["label"]), font=label_font, fill=(255, 255, 255))
+        draw.text((text_x, y), _card_label(fill), font=label_font, fill=(255, 255, 255))
         ty = y + label_h
         for slot in pk["slots"]:
             for line in _wrap_px(f"<{slot}> = {fill['values'][slot]}", value_font, width - margin - text_x):

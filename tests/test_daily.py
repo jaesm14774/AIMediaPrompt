@@ -1639,6 +1639,26 @@ def test_group_card_is_drawn_by_code_deterministically_and_differs_from_the_prof
         assert im.size == (1080, 1350)
 
 
+@pytest.mark.parametrize("label, expected", [
+    ("🐱☕", "cat_cafe"),  # 純 emoji：卡片字型畫不出來，改用 name
+    ("❤️", "cat_cafe"), ("👩‍🍳", "cat_cafe"), ("👍🏽", "cat_cafe"), ("🐱 + ☕", "cat_cafe"), ("", "cat_cafe"),
+    ("🐱☕ Cat cafe", "Cat cafe"), ("貓咖啡", "貓咖啡"),
+])
+def test_group_card_label_never_keeps_emoji_the_card_font_cannot_draw(label, expected):
+    assert compose._card_label({"name": "cat_cafe", "label": label}) == expected
+
+
+def test_group_card_draws_the_fill_name_for_an_emoji_only_label(post, tmp_path, monkeypatch):
+    _sent_pack(post, tmp_path, monkeypatch)
+    data = manifest.load(post)
+    fill = next(f for f in data["pack"]["fills"] if f["name"] == data["approved_variants"][0])
+    cards = []
+    for label in ("🐱☕", fill["name"]):
+        fill["label"] = label
+        cards.append(compose.render_group_card(data, post, post / "card" / f"{len(cards)}.png").read_bytes())
+    assert cards[0] == cards[1]
+
+
 def test_group_card_fails_loudly_and_only_costs_the_group_version_when_a_fill_will_not_fit(post, tmp_path, monkeypatch):
     _sent_pack(post, tmp_path, monkeypatch)
     data = manifest.load(post)

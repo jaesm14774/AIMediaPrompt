@@ -5,7 +5,7 @@ description: AI 影像／影視情報雷達與自我進化：搜尋新知、優�
 
 # AI Radar
 
-方向以 `Radar/direction.md` 為準。不看瀏覽量與收益。
+方向以 `Radar/direction.md` 為準。不看瀏覽量與收益。`Radar/` 只在本機、不進 git；資料夾或檔案不在時，先告訴使用者，再用使用者說過的話重建，不要自己編方向。
 
 ## 每次流程
 1. **先讀**：`Radar/direction.md`、`Radar/lessons.md`、`Radar/log.md` 最近的條目（避免重複，追蹤快到期的項目）。

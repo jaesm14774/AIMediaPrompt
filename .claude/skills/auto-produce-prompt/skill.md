@@ -1,7 +1,9 @@
 ---
 name: auto-produce-prompt
-description: 完整自動化生產高質量 AI Prompt：研究 → 多樣化生成 → 自動優化 → 教學文產出。使用 subagent 隔離每個主題，避免 context 污染。
+description: 【舊流程，已由 daily-post 取代；使用者指名才用】完整自動化生產高質量 AI Prompt：研究 → 多樣化生成 → 自動優化 → 教學文產出。使用 subagent 隔離每個主題，避免 context 污染。
 ---
+
+> **舊流程（保留參考）**：現行唯一的產製與發布流程是 `daily-post`（見 `.claude/skills/WORKFLOW.md`）。只有使用者指名要跑這個時才用；對外發布一律走 Discord 審核，不要直接執行 `publish_to_social.py`。
 
 # Auto-Produce High-Quality Prompts
 

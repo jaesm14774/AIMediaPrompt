@@ -7,13 +7,13 @@ description: 每日變現貼文主流程（v5）：選題公式 → 模板 + 填
 
 唯一目標：**長久穩定地每天產出「讓人想模仿」的 AI Media Prompt 模板包**，累積會收藏、會分享的受眾，並讓每一則貼文可量測。不保證收益：Meta 營利資格是邀請制，看「合格觀看」。本流程保證的是穩定產出、品質把關、不踩原創性與版權、每篇有收據。
 
-**整體經營方向（2026-12-11）見 `Radar/direction.md`；情報與技巧用 `ai-radar` skill 累積。**
+**整體經營方向（2026-12-11）見 `Radar/direction.md`（只在本機，沒有就略過）；情報與技巧用 `ai-radar` skill 累積。**
 
 **方向（使用者 2026-12-10）：受眾是全世界。** 只看圖或影片就懂：幽默、有趣、漂亮、有美感，沒有語言隔閡（Bug Capoo 只是「不靠文字」的比喻，**不做固定角色或吉祥物**）。本頁是 AI media prompt 教學，**圖片 prompt 和影片 prompt 都教**：畫面講笑話，文字只留可複製的模板與填空。Kirby 系列已停止發到個人專案。
 
 **使用者 2026-12-18：** 他最愛的是每種風格與配色都不同、卻都像精品的作品；貼文要帶給觀看者喜悅、讓人直接想「我也要生成」，而且能長久做下去。所以每包除了一個一秒看懂的點子，還要有一個**設計過的風格**，從 `data/inspiration/styles.json` 輪替（做法見 `style-bible.md`）。幽默只是喜悅的一種，漂亮、療癒、驚嘆也算。
 
-腳本入口：`python scripts/daily_post.py <new|pack-init|pack-version|pack-fill|pack-motion|pack-status|image|video|frames|review|approve|compile|compose|publish|discord|status>`（`PYTHONUTF8=1`）。規則集中在 `scripts/daily/manifest.py`、`pack.py`，不要在 skill 裡另外發明門檻。標準見 `rubric.md`（最新 v12）；風格配方與配色構圖規則見 `style-bible.md`。
+腳本入口：`python scripts/daily_post.py <new|pack-init|pack-version|pack-fill|pack-motion|pack-pick|pack-status|pack-verify|image|video|frames|review|approve|compile|compose|publish|discord|status>`（`PYTHONUTF8=1`）。規則集中在 `scripts/daily/manifest.py`、`pack.py`，不要在 skill 裡另外發明門檻。標準見 `rubric.md`（最新 v13）；風格配方與配色構圖規則見 `style-bible.md`。
 
 ## 使用者要求 2026-12-20：人看得一定比 AI 準，AI 頂多審一次
 
@@ -32,7 +32,7 @@ description: 每日變現貼文主流程（v5）：選題公式 → 模板 + 填
 4. **填空物件要彼此顏色分得開、輪廓一眼認得出。** 避免與主場景主色同色系，或需要包裝才認得出的物件；四個填空至少多數與背景明顯分離。
 5. **改了構圖或場景（不只是換填空）時，先生 1 張確認方向，再生其餘。**
 6. **AI 審核分數沒有鑑別力**，只能確認笑點看得懂，抓不到「構圖死板」「場景脫離日常」。要把檢查前移到選題與構圖階段；不要把 AI 分數當作「會被通過」的信號。
-7. **生圖後先量實際尺寸**，再決定要不要放大，不要預設一定需要。
+7. **生圖後先量實際尺寸**，再決定要不要放大，不要預設一定需要。`image` 遇到短邊不到 500 的圖會印 `[WARN]`（多半是存到預覽檔，2026-12-20 的 9:16 首幀只有 288×512）：放大即可，不要重生。
 
 ## 鐵則
 
@@ -43,11 +43,11 @@ description: 每日變現貼文主流程（v5）：選題公式 → 模板 + 填
 5. 審核者不是寫 prompt 的人：派 `quality-reviewer` 子代理，用 `reviewer-brief.md`，分數原樣登記。
 6. 對外貼文以 emoji 與英文 prompt 為主，不寫中英對照長文；有出現中文時一律繁體、中文在前，compose 用 OpenCC 檢查簡體。
 7. **對外發布只有一條路：送進 Discord，由 `discord_review_allowed_user_ids` 內的人按「通過並發布」**（使用者 2026-12-08 指示，取代舊的「對話中同意再 submit」）。訊息裡附全部圖片 + FB/X 原文 + 指紋；內容送審後被改過，按鈕自動失效。**你自己不會、也不能按通過**；`publish --mode submit` 只在按鈕回呼裡執行。
-8. **生圖只用兩個模型：gflow `--model nano3` 或本機 `--backend krea`（Krea2），兩個都可以**（使用者 2026-12-10）。一包的全部變體用同一個後端。**gflow 一張都沒生出來（額度用完、逾時等）時，`image` 指令會自動改用 Krea，之後同一篇都走 Krea**（使用者 2026-12-13）；切換後，這篇先前的 nano3 圖（即使已過關）不再算數；看到「整包要用同一個後端」警告，就把列出的變體用 `--backend krea` 重生。Krea 也失敗就停下來回報（它說要重啟 ComfyUI 時照實轉告，不自己重啟）。**不得改用 nano2／nano21／nano-pro／其他模型。** 影片用 gflow `veo-lite`（i2v），**花 Flow 點數**（2026-12-10 實測報價一支 10 點），起始圖必須先審過才生影片。
+8. **生圖只用兩個模型：gflow `--model nano3` 或本機 `--backend krea`（Krea2），兩個都可以**（使用者 2026-12-10）。一包的全部變體用同一個後端。**gflow 一張都沒生出來（額度用完、逾時等）時，`image` 指令會自動改用 Krea，之後同一篇都走 Krea**（使用者 2026-12-13）；切換後，這篇先前的 nano3 圖（即使已過關）不再算數；看到「整包要用同一個後端」警告，就把列出的變體用 `--backend krea` 重生。Krea 也失敗就停下來回報（它說要重啟 ComfyUI 時照實轉告，不自己重啟）。**不得改用 nano2／nano21／其他模型（nano-pro 已於 2026-12-22 退場，腳本會擋）。** 影片用 gflow `veo-lite`（i2v），**花 Flow 點數**（2026-12-10 實測報價一支 10 點），起始圖必須先審過才生影片。
 9. **所有發布的圖片必須由公開的模板 + 公開的填空逐字產生**，不能私下改 prompt；發布前 `pack-verify` 必須 ok（publish 與送審也會自動檢查）。
 10. **hashtag 必須包含實際使用的模型並排在前 3 個**（krea2-turbo→#Krea2、nano3→#NanoBanana3；影片 veo-lite→#Veo3、omni→#GeminiOmni，影片包兩個模型標籤都要）；compose 會強制檢查。
 11. 生圖失敗不自動重試（上面第 8 條的自動改用 Krea 是唯一例外，不要再拿 gflow 重送）；不使用已退場模型 `omni-flash` / `veo-fast` / `veo-quality`。
-12. **風格每包換、7 包內不重複；構圖也要選版型（使用者 2026-12-18、12-19）**：每天選題前先跑 `python scripts/inspiration_brief.py`（`PYTHONUTF8=1`），從簡報「3b. 風格輪替」的候選挑一個配方，`medium`／`palette`／`light` 逐字寫進模板與特色卡；構圖可換的配方再從「3c. 版型」挑一個，用它的 `framing` 取代配方預設的（鎖定構圖的配方照自己的），且不要與 3c 列出的近 7 包排法相同。版型是範本、不是限制（使用者 2026-12-19 看完 18 張試做成品後說的）：3c 的候選只是建議，18 個任選、微調 `framing` 或自己設計都可以，只要說得出視線怎麼走、仍逐字寫進模板與特色卡；有試做圖的先看 `Daily/layout-trials-2026-12-19/media/<版型 id>.png` 再寫模板。不要每天臨時發明風格，也不要落回模型預設的 3D 味與「置中、正面、全身」。待試的配方、沒有試做圖的版型、尚未驗證的 `framing_alt` 先生 1 張看手感，生不出就換下一個。
+12. **風格每包換、7 包內不重複；構圖也要選版型（使用者 2026-12-18、12-19）**：每天選題前先跑 `python scripts/inspiration_brief.py`（`PYTHONUTF8=1`），從簡報「3b. 風格輪替」的候選挑一個配方，`medium`／`palette`／`light` 逐字寫進模板與特色卡；構圖可換的配方再從「3c. 版型」挑一個，用它的 `framing` 取代配方預設的（鎖定構圖的配方照自己的），且不要與 3c 列出的近 7 包排法相同。版型是範本、不是限制（使用者 2026-12-19 看完 18 張試做成品後說的）：3c 的候選只是建議，清單裡任選、微調 `framing` 或自己設計都可以，只要說得出視線怎麼走、仍逐字寫進模板與特色卡；有試做圖的先看 `Daily/layout-trials-2026-12-19/media/<版型 id>.png` 再寫模板。不要每天臨時發明風格，也不要落回模型預設的 3D 味與「置中、正面、全身」。待試的配方、沒有試做圖的版型、尚未驗證的 `framing_alt` 先生 1 張看手感，生不出就換下一個。
 
 ## 流程
 
@@ -84,14 +84,14 @@ image <post> --variant <name> --backend gflow --model nano3   # 每個變體 1 �
 ```
 批數不分模板版本一起算；第 2 批起 `review` 會被擋、`image` 第 3 批會被擋。要換題材才用 `pack-swap`。
 
-### 3b. 影片包（每週二、五；使用者 2026-12-20 定義的流程，影片才是重點）
+### 3b. 影片包（使用者 2026-12-20 定義的流程，影片才是重點）
 前提：`gflow credits list` ≥ 40（2 支 × 10 點 + 2 次重抽）、首幀一律 `--aspect 9:16`。用 `pack-init --video` 建立，**剛好 2 組填空**；影片包**不做 AI 審核**。
 1. **寫模板**：圖片模板（首幀，要在同一格看到「因」與「果的開頭」，單張就看得懂）與**影片動作模板**（寫法見 `prompt-craft.md`「影片動作模板」；總空格 ≤ 3、1–2 個影片專屬空格）；`pack-motion <post> --template-file motion.txt --fills-file video-fills.json` 登記 2 組影片填空（`{"<變體名>": {"action": "..."}}`）。
 2. **生 2 張首幀**：`image <post> --variant <name> --aspect 9:16`（每個變體 1 張）；作者自己看過、傳給使用者後 `pack-pick` 選定。
 3. **Discord 首幀驗證**：`discord ensure` → `discord send --send <post> --stage frames`。訊息附 2 張首幀與各自的影片 prompt；使用者按「接受首幀」才解鎖影片生成；按「退回首幀」**必須附原因**。退回後依原因重生（人退回才多給一批額度）→ `pack-pick` → 再送首幀驗證。**首幀沒被接受之前不准花 Flow 點數**（`check_can_generate_clip` 會擋；接受後首幀或影片 prompt 又改過也要重新驗證）。首幀階段的 ✅ 只解鎖影片，**絕不發布**。
 4. **生 2 支片**：同一個影片模板、只換各組影片填空：`video <post> --variant <name>`（每支 10 點，各用自己的首幀）。prompt 逐字＝影片模板代入填空，不附加任何隱藏文字。每支最多抽 2 次（失敗也算一次）。先生一支確認有效再生第二支。
 5. `approve <post> --pack`、`approve <post> --video` → `compile <post>`（2 支依順序硬切接成 `media/final.mp4`，≤ 9.5MB，不加字卡）。作者可用 `frames <post> --round rNN --out <暫存資料夾>` 抽影格自己看（6 fps 密集抽，約 1 秒的糊團 6 格會漏掉）；聽不到聲音，由使用者在 Discord 開聲音確認。
-6. 組文案 → **Discord 終審**（`discord send --send <post>`）：使用者按通過才發各社群；退回**必須附原因**，依原因重做（`<原 slug>-v2`，見第 5 步）。
+6. 組文案 → **Discord 終審**（`discord send --send <post>`）：使用者按通過才發個人頁、X 與輪到的社團；退回**必須附原因**，依原因重做（`<原 slug>-v2`，見第 5 步）。
 7. 影片做不出來（點數或版本用完）：`pack-motion <post> --drop` 退回成只有首幀的圖片包；`copy.json` 若已寫，拿掉 `#Veo3` 再 `compose`。
 
 ### 4. 文案（`copy.json`，欄位見 `copy-template.json`）
@@ -107,7 +107,7 @@ image <post> --variant <name> --backend gflow --model nano3   # 每個變體 1 �
 - **不用投票式、「留言 X 才給」、按讚分享換東西的 CTA**：Meta 內容營利政策把這類互動誘餌列為不可營利（<https://www.facebook.com/business/help/1348682518563619>）。預設不放 `cta`。
 - hashtag 以英文為主，模型標籤仍在前 3 個。
 - 模板與文案避免 `destroyed`、`wrecking`、「破壞」這類字眼：Meta 受限類別含「損毀財產」。要拍闖禍就寫動作（`knocking over`、`making a mess`）。
-- FB 發 4 張圖 + Prompt Card；X 受 280 加權字限制，發最強 3 張 + Prompt Card（模板在卡片上）。AI 生成標示由版型自動帶上；不宣稱未驗證的事。
+- FB 發 4 張圖 + Prompt Card；X 受 280 加權字限制，發最強 3 張 + Prompt Card（模板在卡片上）。內文會帶 AI 生成的文字說明，但那**不等於 Meta 貼文設定裡的「AI 標籤」**：發文橋接目前不會勾，寫實風格的貼文要由使用者自己在 FB 上補（2026-12-02 起未標示的寫實 AI 內容會少推薦給非追蹤者；轉述，見 `Radar/log.md`）。不宣稱未驗證的事。
 - 影片包的 `copy.json` 欄位相同；版型自動排成「① 圖片模板 → ② 影片模板 → 每組的圖片＋影片填空」。FB／社團發影片（模板在內文）；X 只發影片和那一行字（影片和圖片混放未驗證）。Meta 政策把「靜止圖連續播放」與循環影片列為不可營利：**不要把靜態圖串成影片**，片段要有看得見的動作與結果。
 
 ### 5. 送審與發布
@@ -120,15 +120,15 @@ python scripts/daily_post.py discord send --send <post>      # 送審後結束�
 - 重啟後 `discord serve` 會把 `post.json` 裡 `review.status=pending` 的貼文按鈕重新掛上，晚按也有效。
 - **被退回且附原因時，直接重做重送（2026-12-09 起）**：使用者在 Discord 按 ❌ 並填原因後，不必再問，直接依原因重做：新工作區 `<原 slug>-v2`（同公式改寫或換公式），走第 2–5 步重新審核、送審。原貼文的 rejected 紀錄保留；同一個原貼文最多重做 2 次，第 3 次仍被退回就停下來請使用者決定方向。退回沒附原因時不重做。重做版同樣只由使用者按「通過並發布」發布。
 - 收據寫入 `post.json` 與 `Daily/ledger.jsonl`；`unconfirmed` 要人工到帳號確認，絕不重發。
-- **社團（2026-12-10 起社團規則改了）**：`compose` 會一併產出社團版（`out/group.txt`）。社團（清單在本機 `config/daily_groups.json`，不進 git）與個人專頁發**同一份內容**：同樣的 FB 長文（Prompt 模板直接放內文）、同樣的圖片與順序（Prompt 卡最後一張）；只有 X 用短文。社團清單與 id 由 `publish.load_groups()` 讀本機設定檔（檔名安全的平台鍵 `fbgroup_<id>`，各自獨立收據）；舊貼文沒有社團版時只發個人頁與 X。**已經發出過的貼文不補發社團**（使用者 2026-12-10）：事後 `compose-groups` 或新增社團都不會送出，只有當批試過但失敗的社團能重試；因每日上限延後、或批次中途中斷而沒輪到的也不補。社團之間隔 `GROUP_GAP_SECONDS`（5 分鐘），每個社團一天最多 2 則。**個人頁先發、社團隔幾小時（選用，預設關閉）**：設 `DAILY_GROUP_STAGGER_HOURS=3` 後，按 ✅ 當下只發個人頁與 X，四個社團記成排程（每個晚 3 小時），由排程器每 15 分鐘跑一次 `python scripts/daily_post.py publish-due` 送出；只發同一次 Discord 核准、內容指紋沒變的版本，過期超過 24 小時就放棄（不補發）。**要先把 `publish-due` 排進工作排程器再打開**，否則社團永遠不會發。有 `group_hooks` 時各社團的全文在 `out/fbgroup_<id>.txt`，審核附檔是合併的 `groups_review.txt`。**不得在文案放連結或宣傳**（社團都禁止；compose 會擋網址）。社團發文橋接在 mediaoverload（`facebook_group` + 數字 group_id），改了橋接要重啟。社團是主要觀眾來源（2026-12-10 實測約九成瀏覽）；**社團最多就這四個，不要再加**（使用者 2026-12-10：再多會被降觸及）；版規見本機 `Daily/groups.md`。新加入、尚未實際發過的社團：第一則貼文送審前先跑 `publish <post> --mode check`。
-- YouTube 尚未接上（需 `mediaoverload/utils/generate_youtube_token.py`）。**影片貼文的上傳尚未實際發過**：橋接會直接上傳 mp4，送審前先跑 `publish <post> --mode check`（只填不送）；失敗就回報，不要改用別的方式發。
+- **社團（2026-12-10 起社團規則改了）**：`compose` 會一併產出社團版（`out/group.txt`）。每包只進輪到的 `DAILY_GROUPS_PER_PACK` 個社團（預設 2）。社團（清單在本機 `config/daily_groups.json`，不進 git）沿用個人專頁的 FB 長文（Prompt 模板直接放內文），可換自己的開頭；圖片順序相同，圖片包的最後一張換成公式圖解卡；只有 X 用短文。社團清單與 id 由 `publish.load_groups()` 讀本機設定檔（檔名安全的平台鍵 `fbgroup_<id>`，各自獨立收據）；舊貼文沒有社團版時只發個人頁與 X。**已經發出過的貼文不補發社團**（使用者 2026-12-10）：事後 `compose-groups` 或新增社團都不會送出，只有當批試過但失敗的社團能重試；因每日上限延後、或批次中途中斷而沒輪到的也不補。社團之間隔 `GROUP_GAP_SECONDS`（5 分鐘），每個社團一天最多 2 則。**個人頁先發、社團隔幾小時（選用，預設關閉）**：設 `DAILY_GROUP_STAGGER_HOURS=3` 後，按 ✅ 當下只發個人頁與 X，輪到的社團記成排程（每個晚 3 小時），由排程器每 15 分鐘跑一次 `python scripts/daily_post.py publish-due` 送出；只發同一次 Discord 核准、內容指紋沒變的版本，過期超過 24 小時就放棄（不補發）。**要先把 `publish-due` 排進工作排程器再打開**，否則社團永遠不會發。有 `group_hooks` 時各社團的全文在 `out/fbgroup_<id>.txt`，審核附檔是合併的 `groups_review.txt`。**不得在文案放連結或宣傳**（社團都禁止；compose 會擋網址）。社團發文橋接在 mediaoverload（`facebook_group` + 數字 group_id），改了橋接要重啟。社團是主要觀眾來源（2026-12-10 實測約九成瀏覽）；**社團清單最多就這四個，不要再加**（使用者 2026-12-10：再多會被降觸及）；版規見本機 `Daily/groups.md`。新加入、尚未實際發過的社團：第一則貼文送審前先跑 `publish <post> --mode check`。
+- YouTube 尚未接上（需 `mediaoverload/utils/generate_youtube_token.py`）。**影片貼文的上傳還不穩**：唯一發過的一支（2026-12-20）只有 X 確認成功，個人頁逾時失敗、4 個社團都是 `unconfirmed`（要使用者自己去看）。送審前先跑 `publish <post> --mode check`（只填不送）；失敗就回報，不要改用別的方式發，也不要重發。
 
 ### 6. 回饋（每週）
 **暫停：約 1 萬追蹤前不抓瀏覽量與收益、不拿它做決策（使用者 2026-12-11）；以下做法之後再啟用。Discord 退回原因照常用來校準。**
 從創作者主控板（`professional_dashboard/content/content_library`，只讀）把每則的**合格觀看、每千次瀏覽追蹤數、收藏、分享、收益**填回 ledger，用來找出哪些**手法**有效（縮圖構圖、填空設計、笑點結構），下次套在沒做過的題材上；表現好的公式不重做、不衍生；**不要用反應數判斷**。不合格原因看 `professional_dashboard/earnings/earnings_rate`。Discord 退回原因拿來校準 rubric。
 
 ## 每日排程
-排程任務 `daily-prompt-pack`（每天 10:04，本機，需 app 開著且電腦醒著）自動走完 1–5 步並送 Discord；發布仍要使用者按通過。
+排程任務 `daily-funny-post`（每天 12:05，本機，需 app 開著且電腦醒著；設定在本機的排程任務，不在 repo）：每次隨機做 Reel 或圖片包（使用者 2026-12-17），做完送 Discord；發布仍要使用者按通過。Reel 會停在首幀驗證，等使用者接受後才生影片。
 
 ## 發文節奏
-個人 FB 與 X 每天 1 則模板包；其中每週二、五做影片包（點數不夠就改做圖片包）；同日多篇間隔 ≥ 30 分鐘。**Reel 不加頻**（2026-12-10 實測合格觀看只有 5，94% 觀看太短）：觀看少於 5 秒不算合格、影片少於 10 秒不計收益，所以第一幀就要看得懂笑點。
+個人 FB 與 X 每天 1 則模板包；圖片包或影片包由排程隨機決定（使用者 2026-12-17，取代舊的每週二、五；點數不夠就改做圖片包）；同日多篇間隔 ≥ 30 分鐘。**Reel 不加頻**（2026-12-10 實測合格觀看只有 5，94% 觀看太短）：觀看少於 5 秒不算合格、影片少於 10 秒不計收益，所以第一幀就要看得懂笑點。

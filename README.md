@@ -118,7 +118,7 @@ curl http://127.0.0.1:9225/health
 python scripts/inspiration_brief.py
 ```
 
-腳本會離線讀取 `data/inspiration/`（時節日曆、碰撞軸、18 款風格配方與 18 款構圖版型）及歷史貼文與退回紀錄，將簡報寫入 `research/daily/<YYYY-MM-DD>-brief.md`。簡報中的 **3b. 風格輪替** 與 **3c. 版型** 會排除近 7 包用過的風格並提供今日候選。
+腳本會離線讀取 `data/inspiration/`（時節日曆、碰撞軸、風格配方與構圖版型）及歷史貼文與退回紀錄，將簡報寫入 `research/daily/<YYYY-MM-DD>-brief.md`。簡報中的 **3b. 風格輪替** 與 **3c. 版型** 會排除近 7 包用過的風格並提供今日候選。
 
 ### 步驟 2：建立工作區並初始化模板包
 
@@ -228,9 +228,9 @@ python scripts/daily_post.py publish-due
 | `pack-override <post> <variant> --round rNN --sample K --reason "..."` | 由使用者指名放行被 AI 退回的樣本（送審訊息會公開揭露） |
 | `pack-motion <post> --template-file ... --fills-file ...` | 登記或改版影片動作模板；加 `--drop` 可退回圖片包 |
 | `pack-status <post>` / `pack-verify <post>` | 檢視各變體進度／驗證圖片、公開模板與填空逐字一致 |
-| `image <post> --variant <name>` | 生成圖片候選（支援 `--backend gflow\|krea`、`--aspect`、`--ref`、`--import-dir`） |
+| `image <post> --variant <name>` | 生成圖片（支援 `--backend gflow\|krea`、`--aspect`、`--ref`、`--import-dir`） |
 | `video <post> --variant <name>` | 生成影片片段（支援 `--model veo-lite`、`--import-file`） |
-| `frames <post> --round rNN --out <dir>` | 從影片抽出 6 格順序影格供審核 |
+| `frames <post> --round rNN --out <dir>` | 從影片抽出順序影格，給作者自己先看 |
 | `compile <post>` | 將核准片段硬切接成 `media/final.mp4` 並記錄 SHA-256 |
 | `review <post> --round rNN --sample K --scores '{...}'` | 登記審核分數、硬傷代碼、`--fixes` 與 `--notes` |
 | `approve <post> --pack` / `--video` | 鎖定核准的圖片包或影片片段清單 |
@@ -257,7 +257,7 @@ python scripts/inspiration_brief.py [--date YYYY-MM-DD] [--seeds 5] [--lookahead
 | 空格與填空長度 | 空格 ≤ `3` 個（`<小寫_底線>`）、每格填空 ≤ `32` 字元，確保讀者輕鬆套用 |
 | 變體數量 | 圖片包 ≥ `4` 組；影片包固定 `2` 組 |
 | 模板特色卡 | 必填 `series`、`medium`、`palette`、`light`、`framing`、`anchor`；後 5 項逐字寫入模板且每欄 ≤ `120` 字元 |
-| 風格與版型輪替 | 內建 `18` 款風格與 `18` 款版型（`data/inspiration/styles.json`），近 `7` 包不重複同風格 |
+| 風格與版型輪替 | 風格與版型都收在 `data/inspiration/styles.json`，近 `7` 包不重複同風格 |
 | 模板與填空上限 | 圖片／影片模板各最多 `3` 版；單一變體圖片填空最多改 `2` 次；每變體（跨所有模板版本）最多 `2` 批、每批 `1` 張：第 1 張 AI 審一次，第 2 張起交給人；人在首幀關卡退回才多給 1 批 |
 
 ### 2. AI 兩段盲審（rubric v13：每個變體最多審一次）
@@ -292,7 +292,7 @@ AIMediaPrompt/
 │   ├── inspiration_brief.py     # 每日靈感、風格與版型輪替簡報
 │   └── daily/                   # 核心模組（manifest / pack / flow / krea / styles / video / compose / publish / discord_review）
 ├── data/
-│   └── inspiration/             # calendar.json、axes.json、styles.json（18 風格 + 18 版型）
+│   └── inspiration/             # calendar.json、axes.json、styles.json（風格配方 + 構圖版型）
 ├── config/
 │   └── daily_groups.example.json # FB 社團清單範例（實際 daily_groups.json 不進版控）
 ├── tests/                       # pytest 單元測試（規則、備援、風格與版型輪替）
@@ -313,8 +313,8 @@ AIMediaPrompt/
 | 文件 | 內容 |
 |------|------|
 | [.claude/skills/daily-post/SKILL.md](.claude/skills/daily-post/SKILL.md) | 每日模板包完整操作規範與排程規則 |
-| [.claude/skills/daily-post/rubric.md](.claude/skills/daily-post/rubric.md) | 審核標準與校準演進（v12） |
-| [.claude/skills/daily-post/style-bible.md](.claude/skills/daily-post/style-bible.md) | 風格配色、18 款版型與視覺完成度指南 |
+| [.claude/skills/daily-post/rubric.md](.claude/skills/daily-post/rubric.md) | 審核標準與校準演進（最新 v13） |
+| [.claude/skills/daily-post/style-bible.md](.claude/skills/daily-post/style-bible.md) | 風格配色、版型與視覺完成度指南 |
 | [.claude/skills/daily-post/prompt-craft.md](.claude/skills/daily-post/prompt-craft.md) | 無字笑點、特色卡與影片動作模板寫法 |
 | [.claude/skills/daily-post/reviewer-brief.md](.claude/skills/daily-post/reviewer-brief.md) | 派給 `quality-reviewer` 的兩段盲審簡報範本 |
 | [.claude/skills/daily-inspiration/skill.md](.claude/skills/daily-inspiration/skill.md) | 五層靈感引擎與「想模仿測試」 |

@@ -522,3 +522,61 @@ def test_style_candidates_say_whether_their_framing_is_locked_or_open_to_a_layou
         locked_shown = any("構圖鎖定" in x for x in one)
         assert locked_shown == styles.is_locked(recipe), recipe["id"]
         assert any("構圖可換" in x for x in one) == (not styles.is_locked(recipe)), recipe["id"]
+
+
+# ── 狀態跟著貼文走：排程發完文不會有人回頭改 styles.json ──────────────
+
+def test_a_published_post_upgrades_its_style_without_editing_the_library():
+    lib = _lib(_style("a", "f1"), _style("b", "f2"), _style("c", "f3"))
+    drafted = {**_post(2, "b", {"status": "rejected"}), "rounds": [{"kind": "image"}]}
+    empty = _post(3, "c")  # 只建了工作區、沒生過圖：仍是待試
+    live = styles.live_status([_post(1, "a", {"status": "published"}), drafted, empty], lib)
+    assert (live["a"]["status"], live["a"]["proven_in"]) == ("proven", ["2026-12-01-a"])
+    assert (live["b"]["status"], live["b"]["drafted_in"]) == ("tried", ["2026-12-02-b"])
+    assert live["c"]["status"] == "untested"
+    assert lib["styles"][0]["status"] == "untested"  # 不改到傳進來的配方庫
+
+
+def test_rejected_drafts_are_not_offered_as_samples_once_the_style_is_published():
+    lib = _lib(_style("a", "f1", "tried", drafted_in=["good-draft"]))
+    rejected = {**_post(1, "a", {"status": "rejected"}), "rounds": [{"kind": "image"}]}
+    live = styles.live_status([rejected, _post(2, "a", {"status": "published"})], lib)["a"]
+    assert live["status"] == "proven" and live["proven_in"] == ["2026-12-02-a"]
+    assert live["drafted_in"] == ["good-draft"]
+
+
+def test_live_status_never_downgrades_a_proven_style():
+    lib = _lib(_style("a", "f1", "proven", proven_in=["old"]))
+    post = {**_post(2, "a", {"status": "rejected"}), "rounds": [{"kind": "image"}]}
+    assert styles.live_status([post], lib)["a"]["status"] == "proven"
+
+
+def test_suggest_counts_a_style_published_long_ago_as_already_seen():
+    lib = _lib(*[_style(f"s{i}", f"f{i}") for i in range(1, 12)])
+    posts = [_post(i, f"s{i}", {"status": "published"}) for i in range(1, 9)]
+    picks = styles.suggest(posts, TODAY, lib, k=3)
+    seen = [p for p in picks if p["status"] == "proven"]
+    assert [p["id"] for p in seen] == ["s1"] and seen[0]["proven_in"] == ["2026-12-01-s1"]
+
+
+# ── 靈感簡報：避雷要含首幀退回；受眾是全世界 ─────────────────────
+
+def test_rejected_start_frames_reach_the_avoid_list(monkeypatch):
+    import inspiration_brief
+    posts = [{"dir": "2026-12-20-reel", "review": None,
+              "pack": {"rejections": [{"stage": "frames", "reason": "看不出誰偷了帽子", "at": "2026-12-20T05:00:00"}]}},
+             {"dir": "2026-12-21-pack", "review": {"status": "rejected", "reason": "太死板", "at": "2026-12-21T05:00:00"}}]
+    monkeypatch.setattr(inspiration_brief, "_daily_posts", lambda: posts)
+    rows = inspiration_brief.rejected_reasons()
+    assert [r["reason"] for r in rows][-2:] == ["看不出誰偷了帽子", "太死板"]
+
+
+def test_local_festivals_are_flagged_and_never_lead_the_search(monkeypatch):
+    import inspiration_brief
+    monkeypatch.setattr(inspiration_brief, "_daily_posts", lambda: [])
+    text = inspiration_brief.build(date(2026, 12, 22), 3, 28)  # 冬至當天，聖誕還有 3 天
+    solstice = next(line for line in text.splitlines() if "Winter Solstice" in line)
+    christmas = next(line for line in text.splitlines() if "（Christmas）" in line)
+    assert "在地節日" in solstice and "現在就該做" in christmas
+    scout = text.split("## 5.")[1]
+    assert "Christmas creative visual idea" in scout and "Winter Solstice" not in scout

@@ -3,8 +3,8 @@
 並記在貼文上，之後同一篇的圖直接走 Krea。影片沒有備援。
 
 規則承襲 Antigravity / mediaoverload 的實戰：
-* 圖片預設 nano3（Nano Banana 3）；nano-pro 只在明確指定時使用。
-* 影片帶 --max-credits（veo-lite 每支約 10 點；omni 約每秒 1 點）；2026-12-05 已退場的模型直接拒絕。
+* 圖片預設 nano3（Nano Banana 3）；nano-pro 已於 2026-12-22 退場，直接拒絕。
+* 影片帶 --max-credits（veo-lite 每支約 10 點；omni 360p 每秒 1 點、720p 每秒 3 點）；2026-12-05 已退場的模型直接拒絕。
 * 模板包影片的 prompt 逐字等於公開的動作模板 + 填空，不附加任何隱藏文字。
 * 每個 round 的輸出先放暫存資料夾，再改名為穩定檔名，避免 gflow 自己的命名不可預期。
 """
@@ -19,8 +19,9 @@ from typing import Any
 
 from . import manifest
 
-IMAGE_MODELS = {"nano2", "nano21", "nano2.1", "nano-2.1", "nano-pro", "nano2-lite", "nano3", "nano-3",
+IMAGE_MODELS = {"nano2", "nano21", "nano2.1", "nano-2.1", "nano2-lite", "nano3", "nano-3",
                 "image4", "imagen4"}  # nano3 需 gflow-cli >= 0.116.0
+RETIRED_IMAGE_MODELS = {"nano-pro"}  # 2026-12-22 退場（Google Flow 說明頁）
 VIDEO_MODELS = {"omni-1.2", "omni-1.2-flash", "veo-lite", "veo-lite-lp"}
 RETIRED_VIDEO_MODELS = {"omni-flash", "veo-fast", "veo-quality"}  # 2026-12-05 退場
 IMAGE_ASPECTS = {"9:16", "16:9", "1:1", "4:3", "3:4"}
@@ -29,6 +30,7 @@ DEFAULT_ASPECT = "3:4"  # 最接近 FB/X 動態牆最吃版面的直式構圖
 PACK_VIDEO_MODEL = "veo-lite"
 GFLOW_SETUP_EXIT = 11  # gflow 的 profile 被佔用／設定錯誤：本機問題，不是 Flow 生不出圖，不切 Krea
 VEO_CREDITS = 10  # gflow 文件：veo-lite 一支報價 10 點
+MIN_SHORT_SIDE = 500  # 低於這個多半是 512 px 預覽檔（gflow 0.118 曾存成 288×512）；Krea 9:16 是 576，不會誤報
 
 GUARD_SUFFIX = (
     " Keep every subject identical to the start frame; no new characters, no text, no watermark; "
@@ -45,12 +47,31 @@ def gflow_env() -> dict[str, str]:
     return env
 
 
-def credits_for(seconds: int) -> int:
-    return seconds if seconds <= 10 else 10 + 2 * (seconds - 10)
+def credits_for(seconds: int, resolution: str = "360p") -> int:
+    """omni 的點數上限（Google Flow 說明頁 2026-12-22）：360p 每秒 1 點、720p 每秒 3 點；超過 10 秒的部分加倍。"""
+    base = seconds if seconds <= 10 else 10 + 2 * (seconds - 10)
+    return base if resolution == "360p" else base * 3
+
+
+def small_images(directory: Path, files: list[str]) -> list[str]:
+    """短邊小於 MIN_SHORT_SIDE 的圖（檔名與尺寸）：多半是存到預覽檔。讀不出尺寸的略過，不影響登記。"""
+    rows = []
+    for rel in files:
+        try:
+            from PIL import Image
+            with Image.open(directory / rel) as img:
+                width, height = img.size
+        except Exception:  # noqa: BLE001 — 只是提醒，任何讀圖錯誤都不能擋住已生好的圖
+            continue
+        if min(width, height) < MIN_SHORT_SIDE:
+            rows.append(f"{rel}（{width}×{height}）")
+    return rows
 
 
 def build_image_argv(prompt: str, *, model: str, aspect: str, count: int, out_dir: Path,
                      reference: Path | None, project: str) -> list[str]:
+    if model in RETIRED_IMAGE_MODELS:
+        raise manifest.ManifestError(f"{model} 已於 2026-12-22 退場，請用 nano3 或 --backend krea")
     if model not in IMAGE_MODELS:
         raise manifest.ManifestError(f"不支援的圖片模型：{model}")
     if aspect not in IMAGE_ASPECTS:
@@ -78,7 +99,7 @@ def build_video_argv(prompt: str, *, start_frame: Path, model: str, seconds: int
     argv = ["gflow", "video", "i2v", "--initial-frame", str(start_frame),
             " ".join(prompt.split()) + (GUARD_SUFFIX if guard else ""), "--model", model,
             "--aspect", aspect, "--count", "1",
-            "--max-credits", str(VEO_CREDITS if veo else credits_for(seconds)), "--out-file", str(target)]
+            "--max-credits", str(VEO_CREDITS if veo else credits_for(seconds, resolution)), "--out-file", str(target)]
     if not veo:  # 秒數與解析度只有 omni 有；veo 帶了會在送出前被 gflow 擋下（2026-12-10 實測）
         argv += ["--duration", str(seconds), "--resolution", resolution]
     if project:
@@ -132,7 +153,7 @@ def generate_image(directory: Path, prompt: str, *, model: str = "nano3", aspect
             shutil.copy2(src, tmp / f"w{i}_{src.name}")
         print(f"[import] 從 {src_dir} 匯入 {len(_images_in(tmp))} 張（Flow 網頁，nano3）", file=sys.stderr)
     elif backend == "gflow":
-        # 一張一張生（使用者 2026-12-14）：4 張候選是 4 次各 1 張，不是一次要 4 張；
+        # 一張一張生（使用者 2026-12-14）：count > 1 時也是分次各要 1 張，不一次要多張；
         # 某一次沒產出就停在這裡，只登記已收到的（一張都沒有才走下面的 Krea 備援）。
         code = 0
         for i in range(1, count + 1):
@@ -180,11 +201,14 @@ def generate_image(directory: Path, prompt: str, *, model: str = "nano3", aspect
         files.append(f"media/{dest.name}")
     shutil.rmtree(tmp, ignore_errors=True)
     if len(files) < count:
-        print(f"[WARN] {backend} 只回傳 {len(files)}/{count} 張；只登記實際收到的。"
-              "穩定性要求同一 prompt 至少 2 個樣本，請用同一個 prompt 補抽。", file=sys.stderr)
+        hint = "" if variant else "單一 prompt 貼文要同一段 prompt 至少 2 個樣本才能核准。"  # 模板包每個變體只要 1 張，不補抽
+        print(f"[WARN] {backend} 只回傳 {len(files)}/{count} 張；只登記實際收到的。{hint}", file=sys.stderr)
     rnd = manifest.add_round(data, kind="image", prompt=prompt, model=model, aspect=aspect, files=files,
                              reference=reference, extra=extra)
     manifest.save(directory, data)
+    if small := small_images(directory, files):
+        print(f"[WARN] 圖太小：{'、'.join(small)}，多半是預覽檔。不要重生；先放大（gflow image upscale <media_id> --scale 2k）"
+              "再送審或當影片首幀。", file=sys.stderr)
     if variant and data.get("image_backend") == "krea":
         latest = {r["variant"]: r["model"] for r in data["rounds"]
                   if r["kind"] == "image" and r.get("template_version") == extra["template_version"]}

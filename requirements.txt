@@ -5,4 +5,5 @@ tweepy>=4.0.0
 google-genai
 opencc>=1.1.1
 Pillow>=10.0.0
+pymysql[rsa]>=1.1.0
 pytest>=8.0.0

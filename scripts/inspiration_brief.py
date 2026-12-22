@@ -240,6 +240,8 @@ def main() -> int:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(text, encoding="utf-8")
         print(f"\n[OK] 已寫入 {out.relative_to(PROJECT_ROOT)}")
+        from daily import db
+        db.sync_quietly()  # 每天第一步：簡報、情報與檔案端的落差一起寫進 MySQL
     return 0
 
 

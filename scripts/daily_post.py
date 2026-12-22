@@ -13,6 +13,7 @@
   status   看工作區現況
   pack-init / pack-version / pack-fill / pack-status   模板包：一個模板 + 4 個填空
   pack-motion  登記／改版影片動作模板（有登記就是影片包）
+  db       sync | status | restore NAME：MySQL 紀錄（平常每次存檔自動寫入；見 docs/database.md）
   discord  ensure | send --send POST | serve：常駐監聽 Discord 按鈕；按「通過並發布」才會真的發出
 """
 from __future__ import annotations
@@ -26,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-from daily import compose, discord_review, flow, manifest, pack, publish, video  # noqa: E402
+from daily import compose, db, discord_review, flow, manifest, pack, publish, video  # noqa: E402
 
 
 def _prompt(args: argparse.Namespace) -> str:
@@ -157,11 +158,21 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("publish-due", help="排程器用：送出已到期的排程社團（只發 Discord 核准過的同一份內容）")
 
+    p = sub.add_parser("db", help="MySQL 紀錄：sync 補齊落差、status 看筆數與未同步的貼文、restore 從資料庫寫回不見的檔案")
+    p.add_argument("action", choices=["sync", "status", "restore"])
+    p.add_argument("name", nargs="?", help="restore 用：貼文資料夾名稱，或文件路徑（例如 Radar/log.md）")
+
     args = parser.parse_args(argv)
     try:
         if args.cmd == "new":
             print(manifest.create(args.slug, args.title, date=args.date))
             return 0
+        if args.cmd == "db":
+            if args.action == "restore" and not args.name:
+                raise manifest.ManifestError("restore 需要貼文資料夾名稱或文件路徑")
+            result = {"sync": db.sync, "status": db.status, "restore": lambda: db.restore(args.name)}[args.action]()
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 1 if args.action == "sync" and result["errors"] else 0
         if args.cmd == "publish-due":
             print(json.dumps(publish.run_all_due(), ensure_ascii=False, indent=2))
             return 0
@@ -288,10 +299,11 @@ def main(argv: list[str] | None = None) -> int:
             }
             print(json.dumps(summary, ensure_ascii=False, indent=2))
     except manifest.ManifestError as exc:
+        db.last_error = str(exc)
         print(f"[BLOCKED] {exc}", file=sys.stderr)
         return 2
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(db.logged(main, sys.argv[1:]))

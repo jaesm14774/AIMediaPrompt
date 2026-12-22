@@ -54,6 +54,7 @@ Delegate reviews to `quality-reviewer` following `.claude/skills/daily-post/revi
   - Only users in `discord_review_allowed_user_ids` may click ✅ to trigger `publish --mode submit --confirm <digest>`.
   - Agents MUST NOT click approve or run `publish --mode submit` directly.
 - **Idempotency & group safety**: Never auto-repost any platform with `published` or `unconfirmed` receipts; never backfill groups for already-published posts. Respect group daily limit (`2`/day) and gap (`DAILY_GROUP_GAP_SECONDS`, default `300`s). Enable `DAILY_GROUP_STAGGER_HOURS` only after scheduling `publish-due`.
+- **MySQL records**: every `manifest.save` also writes the post to the `aimediaprompt` database (`scripts/daily/db.py`, `schema.sql`, `docs/database.md`). `post.json` stays the working file that publishing decisions read; never edit rows by hand. Database failures only warn; `python scripts/daily_post.py db sync` repairs any gap. Run it after editing `Daily/`, `Radar/` or `research/` text files outside the CLI.
 - **Workspace & secrets**: `Daily/` and `config/daily_groups.json` are git-ignored. Read Discord settings from `MEDIAOVERLOAD_ENV` at runtime only; never copy or print tokens, credentials, or private local paths.
 
 ## Key Commands

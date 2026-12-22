@@ -73,6 +73,8 @@ def save(directory: Path, data: dict[str, Any]) -> None:
     tmp = directory / "post.json.tmp"
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(directory / "post.json")
+    from . import db
+    db.record(directory)  # 同一份內容寫進 MySQL；失敗只警告，不影響已存好的檔案
 
 
 def create(slug: str, title: str, *, date: str | None = None, root: Path | None = None) -> Path:

@@ -92,7 +92,7 @@ def usage(item: Dict, corpus: List[Dict]) -> int:
 
 
 def rejected_reasons(limit: int = 12) -> List[Dict]:
-    """舊流程（data/review_log.jsonl）與每日流程（Daily/*/post.json 的 review）的退回紀錄，依時間排序。"""
+    """舊流程（data/review_log.jsonl）與每日流程（Daily/*/post.json 的終審與首幀驗證）的退回紀錄，依時間排序。"""
     rows = []
     log = PROJECT_ROOT / "data" / "review_log.jsonl"
     if log.exists():
@@ -107,6 +107,9 @@ def rejected_reasons(limit: int = 12) -> List[Dict]:
         review = post.get("review")
         if isinstance(review, dict) and review.get("status") == "rejected":
             rows.append({"name": post["dir"], "reason": review.get("reason", ""), "ts": review.get("at", "")})
+        pack = post.get("pack")
+        for r in (pack.get("rejections") or []) if isinstance(pack, dict) else []:  # 影片包首幀被退回
+            rows.append({"name": f"{post['dir']}（首幀）", "reason": r.get("reason", ""), "ts": r.get("at", "")})
     rows.sort(key=lambda r: str(r.get("ts", "")))
     return rows[-limit:]
 
@@ -180,7 +183,8 @@ def build(today: date, seeds: int, lookahead: int) -> str:
     L += ["## 1. 時節雷達 / Calendar radar", ""]
     if events:
         for e in events:
-            flag = "🔥 現在就該做" if e["in_window"] else "⏳ 預備"
+            flag = ("📍 在地節日：外國人看不懂，只取畫面通用的部分" if e.get("scope") == "local"
+                    else "🔥 現在就該做" if e["in_window"] else "⏳ 預備")
             L.append(f"- **{e['zh']}**（{e['en']}）{e['date']}，還有 {e['in_days']} 天 {flag}｜切入點：{'、'.join(e['hooks'])}")
     else:
         L.append(f"- 未來 {lookahead} 天內無節慶，改走時節氛圍。")
@@ -190,7 +194,7 @@ def build(today: date, seeds: int, lookahead: int) -> str:
     L += ["## 2. 避雷 / Avoid", "", "**最常被用的題材（請刻意避開）：**"]
     L += [f"- {zh}（已用 {n} 次）" for n, zh in saturated if n]
     rej = rejected_reasons()
-    L += ["", "**Discord 審核被退回的原因（abandon 教訓）：**"]
+    L += ["", "**Discord 審核被退回的原因（使用者原話，新的在下面；裡面稱讚的部分是要保留的）：**"]
     L += [f"- {r['name']}：{r.get('reason') or '（未填）'}" for r in rej] or ["- 尚無退回紀錄（之後 `prompt_lifecycle.py reject --reason` 會累積在這裡）"]
     L.append("")
 
@@ -215,12 +219,13 @@ def build(today: date, seeds: int, lookahead: int) -> str:
     L.append("")
 
     d = today.isoformat()
-    L += ["## 5. 外部偵察查詢 / Scout queries（交給 WebSearch）", "",
-          f"- 台灣今日熱門話題 {d}", f"- 台灣 Threads / Dcard / PTT 熱門 本週",
+    theme = next((e["en"] for e in events if e.get("scope") != "local"), None)
+    L += ["## 5. 外部偵察查詢 / Scout queries（交給 WebSearch；受眾是全世界，全球來源優先）", "",
           f"- Instagram Reels viral AI trend this week", f"- TikTok AI image video trend template {d[:7]}",
           f"- r/midjourney r/aiArt top this week prompt", f"- Civitai / Hugging Face trending this week",
-          f"- {events[0]['zh'] if events else moods[0]} 創意 視覺 梗" if (events or moods) else "- 本週 創意 視覺 梗",
-          "- 非 AI 圈：本週話題設計 / 電影預告 / 科普 / 美食 / 歷史冷知識（跨界才有新鮮感）", ""]
+          f"- {theme} creative visual idea funny" if theme else "- creative visual idea funny this week",
+          "- 非 AI 圈：本週話題設計 / 電影預告 / 科普 / 美食 / 歷史冷知識（跨界才有新鮮感）",
+          f"- 台灣今日熱門話題 {d}（選用；只有能改成全世界都懂的笑點才用）", ""]
     return "\n".join(L)
 
 

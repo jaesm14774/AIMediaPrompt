@@ -22,14 +22,17 @@ Stage 3：生圖、兩段盲審與核准
     （或 --backend krea，或 Flow 網頁 --import-dir）
   → 480px 縮圖無字盲讀（Stage A）→ quality-reviewer 完整評分（Stage B）
   → python scripts/daily_post.py review <post> --round rNN --sample K --scores '{...}' ...
-  → 未過或需精修：pack-fill / pack-version / image --ref（每變體最多 2 輪：4 + 2 張）
+    （每個變體 1 張、AI 只審這一次）
+  → 沒過：依 fixes 改 pack-fill / pack-version，多生 1 張（不再經 AI）→ pack-pick 選出，交給人在 Discord 決定
   → python scripts/daily_post.py approve <post> --pack
 
-Stage 3b（選配）：影片包（圖片包須為 9:16 且四張全過，Flow 點數 ≥ 60）
+Stage 3b（選配，取代 Stage 3）：影片包（pack-init --video、剛好 2 組填空、Flow 點數 ≥ 40、不做 AI 審核）
   python scripts/daily_post.py pack-motion <post> --template-file motion.txt --fills-file video-fills.json
-  python scripts/daily_post.py video <post> --variant <name>
-  python scripts/daily_post.py frames <post> --round rNN --out <tmp_dir>
-  → 6 格影格兩段盲審 → review → approve --video → compile（產出 media/final.mp4 ≤ 9.5MB）
+  python scripts/daily_post.py image <post> --variant <name> --aspect 9:16   # 每組 1 張首幀 → pack-pick
+  python scripts/daily_post.py discord ensure
+  python scripts/daily_post.py discord send --send <post> --stage frames     # 使用者接受首幀才解鎖影片
+  python scripts/daily_post.py video <post> --variant <name>                 # 每組 1 支
+  → approve --pack → approve --video → compile（產出 media/final.mp4 ≤ 9.5MB）
 
 Stage 4：組裝文案與 Prompt Card
   撰寫 copy.json → python scripts/daily_post.py compose <post>
@@ -63,7 +66,7 @@ Windows 執行前先設定 UTF-8：`$env:PYTHONUTF8="1"`（PowerShell）或 `exp
 | 產出今日靈感與風格／版型簡報 | `python scripts/inspiration_brief.py` |
 | 建立每日工作區 | `python scripts/daily_post.py new <slug> --title "標題"` |
 | 初始化模板包 | `python scripts/daily_post.py pack-init <post> --template-file t.txt --fills-file f.json --signature-file s.json` |
-| 生成圖片候選（gflow / Krea） | `python scripts/daily_post.py image <post> --variant <name> --backend gflow --model nano3` |
+| 生成圖片（gflow / Krea） | `python scripts/daily_post.py image <post> --variant <name> --backend gflow --model nano3` |
 | 從 Flow 網頁資料夾匯入圖片 | `python scripts/daily_post.py image <post> --variant <name> --import-dir <dir>` |
 | 修改單一填空 / 升級模板版號 | `python scripts/daily_post.py pack-fill <post> <name> --values '{...}'` / `pack-version <post> --template-file t2.txt` |
 | 登記 AI 審核結果（每變體僅第 1 批） | `python scripts/daily_post.py review <post> --round r01 --sample 1 --scores '{...}' --reviewer quality-reviewer` |
@@ -90,8 +93,8 @@ Windows 執行前先設定 UTF-8：`$env:PYTHONUTF8="1"`（PowerShell）或 `exp
 ## 相關規格文件
 
 - [daily-post/SKILL.md](daily-post/SKILL.md)：完整執行規則與排程說明
-- [daily-post/rubric.md](daily-post/rubric.md)：審核維度、硬傷定義與 v12 校準規則
-- [daily-post/style-bible.md](daily-post/style-bible.md)：風格配色、18 款版型與完成度檢核
+- [daily-post/rubric.md](daily-post/rubric.md)：審核維度、硬傷定義與校準規則（最新 v13）
+- [daily-post/style-bible.md](daily-post/style-bible.md)：風格配色、版型與完成度檢核
 - [daily-post/prompt-craft.md](daily-post/prompt-craft.md)：無字笑點、特色卡與影片動作模板寫作指南
 - [daily-post/reviewer-brief.md](daily-post/reviewer-brief.md)：`quality-reviewer` 兩段盲審簡報範本
 - [daily-inspiration/skill.md](daily-inspiration/skill.md)：五層靈感引擎與想模仿測試

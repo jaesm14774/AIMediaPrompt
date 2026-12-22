@@ -1717,3 +1717,50 @@ def test_group_text_cannot_be_changed_while_groups_are_scheduled(post, tmp_path,
     dr.decide(post, action=dr.ACCEPT, user_id="1", allowed={"1"}, button_digest=digest)
     with pytest.raises(manifest.ManifestError, match="排程"):
         compose.compose_groups(post)
+
+
+# ---------------------------------------------------------------- 2026-12-22 健檢
+
+def test_an_image_with_a_hard_fail_cannot_be_picked_for_the_human(post):
+    _pack_post(post)
+    bad = _batch(post, "f1", [(dict(GOOD), ["garbled_text"])])
+    data = manifest.load(post)
+    with pytest.raises(manifest.ManifestError, match="硬傷"):
+        pack.human_pick(data, "f1", bad, 1)
+    fixed = _batch(post, "f1", [None])
+    data = manifest.load(post)
+    assert "重生一次後" in pack.human_pick(data, "f1", fixed, 1)["review"]["notes"]
+
+
+def test_picking_the_reviewed_image_itself_does_not_claim_it_was_regenerated(post):
+    _pack_post(post)
+    first = _batch(post, "f1", [(dict(GOOD, wow=6.0), [])])
+    note = pack.human_pick(manifest.load(post), "f1", first, 1)["review"]["notes"]
+    assert "沒有重生" in note and "重生一次後" not in note
+
+
+def test_retired_nano_pro_is_refused_before_calling_gflow(tmp_path):
+    with pytest.raises(manifest.ManifestError, match="退場"):
+        flow.build_image_argv("p", model="nano-pro", aspect="3:4", count=1, out_dir=tmp_path, reference=None, project="")
+
+
+@pytest.mark.parametrize("seconds, resolution, credits", [
+    (8, "360p", 8), (8, "720p", 24), (12, "360p", 14), (12, "720p", 42)])
+def test_omni_credit_cap_follows_the_resolution(tmp_path, seconds, resolution, credits):
+    argv = flow.build_video_argv("p", start_frame=tmp_path / "a.png", model="omni-1.2", seconds=seconds, aspect="9:16",
+                                 resolution=resolution, target=tmp_path / "o.mp4", project="")
+    assert argv[argv.index("--max-credits") + 1] == str(credits)
+
+
+def test_preview_sized_images_are_reported_but_unreadable_ones_never_block(tmp_path):
+    from PIL import Image
+    for name, size in {"tiny.png": (288, 512), "krea.png": (576, 1024), "full.png": (1752, 2336)}.items():
+        Image.new("RGB", size).save(tmp_path / name)
+    (tmp_path / "broken.png").write_bytes(b"x")
+    assert flow.small_images(tmp_path, ["tiny.png", "krea.png", "full.png", "broken.png"]) == ["tiny.png（288×512）"]
+
+
+def test_claude_and_agents_rules_stay_identical():
+    root = Path(__file__).resolve().parents[1]
+    assert (root / "AGENTS.md").read_text(encoding="utf-8") == (root / "CLAUDE.md").read_text(encoding="utf-8"), \
+        "改了 CLAUDE.md 就把同一份內容複製到 AGENTS.md（兩邊的代理要讀到同一套規則）"

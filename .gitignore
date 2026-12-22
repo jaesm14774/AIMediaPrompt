@@ -43,7 +43,11 @@ research/
 config/tmp/
 
 # 每日貼文：整個 Daily/ 只留在本機，不進 git（貼文原文、社團清單、收據、媒體、ledger 全部不上傳）
-Daily/
+# 開頭的 / 不能拿掉：Windows 不分大小寫，沒有它會連 scripts/daily/ 一起忽略
+/Daily/
+
+# AI 情報雷達的筆記（經營方向、情報紀錄、草稿）：只留在本機
+Radar/
 .discord_listener.json
 
 # 通用忽略：發文成品、社團清單、收據，不論放在哪個資料夾都不上傳

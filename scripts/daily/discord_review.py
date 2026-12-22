@@ -80,10 +80,19 @@ def parse_custom_id(cid: str) -> tuple[str, str, str]:
     return name, digest, action
 
 
+def _keep_past_review(data: dict[str, Any], key: str) -> None:
+    """重新送審會蓋掉上一次的審核：先移進 past_reviews，退回原因才不會只剩最後一次。還沒人按就重送的，改記 superseded。"""
+    if old := data.get(key):
+        status = "superseded" if old.get("status") == "pending" else old.get("status")
+        data.setdefault("past_reviews", []).append(
+            {"stage": "frames" if key == "frames_review" else "final", **old, "status": status})
+
+
 def mark_sent(directory: Path, *, digest: str, message_id: int, channel_id: int) -> None:
     data = manifest.load(directory)
     if not publish.remaining_platforms(data):
         raise ReviewError(NOTHING_LEFT)
+    _keep_past_review(data, "review")
     data["review"] = {"status": "pending", "digest": digest, "message_id": message_id,
                       "channel_id": channel_id, "sent_at": _now()}
     manifest.save(directory, data)
@@ -117,6 +126,7 @@ def frames_digest(directory: Path, data: dict[str, Any]) -> str:
 
 def mark_frames_sent(directory: Path, *, digest: str, message_id: int, channel_id: int) -> None:
     data = manifest.load(directory)
+    _keep_past_review(data, "frames_review")
     data["frames_review"] = {"status": "pending", "digest": digest, "message_id": message_id,
                              "channel_id": channel_id, "sent_at": _now()}
     manifest.save(directory, data)

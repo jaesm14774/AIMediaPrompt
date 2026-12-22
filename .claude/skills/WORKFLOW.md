@@ -55,7 +55,7 @@ Stage 5：Discord 人工審核與發布（唯一對外出口）
 | Stage 3 圖片 | 每個變體生 1 張；`quality-reviewer` 最多審一次，沒過最多多生 1 張，第 2 張起不再經 AI，用 `pack-pick` 交給人在 Discord 決定 | `pack-status` 顯示 `ready=true` 並完成 `approve --pack` |
 | Stage 3b 影片（選配） | 2 張首幀 → Discord 首幀驗證（接受／退回＋必填原因）→ 用同一個動作模板、只換填空生 2 支片 → 接片（影片包不做 AI 審核） | 首幀被接受後才花點數；`approve --video` 並產出已鎖定指紋的 `media/final.mp4`；終審退回同樣必填原因 |
 | Stage 4 組裝 | 寫 `copy.json`，產出個人 FB、X、社團文案與 Prompt Card | `compose` 與 `pack-verify` 全數通過 |
-| Stage 5 送審發布 | 啟動常駐 Discord 監聽並送審，由人工按鈕核准 | Discord 按 ✅ 後寫入 `post.json` 與 `Daily/ledger.jsonl` 收據 |
+| Stage 5 送審發布 | 啟動常駐 Discord 監聽並送審，由人工按鈕核准 | Discord 按 ✅ 後寫入 `post.json`、`Daily/ledger.jsonl` 與 MySQL 收據 |
 
 ## 常用指令速查
 

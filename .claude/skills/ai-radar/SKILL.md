@@ -15,6 +15,7 @@ description: AI 影像／影視情報雷達與自我進化：搜尋新知、優�
 5. **試一招**：挑一條技巧實際做。要花點數或付費先問使用者；沒試就寫 `未實測`。
 6. **寫草稿**到 `Radar/drafts/`，每份對應 `direction.md` 的一條線。只寫草稿，發布由使用者決定。
 7. **進化**（必做）：在 `lessons.md` 記這次哪裡查不到、哪個來源不可靠、哪個舊說法過時、下次怎麼改。能改本檔「來源」清單的直接改；要改發布規則、品質門檻或 `CLAUDE.md`，只提出，等使用者決定。
+8. **寫進資料庫**：`python scripts/daily_post.py db sync`（`Radar/` 只留本機、不進 git，資料庫是唯一的備份）。`log.md` 的表格要保留表頭，欄位照表頭名稱匯入。
 
 ## 來源（依可用性增減）
 - Google Flow 模型與點數：<https://support.google.com/flow/answer/16352836>、<https://support.google.com/flow/answer/16526234>

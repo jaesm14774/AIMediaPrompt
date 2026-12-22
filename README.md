@@ -102,6 +102,8 @@ cp config/daily_groups.example.json config/daily_groups.json
 | `DAILY_GROUP_GAP_SECONDS` | 兩次社團發文之間的冷卻秒數 | `300` |
 | `DAILY_GROUP_STAGGER_HOURS` | 個人頁先發後，各社團錯開的小時數（`0` 表示不排程、當下依序發送） | `0` |
 
+MySQL 紀錄（選用）：執行一次 `powershell -ExecutionPolicy Bypass -File ops\setup_db.ps1`，會建立資料庫並產生 `config/credentials/mysql.env`；沒有這個檔案時流程照常，只寫檔案。`DAILY_MYSQL_ENV` 可以指定別的設定檔。詳見 [docs/database.md](docs/database.md)。
+
 ### 5. 開始前的服務健康檢查
 
 ```bash
@@ -206,7 +208,7 @@ python scripts/daily_post.py discord ensure
 python scripts/daily_post.py discord send --send <post>
 ```
 
-當允許名單內的使用者在 Discord 按下 **✅ 通過並發布**，常駐監聽程式會自動重新驗算內容指紋並執行發布，再將收據寫入 `post.json` 與 `Daily/ledger.jsonl`。
+當允許名單內的使用者在 Discord 按下 **✅ 通過並發布**，常駐監聽程式會自動重新驗算內容指紋並執行發布，再將收據寫入 `post.json`、`Daily/ledger.jsonl` 與 MySQL。
 
 若啟用了 `DAILY_GROUP_STAGGER_HOURS > 0`（個人頁先發、社團隔數小時再發），需在系統排程器每 15 分鐘執行一次：
 
@@ -238,6 +240,7 @@ python scripts/daily_post.py publish-due
 | `publish <post> --mode preview\|check\|submit` | 預覽、橋接預檢或提交發布（`submit` 僅由 Discord 按鈕回呼執行） |
 | `publish-due` | 排程器專用，送出已到期且仍在 24 小時內的排程社團貼文 |
 | `discord ensure\|send\|serve` | 管理常駐 Discord 審核監聽程式與送審訊息 |
+| `db sync\|status\|restore` | MySQL 紀錄：補齊落差、看筆數、從資料庫寫回不見的檔案（見 [docs/database.md](docs/database.md)） |
 | `status <post>` | 印出預算消耗、各 round 狀態、模板包進度與發布紀錄 |
 
 ### `scripts/inspiration_brief.py`
@@ -319,6 +322,7 @@ AIMediaPrompt/
 | [.claude/skills/daily-post/reviewer-brief.md](.claude/skills/daily-post/reviewer-brief.md) | 派給 `quality-reviewer` 的兩段盲審簡報範本 |
 | [.claude/skills/daily-inspiration/skill.md](.claude/skills/daily-inspiration/skill.md) | 五層靈感引擎與「想模仿測試」 |
 | [.claude/skills/ai-radar/SKILL.md](.claude/skills/ai-radar/SKILL.md) | AI 模型、優惠與影視技巧情報蒐集流程 |
+| [docs/database.md](docs/database.md) | MySQL 紀錄：設定、資料表、常用查詢 |
 | [.claude/skills/WORKFLOW.md](.claude/skills/WORKFLOW.md) | 精簡版每日流程與不變量對照表 |
 
 ## 測試與常見排查

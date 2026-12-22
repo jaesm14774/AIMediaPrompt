@@ -8,13 +8,13 @@
   審核者的建議必須指明 target（template / fill:<名稱>）與原句→新句，才能直接落地。
 * 模板最多 MAX_TEMPLATE_VERSIONS 版；用完就放棄這個公式。
 * 包通過 = 目前模板版本下，每個變體至少有一張樣本全過（沒有硬傷、四維都達標）。
-* 每個變體「先生 4 張挑最好的」（PACK_CANDIDATES），最多再一輪精修（REFINE_CANDIDATES 張），
-  之後就停：過關的照常送；沒過關、但沒有硬傷的最佳一張也送 Discord，標明「還差在哪」由使用者決定
-  （pass-with-notes，見 variant_status 的 fallback）。審核不會因為精緻度一直退件、一直重抽。
+* 每個變體生 1 張、AI 最多審一次；沒過才依建議多生 1 張，這一張不再經 AI，用 human_pick 選出、
+  標明「還差在哪」送 Discord 由使用者決定。審核不會因為精緻度一直退件、一直重抽。
   「換 4 次填空公式仍成立」本身就是穩定性證明，所以每個變體只需 1 張，不必像單 prompt 要求 2 張。
-* 影片包（選配）= 圖片包通過後，再加一個「影片動作模板」：過關的圖當起始畫面（image-to-video），
+* 影片包（選配，pack-init --video）= 剛好 2 組填空：2 張首幀先經使用者在 Discord 接受，再加一個
+  「影片動作模板」，用首幀當起始畫面（image-to-video）生 2 支片；全程不做 AI 審核。
   prompt 一樣由模板 + 填空機械產生、公開在貼文裡，不偷加任何字。影片模板可以多帶「影片專屬空格」
-  （例如 <action>），每個變體各填一組；**每一組填空各生一支**，全部過審才能接成發布用的 mp4。
+  （例如 <action>），每個變體各填一組；**每一組填空各生一支**，都有片段才能接成發布用的 mp4，再送 Discord 終審。
   做不出來就 drop_motion 退回圖片包。
 """
 from __future__ import annotations
@@ -419,6 +419,10 @@ def human_pick(data: dict[str, Any], name: str, round_id: str, sample_index: int
         if not ai_reviewed(data, name):
             raise manifest.ManifestError(
                 f"{name} 還沒有經過 AI 審核：圖片包每個變體要先讓 AI 審第 1 批（review），沒過才多生一張、再交人（pack-pick）。")
+    own = rnd["samples"][sample_index - 1]["review"]
+    if own and own.get("hard_fails"):  # 硬傷的圖不送人；使用者要破例，走有紀錄的 pack-override
+        raise manifest.ManifestError(
+            f"這張有硬傷 {own['hard_fails']}：不能選來送審。改好再生 1 張；使用者指名要放行才用 pack-override。")
     note = note.strip()
     if not note:
         reviewed = [s["review"] for r in all_variant_rounds(data, name, any_backend=True)
@@ -427,7 +431,8 @@ def human_pick(data: dict[str, Any], name: str, round_id: str, sample_index: int
             note = "首幀未經 AI 審核，請你驗證"
         else:
             reasons = "；".join(r for rv in reviewed for r in rv.get("reasons", []))[:140]
-            note = f"AI 審核一次沒過（{reasons}），依它的建議重生一次後交你決定"
+            tail = "沒有重生，直接交你決定" if own else "依它的建議重生一次後交你決定"
+            note = f"AI 審核一次沒過（{reasons}），{tail}"
     pk.setdefault("human_picks", {})[name] = {"round": round_id, "sample": sample_index, "note": note,
                                               "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     return human_pick_entry(data, name)
@@ -708,7 +713,7 @@ def status(data: dict[str, Any]) -> dict[str, Any]:
     variants = [variant_status(data, n) for n in names]
     result = {"kind": kind_of(data), "template_version": current_version(data)["id"], "variants": variants,
               "passed": all(v["passed"] for v in variants),
-              # ready：每個變體都有要送的那張（過關的，或兩輪用完的最佳一張）→ 可以送 Discord 給使用者決定
+              # ready：每個變體都有要送的那張（AI 過關的，或 pack-pick 選出的）→ 可以送 Discord 給使用者決定
               "ready": all(v["pick"] for v in variants),
               "notes": [{"name": v["name"], "note": v["note"], "needs_your_call": bool(v.get("needs_your_call"))}
                         for v in variants if v.get("note")]}
@@ -731,7 +736,7 @@ def approve(data: dict[str, Any], directory: Path | None = None) -> list[str]:
         todo = [v["name"] for v in state["variants"] if not v["pick"]]
         note = "（這篇已改用 Krea，只算 --backend krea 的圖）" if data.get("image_backend") == "krea" else ""
         raise manifest.ManifestError(
-            f"模板包還不能送審：這些變體既沒有過關樣本、也還沒用完兩輪（或只有硬傷樣本）{todo}{note}")
+            f"模板包還不能送審：這些變體沒有 AI 過關的圖，也還沒用 pack-pick 選一張交給使用者 {todo}{note}")
     ranked = sorted(state["variants"], key=lambda v: (not v.get("needs_your_call"), v["pick"]["review"]["scores"]["wow"]),
                     reverse=True)
     data["master_prompt"] = current_version(data)["template"]

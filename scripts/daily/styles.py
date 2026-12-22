@@ -29,7 +29,7 @@ SAFE_STATUSES = ("proven", "tried")  # 看過成品的配方；其餘（untested
 SIGNATURE_FIELDS = ("medium", "palette", "light", "framing", "anchor")
 STATE_LABEL = {
     "proven": "已有發布紀錄",
-    "tried": "草稿生過圖、尚未送審（成品可直接看）",
+    "tried": "生過圖、還沒有成功發布的貼文（成品可直接看）",
     "untested": "待試（第一次用，先生 1 張看手感）",
 }
 
@@ -78,12 +78,43 @@ def recent_usage(posts: list[dict[str, Any]], library: dict[str, Any] | None = N
     return rows if n is None else rows[-n:]
 
 
+def live_status(posts: list[dict[str, Any]], library: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """依貼文實況補正配方狀態：發布過就是 proven、生過圖就是 tried，並附上資料夾。只升不降，也不寫回檔案。
+    styles.json 的狀態靠人維護，排程發完文不會有人去改；沒有這層，已發布的風格會一直被當成待試。"""
+    out = {s["id"]: {"status": s["status"], "proven_in": list(s.get("proven_in", [])),
+                     "drafted_in": list(s.get("drafted_in", []))} for s in library["styles"]}
+    for post in posts:
+        pack = post.get("pack")
+        entry = infer(pack.get("signature") if isinstance(pack, dict) else None, library)
+        live = out.get(entry["id"]) if entry else None
+        if live is None:
+            continue
+        folder = str(post.get("dir", ""))
+        if (post.get("review") or {}).get("status") == "published":
+            live["status"] = "proven"
+            key = "proven_in"
+        elif any(r.get("kind") == "image" for r in post.get("rounds") or []):
+            if live["status"] == "untested":
+                live["status"] = "tried"
+            key = "drafted_in"
+        else:
+            continue
+        if folder and folder not in live[key]:
+            live[key].append(folder)
+    for s in library["styles"]:  # 已有發布成品的風格只推薦成品：被退回的草稿不能當「看成品」的範本
+        if out[s["id"]]["status"] == "proven":
+            out[s["id"]]["drafted_in"] = list(s.get("drafted_in", []))
+    return out
+
+
 def suggest(posts: list[dict[str, Any]], today: date, library: dict[str, Any] | None = None,
             k: int = PICKS, recent: int = RECENT_PACKS, proven_only: bool = False) -> list[dict[str, Any]]:
     """今天的風格候選：近 `recent` 包沒用過、家族彼此不同；從沒用過的優先，其次是隔最久的。
     探索與穩定兼顧：待試的與看過成品的（proven／tried）交錯排，k=3 時是 2 個待試 + 1 個看過成品的。
     同一天的結果固定（用日期當亂數種子）；有 months 的配方只在那幾個月出現。"""
     library = load() if library is None else library
+    live = live_status(posts, library)
+    library = {**library, "styles": [{**s, **live[s["id"]]} for s in library["styles"]]}
     usage = recent_usage(posts, library, None)
     ago = {row["style"]: len(usage) - 1 - i for i, row in enumerate(usage) if row["style"]}  # 越小越近
     just_used = {row["style"] for row in usage[-recent:]}

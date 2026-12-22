@@ -4,14 +4,15 @@
   new      建立貼文工作區
   image    用 gflow 生成一個 round（同一 prompt × N 張）
   video    用已核准圖片當 start frame 生成影片（模板包用 --variant，prompt 由動作模板+填空產生）
-  frames   抽影片影格給審核者看（不花點數）
+  frames   抽影片影格給作者自己先看（不花點數；影片不做 AI 審核）
   compile  把核准的片段接成發布用 mp4（不花點數）
   review   登記審核分數與硬傷（由審核者逐張看圖後呼叫）
   approve  核准全數通過的 round，鎖定 master_prompt
   compose  產生 FB / X 文案與 Prompt Card
   publish  preview / check / submit（submit 必須帶 preview 印出的 --confirm 指紋）
   status   看工作區現況
-  pack-init / pack-version / pack-fill / pack-status   模板包：一個模板 + 4 個填空
+  pack-init / pack-version / pack-fill / pack-status   模板包：一個模板 + 4 個填空（影片包 --video 是 2 個）
+  pack-pick    選一張交給使用者決定（AI 沒過後多生的那張；影片包的每張首幀）
   pack-motion  登記／改版影片動作模板（有登記就是影片包）
   db       sync | status | restore NAME：MySQL 紀錄（平常每次存檔自動寫入；見 docs/database.md）
   discord  ensure | send --send POST | serve：常駐監聽 Discord 按鈕；按「通過並發布」才會真的發出
@@ -60,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--backend", choices=["gflow", "krea"], default="gflow")
             p.add_argument("--import-dir", help="匯入使用者在 Flow 網頁（nano3）用同一段 prompt 生好的圖片資料夾；"
                                                 "不呼叫 gflow／Krea，其餘輪數、預算、審核關卡完全相同")
-            p.add_argument("--ref", help="參考圖（i2i，只有 gflow）；模板包第 2 輪用它以第 1 輪最佳張精修")
+            p.add_argument("--ref", help="參考圖（i2i，只有 gflow）；模板包多生的那張可用它保留原圖、只改指定處")
             p.add_argument("--variant", help="模板包的變體名稱：prompt 由模板+填空產生，不接受手寫；"
                                              "每個變體 1 張，AI 審核沒過才多生 1 張（跨模板版本一起算）")
         else:

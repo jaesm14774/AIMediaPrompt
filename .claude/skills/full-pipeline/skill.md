@@ -1,7 +1,9 @@
 ---
 name: full-pipeline
-description: 一鍵執行完整 pipeline：研究 → Prompt → 媒體生成 → 上傳（圖片 ×4 / 影片 ×2），不含自動發布
+description: 【舊流程，已由 daily-post 取代；使用者指名才用】一鍵執行完整 pipeline：研究 → Prompt → 媒體生成 → 上傳（圖片 ×4 / 影片 ×2），不含自動發布
 ---
+
+> **舊流程（保留參考）**：現行唯一的產製與發布流程是 `daily-post`（見 `.claude/skills/WORKFLOW.md`）。只有使用者指名要跑這個時才用；對外發布一律走 Discord 審核，不要直接執行 `publish_to_social.py`。
 
 # Full Pipeline - End-to-End Automation
 

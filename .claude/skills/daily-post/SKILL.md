@@ -13,7 +13,7 @@ description: 每日變現貼文主流程（v5）：選題公式 → 模板 + 填
 
 **使用者 2026-12-18：** 他最愛的是每種風格與配色都不同、卻都像精品的作品；貼文要帶給觀看者喜悅、讓人直接想「我也要生成」，而且能長久做下去。所以每包除了一個一秒看懂的點子，還要有一個**設計過的風格**，從 `data/inspiration/styles.json` 輪替（做法見 `style-bible.md`）。幽默只是喜悅的一種，漂亮、療癒、驚嘆也算。
 
-腳本入口：`python scripts/daily_post.py <new|pack-init|pack-version|pack-fill|pack-motion|pack-pick|pack-status|pack-verify|image|video|frames|review|approve|compile|compose|publish|discord|status>`（`PYTHONUTF8=1`）。規則集中在 `scripts/daily/manifest.py`、`pack.py`，不要在 skill 裡另外發明門檻。標準見 `rubric.md`（最新 v13）；風格配方與配色構圖規則見 `style-bible.md`。
+腳本入口：`python scripts/daily_post.py <todo|new|pack-init|pack-version|pack-fill|pack-motion|pack-pick|pack-status|pack-verify|image|video|frames|review|approve|compile|compose|publish|discord|status>`（`PYTHONUTF8=1`）。規則集中在 `scripts/daily/manifest.py`、`pack.py`，不要在 skill 裡另外發明門檻。標準見 `rubric.md`（最新 v13）；風格配方與配色構圖規則見 `style-bible.md`。
 
 ## 使用者要求 2026-12-20：人看得一定比 AI 準，AI 頂多審一次
 
@@ -55,9 +55,11 @@ description: 每日變現貼文主流程（v5）：選題公式 → 模板 + 填
 - ComfyUI Krea：`curl http://127.0.0.1:8188/system_stats`；gflow：`gflow auth status`。
 - 發文橋接：`curl http://127.0.0.1:9225/health`（mediaoverload 的 Chrome CDP bridge；沒活就依 `mediaoverload/docs/browser-cdp-publishing-guide.md` 啟動並登入）。
 - Discord 設定從 `mediaoverload/media_overload.env` 執行時讀取（token／頻道／允許名單），不複製、不印出。
+- `gflow auth status` 可能誤報未登入（2026-12-24）：以 `gflow credits list` 讀不讀得到點數為準。
+- **先收尾再開新題材**：跑 `python scripts/daily_post.py todo`，照它列的順序處理：沒做完的 Reel → 被退回還沒重做的（依原因建 `<原 slug>-v2`）→ 做好沒送審的。有做任何一篇，今天就不開新題材。`todo` 只看最近 7 天。同一個標題已用別的資料夾（`-reel`、`-nano`）送審的不會再列；畫不出來或決定不做的用 `todo --drop <post> --reason "原因"` 放棄，不要讓它天天擋住新題材。排程提示只寫「接續 Reel」時仍照這裡做（2026-12-23 退回的噴嚏包，之後兩天的排程都沒重做）。「發布待處理」只回報給使用者，不自行重發。
 
 ### 1. 選公式（每天 1 個主公式 + 2 個備胎）
-**題材天天往外開（使用者 2026-12-10）**：不從表現好的貼文延伸變形，也不同公式再做一輯；題材沒有固定清單。累積的是手藝（怎麼讓陌生題材一秒看懂、好填、好看），不是題材。選題前把最近 10 包的視覺機制與生活領域列成「已探索地圖」，3 個候選都要在地圖外、彼此不同機制也不同領域。靈感可來自 `Daily/backlog.md` 還沒做的點子、網路上有趣的 prompt（**換一個概念**實作，不照抄）、日常觀察；`Daily/ledger.jsonl` 與 `Post/shared` 只拿來學「為什麼讓人停下來」，不沿用題材。缺靈感時先跑 `python scripts/inspiration_brief.py`（時節日曆 + 碰撞種子 + 近期退回原因與已用題材），再依 `daily-inspiration` skill 的「想模仿測試」篩，換成原創概念後寫進 backlog。
+**題材天天往外開（使用者 2026-12-10）**：不從表現好的貼文延伸變形，也不同公式再做一輯；題材沒有固定清單。累積的是手藝（怎麼讓陌生題材一秒看懂、好填、好看），不是題材。選題前把最近 10 包的視覺機制、生活領域與**主角類型**（動物／人／物件／場景）列成「已探索地圖」，3 個候選都要在地圖外、彼此不同機制也不同領域。2026-12-20～26 本機紀錄：多數包是可愛動物當角色；12-21～26 幾乎天天是「有人偷偷搗蛋／整人」，模板一再寫吐舌、眨眼。最近 3 包同一類主角或同一招時，至少一個候選要換掉它。使用者 2026-12-17 說的「眨眼吐舌比兔耳」是那一包的例子，他要的是**有角色故意來亂、表情俏皮**，不是每包都眨眼吐舌；簡報「避雷」段會列出近 7 個題材重複的招式，列到的今天換別的演法（憋笑、假裝沒事看天、偷比勝利手勢、笑到打滾…只是例子）。靈感可來自 `Daily/backlog.md` 還沒做的點子、網路上有趣的 prompt（**換一個概念**實作，不照抄）、日常觀察；`Daily/ledger.jsonl` 與 `Post/shared` 只拿來學「為什麼讓人停下來」，不沿用題材。缺靈感時先跑 `python scripts/inspiration_brief.py`（時節日曆 + 碰撞種子 + 近期退回原因與已用題材），再依 `daily-inspiration` skill 的「想模仿測試」篩，換成原創概念後寫進 backlog。
 好公式 = 一格畫面同時看到「原因」和「後果」的笑點 + 空格明顯可換 + 圖上沒有任何文字 + **不需要語言或在地知識就看得懂**（吃、睡、寵物、嬰兒、上班、手機、天氣、重力、愛面子這類全世界都有的事；只是例子，不是題材清單）。捷運、夜市、招牌文化、節慶、時事梗等要看懂得先知道背景的一律不選；`inspiration_brief.py` 的台灣熱話只在能改成通用笑點時才用。**跨天不重複（使用者第 8 次裁決）**：每天的**核心視覺機制**要和近幾天不同，不只換主體。選題前先列出最近 7 包各用了哪個機制（`rubric.md`「驚奇從哪裡來」的清單，例如尺度／容器反差、物件變身、寫實渲染×荒謬造型、情緒／身分反差、材質轉換、版面型素材），候選以不同機制領頭；盲評時給審核者這份清單，凡被配對到最近兩包同一招的一律淘汰。讓觀眾想追的理由是「每次都有沒看過的點子，而且抄得動」，每篇讓人多學到一招。
 **同時選風格（使用者 2026-12-18）**：簡報（`inspiration_brief.py`）的「3b. 風格輪替」列出近 7 包用過的風格與今天的 3 個候選（約兩個待試、一個看過成品的）。選好機制後，從候選挑最搭的一個；配方的 `medium`／`palette`／`light` 逐字寫進模板與特色卡；`framing`：構圖可換的配方用簡報「3c. 版型」今天 4 個候選之一（範本，可微調或自創）的 `framing` 取代，鎖定構圖（簡報標 🔒）的照配方的；`anchor` 依概念微調（仍要逐字寫進模板）。配方與版型的狀態都誠實：配方 `untested`、版型標「待試」都是沒生過圖，先生 1 張看手感；版型有「看成品」的先看圖再寫模板；生不出配方的樣子就換下一個，不硬救。配色（主色 2–3 個加一個重點色，重點色放在原因物或主角）、構圖與不用文字的收尾裝置見 `style-bible.md`。
 
@@ -88,9 +90,9 @@ image <post> --variant <name> --backend gflow --model nano3   # 每個變體 1 �
 前提：`gflow credits list` ≥ 40（2 支 × 10 點 + 2 次重抽）、首幀一律 `--aspect 9:16`。用 `pack-init --video` 建立，**剛好 2 組填空**；影片包**不做 AI 審核**。
 1. **寫模板**：圖片模板（首幀，要在同一格看到「因」與「果的開頭」，單張就看得懂）與**影片動作模板**（寫法見 `prompt-craft.md`「影片動作模板」；總空格 ≤ 3、1–2 個影片專屬空格）；`pack-motion <post> --template-file motion.txt --fills-file video-fills.json` 登記 2 組影片填空（`{"<變體名>": {"action": "..."}}`）。
 2. **生 2 張首幀**：`image <post> --variant <name> --aspect 9:16`（每個變體 1 張）；作者自己看過、傳給使用者後 `pack-pick` 選定。
-3. **Discord 首幀驗證**：`discord ensure` → `discord send --send <post> --stage frames`。訊息附 2 張首幀與各自的影片 prompt；使用者按「接受首幀」才解鎖影片生成；按「退回首幀」**必須附原因**。退回後依原因重生（人退回才多給一批額度）→ `pack-pick` → 再送首幀驗證。**首幀沒被接受之前不准花 Flow 點數**（`check_can_generate_clip` 會擋；接受後首幀或影片 prompt 又改過也要重新驗證）。首幀階段的 ✅ 只解鎖影片，**絕不發布**。
+3. **Discord 首幀驗證**（收尾回報前再讀一次 `frames_review.status`：使用者可能已經按了，`accepted` 就直接接著做第 4 步，不要停下來問「要不要生影片」，2026-12-25 使用者：「我不是點接受了嗎」）：`discord ensure` → `discord send --send <post> --stage frames`。訊息附 2 張首幀與各自的影片 prompt；使用者按「接受首幀」才解鎖影片生成；按「退回首幀」**必須附原因**。退回後依原因重生（人退回才多給一批額度）→ `pack-pick` → 再送首幀驗證。**首幀沒被接受之前不准花 Flow 點數**（`check_can_generate_clip` 會擋；接受後首幀或影片 prompt 又改過也要重新驗證）。首幀階段的 ✅ 只解鎖影片，**絕不發布**。
 4. **生 2 支片**：同一個影片模板、只換各組影片填空：`video <post> --variant <name>`（每支 10 點，各用自己的首幀）。prompt 逐字＝影片模板代入填空，不附加任何隱藏文字。每支最多抽 2 次（失敗也算一次）。先生一支確認有效再生第二支。
-5. `approve <post> --pack`、`approve <post> --video` → `compile <post>`（2 支依順序硬切接成 `media/final.mp4`，≤ 9.5MB，不加字卡）。作者可用 `frames <post> --round rNN --out <暫存資料夾>` 抽影格自己看（6 fps 密集抽，約 1 秒的糊團 6 格會漏掉）；聽不到聲音，由使用者在 Discord 開聲音確認。
+5. `approve <post> --pack`、`approve <post> --video` → `compile <post> --music <配樂檔…>`（2 支依順序硬切接成 `media/final.mp4`，≤ 9.5MB，不加字卡）。**Reel 要有配樂、情緒要演得明顯**（使用者 2026-12-26：「生氣要更明顯一點…需要有配樂，不要這麼的無聊嘛」）。`--music` 給 1 個檔鋪滿整支，或每段各 1 個（重擊點對準動作）；用 `python scripts/reel_music.py <out.wav> <重擊秒> <慌亂結束秒> <收尾秒> [移調半音]` 合成（偷偷摸摸→重擊→慌亂→尷尬收尾的喜劇配樂，每段 8 秒；先 `frames` 看影格抓秒數，一個檔只有 8 秒，兩段片段要合成兩個檔、兩個都給 `--music`；兩段用不同移調。情緒不是這一型就另外寫，不硬套）；只用自己合成或確定無版權的音樂。不要自己用 ffmpeg 覆蓋片段檔。讀者照抄模板不會生出配樂，影片模板結尾照舊。作者可用 `frames <post> --round rNN --out <暫存資料夾>` 抽影格自己看（6 fps 密集抽，約 1 秒的糊團 6 格會漏掉）；聽不到聲音，由使用者在 Discord 開聲音確認。
 6. 組文案 → **Discord 終審**（`discord send --send <post>`）：使用者按通過才發個人頁、X 與輪到的社團；退回**必須附原因**，依原因重做（`<原 slug>-v2`，見第 5 步）。
 7. 影片做不出來（點數或版本用完）：`pack-motion <post> --drop` 退回成只有首幀的圖片包；`copy.json` 若已寫，拿掉 `#Veo3` 再 `compose`。
 
@@ -121,7 +123,7 @@ python scripts/daily_post.py discord send --send <post>      # 送審後結束�
 - **被退回且附原因時，直接重做重送（2026-12-09 起）**：使用者在 Discord 按 ❌ 並填原因後，不必再問，直接依原因重做：新工作區 `<原 slug>-v2`（同公式改寫或換公式），走第 2–5 步重新審核、送審。原貼文的 rejected 紀錄保留；同一個原貼文最多重做 2 次，第 3 次仍被退回就停下來請使用者決定方向。退回沒附原因時不重做。重做版同樣只由使用者按「通過並發布」發布。
 - 收據寫入 `post.json`、`Daily/ledger.jsonl` 與 MySQL（每次存檔自動寫，見 `docs/database.md`）；`unconfirmed` 要人工到帳號確認，絕不重發。
 - **社團（2026-12-10 起社團規則改了）**：`compose` 會一併產出社團版（`out/group.txt`）。每包只進輪到的 `DAILY_GROUPS_PER_PACK` 個社團（預設 2）。社團（清單在本機 `config/daily_groups.json`，不進 git）沿用個人專頁的 FB 長文（Prompt 模板直接放內文），可換自己的開頭；圖片順序相同，圖片包的最後一張換成公式圖解卡；只有 X 用短文。社團清單與 id 由 `publish.load_groups()` 讀本機設定檔（檔名安全的平台鍵 `fbgroup_<id>`，各自獨立收據）；舊貼文沒有社團版時只發個人頁與 X。**已經發出過的貼文不補發社團**（使用者 2026-12-10）：事後 `compose-groups` 或新增社團都不會送出，只有當批試過但失敗的社團能重試；因每日上限延後、或批次中途中斷而沒輪到的也不補。社團之間隔 `GROUP_GAP_SECONDS`（5 分鐘），每個社團一天最多 2 則。**個人頁先發、社團隔幾小時（選用，預設關閉）**：設 `DAILY_GROUP_STAGGER_HOURS=3` 後，按 ✅ 當下只發個人頁與 X，輪到的社團記成排程（每個晚 3 小時），由排程器每 15 分鐘跑一次 `python scripts/daily_post.py publish-due` 送出；只發同一次 Discord 核准、內容指紋沒變的版本，過期超過 24 小時就放棄（不補發）。**要先把 `publish-due` 排進工作排程器再打開**，否則社團永遠不會發。有 `group_hooks` 時各社團的全文在 `out/fbgroup_<id>.txt`，審核附檔是合併的 `groups_review.txt`。**不得在文案放連結或宣傳**（社團都禁止；compose 會擋網址）。社團發文橋接在 mediaoverload（`facebook_group` + 數字 group_id），改了橋接要重啟。社團是主要觀眾來源（2026-12-10 實測約九成瀏覽）；**社團清單最多就這四個，不要再加**（使用者 2026-12-10：再多會被降觸及）；版規見本機 `Daily/groups.md`。新加入、尚未實際發過的社團：第一則貼文送審前先跑 `publish <post> --mode check`。
-- YouTube 尚未接上（需 `mediaoverload/utils/generate_youtube_token.py`）。**影片貼文的上傳還不穩**：唯一發過的一支（2026-12-20）只有 X 確認成功，個人頁逾時失敗、4 個社團都是 `unconfirmed`（要使用者自己去看）。送審前先跑 `publish <post> --mode check`（只填不送）；失敗就回報，不要改用別的方式發，也不要重發。
+- YouTube 尚未接上（需 `mediaoverload/utils/generate_youtube_token.py`）。**影片貼文**：2026-12-20、25、26 的社團影片都收到 `unconfirmed`，逐一打開確認全部有發出（橋接讀不到影片貼文編號）；個人頁 12-20、25 遇到整頁式發文畫面而逾時。橋接已在 mediaoverload 端修過（2026-12-26），修完後還沒實際送過影片，下一支要看收據。送審前先跑 `publish <post> --mode check`（只填不送）；失敗就回報，不要改用別的方式發，也不要重發。
 
 ### 6. 回饋（每週）
 **暫停：約 1 萬追蹤前不抓瀏覽量與收益、不拿它做決策（使用者 2026-12-11）；以下做法之後再啟用。Discord 退回原因照常用來校準。**

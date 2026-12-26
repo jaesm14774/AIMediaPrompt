@@ -13,10 +13,12 @@
 1. `what`: what is happening
 2. `funny`: why it is funny — if you do not find it funny or cannot tell, write "none"
 3. `pretty`: yes/no, and the one thing that most hurts the look
+4. `who`: who is doing what to whom, and which visible detail shows it — write "unclear" if you have to guess
+5. `odd`: anything that contradicts how the real world works (an action coming from the wrong body part, a tool in the wrong hand) — write "none" if nothing
 
 ---
 
-作者拿 `funny` 和事先寫下的預期笑點比對：沒講中就是沒通過盲讀。
+作者拿 `funny` 和事先寫下的預期笑點比對：沒講中就是沒通過盲讀。`who` 寫 "unclear"、或把做事的人和被整的人講錯，也算沒通過（2026-12-20 偷帽子、12-21 偷塞零食：AI 分數全過，使用者都說看不懂在幹嘛）。`odd` 寫出常識錯誤就照第二段的物理與常識邏輯處理（12-23 噴嚏從嘴噴出）。
 
 ## 影片（v13 起停用：影片包不做 AI 審核，由使用者在 Discord 決定；以下只留作者自己看片時參考）
 
@@ -94,7 +96,7 @@ anatomy_or_count（物理上錯誤的結構）、garbled_text、watermark_or_log
 
 ## v6 校準（2026-12-09，第 3 次被退回後）
 
-- **物理與常識邏輯**：人物表情與處境必須合理（半身泡在滾燙冒煙的食物裡還微笑、泡在沸騰液體卻毫髮無傷）算 `anatomy_or_count` 級硬傷，不是氛圍問題。
+- **物理與常識邏輯**：人物表情與處境必須合理（半身泡在滾燙冒煙的食物裡還微笑、泡在沸騰液體卻毫髮無傷）算 `anatomy_or_count` 級硬傷，不是氛圍問題。動作從錯的部位發出（噴嚏從嘴噴出、不是鼻子）同樣算（2026-12-23 AI 給過關、使用者退回）。
 - **擺拍感**：prompt 寫 panicked snapshot／candid，但畫面中的人全部正對鏡頭、表情平靜或微笑，wow 最高 6.5，craft 也要扣；真正的突發抓拍，人物應是背對鏡頭搶救、抱頭、只露出肢體。
 - **包裝真實感**：商品包裝一片純白無花紋、像無印版，視為「一眼假」，craft 最高 6.5。有花紋但沒有可讀文字才合格。
 - **標籤判讀**：紙箱上的物流條碼貼紙若只是無法辨識的細小色塊、且不構成可讀文字，可不登記 garbled_text，但請在 notes 說明；手機大小就看得清楚的偽文字才登記。

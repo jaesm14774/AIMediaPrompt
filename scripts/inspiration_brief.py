@@ -20,6 +20,7 @@ import argparse
 import calendar as cal
 import json
 import random
+import re
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -114,6 +115,30 @@ def rejected_reasons(limit: int = 12) -> List[Dict]:
     return rows[-limit:]
 
 
+# 近幾包一直重複的招式。只看模板原文，出現在 ≥ TIC_MIN 個題材就提醒今天換掉。
+TICS = {"吐舌頭": r"tongue (sticking )?out|sticks? out (its |their )?tongue|sticking out (its |their )?tongue",
+        "眨一隻眼": r"\bwink",
+        "張大嘴傻眼": r"jaw(s)? dropped|mouth (wide )?open",
+        "有人偷偷搗蛋": r"secretly|unaware|no idea|\bprank|\bstolen|\btheft|\bsneak"}
+TIC_WINDOW, TIC_MIN = 7, 3
+_TOPIC = re.compile(r"^\d{4}-\d{2}-\d{2}-(.+?)(?:-(?:v\d+|reel|nano))?$")
+
+
+def repeated_tics(posts: List[Dict]) -> List[str]:
+    """最近 TIC_WINDOW 個題材（重做版與原版算同一個，取最新）裡重複出現的招式。"""
+    templates: Dict[str, str] = {}
+    for post in sorted(posts, key=lambda p: str(p.get("dir", ""))):
+        pack = post.get("pack")
+        versions = pack.get("versions") if isinstance(pack, dict) else None
+        match = _TOPIC.match(str(post.get("dir", "")))
+        if versions and match:
+            templates.pop(match.group(1), None)  # 重做版移到最後面，順序跟著最新那次
+            templates[match.group(1)] = str(versions[-1].get("template", ""))
+    recent = list(templates.values())[-TIC_WINDOW:]
+    counts = {name: sum(bool(re.search(rx, t, re.I)) for t in recent) for name, rx in TICS.items()}
+    return [f"{name}（近 {len(recent)} 個題材有 {n} 個）" for name, n in counts.items() if n >= TIC_MIN]
+
+
 def inbox_items(today: date, days: int = 14) -> List[str]:
     inbox = PROJECT_ROOT / "research" / "inbox"
     if not inbox.exists():
@@ -193,6 +218,10 @@ def build(today: date, seeds: int, lookahead: int) -> str:
 
     L += ["## 2. 避雷 / Avoid", "", "**最常被用的題材（請刻意避開）：**"]
     L += [f"- {zh}（已用 {n} 次）" for n, zh in saturated if n]
+    tics = repeated_tics(_daily_posts())
+    if tics:
+        L += ["", "**最近一直重複的招式（今天的模板換別的俏皮法，不要照抄）：**"]
+        L += [f"- {x}" for x in tics]
     rej = rejected_reasons()
     L += ["", "**Discord 審核被退回的原因（使用者原話，新的在下面；裡面稱讚的部分是要保留的）：**"]
     L += [f"- {r['name']}：{r.get('reason') or '（未填）'}" for r in rej] or ["- 尚無退回紀錄（之後 `prompt_lifecycle.py reject --reason` 會累積在這裡）"]

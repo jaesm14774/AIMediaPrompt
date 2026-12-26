@@ -185,7 +185,7 @@ python scripts/daily_post.py video <post> --variant <name>
 python scripts/daily_post.py frames <post> --round r05 --out <tmp_dir>
 python scripts/daily_post.py approve <post> --pack
 python scripts/daily_post.py approve <post> --video
-python scripts/daily_post.py compile <post>
+python scripts/daily_post.py compile <post> --music <track.wav>
 ```
 
 若影片效果不理想或點數不足，可執行 `python scripts/daily_post.py pack-motion <post> --drop` 退回圖片包發布。
@@ -222,6 +222,7 @@ python scripts/daily_post.py publish-due
 
 | 指令 | 用途 |
 |------|------|
+| `todo [--days N] [--drop <post> --reason ...]` | 列出最近 7 天沒做完的 Reel、退回沒重做、做好沒送審與發布待處理；開新題材前先跑。`--drop` 放棄做不出來的一包 |
 | `new <slug> --title "..."` | 在 `Daily/<YYYY-MM-DD>-<slug>/` 建立貼文工作區與 `post.json` |
 | `pack-init <post> --template-file ... --fills-file ... --signature-file ...` | 初始化模板包並檢查空格數、字數與特色卡 |
 | `pack-version <post> --template-file ...` | 升級模板版本（最多 3 版），需維持原空格與特色卡 |
@@ -233,7 +234,7 @@ python scripts/daily_post.py publish-due
 | `image <post> --variant <name>` | 生成圖片（支援 `--backend gflow\|krea`、`--aspect`、`--ref`、`--import-dir`） |
 | `video <post> --variant <name>` | 生成影片片段（支援 `--model veo-lite`、`--import-file`） |
 | `frames <post> --round rNN --out <dir>` | 從影片抽出順序影格，給作者自己先看 |
-| `compile <post>` | 將核准片段硬切接成 `media/final.mp4` 並記錄 SHA-256 |
+| `compile <post> [--music 檔…]` | 將核准片段硬切接成 `media/final.mp4` 並記錄 SHA-256；配樂給 1 個鋪滿整支，或每段各 1 個 |
 | `review <post> --round rNN --sample K --scores '{...}'` | 登記審核分數、硬傷代碼、`--fixes` 與 `--notes` |
 | `approve <post> --pack` / `--video` | 鎖定核准的圖片包或影片片段清單 |
 | `compose <post>` / `compose-groups <post>` | 組裝各平台文案與 Prompt Card（含 OpenCC 簡體檢查與原創性驗證） |

@@ -249,6 +249,41 @@ def decide(directory: Path, *, action: str, user_id: str, allowed: set[str], but
     return {"ok": final == "published", "status": final, "receipts": review["receipts"]}
 
 
+_RESULT_LABELS = {"published": "✅ 已發布", "unconfirmed": "❓ 待確認", "failed": "❌ 沒發出", "skipped": "⏭️ 略過",
+                  "scheduled": "⏰ 已排程", "deferred": "⏸️ 今天沒發", "expired": "⌛ 過期沒發"}
+_ERROR_NOISE = ("Create response:", "Screenshot:", "Call log:")  # 橋接錯誤後面整包的原始資料，原文留在 post.json
+
+
+def platform_name(key: str) -> str:
+    if key in publish.GROUPS:
+        return publish.GROUPS[key]["short"]
+    return {"facebook_profile": "個人 FB", "twitter": "X"}.get(key, key)
+
+
+def short_error(text: str, limit: int = 110) -> str:
+    for marker in _ERROR_NOISE:
+        text = text.split(marker, 1)[0]
+    lines = text.strip().splitlines()
+    first = lines[0].strip() if lines else ""
+    return first if len(first) <= limit else first[: limit - 1] + "…"
+
+
+def result_message(post_name: str, result: dict[str, Any]) -> str:
+    """按下通過後回到 Discord 的結果：社團用名字、錯誤只留一句、講清楚下一步（不貼整包原始回應）。"""
+    lines = [f"{'✅ 已發布' if result['ok'] else '⚠️ 需要人工確認'}：{post_name}"]
+    for r in result["receipts"]:
+        status = r.get("status", "")
+        extra = r.get("url") or ("" if status == "published" else short_error(str(r.get("error") or r.get("reason") or "")))
+        lines.append(f"• {platform_name(r.get('platform', ''))}：{_RESULT_LABELS.get(status, status)} {extra}".rstrip())
+    by_status = {s: "、".join(platform_name(r["platform"]) for r in result["receipts"] if r.get("status") == s)
+                 for s in ("unconfirmed", "failed")}
+    if by_status["unconfirmed"]:
+        lines.append(f"\n❓ {by_status['unconfirmed']}：已按下發佈但沒收到確認。先到帳號上看，**不要重發**。")
+    if by_status["failed"]:
+        lines.append(f"\n❌ {by_status['failed']}：沒發出去。要補發就重新送審，只會發還沒發的平台。")
+    return "\n".join(lines)
+
+
 def review_message(directory: Path) -> dict[str, Any]:
     """送審訊息的內容：文字 + 要附的檔案（依發布順序）。"""
     data = manifest.load(directory)
@@ -456,11 +491,7 @@ def serve(send: Path | None = None, listen: bool = True, stage: str = "final") -
             elif result["status"] == "frames_accepted":
                 text = f"✅ 首幀已接受：{self.directory.name}。接下來才會花點數生影片，生好會再送你終審。"
             elif result["status"] in {"published", "needs_attention"}:
-                lines = [f"{'✅ 已發布' if result['ok'] else '⚠️ 需要人工確認'}：{self.directory.name}"]
-                for r in result["receipts"]:
-                    extra = r.get("url") or r.get("error") or r.get("reason") or ""
-                    lines.append(f"• {r['platform']}：{r['status']} {extra}".strip())
-                text = "\n".join(lines)
+                text = result_message(self.directory.name, result)
             else:
                 text = f"⛔ {result.get('message', result['status'])}"
             try:

@@ -11,6 +11,7 @@
   compose  產生 FB / X 文案與 Prompt Card
   publish  preview / check / submit（submit 必須帶 preview 印出的 --confirm 指紋）
   status   看工作區現況
+  todo     最近幾天還沒做完的事（沒做完的 Reel、退回沒重做、做好沒送審、發布待處理）；開新題材前先跑
   pack-init / pack-version / pack-fill / pack-status   模板包：一個模板 + 4 個填空（影片包 --video 是 2 個）
   pack-pick    選一張交給使用者決定（AI 沒過後多生的那張；影片包的每張首幀）
   pack-motion  登記／改版影片動作模板（有登記就是影片包）
@@ -28,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-from daily import compose, db, discord_review, flow, manifest, pack, publish, video  # noqa: E402
+from daily import compose, db, discord_review, flow, manifest, pack, publish, todo, video  # noqa: E402
 
 
 def _prompt(args: argparse.Namespace) -> str:
@@ -37,6 +38,12 @@ def _prompt(args: argparse.Namespace) -> str:
     if args.prompt:
         return args.prompt.strip()
     raise manifest.ManifestError("需要 --prompt 或 --prompt-file")
+
+
+def _check_group_card(data: dict) -> None:
+    """圖片包且有設定社團時，模板與填空要塞得進社團圖解卡；放不下就不存檔。"""
+    if publish.GROUPS and not pack.is_video_kind(data):
+        compose.check_group_card_fits(data["pack"])
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -83,7 +90,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--round", required=True)
     p.add_argument("--out", required=True, help="影格輸出資料夾（檔名 1.jpg..，不透露題材）")
 
-    sub.add_parser("compile").add_argument("post")
+    p = sub.add_parser("compile")
+    p.add_argument("post")
+    p.add_argument("--music", nargs="+", help="配樂檔：給 1 個鋪滿整支，或每段片段各 1 個（照核准順序）；混在原音效下面")
 
     p = sub.add_parser("pack-init")
     p.add_argument("post")
@@ -163,6 +172,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("action", choices=["sync", "status", "restore"])
     p.add_argument("name", nargs="?", help="restore 用：貼文資料夾名稱，或文件路徑（例如 Radar/log.md）")
 
+    p = sub.add_parser("todo")
+    p.add_argument("--days", type=int, default=todo.DEFAULT_DAYS)
+
     args = parser.parse_args(argv)
     try:
         if args.cmd == "new":
@@ -176,6 +188,9 @@ def main(argv: list[str] | None = None) -> int:
             return 1 if args.action == "sync" and result["errors"] else 0
         if args.cmd == "publish-due":
             print(json.dumps(publish.run_all_due(), ensure_ascii=False, indent=2))
+            return 0
+        if args.cmd == "todo":
+            print(todo.report(days=args.days))
             return 0
         if args.cmd == "discord":
             if args.action == "ensure":
@@ -194,6 +209,7 @@ def main(argv: list[str] | None = None) -> int:
             signature = json.loads(Path(args.signature_file).read_text(encoding="utf-8"))
             pack.init(data, Path(args.template_file).read_text(encoding="utf-8").strip(), fills, signature,
                       kind="video" if args.video else "image")
+            _check_group_card(data)
             manifest.save(directory, data)
             print(json.dumps({"slots": data["pack"]["slots"], "variants": [f["name"] for f in data["pack"]["fills"]]},
                              ensure_ascii=False))
@@ -201,10 +217,12 @@ def main(argv: list[str] | None = None) -> int:
             signature = (json.loads(Path(args.signature_file).read_text(encoding="utf-8"))
                          if args.signature_file else None)
             version = pack.new_version(data, Path(args.template_file).read_text(encoding="utf-8").strip(), signature)
+            _check_group_card(data)
             manifest.save(directory, data)
             print(version)
         elif args.cmd == "pack-fill":
             pack.edit_fill(data, args.name, json.loads(args.values))
+            _check_group_card(data)
             manifest.save(directory, data)
             print(pack.variant_prompt(data, args.name))
         elif args.cmd == "pack-pick":
@@ -217,6 +235,7 @@ def main(argv: list[str] | None = None) -> int:
             manifest.save(directory, data)
         elif args.cmd == "pack-swap":
             pack.swap_variant(data, args.old, json.loads(Path(args.fill_file).read_text(encoding="utf-8")))
+            _check_group_card(data)
             manifest.save(directory, data)
             print(json.dumps(pack.status(data)["variants"][0:0] or "ok"))
         elif args.cmd == "pack-verify":
@@ -263,7 +282,8 @@ def main(argv: list[str] | None = None) -> int:
         elif args.cmd == "frames":
             print(json.dumps(video.round_frames(directory, args.round, Path(args.out)), ensure_ascii=False, indent=2))
         elif args.cmd == "compile":
-            print(json.dumps(video.compile_post(directory), ensure_ascii=False, indent=2))
+            music = [Path(m) for m in args.music or []]
+            print(json.dumps(video.compile_post(directory, music=music), ensure_ascii=False, indent=2))
         elif args.cmd == "review":
             pack.check_can_review(data, args.round)  # AI 頂多審一次：第 2 批起、影片包一律不收 AI 審核
             review = manifest.record_review(data, args.round, args.sample, json.loads(args.scores), args.hard_fail,

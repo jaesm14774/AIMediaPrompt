@@ -174,6 +174,8 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("todo")
     p.add_argument("--days", type=int, default=todo.DEFAULT_DAYS)
+    p.add_argument("--drop", metavar="POST", help="放棄一包，之後不再列入清單")
+    p.add_argument("--reason", default="", help="--drop 的原因（必填）")
 
     args = parser.parse_args(argv)
     try:
@@ -190,6 +192,8 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(publish.run_all_due(), ensure_ascii=False, indent=2))
             return 0
         if args.cmd == "todo":
+            if args.drop:
+                todo.drop(manifest.post_dir(args.drop), args.reason)
             print(todo.report(days=args.days))
             return 0
         if args.cmd == "discord":
@@ -283,6 +287,9 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(video.round_frames(directory, args.round, Path(args.out)), ensure_ascii=False, indent=2))
         elif args.cmd == "compile":
             music = [Path(m) for m in args.music or []]
+            if not music and pack.is_video_kind(data):
+                print("[WARN] Reel 沒有帶 --music：接出來的影片沒有配樂（使用者 2026-12-26 要求要有）。"
+                      "用 scripts/reel_music.py 合成後重跑 compile。", file=sys.stderr)
             print(json.dumps(video.compile_post(directory, music=music), ensure_ascii=False, indent=2))
         elif args.cmd == "review":
             pack.check_can_review(data, args.round)  # AI 頂多審一次：第 2 批起、影片包一律不收 AI 審核

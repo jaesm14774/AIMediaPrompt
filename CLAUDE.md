@@ -70,6 +70,7 @@ python scripts/inspiration_brief.py
 
 # Unfinished work (run before starting a new topic)
 python scripts/daily_post.py todo
+python scripts/daily_post.py todo --drop <post> --reason "原因"  # give up a pack that cannot be made
 
 # Template pack lifecycle
 python scripts/daily_post.py new <slug> --title "標題"

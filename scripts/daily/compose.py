@@ -22,6 +22,12 @@ _LIGHT_RANGES = ((0x0000, 0x10FF), (0x2000, 0x200D), (0x2010, 0x201F), (0x2032, 
 # 繁簡共用的字（干、后、里…）排除掉以免誤判。沒裝 OpenCC 時退回一小組高頻簡體字。
 _SHARED_FORMS = set("干后里台系只松表向周余征准采斗云面几范复岩群")  # 岩：教育部標準字體即作「岩」，OpenCC 會誤判  # 復/复 例外：復、複 才是繁體，故下面把 复 移出
 _SHARED_FORMS.discard("复")
+# 臺灣照用、但 OpenCC 1.1.1 逐字轉換連 s2tw 都會改的字（秘→祕、唇→脣、皂→皁、占→佔、游→遊…）。
+# 各版本的 s2tw 行為不同，所以直接列出來，不靠轉換器判斷。
+_SHARED_FORMS |= set("秘唇皂占托伙划游仆")
+# 上面放行的單字在這些詞裡其實是簡體（旅遊、策劃、女僕、拜託…），整詞擋下。
+_SIMPLIFIED_WORDS = ("旅游", "游玩", "策划", "企划", "划分", "女仆", "仆人", "拜托", "委托",
+                     "郊游", "游客", "漫游")
 _FALLBACK_SIMPLIFIED = set("这个为与说时们爱关国图网发开对动样点过还没吗见觉话让认头长门问间车东书风飞马鸟鱼鸡龙复")
 try:
     from opencc import OpenCC
@@ -84,8 +90,9 @@ def twitter_weight(text: str) -> int:
 def find_simplified(text: str) -> list[str]:
     if _S2T is None:
         return sorted({c for c in text if c in _FALLBACK_SIMPLIFIED})
-    return sorted({c for c in text if "一" <= c <= "鿿" and c not in _SHARED_FORMS
-                   and _S2T.convert(c) != c and _S2TW.convert(c) != c})
+    in_words = {c for word in _SIMPLIFIED_WORDS if word in text for c in word if c in "游划仆托"}
+    return sorted(in_words | {c for c in text if "一" <= c <= "鿿" and c not in _SHARED_FORMS
+                              and _S2T.convert(c) != c and _S2TW.convert(c) != c})
 
 
 def latin_share(text: str) -> float:

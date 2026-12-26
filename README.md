@@ -222,7 +222,7 @@ python scripts/daily_post.py publish-due
 
 | 指令 | 用途 |
 |------|------|
-| `todo [--days N]` | 列出最近 7 天沒做完的 Reel、退回沒重做、做好沒送審與發布待處理；開新題材前先跑 |
+| `todo [--days N] [--drop <post> --reason ...]` | 列出最近 7 天沒做完的 Reel、退回沒重做、做好沒送審與發布待處理；開新題材前先跑。`--drop` 放棄做不出來的一包 |
 | `new <slug> --title "..."` | 在 `Daily/<YYYY-MM-DD>-<slug>/` 建立貼文工作區與 `post.json` |
 | `pack-init <post> --template-file ... --fills-file ... --signature-file ...` | 初始化模板包並檢查空格數、字數與特色卡 |
 | `pack-version <post> --template-file ...` | 升級模板版本（最多 3 版），需維持原空格與特色卡 |

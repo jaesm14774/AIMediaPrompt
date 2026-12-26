@@ -1,4 +1,4 @@
-"""最近幾天還沒做完的事：只讀 Daily/*/post.json，不改任何東西。
+"""最近幾天還沒做完的事：清單只讀 Daily/*/post.json；只有 drop（放棄一包）會寫入 `abandoned`。
 
 排程每天只接續 Reel，被退回的圖片包、做好沒送審的包就一直躺著（2026-12-23 的噴嚏包與 blanket-hog）。
 開新題材前先跑一次，照順序處理。
@@ -6,7 +6,7 @@
 from __future__ import annotations
 
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -47,9 +47,15 @@ def collect(root: Path | None = None, *, days: int = DEFAULT_DAYS, today: date |
         except (OSError, ValueError):
             continue
     newest: dict[str, int] = {}
-    for name, _ in posts:
-        _, slug, version = _parse(name)
-        newest[slug] = max(version, newest.get(slug, 1))
+    finished: dict[str, str] = {}  # 標題 → 送過審或發過的包裡最晚的建立時間（改做成 -reel、-nano 時 slug 不同、標題相同）
+    for name, data in posts:
+        day, slug, version = _parse(name)
+        sent = data.get("review") or data.get("publish")
+        # 只建了工作區的新版本不算數；影片包建好就會列在 Reel 那一欄，算數
+        if sent or data.get("rounds") or data.get("abandoned") or (data.get("pack") or {}).get("kind") == "video":
+            newest[slug] = max(version, newest.get(slug, 1))
+        if sent and data.get("title"):
+            finished[data["title"]] = max(data.get("created", ""), finished.get(data["title"], ""))
 
     found: dict[str, list[str]] = {"reel": [], "redo": [], "unsent": [], "publish": [], "waiting": []}
     for name, data in posts:
@@ -67,7 +73,10 @@ def collect(root: Path | None = None, *, days: int = DEFAULT_DAYS, today: date |
             found["publish"].append(f"{name}：{'、'.join(failed)} 沒發出（重新送審只會補發沒發的）")
         if unsure:
             found["publish"].append(f"{name}：{'、'.join(unsure)} 待確認（到帳號上看，不要重發）")
-        if superseded or receipts:
+        if superseded or receipts or data.get("abandoned"):
+            continue
+        # 只有「比這包晚建立」的同標題貼文送審過，才算做完；重做版與接續的 Reel 不會被舊版蓋掉
+        if not review and finished.get(data.get("title", ""), "") > data.get("created", ""):
             continue
         pk = data.get("pack") or {}
         if status == "rejected":
@@ -80,8 +89,19 @@ def collect(root: Path | None = None, *, days: int = DEFAULT_DAYS, today: date |
         elif not status and pk.get("kind") == "video":
             found["reel"].append(f"{name}：{_video_step(data)}")
         elif not status and data.get("rounds"):
-            found["unsent"].append(f"{name}：有生圖但沒送審（接著做完；要放棄就在回報寫明）")
+            found["unsent"].append(f"{name}：有生圖但沒送審（接著做完；要放棄用 todo --drop {name} --reason 原因）")
     return found
+
+
+def drop(directory: Path, reason: str) -> None:
+    """放棄一包（畫不出來、改用別的做法）：之後不再列入清單。刪掉 post.json 的 abandoned 就復原。"""
+    if not reason.strip():
+        raise manifest.ManifestError("放棄要寫原因（--reason）")
+    data = manifest.load(directory)
+    if any((data.get(key) or {}).get("status") == "pending" for key in ("review", "frames_review")):
+        raise manifest.ManifestError("這包還在 Discord 等使用者按，按鈕仍可發布，不能標成放棄")
+    data["abandoned"] = {"reason": reason.strip(), "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    manifest.save(directory, data)
 
 
 _TITLES = (("reel", "1. 沒做完的 Reel（最優先）"), ("redo", "2. 被退回還沒重做"), ("unsent", "3. 做好沒送審"),

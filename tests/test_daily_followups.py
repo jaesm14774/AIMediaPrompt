@@ -18,7 +18,10 @@ GROUPS = {"fbgroup_1": {"id": "1", "name": "Alpha Group", "short": "Alpha"}}
 
 def test_taiwan_standard_characters_are_not_called_simplified():
     assert compose.find_simplified("偷吃秘密、床邊、山峰、嘴唇、爐灶、花痴、肥皂、肉粽，制度") == []
+    assert compose.find_simplified("占卜、托盤、伙伴、划船、游泳、仆倒") == []  # 單字轉換會誤改的合法用字
     assert compose.find_simplified("这个图片") == sorted({"这", "个", "图"})
+    assert compose.find_simplified("游戏画面") == sorted({"戏", "画"})
+    assert compose.find_simplified("旅游的女仆拜托你策划") == sorted({"游", "仆", "托", "划"})
 
 
 def _pack(template):
@@ -88,6 +91,68 @@ def test_todo_lists_rejected_unsent_and_failed_work_in_priority_order(tmp_path):
     assert "2026-12-20-tree" in found["publish"][0] and "facebook_profile" in found["publish"][0]
     text = todo.report(tmp_path, today=date(2026, 12, 26))
     assert text.index("沒做完的 Reel") < text.index("被退回還沒重做") < text.index("做好沒送審")
+
+
+def test_todo_skips_work_finished_elsewhere_or_dropped(tmp_path):
+    image, rounds = {"kind": "image"}, [{"id": "r01"}]
+    for slug, fields in (("tree", {}), ("tree-reel", {"review": {"status": "published"}}), ("fur", {})):
+        directory = manifest.create(slug, "同一棵樹" if slug.startswith("tree") else slug, date="2026-12-23", root=tmp_path)
+        created = "2026-12-23T10:05:00" if slug == "tree-reel" else "2026-12-23T10:00:00"
+        manifest.save(directory, {**manifest.load(directory), "created": created, "pack": image, "rounds": rounds,
+                                  **fields})
+    _post(tmp_path, "2026-12-23", "sneeze", pack=image, review={"status": "rejected", "reason": "鼻子"})
+    _post(tmp_path, "2026-12-24", "sneeze-v2", pack=image)  # 只建了工作區就中斷：不能讓原包從清單消失
+
+    def names(key):
+        return [r.split("：")[0] for r in todo.collect(tmp_path, today=date(2026, 12, 26))[key]]
+
+    assert names("unsent") == ["2026-12-23-fur"]  # tree 已用同一個標題做成 Reel 送審
+    assert names("redo") == ["2026-12-23-sneeze"]
+
+    with pytest.raises(manifest.ManifestError, match="原因"):
+        todo.drop(tmp_path / "2026-12-23-fur", "  ")
+    todo.drop(tmp_path / "2026-12-23-fur", "模型畫不出靜電吸毛")
+    assert names("unsent") == []
+
+
+def test_todo_never_hides_a_later_redo_or_reel_with_the_same_title(tmp_path):
+    def make(slug, minute, **fields):
+        directory = manifest.create(slug, f"題材 {slug[0]}", date="2026-12-23", root=tmp_path)
+        manifest.save(directory, {**manifest.load(directory), "created": f"2026-12-23T10:{minute:02d}:00", **fields})
+        return directory
+
+    make("a", 1, pack={"kind": "image"}, review={"status": "rejected", "reason": "看不懂"})
+    make("a-v2", 2, pack={"kind": "image"}, rounds=[{"id": "r01"}])
+    reel = make("a-reel", 3, pack={"kind": "video"}, frames_review={"status": "accepted"})
+    make("b", 4, pack={"kind": "image"}, review={"status": "rejected", "reason": "呆版"})
+    make("b-v2", 5, pack={"kind": "video"})
+
+    found = todo.collect(tmp_path, today=date(2026, 12, 26))
+    dropped = {"abandoned": {"reason": "x"}}
+    dr._keep_past_review(dropped, "frames_review")
+    assert dropped == {}  # 首幀或終審重新送出就清掉放棄標記
+
+    assert [r.split("：")[0] for r in found["unsent"]] == ["2026-12-23-a-v2"]
+    assert [r.split("：")[0] for r in found["reel"]] == ["2026-12-23-a-reel", "2026-12-23-b-v2"]
+    assert found["redo"] == []  # a 有 v2、b 有影片版 v2：都不能再叫人建一次
+
+    manifest.save(reel, {**manifest.load(reel), "frames_review": {"status": "pending"}})
+    with pytest.raises(manifest.ManifestError, match="等使用者"):
+        todo.drop(reel, "不做了")
+
+
+def test_brief_flags_tricks_repeated_across_topics():
+    import inspiration_brief
+
+    def post(folder, template):
+        return {"dir": folder, "pack": {"versions": [{"template": template}]}}
+
+    posts = [post("2026-12-20-a", "a cat, one eye winking, tongue out"),
+             post("2026-12-21-b", "a dog, one eye winking, tongue sticking out"),
+             post("2026-12-21-b-v2", "a dog, one eye winking, tongue out"),  # 同一題材只算一次
+             post("2026-12-22-c", "a fox sticks out its tongue"),
+             post("2026-12-23-d", "a quiet lake at dawn")]
+    assert inspiration_brief.repeated_tics(posts) == ["吐舌頭（近 4 個題材有 3 個）"]
 
 
 def _clip(path, color, seconds=1, tone=True):

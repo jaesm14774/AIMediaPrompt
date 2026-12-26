@@ -82,6 +82,7 @@ def parse_custom_id(cid: str) -> tuple[str, str, str]:
 
 def _keep_past_review(data: dict[str, Any], key: str) -> None:
     """重新送審會蓋掉上一次的審核：先移進 past_reviews，退回原因才不會只剩最後一次。還沒人按就重送的，改記 superseded。"""
+    data.pop("abandoned", None)  # 重新送審（終審或首幀）就不再是放棄的包，之後才會列進 todo
     if old := data.get(key):
         status = "superseded" if old.get("status") == "pending" else old.get("status")
         data.setdefault("past_reviews", []).append(

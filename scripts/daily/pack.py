@@ -6,7 +6,7 @@
   「複製模板、換掉 <空格>」就必須是真的；每張圖用的就是你貼出來的那個模板。
 * 優化有兩條路：改模板（全部變體重生）或改單一填空（只重生該變體，每個填空最多 MAX_FILL_EDITS 次）。
   審核者的建議必須指明 target（template / fill:<名稱>）與原句→新句，才能直接落地。
-* 模板最多 MAX_TEMPLATE_VERSIONS 版；用完就放棄這個公式。
+* 模板最多 MAX_TEMPLATE_VERSIONS 版；用完就停下回報使用者。
 * 包通過 = 目前模板版本下，每個變體至少有一張樣本全過（沒有硬傷、四維都達標）。
 * 每個變體生 1 張、AI 最多審一次；沒過才依建議多生 1 張，這一張不再經 AI，用 human_pick 選出、
   標明「還差在哪」送 Discord 由使用者決定。審核不會因為精緻度一直退件、一直重抽。
@@ -227,7 +227,7 @@ def new_version(data: dict[str, Any], template: str, signature: dict[str, Any] |
     wanted = signature if signature is not None else pack.get("signature")
     clean_signature = check_signature(template, wanted) if wanted is not None else None
     if len(pack["versions"]) >= MAX_TEMPLATE_VERSIONS:
-        raise manifest.ManifestError(f"模板已改過 {MAX_TEMPLATE_VERSIONS} 版仍未通過：放棄這個公式，換新公式。")
+        raise manifest.ManifestError(f"模板已改過 {MAX_TEMPLATE_VERSIONS} 版仍未通過：停在這裡，把現有圖和原因回報使用者。")
     if slots_of(template) != pack["slots"]:
         raise manifest.ManifestError(f"新模板的空格必須和舊的一致（{pack['slots']}），這樣既有填空才還能用。")
     for fill in pack["fills"]:
@@ -249,7 +249,7 @@ def edit_fill(data: dict[str, Any], name: str, values: dict[str, str]) -> None:
     motion_merged = {**fill.get("motion_values", {}), **video_part}
     if image_part:  # 只改影片填空不動起始圖，也不佔圖片的修改次數
         if len(fill["edits"]) >= MAX_FILL_EDITS:
-            raise manifest.ManifestError(f"{name} 的填空已改過 {MAX_FILL_EDITS} 次：改模板，或換掉這個變體題材。")
+            raise manifest.ManifestError(f"{name} 的填空已改過 {MAX_FILL_EDITS} 次：停在這裡，把現有圖和原因回報使用者。")
         render(current_version(data)["template"], merged)
     if video_part:
         _render_motion(current_motion(data)["template"], merged, motion_merged)

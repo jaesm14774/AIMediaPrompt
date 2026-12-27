@@ -20,7 +20,7 @@ The sole active production workflow is the **Daily Template Pack** pipeline:
 
 - **Template Pack format**:
   - Image pack: 1 English template (`<lowercase_underscore>` slots, `≤ 3` slots, each fill `≤ 32` chars) + 6-field Signature Card (`series`, `medium`, `palette`, `light`, `framing`, `anchor`, with the latter 5 verbatim in the template) + `≥ 4` fill variants.
-  - Video pack (optional, `pack-init --video`, exactly `2` fills, `9:16` start frames, `≥ 40` Flow credits): adds 1 motion template (`pack-motion`, total slots `≤ 3` with 1 to 2 motion-only slots, must include `no speech`). Flow: generate 2 start frames → **Discord frames gate** (`discord send --send <post> --stage frames`; accept, or reject with a mandatory reason; ✅ only unlocks video, never publishes) → 1 clip per fill from the same motion template, only fills differ (`video --variant`) → stitched into `media/final.mp4` (`≤ 9.5MB`) → **Discord final review** (reject also needs a reason) → publish. Video packs get no AI review.
+  - Video pack (optional, `pack-init --video`, exactly `2` fills, `9:16` start frames, `≥ 40` Flow credits): adds 1 motion template (`pack-motion`, total slots `≤ 3` with 1 to 2 motion-only slots, must include `no speech`). Flow: generate 2 start frames → **Discord frames gate** (`discord send --send <post> --stage frames`; accept, or reject with a mandatory reason; ✅ only unlocks video, never publishes) → 1 clip per fill from the same motion template, only fills differ (`video --variant`) → stitched into `media/final.mp4` (`≤ 9.5MB`, with a soundtrack via `compile --music`) → **Discord final review** (reject also needs a reason) → publish. Video packs get no AI review.
 - **Mechanical fidelity**: Every variant image/video prompt MUST be rendered verbatim from the public template and public fills (`image --variant`, `video --variant`). `pack-verify` must pass before review and publishing.
 - **Original subjects & global appeal**: Demo images use original subjects, not IP characters (avoid copyright and Meta originality risk). Use IP characters only when explicitly requested by the user for a non-monetized run. Avoid on-image text so posts work across languages.
 - **Style & layout rotation**: Run `python scripts/inspiration_brief.py` before choosing a topic, and rotate across `data/inspiration/styles.json` (the brief lists today's styles and layouts) respecting the 7-pack style cooldown.
@@ -67,6 +67,10 @@ $env:PYTHONUTF8="1"
 
 # Daily inspiration, style & layout brief
 python scripts/inspiration_brief.py
+
+# Unfinished work (run before starting a new topic)
+python scripts/daily_post.py todo
+python scripts/daily_post.py todo --drop <post> --reason "原因"  # give up a pack that cannot be made
 
 # Template pack lifecycle
 python scripts/daily_post.py new <slug> --title "標題"

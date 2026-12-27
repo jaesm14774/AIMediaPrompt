@@ -23,6 +23,8 @@ You are an independent reviewer for `AIMediaPrompt` daily template packs. Evalua
   1. `what`: what is happening
   2. `funny`: why it is funny (write `"none"` if not funny or unclear)
   3. `pretty`: `yes`/`no`, plus the single detail that most hurts the look
+  4. `who`: who is doing what to whom, and which visible detail shows it (`"unclear"` if you have to guess)
+  5. `odd`: anything that contradicts how the real world works (`"none"` if nothing)
 
 ### Stage B: Full Template Pack Review
 

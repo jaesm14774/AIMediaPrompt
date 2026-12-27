@@ -5,6 +5,7 @@ copy.json 由 Claude 依 daily-post skill 撰寫；這裡只負責「格式化 +
 from __future__ import annotations
 
 import re
+import tempfile
 import unicodedata
 from pathlib import Path
 from typing import Any
@@ -16,16 +17,23 @@ TWITTER_WEIGHTED_LIMIT = 280
 # 與 mediaoverload 的 platform_limits 同一套算法：這些區段算 1，其餘（CJK、emoji）算 2。
 _LIGHT_RANGES = ((0x0000, 0x10FF), (0x2000, 0x200D), (0x2010, 0x201F), (0x2032, 0x2037))
 
-# 專案規則：所有中文必須是繁體。用 OpenCC s2t 逐字偵測「簡體專用字」；
+# 專案規則：所有中文必須是繁體。用 OpenCC 逐字偵測「簡體專用字」：s2t 與 s2tw 都會改的字才算。
+# 只看 s2t 會把臺灣正體的「吃、秘、床、峰、唇、灶、痴、皂、粽」當簡體擋下（2026-12-26 文案的「吃」被擋）。
 # 繁簡共用的字（干、后、里…）排除掉以免誤判。沒裝 OpenCC 時退回一小組高頻簡體字。
 _SHARED_FORMS = set("干后里台系只松表向周余征准采斗云面几范复岩群")  # 岩：教育部標準字體即作「岩」，OpenCC 會誤判  # 復/复 例外：復、複 才是繁體，故下面把 复 移出
 _SHARED_FORMS.discard("复")
-_FALLBACK_SIMPLIFIED = set("这个为与说时们爱关国图网发开对动样点过还没吗见觉话让认头长门问间车东书风飞马鸟鱼鸡龙复制")
+# 臺灣照用、但 OpenCC 1.1.1 逐字轉換連 s2tw 都會改的字（秘→祕、唇→脣、皂→皁、占→佔、游→遊…）。
+# 各版本的 s2tw 行為不同，所以直接列出來，不靠轉換器判斷。
+_SHARED_FORMS |= set("秘唇皂占托伙划游仆")
+# 上面放行的單字在這些詞裡其實是簡體（旅遊、策劃、女僕、拜託…），整詞擋下。
+_SIMPLIFIED_WORDS = ("旅游", "游玩", "策划", "企划", "划分", "女仆", "仆人", "拜托", "委托",
+                     "郊游", "游客", "漫游")
+_FALLBACK_SIMPLIFIED = set("这个为与说时们爱关国图网发开对动样点过还没吗见觉话让认头长门问间车东书风飞马鸟鱼鸡龙复")
 try:
     from opencc import OpenCC
-    _S2T = OpenCC("s2t")
+    _S2T, _S2TW = OpenCC("s2t"), OpenCC("s2tw")
 except Exception:  # pragma: no cover - 依環境而定
-    _S2T = None
+    _S2T = _S2TW = None
 
 # 使用者規定：貼文 hashtag 必須包含實際用來生圖的模型（觀眾會搜模型名，也是誠實標示）。
 MODEL_TAGS = {
@@ -82,7 +90,9 @@ def twitter_weight(text: str) -> int:
 def find_simplified(text: str) -> list[str]:
     if _S2T is None:
         return sorted({c for c in text if c in _FALLBACK_SIMPLIFIED})
-    return sorted({c for c in text if "一" <= c <= "鿿" and c not in _SHARED_FORMS and _S2T.convert(c) != c})
+    in_words = {c for word in _SIMPLIFIED_WORDS if word in text for c in word if c in "游划仆托"}
+    return sorted(in_words | {c for c in text if "一" <= c <= "鿿" and c not in _SHARED_FORMS
+                              and _S2T.convert(c) != c and _S2TW.convert(c) != c})
 
 
 def latin_share(text: str) -> float:
@@ -464,6 +474,15 @@ def render_group_card(data: dict[str, Any], directory: Path, out_path: Path, *, 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_path)
     return out_path
+
+
+def check_group_card_fits(pk: dict[str, Any]) -> None:
+    """建包、改模板、改填空時就試畫一次圖解卡。等到 compose 才發現放不下，圖都生完了，
+    那一包只能放棄社團版（2026-12-23 噴嚏包）。用全部填空試畫，沒有圖的格子畫空框。"""
+    names = [f["name"] for f in pk["fills"]]
+    probe = {"pack": pk, "approved_variants": names, "approved": ["missing"] * len(names)}
+    with tempfile.TemporaryDirectory() as tmp:
+        render_group_card(probe, Path(tmp), Path(tmp) / "fit.png")
 
 
 def group_media(data: dict[str, Any]) -> list[str]:

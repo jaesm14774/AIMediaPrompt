@@ -1,6 +1,6 @@
 ---
 name: viral-score
-description: 評估 Post 成品的病毒傳播潛力，S 級（9.0+）才可進入上傳／發布流程
+description: 【舊流程，已由 daily-post 取代；使用者指名才用】評估 Post 成品的病毒傳播潛力，S 級（9.0+）才可進入上傳／發布流程
 version: "1.0.0"
 ---
 

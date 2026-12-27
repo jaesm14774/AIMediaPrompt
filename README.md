@@ -264,7 +264,7 @@ python scripts/inspiration_brief.py [--date YYYY-MM-DD] [--seeds 5] [--lookahead
 | 風格與版型輪替 | 風格與版型都收在 `data/inspiration/styles.json`，近 `7` 包不重複同風格 |
 | 模板與填空上限 | 圖片／影片模板各最多 `3` 版；單一變體圖片填空最多改 `2` 次；每變體（跨所有模板版本）最多 `2` 批、每批 `1` 張：第 1 張 AI 審一次，第 2 張起交給人；人在首幀關卡退回才多給 1 批 |
 
-### 2. AI 兩段盲審（rubric v13：每個變體最多審一次）
+### 2. AI 兩段盲審（rubric v14：每個變體最多審一次）
 
 - **第一段（無字盲讀）**：提供 480px 寬縮圖且隱藏標題、模板與原路徑，確認外國陌生人只看圖就能理解笑點或亮點。
 - **第二段（完整評分）**：四維各自達標（不看平均）且無硬傷才通過；退回時必須附可落地 `--fixes`（指向 `template` 或 `fill:<名稱>` 的逐字替換）。
@@ -317,7 +317,7 @@ AIMediaPrompt/
 | 文件 | 內容 |
 |------|------|
 | [.claude/skills/daily-post/SKILL.md](.claude/skills/daily-post/SKILL.md) | 每日模板包完整操作規範與排程規則 |
-| [.claude/skills/daily-post/rubric.md](.claude/skills/daily-post/rubric.md) | 審核標準與校準演進（最新 v13） |
+| [.claude/skills/daily-post/rubric.md](.claude/skills/daily-post/rubric.md) | 審核標準（v14 單一現行版） |
 | [.claude/skills/daily-post/style-bible.md](.claude/skills/daily-post/style-bible.md) | 風格配色、版型與視覺完成度指南 |
 | [.claude/skills/daily-post/prompt-craft.md](.claude/skills/daily-post/prompt-craft.md) | 無字笑點、特色卡與影片動作模板寫法 |
 | [.claude/skills/daily-post/reviewer-brief.md](.claude/skills/daily-post/reviewer-brief.md) | 派給 `quality-reviewer` 的兩段盲審簡報範本 |

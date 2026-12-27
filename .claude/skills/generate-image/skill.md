@@ -1,6 +1,6 @@
 ---
 name: generate-image
-description: 呼叫 Gemini API 生成圖片，或以 reference 圖生影片，存入 Local_Media/
+description: 【舊流程，已由 daily-post 取代；使用者指名才用】呼叫 Gemini API 生成圖片，或以 reference 圖生影片，存入 Local_Media/
 version: "1.0.0"
 ---
 

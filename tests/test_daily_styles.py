@@ -6,7 +6,7 @@
 2. 輪替是對的 —— 剛用過的不再建議、家族分散、同一天結果固定、季節配方只在當季、探索與穩定兼顧。
 3. 版型（layouts，整張圖怎麼排）是對的 —— 每個版型的 framing 取代任何「構圖可換」配方的 framing 都過特色卡檢查，
    鎖定構圖的配方不配版型，每天的候選固定、相鄰兩天不重複、每個版型都輪得到。
-   版型是範本、不是限制：試做過的指到成品圖（tried_in）、沒試做過的老實標待試、尚未驗證的改寫（framing_alt）
+   版型是範本、可自由調整：試做過的指到成品圖（tried_in）、沒試做過的老實標待試、尚未驗證的改寫（framing_alt）
    過同一道關卡，簡報把這些都印出來；程式不強制任何一個。
 另外守住公開 repo 的底線：配方與版型裡不出現 IP／藝術家名、不指向收集資料夾的檔案，中文一律繁體
 （下面兩個底線測試是整份 styles.json 一起掃，版型也包含在內）。
@@ -476,7 +476,7 @@ def test_layout_section_shows_what_the_recent_packs_did_and_todays_candidates_ve
         assert e["framing"] in text and e["zh"] in text and all(c in text for c in e["checks"])
         for d in e.get("tried_in", []):
             assert f"Daily/{d}/media/{e['id']}.png" in text  # 試做過的版型指到成品圖，先看再寫模板
-    assert "範本、不是限制" in text  # 使用者 2026-12-19：版型是很好的範本，不是完全限制
+    assert "範本、可自由調整" in text  # 使用者 2026-12-19：版型是很好的範本，不是完全限制
 
 
 def test_layout_section_is_honest_about_layouts_nobody_tried_and_flags_untested_rewrites():

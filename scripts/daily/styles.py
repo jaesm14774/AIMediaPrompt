@@ -9,7 +9,7 @@
 版型（layouts）是另一條軸：整張圖怎麼排。它不從舊貼文推回來（framing 每包都會依概念改寫，認不準），
 所以只做兩件簡單的事：印近幾包 framing 的原文給選題的人看，並每天沿清單等距取幾個當候選。
 framing 本身就是風格一部分的配方（locked_framing）不配版型。
-版型是範本、不是限制（使用者 2026-12-19）：試做過的有 tried_in（指到成品圖，先看再寫模板），沒試做過的老實標「待試」；
+版型是範本、可自由調整（使用者 2026-12-19）：試做過的有 tried_in（指到成品圖，先看再寫模板），沒試做過的老實標「待試」；
 framing_alt 是試做後想到、尚未驗證的改寫。程式不強制任何一個，只負責把這些印進簡報。
 """
 from __future__ import annotations
@@ -168,7 +168,7 @@ def render_section(posts: list[dict[str, Any]], today: date, library: dict[str, 
         L.append(f"   - 長相：{s['look']}")
         L.append(f"   - 適合：{s['suits']}　避開：{s['avoid']}")
         if s.get("checks"):
-            L.append("   - 驗收點（附給審核者寫 finish 的 notes，不是新門檻）：" + "；".join(s["checks"]))
+            L.append("   - 驗收點（附給審核者寫 finish 的 notes）：" + "；".join(s["checks"]))
         for field in SIGNATURE_FIELDS:
             L.append(f"   - {field}: {s[field]}")
         if s.get("palette_alts"):
@@ -252,7 +252,7 @@ def render_layout_section(posts: list[dict[str, Any]], today: date, library: dic
     picks = layout_picks(today, library)
     if not picks:
         return L + ["", "- 版型庫是空的（`data/inspiration/styles.json` 沒有 layouts）。", ""]
-    L += ["", f"**今日 {len(picks)} 個版型候選（沿清單等距取、每天往後移一格；這些是範本、不是限制，任選一個、依概念微調或自己設計都可以）：**", ""]
+    L += ["", f"**今日 {len(picks)} 個版型候選（沿清單等距取、每天往後移一格；這些是範本、可自由調整，任選一個、依概念微調或自己設計都可以）：**", ""]
     for i, s in enumerate(picks, 1):
         L.append(f"{i}. **{s['zh']}** `{s['id']}`")
         L.append(f"   - 看圖：{s['look']}")
@@ -261,11 +261,11 @@ def render_layout_section(posts: list[dict[str, Any]], today: date, library: dic
             L.append(f"   - 可試的改寫（試做後想到、尚未驗證；選它就先生 1 張看手感）: {s['framing_alt']}")
         L.append(f"   - 視線：{s['eye_path']}　重點色：{s['accent']}")
         L.append(f"   - 適合：{s['suits']}　避開：{s['avoid']}")
-        L.append("   - 驗收點（附給審核者寫 finish 的 notes，不是新門檻）：" + "；".join(s["checks"]))
+        L.append("   - 驗收點（附給審核者寫 finish 的 notes）：" + "；".join(s["checks"]))
         L.append(f"   - {layout_sample_line(s)}")
         L.append("")
-    L.append("> 只有「構圖可換」的風格才配版型，鎖定構圖的風格照自己的 framing。版型是範本、不是限制：挑哪個都行，"
+    L.append("> 只有「構圖可換」的風格才配版型，鎖定構圖的風格照自己的 framing。版型是範本、可自由調整：挑哪個都行，"
              "也可以微調 framing 或自己設計一個說得出視線怎麼走的排法，只要逐字寫進模板與特色卡。"
-             "四張共用同一個 framing（模板逐字寫死），相機位置相同本來就是公式的一部分；想要變化放在空格（主體、動作），不要靠換構圖。")
+             "四張共用同一個 framing（模板逐字寫死），相機位置相同本來就是公式的一部分；想要變化放在空格（主體、動作）。")
     L.append("")
     return L

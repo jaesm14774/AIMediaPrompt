@@ -1,6 +1,6 @@
 ---
 name: evaluate-prompt
-description: 對 Prompt Template 做 S 級衝擊力評估（9.0+ 硬門檻），未達標給出具體改進建議
+description: 【舊流程，已由 daily-post 取代；使用者指名才用】對 Prompt Template 做 S 級衝擊力評估（9.0+ 硬門檻），未達標給出具體改進建議
 version: "1.0.0"
 ---
 

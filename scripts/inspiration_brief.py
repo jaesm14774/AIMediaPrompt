@@ -220,7 +220,7 @@ def build(today: date, seeds: int, lookahead: int) -> str:
     L += [f"- {zh}（已用 {n} 次）" for n, zh in saturated if n]
     tics = repeated_tics(_daily_posts())
     if tics:
-        L += ["", "**最近一直重複的招式（今天的模板換別的俏皮法，不要照抄）：**"]
+        L += ["", "**最近一直重複的招式（今天的模板換一種俏皮法）：**"]
         L += [f"- {x}" for x in tics]
     rej = rejected_reasons()
     L += ["", "**Discord 審核被退回的原因（使用者原話，新的在下面；裡面稱讚的部分是要保留的）：**"]

@@ -23,16 +23,16 @@ Stage 3：生圖、兩段盲審與核准
   → 480px 縮圖無字盲讀（Stage A）→ quality-reviewer 完整評分（Stage B）
   → python scripts/daily_post.py review <post> --round rNN --sample K --scores '{...}' ...
     （每個變體 1 張、AI 只審這一次）
-  → 沒過：依 fixes 改 pack-fill / pack-version，多生 1 張（不再經 AI）→ pack-pick 選出，交給人在 Discord 決定
+  → 沒過：依 fixes 改 pack-fill / pack-version，多生 1 張（直接交給人看）→ pack-pick 選出，交給人在 Discord 決定
   → python scripts/daily_post.py approve <post> --pack
 
-Stage 3b（選配，取代 Stage 3）：影片包（pack-init --video、剛好 2 組填空、Flow 點數 ≥ 40、不做 AI 審核）
+Stage 3b（選配，取代 Stage 3）：影片包（pack-init --video、剛好 2 組填空、Flow 點數 ≥ 40、由使用者在 Discord 審）
   python scripts/daily_post.py pack-motion <post> --template-file motion.txt --fills-file video-fills.json
   python scripts/daily_post.py image <post> --variant <name> --aspect 9:16   # 每組 1 張首幀 → pack-pick
   python scripts/daily_post.py discord ensure
   python scripts/daily_post.py discord send --send <post> --stage frames     # 使用者接受首幀才解鎖影片
   python scripts/daily_post.py video <post> --variant <name>                 # 每組 1 支
-  → approve --pack → approve --video → compile（產出 media/final.mp4 ≤ 9.5MB）
+  → approve --pack → approve --video → compile --music <配樂檔>（產出 media/final.mp4 ≤ 9.5MB）
 
 Stage 4：組裝文案與 Prompt Card
   撰寫 copy.json → python scripts/daily_post.py compose <post>
@@ -52,8 +52,8 @@ Stage 5：Discord 人工審核與發布（唯一對外出口）
 | Stage 0 預檢 | 確認 ComfyUI、gflow、CDP bridge 可用 | 所需服務回應正常 |
 | Stage 1 選題 | 跑靈感簡報，挑點子機制、風格配方與構圖版型 | 選定未重複機制、風格與版型 |
 | Stage 2 建包 | 建立 `Daily/<日期-slug>/`，寫入模板、填空（圖片包 4 組／影片包 `--video` 剛好 2 組）與 6 欄特色卡 | `pack-init` 驗證通過 |
-| Stage 3 圖片 | 每個變體生 1 張；`quality-reviewer` 最多審一次，沒過最多多生 1 張，第 2 張起不再經 AI，用 `pack-pick` 交給人在 Discord 決定 | `pack-status` 顯示 `ready=true` 並完成 `approve --pack` |
-| Stage 3b 影片（選配） | 2 張首幀 → Discord 首幀驗證（接受／退回＋必填原因）→ 用同一個動作模板、只換填空生 2 支片 → 接片（影片包不做 AI 審核） | 首幀被接受後才花點數；`approve --video` 並產出已鎖定指紋的 `media/final.mp4`；終審退回同樣必填原因 |
+| Stage 3 圖片 | 每個變體生 1 張；`quality-reviewer` 審一次，沒過多生 1 張，用 `pack-pick` 交給人在 Discord 決定 | `pack-status` 顯示 `ready=true` 並完成 `approve --pack` |
+| Stage 3b 影片（選配） | 2 張首幀 → Discord 首幀驗證（接受／退回＋必填原因）→ 用同一個動作模板、只換填空生 2 支片 → 接片（由使用者在 Discord 審） | 首幀被接受後才花點數；`approve --video` 並產出已鎖定指紋的 `media/final.mp4`；終審退回同樣必填原因 |
 | Stage 4 組裝 | 寫 `copy.json`，產出個人 FB、X、社團文案與 Prompt Card | `compose` 與 `pack-verify` 全數通過 |
 | Stage 5 送審發布 | 啟動常駐 Discord 監聽並送審，由人工按鈕核准 | Discord 按 ✅ 後寫入 `post.json`、`Daily/ledger.jsonl` 與 MySQL 收據 |
 
@@ -74,26 +74,26 @@ Windows 執行前先設定 UTF-8：`$env:PYTHONUTF8="1"`（PowerShell）或 `exp
 | 影片包：建立／送首幀驗證 | `pack-init <post> ... --video` / `python scripts/daily_post.py discord send --send <post> --stage frames` |
 | 核准圖片包 / 檢視狀態 | `python scripts/daily_post.py approve <post> --pack` / `pack-status <post>` |
 | 登記影片動作模板 / 退回圖片包 | `python scripts/daily_post.py pack-motion <post> --template-file m.txt --fills-file vf.json` / `pack-motion <post> --drop` |
-| 生成影片 / 抽 6 格 / 核准 / 接片 | `video <post> --variant <name>` / `frames <post> --round rNN --out <dir>` / `approve <post> --video` / `compile <post>` |
+| 生成影片 / 抽 6 格 / 核准 / 接片 | `video <post> --variant <name>` / `frames <post> --round rNN --out <dir>` / `approve <post> --video` / `compile <post> --music <配樂檔>` |
 | 組裝文案與驗證一致性 | `python scripts/daily_post.py compose <post>` / `pack-verify <post>` |
 | 預覽文案指紋 / 橋接不送出預檢 | `python scripts/daily_post.py publish <post> --mode preview` / `--mode check` |
 | 啟動 Discord 監聽並送審 | `python scripts/daily_post.py discord ensure` / `discord send --send <post>` |
 | 送出到期排程社團貼文 | `python scripts/daily_post.py publish-due` |
 | 執行單元測試 | `pytest -q` |
 
-## 不可違反的硬規則
+## 固定做法
 
-1. **逐字一致**：所有發布圖片與影片必須由公開模板與公開填空機械產生，不可手寫覆蓋 prompt。
-2. **單一後端**：同一包的圖片必須維持同一個後端（`nano3` 或 `krea2-turbo`）；`gflow` 產出 0 張自動切 Krea 後，同包舊 `nano3` 圖須改用 `--backend krea` 重生。
-3. **停用退場模型**：禁止使用 `omni-flash`、`veo-fast`、`veo-quality`，生圖不得擅自換成 `nano2`、`nano21` 或 `nano-pro`。
-4. **Discord 為唯一發布關卡**：代理不得自行點擊通過或直接呼叫 `publish --mode submit`；送審後改動內容會使按鈕指紋失效。
-5. **不重發、不補發**：已有 `published` 或 `unconfirmed` 收據的平台一律拒絕重發；已發布貼文不補發社團。
-6. **繁體中文與原創性**：全中文強制繁體（OpenCC 檢查），社團禁止網址與英文先講，示範圖預設使用原創主體不放 IP。
+1. **逐字一致**：所有發布圖片與影片由公開模板與公開填空機械產生，prompt 逐字一致。
+2. **單一後端**：同一包的圖片用同一個後端（`nano3` 或 `krea2-turbo`）；`gflow` 產出 0 張自動切 Krea 後，同包舊 `nano3` 圖須改用 `--backend krea` 重生。
+3. **固定模型**：生圖用 `nano3` 或 `krea2-turbo`，影片用 `veo-lite`。
+4. **Discord 為唯一發布關卡**：代理的工作到送審為止，使用者按按鈕後才發布；送審後改動內容就重新送審。
+5. **每個平台發一次**：有 `published` 或 `unconfirmed` 收據就算完成；已發布貼文的社團維持當時那幾個。
+6. **繁體中文與原創性**：中文一律繁體（OpenCC 檢查），社團文案只放內容本身、用中文開頭，示範圖用原創主體。
 
 ## 相關規格文件
 
 - [daily-post/SKILL.md](daily-post/SKILL.md)：完整執行規則與排程說明
-- [daily-post/rubric.md](daily-post/rubric.md)：審核維度、硬傷定義與校準規則（最新 v13）
+- [daily-post/rubric.md](daily-post/rubric.md)：審核維度、分數上限與硬傷定義（v14 單一現行版）
 - [daily-post/style-bible.md](daily-post/style-bible.md)：風格配色、版型與完成度檢核
 - [daily-post/prompt-craft.md](daily-post/prompt-craft.md)：無字笑點、特色卡與影片動作模板寫作指南
 - [daily-post/reviewer-brief.md](daily-post/reviewer-brief.md)：`quality-reviewer` 兩段盲審簡報範本

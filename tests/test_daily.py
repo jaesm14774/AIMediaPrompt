@@ -1585,32 +1585,24 @@ def test_rotation_sends_each_pack_to_only_some_groups_and_never_backfills_the_re
     assert manifest.load(post)["group_rotation"] == before
 
 
-def test_rotation_prefers_groups_that_posted_least_recently(post, tmp_path, monkeypatch):
+def test_rotation_covers_every_group_each_two_packs_and_changes_partners(tmp_path, monkeypatch):
     _rotating(monkeypatch)
-    ledger = tmp_path / "ledger.jsonl"
-    monkeypatch.setattr(publish, "LEDGER", ledger)
-    now = datetime.now(timezone.utc)
-    keys = list(publish.GROUPS)
-    rows = [{"post": "x", "platform": keys[0], "status": "published", "at": (now - timedelta(days=1)).isoformat()},
-            {"post": "x", "platform": keys[1], "status": "published", "at": (now - timedelta(days=2)).isoformat()},
-            {"post": "x", "platform": keys[1], "status": "published", "at": (now - timedelta(days=3)).isoformat()}]
-    ledger.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
-    assert publish.select_groups(post, manifest.load(post)) == (keys[2], keys[3])
-    # 兩個沒發過的社團用掉之後，下一包輪到發得最少、最久沒發的
-    rows += [{"post": "y", "platform": k, "status": "published", "at": now.isoformat()} for k in keys[2:]]
-    ledger.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
-    assert publish.select_groups(post, manifest.load(post)) == (keys[0], keys[2])
-
-
-def test_a_pack_already_waiting_to_post_holds_its_groups_so_the_next_pack_picks_others(post, tmp_path, monkeypatch):
-    _rotating(monkeypatch)
-    monkeypatch.setattr(publish, "LEDGER", tmp_path / "ledger.jsonl")
-    keys = list(publish.GROUPS)
-    other = manifest.create("other", "另一包", date="2026-12-07", root=tmp_path)
-    data = manifest.load(other)
-    data["group_rotation"] = keys[:2]
-    manifest.save(other, data)
-    assert publish.select_groups(post, manifest.load(post)) == tuple(keys[2:])
+    a, b, c, d = list(publish.GROUPS)
+    picks = []
+    for day in range(7):
+        directory = manifest.create(f"p{day}", "包", date=f"2026-12-0{day + 1}", root=tmp_path)
+        data = manifest.load(directory)
+        chosen = publish.select_groups(directory, data)
+        picks.append(chosen)
+        data["group_rotation"] = list(chosen)
+        manifest.save(directory, data)
+        # 先備好、還沒挑社團的工作區不佔輪次
+        manifest.create(f"queued{day}", "佇列", date=f"2027-01-0{day + 1}", root=tmp_path)
+        # 被退回、放棄的包挑過社團也不佔輪次
+        for slug, mark in (("rejected", {"review": {"status": "rejected"}}), ("dropped", {"abandoned": {"reason": "x"}})):
+            dead = manifest.create(f"{slug}{day}", "沒發", date=f"2026-12-0{day + 1}", root=tmp_path)
+            manifest.save(dead, {**manifest.load(dead), "group_rotation": [a, b], **mark})
+    assert picks == [(a, b), (c, d), (a, c), (b, d), (a, d), (b, c), (a, b)]
 
 
 def test_group_hooks_only_have_to_cover_the_groups_in_todays_rotation():

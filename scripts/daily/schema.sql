@@ -188,3 +188,29 @@ CREATE TABLE IF NOT EXISTS runs (
   INDEX ix_runs_started_at (started_at),
   INDEX ix_runs_post (post_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='daily_post.py 每次執行，含失敗的生成';
+
+-- 模板庫：給其他專案（MediaOverload 的 media_prompt）讀的介面，只有使用者接受過的模板。改欄位要連同讀取端一起改。
+CREATE TABLE IF NOT EXISTS prompt_templates (
+  template_id VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL PRIMARY KEY COMMENT 'Daily/<貼文> 或 Prompt/<頁面>',
+  source VARCHAR(16) NOT NULL COMMENT 'pack 每日模板包、legacy 舊頁面',
+  title VARCHAR(512) NOT NULL DEFAULT '',
+  is_film TINYINT(1) NOT NULL DEFAULT 0 COMMENT '1 表示模板寫的是一段影片，不是一張圖',
+  template MEDIUMTEXT NOT NULL COMMENT '空格寫成 <名稱>，其餘是固定文字',
+  slots JSON NOT NULL COMMENT '[{name, hint}]，依出現順序',
+  examples JSON NOT NULL COMMENT '[{空格名稱: 填空}]，發過的填法',
+  motion_template MEDIUMTEXT NULL COMMENT '圖片動起來的模板，可能有自己的空格',
+  accepted_at DATETIME(6) NOT NULL COMMENT '使用者接受的時間，舊頁面是第一次匯入的時間',
+  updated_at DATETIME(6) NOT NULL,
+  INDEX ix_prompt_templates_source (source, accepted_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='使用者接受過的模板，一列一個';
+
+CREATE TABLE IF NOT EXISTS prompt_template_pictures (
+  template_id VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  file VARCHAR(191) NOT NULL COMMENT '原檔名',
+  fills JSON NOT NULL COMMENT '{空格名稱: 填空}，這張圖用的填法',
+  width INT NOT NULL,
+  height INT NOT NULL,
+  image MEDIUMBLOB NOT NULL COMMENT 'JPEG，長邊最多 1536',
+  PRIMARY KEY (template_id, file),
+  CONSTRAINT fk_template_pictures FOREIGN KEY (template_id) REFERENCES prompt_templates(template_id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='模板核准過的圖，存內容不存路徑';

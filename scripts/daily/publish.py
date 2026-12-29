@@ -16,6 +16,7 @@ DAILY_GROUP_STAGGER_HOURS > 0 時改成「個人頁先發、社團排程」：�
 from __future__ import annotations
 
 import hashlib
+import itertools
 import json
 import os
 import shutil
@@ -65,8 +66,6 @@ GROUP_SCHEDULE_GRACE_HOURS = 24  # 排程過期太久（電腦關機、排程器
 # 輪替（原創性）：每一包只進這麼多個社團，同一組素材一天不會在所有社團重複出現。0 = 舊行為（全部社團）。
 # 在 compose 階段就決定並存進 post.json（group_rotation）：核准指紋涵蓋的社團名單從此固定，沒被選到的社團這一包就是不發（不補發）。
 GROUPS_PER_PACK = int(os.getenv("DAILY_GROUPS_PER_PACK", "2"))
-ROTATION_LOOKBACK_DAYS = 7  # 算「最近發了幾次」的天數
-ROTATION_SIBLING_POSTS = 5  # 還沒發出的近期貼文已經佔住的社團也算進去，避免同一天兩包挑到同一批
 LEDGER = manifest.DAILY_ROOT / "ledger.jsonl"
 _SUBMIT_LOCK = threading.Lock()  # 只有一個 Discord 監聽程序會 submit，程序內的鎖就夠
 
@@ -86,11 +85,21 @@ def default_platforms(data: dict[str, Any]) -> tuple[str, ...]:
     return PLATFORMS + groups
 
 
+def _rotation_cycle(keys: tuple[str, ...], count: int) -> list[tuple[str, ...]]:
+    """所有組合的固定順序；剛好能分兩半時，互補的兩組排在一起（4 選 2：12/34、13/24、14/23）。"""
+    cycle: list[tuple[str, ...]] = []
+    for combo in itertools.combinations(keys, count):
+        for pick in (combo, tuple(k for k in keys if k not in combo)):
+            if len(pick) == count and pick not in cycle:
+                cycle.append(pick)
+    return cycle
+
+
 def select_groups(directory: Path, data: dict[str, Any], *, count: int | None = None) -> tuple[str, ...]:
     """這一包要進哪幾個社團（設定順序）。決定一次就存進 data["group_rotation"]，重新 compose 不會換人。
 
-    排序：最近 ROTATION_LOOKBACK_DAYS 天發得最少（含還沒發出、已被近期貼文佔住的）優先，
-    再來是最久沒發的，最後依設定檔順序；完全由 ledger 與其他貼文決定，沒有亂數，所以結果可重現。
+    照固定循環走：第幾組 = 其他貼文已經挑過幾次社團（被退回或放棄的包不算）。每兩包四個社團各一次，搭檔三種輪流；
+    沒有亂數，所以結果可重現。
     """
     count = GROUPS_PER_PACK if count is None else count
     keys = tuple(GROUPS)
@@ -99,27 +108,18 @@ def select_groups(directory: Path, data: dict[str, Any], *, count: int | None = 
     saved = [k for k in data.get("group_rotation") or [] if k in GROUPS]
     if len(saved) == count and len(set(saved)) == count:
         return tuple(k for k in keys if k in saved)
-    cutoff = datetime.now(timezone.utc) - timedelta(days=ROTATION_LOOKBACK_DAYS)
-    recent = {k: 0 for k in keys}
-    last: dict[str, datetime] = {}
-    for key, when in _ledger_group_rows():
-        last[key] = max(when, last.get(key, when))
-        if when >= cutoff:
-            recent[key] += 1
-    siblings = sorted((p for p in directory.parent.glob("*/post.json") if p.parent != directory), reverse=True)
-    for path in siblings[:ROTATION_SIBLING_POSTS]:
+    turns = 0
+    for path in directory.parent.glob("*/post.json"):
+        if path.parent == directory:
+            continue
         try:
             other = manifest.load(path.parent)
         except Exception:  # noqa: BLE001 — 壞掉的舊貼文不影響這次挑選
             continue
-        sent = {r.get("platform") for r in other.get("publish", [])}
-        for key in other.get("group_rotation") or []:
-            if key in recent and key not in sent:
-                recent[key] += 1  # 已排好但還沒發：先算它佔位
-    floor = datetime.min.replace(tzinfo=timezone.utc)
-    ranked = sorted(keys, key=lambda k: (recent[k], last.get(k, floor), keys.index(k)))
-    chosen = set(ranked[:count])
-    return tuple(k for k in keys if k in chosen)
+        dead = other.get("abandoned") or (other.get("review") or {}).get("status") == "rejected"
+        turns += bool(other.get("group_rotation")) and not dead
+    cycle = _rotation_cycle(keys, count)
+    return cycle[turns % len(cycle)]
 
 
 def _caption_path(directory: Path, platform: str) -> Path:

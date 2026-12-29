@@ -20,14 +20,15 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterator
 
-from . import manifest
+from . import manifest, templates
 
 # 放檔案而不是環境變數：脫離終端機的 Discord 監聽程式與排程都讀得到
 CONFIG = Path(os.getenv("DAILY_MYSQL_ENV") or manifest.PROJECT_ROOT / "config" / "credentials" / "mysql.env")
 SCHEMA_FILE = Path(__file__).with_name("schema.sql")
-SOURCE_VERSION = "1"  # 改了欄位對應就加 1：全部貼文的指紋會變，下次 sync 會重寫一遍
+SOURCE_VERSION = "2"  # 改了欄位對應就加 1：全部貼文的指紋會變，下次 sync 會重寫一遍
 TABLES = ("posts", "pack_templates", "pack_fills", "rounds", "samples", "discord_reviews", "captions",
-          "publications", "social_groups", "documents", "radar_entries", "runs")
+          "publications", "social_groups", "documents", "radar_entries", "runs",
+          "prompt_template_pictures", "prompt_templates")
 TEXT_SUFFIXES = {".md", ".txt", ".json", ".jsonl"}
 SCORE_COLUMNS = (*manifest.DIMENSIONS, *manifest.SOFT_TARGETS)
 QUIET_COMMANDS = {"status", "pack-status", "pack-verify", "frames", "db"}  # 只讀或自己管資料庫的指令不記 runs
@@ -273,6 +274,7 @@ def write_post(cur: Any, directory: Path) -> None:
     _insert(cur, "discord_reviews", [_review_row(post_id, stage, review) for stage, review in reviews], update=True)
     created = _utc(data.get("created"))
     _insert(cur, "publications", [_publication_row(post_id, r, created) for r in data.get("publish") or []], update=True)
+    templates.write_pack(cur, directory, data, _utc(templates.accepted_at(data)), _now())
 
 
 def record(directory: Path) -> None:
@@ -408,6 +410,12 @@ def sync() -> dict[str, Any]:
         _insert(cur, "social_groups", [{"platform": key, "group_id": g["id"], "name": g["name"], "short_name": g["short"]}
                                        for key, g in publish.GROUPS.items()], update=True)
     return result
+
+
+def import_legacy() -> dict[str, int]:
+    """把 Prompt/ 的舊頁面匯入模板庫。不放進 sync：沒經過 Discord 的頁面只在使用者要求時才收。"""
+    with transaction() as cur:
+        return {"legacy_templates": templates.write_legacy(cur, _now())}
 
 
 def sync_quietly() -> None:

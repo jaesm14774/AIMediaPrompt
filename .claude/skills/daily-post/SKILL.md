@@ -146,7 +146,7 @@ python scripts/daily_post.py discord send --send <post>      # 常駐程式 20 �
 - **退回且有原因就直接重做重送**：新工作區 `<原 slug>-v2`（同公式改寫或換公式，沿用原題材），走第 2–5 步。同一原貼文最多重做 2 次，第 3 次退回請使用者決定。
 - 收據寫入 `post.json`、`Daily/ledger.jsonl`、MySQL（`docs/database.md`）。
 - **社團**（範圍 3）：
-  - `compose` 產出社團版（`out/group.txt`），每包進輪到的 `DAILY_GROUPS_PER_PACK` 個（預設 2），清單在本機 `config/daily_groups.json`。
+  - `compose` 產出社團版（`out/group.txt`），每包進輪到的 `DAILY_GROUPS_PER_PACK` 個（預設 2；固定循環 12/34、13/24、14/23，每兩包四個各一次），清單在本機 `config/daily_groups.json`。
   - 社團沿用個人頁 FB 長文，可換開頭；圖片包最後一張換成公式圖解卡；X 用短文。有 `group_hooks` 時全文在 `out/fbgroup_<id>.txt`，審核附檔 `groups_review.txt`。
   - 社團是主要觀眾來源（2026-12-10 約九成瀏覽）。版規見 `Daily/groups.md`。新社團第一則送審前先 `publish <post> --mode check`。社團橋接在 mediaoverload，改了要重啟。
   - 選用延後發社團（預設關）：先把 `publish-due` 排進工作排程器（每 15 分鐘），再設 `DAILY_GROUP_STAGGER_HOURS=3`；超過 24 小時的排程自動放棄。

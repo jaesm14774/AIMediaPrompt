@@ -241,7 +241,7 @@ python scripts/daily_post.py publish-due
 | `publish <post> --mode preview\|check\|submit` | 預覽、橋接預檢或提交發布（`submit` 僅由 Discord 按鈕回呼執行） |
 | `publish-due` | 排程器專用，送出已到期且仍在 24 小時內的排程社團貼文 |
 | `discord ensure\|send\|serve` | 管理常駐 Discord 審核監聽程式與送審訊息 |
-| `db sync\|status\|restore` | MySQL 紀錄：補齊落差、看筆數、從資料庫寫回不見的檔案（見 [docs/database.md](docs/database.md)） |
+| `db sync\|status\|restore\|import-legacy` | MySQL 紀錄：補齊落差、看筆數、從資料庫寫回不見的檔案、把 `Prompt/` 舊頁面收進模板庫（見 [docs/database.md](docs/database.md)） |
 | `status <post>` | 印出預算消耗、各 round 狀態、模板包進度與發布紀錄 |
 
 ### `scripts/inspiration_brief.py`

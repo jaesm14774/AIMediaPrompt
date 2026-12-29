@@ -236,3 +236,139 @@ def test_runs_record_success_and_the_reason_for_failure(database):
     got = {r["command"]: (r["status"], r["exit_code"], r["error"]) for r in rows("SELECT * FROM runs")}
     assert got == {"image": ("success", 0, None), "video": ("failed", 2, "預算用盡"),
                    "compose": ("failed", 1, "RuntimeError: boom")}
+
+
+# ---------------------------------------------------------------- 模板庫（給 MediaOverload 讀的表）
+
+def template_pack(slug="mirror", status=None, **review):
+    """一個有圖的模板包；status 是使用者在 Discord 終審的結果，None 表示還沒送審。"""
+    from PIL import Image
+    post = new_post(slug)
+    (post / "media" / "r01_1.png").parent.mkdir(exist_ok=True)
+    Image.new("RGB", (900, 2000), "tan").save(post / "media" / "r01_1.png")
+    data = manifest.load(post)
+    data["pack"] = {"versions": [{"id": "v1", "template": "draft <critter>"},
+                                 {"id": "v2", "template": "A <critter> brushes with a <tool>; the mirror <critter> sulks."}],
+                    "fills": [{"name": "cat", "values": {"critter": "tabby cat", "tool": "red brush"}}],
+                    "motion": [{"id": "m1", "template": "The <critter> <twist>."}]}
+    data["rounds"] = [{"id": "r01", "kind": "image", "variant": "cat", "template_version": "v2", "prompt": "p",
+                       "samples": [{"file": "media/r01_1.png", "review": None}]}]
+    data["approved"] = ["media/r01_1.png"]
+    if status:
+        data["review"] = {"status": status, "message_id": 1, **review}
+    manifest.save(post, data)
+    return post
+
+
+def kept_templates():
+    return {row["template_id"] for row in rows("SELECT template_id FROM prompt_templates")}
+
+
+def test_an_accepted_pack_can_be_filled_from_the_database_alone(database):
+    post = template_pack(status="published", accepted_at="2026-12-25T03:03:03+00:00")
+    row = rows("SELECT * FROM prompt_templates")[0]
+    assert (row["template_id"], row["source"], str(row["accepted_at"])) == (f"Daily/{post.name}", "pack", "2026-12-25 03:03:03")
+    assert row["template"].startswith("A <critter> brushes")
+    assert json.loads(row["slots"]) == [{"name": "critter", "hint": "critter"}, {"name": "tool", "hint": "tool"}]
+    assert json.loads(row["examples"]) == [{"critter": "tabby cat", "tool": "red brush"}]
+    assert row["motion_template"] == "The <critter> <twist>."
+    picture = rows("SELECT * FROM prompt_template_pictures")[0]
+    assert max(picture["width"], picture["height"]) <= 1536 and picture["image"][:2] == b"\xff\xd8"
+    assert json.loads(picture["fills"])["critter"] == "tabby cat"
+
+
+@pytest.mark.parametrize("review,kept", [
+    ({}, False),
+    ({"status": "pending"}, False),
+    ({"status": "rejected", "accepted_at": "2026-12-17T10:35:22+00:00"}, False),
+    ({"status": "cancelled"}, False),
+    ({"status": "publishing", "accepted_at": "2026-12-17T10:35:22+00:00"}, True),
+    ({"status": "needs_attention", "accepted_at": "2026-12-17T10:35:22+00:00"}, True),
+    ({"status": "failed", "accepted_at": "2026-12-17T10:35:22+00:00"}, True),
+    ({"status": "published", "at": "2026-12-08T10:00:00+00:00"}, True)],
+    ids=["not-sent", "waiting", "taken-back", "cancelled", "publishing", "partly-published", "publish-failed", "old-receipt"])
+def test_only_what_the_user_accepted_is_kept(database, review, kept):
+    template_pack(**review)
+    assert bool(kept_templates()) is kept
+
+
+def test_accepting_only_the_first_frames_is_not_accepting_the_template(database):
+    post = template_pack()
+    data = manifest.load(post)
+    data["frames_review"] = {"status": "accepted", "accepted_at": "2026-12-29T01:00:00+00:00", "message_id": 5}
+    data["past_reviews"] = [{"stage": "frames", "status": "accepted", "accepted_at": "2026-12-29T01:00:00+00:00"}]
+    manifest.save(post, data)
+    assert kept_templates() == set()
+
+
+def test_sending_again_keeps_the_template_until_the_user_decides_otherwise(database):
+    post = template_pack(status="needs_attention", accepted_at="2026-12-25T02:28:19+00:00")
+    data = manifest.load(post)
+    data["past_reviews"] = [{"stage": "final", **data["review"]}]
+    data["review"] = {"status": "pending", "message_id": 2}
+    manifest.save(post, data)
+    assert kept_templates() == {f"Daily/{post.name}"}
+    data["review"] = {"status": "rejected", "message_id": 2, "reason": "膩了"}
+    manifest.save(post, data)
+    assert kept_templates() == set() and rows("SELECT file FROM prompt_template_pictures") == ()
+
+
+def test_an_acceptance_made_while_the_database_was_down_reaches_the_library_later(database, monkeypatch, tmp_path):
+    working = db.CONFIG
+    unreachable(monkeypatch, tmp_path)
+    post = template_pack(status="published", accepted_at="2026-12-25T03:03:03+00:00")
+    monkeypatch.setattr(db, "CONFIG", working)
+    assert kept_templates() == set()
+    db.sync()
+    assert kept_templates() == {f"Daily/{post.name}"}
+
+
+def test_editing_after_acceptance_stores_nothing_new_until_the_user_accepts_again(database):
+    post = template_pack(status="published", accepted_at="2026-12-25T03:03:03+00:00")
+    data = manifest.load(post)
+    data["pack"]["versions"].append({"id": "v3", "template": "An unseen <critter>."})
+    manifest.save(post, data)
+    data["past_reviews"] = [{"stage": "final", **data["review"]}]
+    data["review"] = {"status": "pending", "message_id": 2}
+    manifest.save(post, data)
+    assert rows("SELECT template FROM prompt_templates")[0]["template"].startswith("A <critter> brushes")
+    assert len(rows("SELECT file FROM prompt_template_pictures")) == 1
+    data["review"] = {"status": "published", "message_id": 2, "accepted_at": "2026-12-26T03:03:03+00:00"}
+    manifest.save(post, data)
+    assert rows("SELECT template FROM prompt_templates")[0]["template"] == "An unseen <critter>."
+
+
+@pytest.mark.parametrize("damage", [lambda png: b"half a picture", lambda png: png.replace(b"IDAT", b"I\0AT", 1), lambda png: png[:len(png) // 2]],
+                         ids=["not-a-picture", "broken-chunk", "cut-off"])
+def test_a_damaged_picture_does_not_lose_the_template_or_the_post(database, capsys, damage):
+    post = template_pack()
+    picture = post / "media" / "r01_1.png"
+    picture.write_bytes(damage(picture.read_bytes()))
+    data = manifest.load(post)
+    data["review"] = {"status": "published", "accepted_at": "2026-12-25T03:03:03+00:00", "message_id": 1}
+    manifest.save(post, data)
+    assert kept_templates() == {f"Daily/{post.name}"} and rows("SELECT status FROM posts")[0]["status"] == "published"
+    assert "讀不了" in capsys.readouterr().err
+
+
+def test_old_pages_are_imported_on_request_in_the_same_format(database):
+    folder = database / "Prompt"
+    for name, text in {
+        "Image/meeting.md": "### 開會\n\n說明。\n\n## Prompt Template\n\n**[IP：例 \"a [red] fox\"]** asleep on [桌子]. [IP：例 \"a [red] fox\"] snores.\n\n## Example\n\nx",
+        "Video/peek.md": "### 躲貓貓\n\nA film of [角色].\n\n## Notes\nx",
+        "Image/fixed.md": "### 固定\n\nA house.",
+        "Image/abandon/old.md": "### 舊\n\nA [thing].",
+    }.items():
+        (folder / name).parent.mkdir(parents=True, exist_ok=True)
+        (folder / name).write_text(text, encoding="utf-8")
+    db.sync()
+    assert kept_templates() == set()  # 自動同步不會替使用者接受
+    assert db.import_legacy() == {"legacy_templates": 2}
+    meeting = rows("SELECT * FROM prompt_templates WHERE template_id = 'Prompt/Image/meeting'")[0]
+    assert (meeting["title"], meeting["template"]) == ("開會", "<slot_1> asleep on <slot_2>. <slot_1> snores.")
+    assert json.loads(meeting["slots"])[0] == {"name": "slot_1", "hint": 'IP：例 "a [red] fox"'}
+    assert rows("SELECT is_film FROM prompt_templates WHERE template_id = 'Prompt/Video/peek'")[0]["is_film"] == 1
+    (folder / "Video/peek.md").unlink()
+    db.import_legacy()
+    again = rows("SELECT template_id, accepted_at FROM prompt_templates")
+    assert again == [{"template_id": "Prompt/Image/meeting", "accepted_at": meeting["accepted_at"]}]

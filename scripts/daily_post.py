@@ -168,8 +168,8 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("publish-due", help="排程器用：送出已到期的排程社團（只發 Discord 核准過的同一份內容）")
 
-    p = sub.add_parser("db", help="MySQL 紀錄：sync 補齊落差、status 看筆數與未同步的貼文、restore 從資料庫寫回不見的檔案")
-    p.add_argument("action", choices=["sync", "status", "restore"])
+    p = sub.add_parser("db", help="MySQL 紀錄：sync 補齊落差、status 看筆數與未同步的貼文、restore 從資料庫寫回不見的檔案、import-legacy 把 Prompt/ 舊頁面收進模板庫")
+    p.add_argument("action", choices=["sync", "status", "restore", "import-legacy"])
     p.add_argument("name", nargs="?", help="restore 用：貼文資料夾名稱，或文件路徑（例如 Radar/log.md）")
 
     p = sub.add_parser("todo")
@@ -185,7 +185,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "db":
             if args.action == "restore" and not args.name:
                 raise manifest.ManifestError("restore 需要貼文資料夾名稱或文件路徑")
-            result = {"sync": db.sync, "status": db.status, "restore": lambda: db.restore(args.name)}[args.action]()
+            result = {"sync": db.sync, "status": db.status, "restore": lambda: db.restore(args.name),
+                      "import-legacy": db.import_legacy}[args.action]()
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 1 if args.action == "sync" and result["errors"] else 0
         if args.cmd == "publish-due":

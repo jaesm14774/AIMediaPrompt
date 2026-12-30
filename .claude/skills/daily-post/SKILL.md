@@ -127,7 +127,7 @@ image <post> --variant <name> --backend gflow --model nano3   # 每個變體 1 �
 - `hook`、`x_text` 一行：emoji 為主，可加一句很短的英文真人反應；讓圖自己講笑點。填空 `label` 用 emoji。
 - **原創性**（Meta 降「重複、微改」內容的觸及）：
   - 中文或 emoji 開頭（個人頁 hook 以 emoji 起頭時可接短英文；社團開頭用中文）。
-  - `group_hooks`（選填）：每個社團各一行不同的開頭（key 用 `config/daily_groups.json` 的 short），不知道輪到誰就四個都寫。留空時社團用個人頁全文。
+  - `group_hooks`（選填）：每個社團各一行不同的開頭（key 用 `config/daily_groups.json` 的 short），四個都寫（不知道輪到誰，「全發」也會用到）。留空時社團用個人頁全文。
   - `my_take`（選填）：使用者自己的一句話，排在 hook 下面。
   - 和最近 5 則一字不差的句子會寫進審核訊息，換成新的。
   - `compose` 檢查範本空話、簡體字、社團文案網址、模型標籤位置。作者另外自己看：填空 `label` 是繁體、個人頁與 X 沒有連結、沒有互動誘餌、用中性動詞。
@@ -147,6 +147,7 @@ python scripts/daily_post.py discord send --send <post>      # 常駐程式 20 �
 - 收據寫入 `post.json`、`Daily/ledger.jsonl`、MySQL（`docs/database.md`）。
 - **社團**（範圍 3）：
   - `compose` 產出社團版（`out/group.txt`），每包進輪到的 `DAILY_GROUPS_PER_PACK` 個（預設 2；固定循環 12/34、13/24、14/23，每兩包四個各一次），清單在本機 `config/daily_groups.json`。
+  - **全發**（使用者 2026-12-30）：終審訊息多一顆「🌟 通過＋全部社團發」，給特別有創意的作品；沒輪到的社團版存在 `composed_extra`，只有按它才會送。任何平台已發出後就不再提供；有寫 `group_hooks` 時要四個社團都寫才提供。按鈕由使用者本人按。
   - 社團沿用個人頁 FB 長文，可換開頭；圖片包最後一張換成公式圖解卡；X 用短文。有 `group_hooks` 時全文在 `out/fbgroup_<id>.txt`，審核附檔 `groups_review.txt`。
   - 社團是主要觀眾來源（2026-12-10 約九成瀏覽）。版規見 `Daily/groups.md`。新社團第一則送審前先 `publish <post> --mode check`。社團橋接在 mediaoverload，改了要重啟。
   - 選用延後發社團（預設關）：先把 `publish-due` 排進工作排程器（每 15 分鐘），再設 `DAILY_GROUP_STAGGER_HOURS=3`；超過 24 小時的排程自動放棄。

@@ -164,7 +164,8 @@ def _read_source(directory: Path) -> tuple[str, dict[str, Any], dict[str, str | 
     data = json.loads(raw)
     digest = hashlib.sha256(f"{SOURCE_VERSION}\n{raw}".encode("utf-8"))
     captions: dict[str, str | None] = {}
-    for platform in data.get("composed") or {}:
+    from . import publish  # 延後匯入：publish → manifest → db
+    for platform in publish.composed_view(data):
         path = _caption_file(directory, platform)
         captions[platform] = path.read_text(encoding="utf-8") if path.is_file() else None
         digest.update(f"\n{platform}\n{captions[platform]}".encode("utf-8"))
@@ -264,10 +265,11 @@ def write_post(cur: Any, directory: Path) -> None:
         for r in rounds])
     _insert(cur, "samples", [_sample_row(post_id, r["id"], i, s)
                              for r in rounds for i, s in enumerate(r.get("samples") or [], 1)])
+    from . import publish
     _insert(cur, "captions", [
         {"post_id": post_id, "platform": platform, "caption": captions[platform],
          "media": _json(item.get("media") or []), "weight": item.get("weight")}
-        for platform, item in (data.get("composed") or {}).items()])
+        for platform, item in publish.composed_view(data).items()])
     # 以下是歷史：只新增或更新，不刪。post.json 重新送審會蓋掉上一次的 review，這裡會留著。
     reviews = [(r["stage"], r) for r in data.get("past_reviews") or []]
     reviews += [(stage, data[key]) for stage, key in (("final", "review"), ("frames", "frames_review")) if data.get(key)]

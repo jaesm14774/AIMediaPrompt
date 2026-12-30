@@ -97,7 +97,7 @@ cp config/daily_groups.example.json config/daily_groups.json
 | `BROWSER_CDP_BRIDGE_TOKEN` | 發文橋接 Bearer Token（選填） | 空 |
 | `MEDIAOVERLOAD_ROOT` | 橋接媒體暫存根目錄（寫入其 `output/ai_art_lab/`） | 同級 `mediaoverload` 目錄 |
 | `MEDIAOVERLOAD_ENV` | Discord 審核設定檔路徑（讀 `discord_review_bot_token`、`discord_review_channel_id`、`discord_review_allowed_user_ids`） | 同級 `mediaoverload/media_overload.env` |
-| `DAILY_GROUPS_PER_PACK` | 每包貼文輪替進幾個社團（0＝全部） | `2` |
+| `DAILY_GROUPS_PER_PACK` | 每包貼文輪替進幾個社團（0＝全部）；審核者在 Discord 按「🌟 通過＋全部社團發」可讓單一包進全部社團 | `2` |
 | `DAILY_GROUPS_FILE` | 自訂 FB 社團清單 JSON 路徑 | `config/daily_groups.json` |
 | `DAILY_GROUP_GAP_SECONDS` | 兩次社團發文之間的冷卻秒數 | `300` |
 | `DAILY_GROUP_STAGGER_HOURS` | 個人頁先發後，各社團錯開的小時數（`0` 表示不排程、當下依序發送） | `0` |

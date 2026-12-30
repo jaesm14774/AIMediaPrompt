@@ -76,7 +76,7 @@ def default_platforms(data: dict[str, Any]) -> tuple[str, ...]:
     不補發（使用者 2026-12-10）：只要已有任何平台發出（或待確認），就只留下當時送過的社團
     （有收據，失敗的仍可重試）；沒送過的社團一律不加，包含因每日上限延後的。
     """
-    composed = data.get("composed") or {}
+    composed = composed_view(data)
     groups = tuple(k for k in GROUPS if k in composed)
     if any(_prior_blocks(data, p) for p in ALL_PLATFORMS):
         tried = {receipt.get("platform") for receipt in data.get("publish", [])}
@@ -137,17 +137,48 @@ def _headers() -> dict[str, str]:
     return headers
 
 
-def plan(directory: Path, platforms: tuple[str, ...] | None = None) -> dict[str, Any]:
+def all_groups_offer(data: dict[str, Any]) -> bool:
+    """審核者能不能按「全發」：有輪替以外、已 compose 好的社團，且這一包還沒有任何平台發出（不補發）。"""
+    return bool(data.get("composed_extra")) and not any(_prior_blocks(data, p) for p in ALL_PLATFORMS)
+
+
+def composed_view(data: dict[str, Any]) -> dict[str, Any]:
+    """這一包實際要發的內容：按過「全發」（group_scope=all）才把 composed_extra 併進來；post.json 裡兩者分開存。"""
+    composed = data.get("composed") or {}
+    if data.get("group_scope") != "all":
+        return composed
+    return {**composed, **(data.get("composed_extra") or {})}
+
+
+def reset_group_scope(directory: Path) -> None:
+    """重新送審回到預設：上次核准什麼都沒發出去，它留下的全發範圍與社團排程一起作廢。"""
+    data = manifest.load(directory)
+    if drop_unsent_approval(data):
+        manifest.save(directory, data)
+
+
+def drop_unsent_approval(data: dict[str, Any]) -> bool:
+    """沒有任何平台發出時，移除 group_scope 與 group_schedule；有移除回傳 True。"""
+    if any(_prior_blocks(data, p) for p in ALL_PLATFORMS):
+        return False
+    dropped = [data.pop(key, None) for key in ("group_scope", "group_schedule")]
+    return any(dropped)
+
+
+def plan(directory: Path, platforms: tuple[str, ...] | None = None, *, all_groups: bool = False) -> dict[str, Any]:
     """組出每個平台要發的內容與指紋；媒體會先複製到 bridge 允許的 output/ 之下。"""
     data = manifest.load(directory)
     manifest.assert_publishable(data)
+    if all_groups:
+        data = {**data, "group_scope": "all"}
+    entries = composed_view(data)
     platforms = platforms or default_platforms(data)
     unknown = [p for p in platforms if p not in ALL_PLATFORMS]
     if unknown:
         raise manifest.ManifestError(f"未知的發布平台：{unknown}")
     composed = {p: _caption_path(directory, p) for p in platforms}
     for platform, path in composed.items():
-        if not path.is_file() or platform not in (data.get("composed") or {}):
+        if not path.is_file() or platform not in entries:
             raise manifest.ManifestError(
                 f"尚未 compose {platform}：請先執行 compose（社團版用 compose-groups）。")
     if data.get("pack"):  # 模板包：圖片、公開模板、公開填空必須逐字一致，才允許送審或發布
@@ -165,7 +196,7 @@ def plan(directory: Path, platforms: tuple[str, ...] | None = None) -> dict[str,
     for platform in platforms:
         caption = composed[platform].read_text(encoding="utf-8")
         staged: list[str] = []
-        for rel in data["composed"][platform]["media"]:
+        for rel in entries[platform]["media"]:
             src = directory / rel
             dest = stage / f"{platform}_{Path(rel).name}"
             shutil.copyfile(src, dest)

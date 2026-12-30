@@ -1756,3 +1756,138 @@ def test_claude_and_agents_rules_stay_identical():
     root = Path(__file__).resolve().parents[1]
     assert (root / "AGENTS.md").read_text(encoding="utf-8") == (root / "CLAUDE.md").read_text(encoding="utf-8"), \
         "改了 CLAUDE.md 就把同一份內容複製到 AGENTS.md（兩邊的代理要讀到同一套規則）"
+
+
+# ---- 「全發」按鈕：審核者讓好作品進全部社團（使用者 2026-12-30） ----
+
+def _all_ready(post, tmp_path, monkeypatch):
+    _rotating(monkeypatch)
+    monkeypatch.setattr(publish, "LEDGER", tmp_path / "ledger.jsonl")
+    _sent_pack(post, tmp_path, monkeypatch)
+    msg = dr.review_message(post)
+    dr.mark_sent(post, digest=msg["digest"], digest_all=msg["digest_all"], message_id=1, channel_id=2)
+    return msg
+
+
+def _click(post, action, digest, spy, user="111"):
+    if action == dr.ACCEPT_ALL:  # 全發按鈕帶的是那則訊息的 digest_all
+        digest = (manifest.load(post).get("review") or {}).get("digest_all") or digest
+    return dr.decide(post, action=action, user_id=user, allowed=ALLOWED, button_digest=digest, publisher=spy)
+
+
+def test_the_ordinary_accept_still_sends_only_the_rotated_groups(post, tmp_path, monkeypatch):
+    msg = _all_ready(post, tmp_path, monkeypatch)
+    assert msg["digest_all"] and msg["digest_all"] != msg["digest"] and "全部 4 個社團" in msg["content"]
+    spy = Spy()
+    _click(post, dr.ACCEPT, msg["digest"], spy)
+    assert spy.calls == [("submit", msg["digest"])]
+    assert len([p for p in publish.plan(post)["platforms"] if p in publish.GROUPS]) == 2
+
+
+def test_accept_all_publishes_every_group_with_the_recorded_digest_once(post, tmp_path, monkeypatch):
+    msg = _all_ready(post, tmp_path, monkeypatch)
+    rotation = manifest.load(post)["group_rotation"]
+    spy = Spy()
+    assert _click(post, dr.ACCEPT_ALL, msg["digest"], spy)["status"] == "published"
+    data = manifest.load(post)
+    assert spy.calls == [("submit", msg["digest_all"])] and data["review"]["digest"] == msg["digest_all"]
+    assert set(publish.plan(post)["platforms"]) == {"facebook_profile", "twitter", *publish.GROUPS}
+    assert publish.plan(post)["digest"] == msg["digest_all"] and data["group_rotation"] == rotation
+    assert _click(post, dr.ACCEPT_ALL, msg["digest"], spy)["ok"] is False and len(spy.calls) == 1
+
+
+def test_accept_all_is_blocked_for_strangers_changed_text_and_old_reviews(post, tmp_path, monkeypatch):
+    msg = _all_ready(post, tmp_path, monkeypatch)
+    spy = Spy()
+    assert _click(post, dr.ACCEPT_ALL, msg["digest"], spy, user="999")["status"] == "unauthorized"
+    extra = next(iter(manifest.load(post)["composed_extra"]))
+    path = compose.group_caption_path(post, extra)
+    original = path.read_text(encoding="utf-8")
+    path.write_text(original + "!", encoding="utf-8")
+    assert _click(post, dr.ACCEPT_ALL, msg["digest"], spy)["ok"] is False
+    dr.mark_sent(post, digest=publish.plan(post)["digest"], message_id=3, channel_id=2)  # 舊式待審：沒有 digest_all
+    assert _click(post, dr.ACCEPT_ALL, publish.plan(post)["digest"], spy)["status"] == "blocked"
+    assert spy.calls == [] and manifest.load(post)["review"]["status"] == "pending"
+
+
+def test_accept_all_is_not_offered_after_anything_went_out(post, tmp_path, monkeypatch):
+    _all_ready(post, tmp_path, monkeypatch)
+    data = manifest.load(post)
+    assert publish.all_groups_offer(data)
+    data["publish"] = [{"platform": "twitter", "status": "published"}]
+    assert not publish.all_groups_offer(data)
+
+
+def test_accept_all_keeps_the_digest_valid_for_scheduled_groups(post, tmp_path, monkeypatch):
+    _rotating(monkeypatch)
+    _, calls = _staggered(post, tmp_path, monkeypatch)
+    msg = dr.review_message(post)
+    dr.mark_sent(post, digest=msg["digest"], digest_all=msg["digest_all"], message_id=1, channel_id=2)
+    dr.decide(post, action=dr.ACCEPT_ALL, user_id="1", allowed={"1"}, button_digest=msg["digest_all"])
+    dues = [datetime.fromisoformat(i["due"]) for i in manifest.load(post)["group_schedule"]]
+    assert len(dues) == 4
+    got = publish.run_due(post, now=dues[-1] + timedelta(minutes=1), sleep=lambda s: None)
+    assert [r["platform"] for r in got] == list(publish.GROUPS)
+
+
+def test_an_old_messages_all_button_cannot_send_group_text_it_never_showed(post, tmp_path, monkeypatch):
+    old = _all_ready(post, tmp_path, monkeypatch)
+    extra = next(iter(manifest.load(post)["composed_extra"]))
+    own = post / "out" / f"{extra}.txt"  # 這個社團自己的版本，不動到輪到的社團
+    own.write_text(compose.group_caption_path(post, extra).read_text(encoding="utf-8") + "!", encoding="utf-8")
+    new = dr.review_message(post)
+    dr.mark_sent(post, digest=new["digest"], digest_all=new["digest_all"], message_id=3, channel_id=2)
+    assert new["digest"] == old["digest"] and new["digest_all"] != old["digest_all"]
+    spy = Spy()
+    r = dr.decide(post, action=dr.ACCEPT_ALL, user_id="111", allowed=ALLOWED,
+                  button_digest=old["digest_all"], publisher=spy)
+    assert r["status"] == "stale" and spy.calls == []
+
+
+def test_after_a_failed_accept_all_the_ordinary_accept_is_back_to_the_rotated_groups(post, tmp_path, monkeypatch):
+    msg = _all_ready(post, tmp_path, monkeypatch)
+
+    def broken(directory, **kwargs):
+        raise RuntimeError("bridge down")
+
+    assert _click(post, dr.ACCEPT_ALL, msg["digest"], broken)["status"] == "failed"
+    again = dr.review_message(post)
+    assert again["digest"] == msg["digest"] and again["digest_all"] == msg["digest_all"]
+    assert len([p for p in publish.plan(post)["platforms"] if p in publish.GROUPS]) == 2
+
+
+@pytest.mark.parametrize("case", ["missing", "complete"])
+def test_all_groups_is_only_offered_when_every_group_has_its_own_opening(post, tmp_path, monkeypatch, case):
+    _rotating(monkeypatch)
+    monkeypatch.setattr(publish, "LEDGER", tmp_path / "ledger.jsonl")
+    _sent_pack(post, tmp_path, monkeypatch)
+    chosen = manifest.load(post)["group_rotation"]
+    shorts = [publish.GROUPS[k]["short"] for k in publish.GROUPS]
+    extra = [publish.GROUPS[k]["short"] for k in publish.GROUPS if k not in chosen]
+    hooks = _hooks_for(*shorts)
+    if case == "missing":
+        del hooks[extra[0]]
+    (post / "copy.json").write_text(json.dumps({**_pack_copy(), "group_hooks": hooks}, ensure_ascii=False),
+                                    encoding="utf-8")
+    compose.compose(post)
+    data = manifest.load(post)
+    assert [k for k in data["composed"] if k.startswith("fbgroup_")] == chosen
+    assert publish.all_groups_offer(data) is (case == "complete")
+
+
+def test_an_approval_that_sent_nothing_leaves_no_schedule_or_all_scope_behind(post, tmp_path, monkeypatch):
+    msg = _all_ready(post, tmp_path, monkeypatch)
+    data = manifest.load(post)
+    data.update(group_scope="all", group_schedule=[{"platform": next(iter(publish.GROUPS)), "due": "x"}])
+    manifest.save(post, data)
+    assert dr.review_message(post)["digest"] == msg["digest"]
+    assert not {"group_scope", "group_schedule"} & set(manifest.load(post))
+
+
+def test_group_text_is_frozen_once_an_all_groups_approval_has_sent_something(post, tmp_path, monkeypatch):
+    _all_ready(post, tmp_path, monkeypatch)
+    data = manifest.load(post)
+    data.update(group_scope="all", publish=[{"platform": "twitter", "status": "published"}])
+    manifest.save(post, data)
+    with pytest.raises(manifest.ManifestError, match="定案"):
+        compose.compose_groups(post)

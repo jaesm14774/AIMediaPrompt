@@ -573,7 +573,7 @@ def drop_motion(data: dict[str, Any]) -> None:
     pk["motion_dropped"] = pk.pop("motion")
     for fill in pk["fills"]:
         fill.pop("motion_values", None)
-    for key in ("approved_clips", "video", "composed"):  # 舊的影片版文案作廢，要重新 compose
+    for key in ("approved_clips", "video", "composed", "composed_extra"):  # 舊的影片版文案作廢，要重新 compose
         data.pop(key, None)
 
 

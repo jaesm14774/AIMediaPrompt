@@ -514,7 +514,8 @@ def _clear_group_files(directory: Path) -> None:
 
 
 def _apply_groups(directory: Path, data: dict[str, Any]) -> str:
-    """只產生這一包輪到的社團（publish.select_groups，結果存在 data["group_rotation"]）；沒輪到的社團這一包不發。"""
+    """輪到的社團（publish.select_groups，存在 data["group_rotation"]）放進 composed；其餘社團放進 composed_extra，
+    只有審核者在 Discord 按「全發」才會併進去發（使用者 2026-12-30）。"""
     from . import publish
     profile = directory / "out" / "facebook.txt"
     if not profile.is_file() or "facebook_profile" not in (data.get("composed") or {}):
@@ -525,7 +526,15 @@ def _apply_groups(directory: Path, data: dict[str, Any]) -> str:
     data["group_rotation"] = list(chosen)  # 先記下：圖解卡畫失敗時下次 compose 也不會換社團
     base = profile.read_text(encoding="utf-8")
     openings = group_openings(data.get("copy") or {})
+    extra = [key for key in publish.GROUPS if key not in chosen]
     texts = {key: render_group(base, openings.get(key)) for key in chosen}
+    if openings and not all(openings.get(key) for key in publish.GROUPS):
+        extra = []  # 有各社團開頭時，全發要四個都寫（重複的開頭 validate_copy 已擋）；缺的社團不能拿個人頁原文去貼
+    try:  # 全發用的其他社團版有問題，只是少了「全發」按鈕，不能連累輪到的社團
+        texts |= {key: render_group(base, openings.get(key)) for key in extra}
+    except manifest.ManifestError:
+        extra = []
+    texts = {key: texts[key] for key in publish.GROUPS if key in texts}
     pk = data.get("pack")
     data.pop("group_card", None)
     if pk and not pk.get("motion"):  # 圖片包：社團多一張「公式怎麼套」的圖解卡，取代重複的 Prompt 卡
@@ -539,17 +548,22 @@ def _apply_groups(directory: Path, data: dict[str, Any]) -> str:
     _clear_group_files(directory)
     for key in [k for k in data["composed"] if k.startswith("fbgroup_")]:
         del data["composed"][key]  # 上一次挑到、這次沒輪到的社團不能留著
+    data.pop("composed_extra", None)
+    data.pop("group_scope", None)
     if openings:  # 各社團自己的開頭：每個社團一個檔；審核用一個合併檔（Discord 附件上限 10 個）
         review = []
         for key, text in texts.items():
             (directory / "out" / f"{key}.txt").write_text(text, encoding="utf-8")
-            review += [f"===== {publish.GROUPS[key]['short']} =====", text]
+            only_all = "（只有按「全發」才會發）" if key in extra else ""
+            review += [f"===== {publish.GROUPS[key]['short']}{only_all} =====", text]
         (directory / "out" / "groups_review.txt").write_text(NL.join(review), encoding="utf-8")
     else:
         (directory / "out" / "group.txt").write_text(next(iter(texts.values())), encoding="utf-8")
     for key in chosen:
         data["composed"][key] = {"media": group_media(data), "weight": None}
-    return NL.join(texts.values()) if openings else next(iter(texts.values()))
+    if extra:
+        data["composed_extra"] = {key: {"media": group_media(data), "weight": None} for key in extra}
+    return NL.join(texts[key] for key in chosen) if openings else texts[chosen[0]]
 
 
 def compose_groups(directory: Path) -> dict[str, Any]:
@@ -562,6 +576,8 @@ def compose_groups(directory: Path) -> dict[str, Any]:
         raise manifest.ManifestError("社團已有發布（或待確認）收據：不能再改社團文案。")
     if any(not item.get("done") for item in data.get("group_schedule", [])):
         raise manifest.ManifestError("社團已在排程中（核准時定案）：不能再改社團文案，否則指紋不符、排程會被擋住。")
+    if data.get("group_scope") and any(r.get("status") in {"published", "unconfirmed"} for r in data.get("publish", [])):
+        raise manifest.ManifestError("這一包核准了全發且已有發布收據：社團版定案，重新送審只會重試沒發出的社團。")
     copy_path = directory / "copy.json"
     if copy_path.is_file():  # 只吃 copy.json 裡社團用的欄位（group_hooks）；個人頁與 X 不動
         import json
@@ -623,6 +639,7 @@ def compose(directory: Path) -> dict[str, Any]:
     data["composed"] = {k: {"media": v["media"], "weight": twitter_weight(v["caption"]) if k == "twitter" else None}
                         for k, v in out.items()}
     data["copy"] = copy
+    publish.drop_unsent_approval(data)  # 內容換了，舊核准排的社團一併作廢
     repeats = repeated_lines(copy, directory)
     if repeats:  # 只提醒：跟最近貼文一字不差的句子，審核時看得到
         data["repeat_warning"] = f"這幾句跟最近的貼文一模一樣，建議換成自己的話：{'／'.join(repeats)}"
@@ -637,6 +654,7 @@ def compose(directory: Path) -> dict[str, Any]:
         for key in list(data.get("composed", {})):
             if key.startswith("fbgroup_"):
                 del data["composed"][key]
+        data.pop("composed_extra", None)
         _clear_group_files(directory)
         data["group_warning"] = warning  # 排程跑時沒人看 CLI 輸出：審核訊息會讀這個欄位
     manifest.save(directory, data)

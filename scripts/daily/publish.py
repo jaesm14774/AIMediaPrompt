@@ -1,10 +1,11 @@
-"""發布：透過 mediaoverload 已在跑的 Chrome CDP bridge，發到個人 FB 與 X。
+"""發布：透過 mediaoverload 已在跑的 Chrome CDP bridge，發到 FB 社團與 X（版規要求時才發個人 FB）。
 
+個人頁（使用者 2027-01-01）：只有這一包要進的社團裡，有 requires_profile 的社團時才發；其餘只發社團與 X。
 社團（GROUPS）：每個社團是獨立的平台鍵（fbgroup_<id>，檔名安全、收據互不影響），文案與圖序跟個人專頁相同（模板放內文），
 copy.json 有 group_hooks 時各社團換成自己的開頭（out/<平台鍵>.txt）。
 每一包只進 GROUPS_PER_PACK 個社團（輪替，compose 時決定）；圖片包的社團版最後一張是公式圖解卡，不是個人頁的 Prompt 卡。
 提交時社團之間與個人頁之後都會間隔 GROUP_GAP_SECONDS，避免被當成洗版。
-DAILY_GROUP_STAGGER_HOURS > 0 時改成「個人頁先發、社團排程」：按 ✅ 當下只發個人頁與 X，社團記成 scheduled，
+DAILY_GROUP_STAGGER_HOURS > 0 時改成「社團排程」：按 ✅ 當下只發 X（與需要發的個人頁），社團記成 scheduled，
 每個社團比前一個晚 N 小時；到期由 `publish-due`（排程器每 15 分鐘跑一次）送出。這是同一次核准的一部分，不是補發。
 
 三道防線（對外發文不可逆，所以刻意囉嗦）：
@@ -36,26 +37,31 @@ MEDIAOVERLOAD_ROOT = Path(os.getenv("MEDIAOVERLOAD_ROOT", r"C:\Users\jaesm14774\
 PLATFORMS = ("facebook_profile", "twitter")
 # 允許發文的社團（帳號必須已是成員）。清單放在不進 git 的 config/daily_groups.json（範例：daily_groups.example.json），
 # 也可用環境變數 DAILY_GROUPS_FILE 指定路徑。檔案不存在就等於沒有社團，只發個人頁與 X。
+# 版規要求也要發在個人頁的社團，在那一列加 "requires_profile": true。
 GROUPS_FILE = Path(os.getenv("DAILY_GROUPS_FILE") or Path(__file__).resolve().parents[2] / "config" / "daily_groups.json")
 
 
-def load_groups(path: Path | None = None) -> dict[str, dict[str, str]]:
+def load_groups(path: Path | None = None) -> dict[str, dict[str, Any]]:
     """讀本機社團清單。key 即平台鍵 fbgroup_<id>；id 只能是數字，橋接程式也會再驗一次。"""
     path = path or GROUPS_FILE
     if not path.is_file():
         return {}
     rows = json.loads(path.read_text(encoding="utf-8")).get("groups", [])
-    groups: dict[str, dict[str, str]] = {}
+    groups: dict[str, dict[str, Any]] = {}
     for row in rows:
         gid = str(row.get("id", "")).strip()
         if not gid.isdigit():
             raise ValueError(f"{path}: 社團 id 必須是數字：{gid!r}")
+        requires_profile = row.get("requires_profile", False)
+        if not isinstance(requires_profile, bool):  # "false" 這種字串會被當成真
+            raise ValueError(f"{path}: 社團 {gid} 的 requires_profile 只能是 true 或 false")
         short = str(row.get("short") or row.get("name") or gid)
-        groups[f"fbgroup_{gid}"] = {"id": gid, "name": str(row.get("name") or short), "short": short}
+        groups[f"fbgroup_{gid}"] = {"id": gid, "name": str(row.get("name") or short), "short": short,
+                                   "requires_profile": requires_profile}
     return groups
 
 
-GROUPS: dict[str, dict[str, str]] = load_groups()
+GROUPS: dict[str, dict[str, Any]] = load_groups()
 ALL_PLATFORMS = PLATFORMS + tuple(GROUPS)
 # 社團只發這幾個（使用者 2026-12-10：再多會被降觸及）。社團禁止洗版；兩個社團之間至少隔這麼久才送下一個。
 GROUP_GAP_SECONDS = int(os.getenv("DAILY_GROUP_GAP_SECONDS", "300"))
@@ -71,18 +77,23 @@ _SUBMIT_LOCK = threading.Lock()  # 只有一個 Discord 監聽程序會 submit�
 
 
 def default_platforms(data: dict[str, Any]) -> tuple[str, ...]:
-    """個人頁 + X 一律；社團只在這則貼文 compose 過社團版時才算（舊貼文不會被悄悄加社團）。
+    """X 一律；社團只在這則貼文 compose 過社團版時才算（舊貼文不會被悄悄加社團）。
+
+    個人頁只在這次要進的社團有人要求（requires_profile）時才加；沒設定任何社團時照舊發個人頁。
+    已經送過個人頁的貼文保留它，核准當下的指紋與失敗重試才對得上。
 
     不補發（使用者 2026-12-10）：只要已有任何平台發出（或待確認），就只留下當時送過的社團
     （有收據，失敗的仍可重試）；沒送過的社團一律不加，包含因每日上限延後的。
     """
     composed = composed_view(data)
     groups = tuple(k for k in GROUPS if k in composed)
+    tried: set[str] = set()
     if any(_prior_blocks(data, p) for p in ALL_PLATFORMS):
         tried = {receipt.get("platform") for receipt in data.get("publish", [])}
         tried |= {item.get("platform") for item in data.get("group_schedule", [])}  # 核准當下排進去的也算送過
         groups = tuple(k for k in groups if k in tried)
-    return PLATFORMS + groups
+    profile = not GROUPS or "facebook_profile" in tried or any(GROUPS[k].get("requires_profile") for k in groups)
+    return tuple(p for p in PLATFORMS if profile or p != "facebook_profile") + groups
 
 
 def _rotation_cycle(keys: tuple[str, ...], count: int) -> list[tuple[str, ...]]:
@@ -187,8 +198,9 @@ def plan(directory: Path, platforms: tuple[str, ...] | None = None, *, all_group
             final = directory / data["video"]["file"]
             if not final.is_file() or video.sha256_of(final) != data["video"]["sha256"]:
                 raise manifest.ManifestError("final.mp4 不存在或內容和 compile 當時不同：請重新 compile。")
-        facebook = composed.get("facebook_profile")
-        pack.verify(data, facebook.read_text(encoding="utf-8") if facebook else None)
+        captions = {path.read_text(encoding="utf-8") for p, path in composed.items() if p != "twitter"}
+        for text in captions or {None}:  # 個人頁不發時，社團全文也要逐字含模板與填空
+            pack.verify(data, text)
     stage = MEDIAOVERLOAD_ROOT / "output" / "ai_art_lab" / directory.name
     stage.mkdir(parents=True, exist_ok=True)
     result: dict[str, Any] = {}
@@ -313,7 +325,7 @@ def _run(directory: Path, *, mode: str, confirm: str, platforms: tuple[str, ...]
         # 對外發布只走 Discord：按鈕回呼會先把狀態搶占成 publishing，且指紋必須是送審當下那一份。
         raise manifest.ManifestError("這則貼文沒有對應這份內容的 Discord 核准（review 不是 publishing）：不會發出。")
     receipts = []
-    if GROUP_STAGGER_HOURS > 0:  # 個人頁先發：社團只記排程，按 ✅ 這一刻不發（排程失敗過的社團這次直接重試）
+    if GROUP_STAGGER_HOURS > 0:  # 社團只記排程，按 ✅ 這一刻不發（排程失敗過的社團這次直接重試）
         pending = {i["platform"] for i in data.get("group_schedule", []) if not i.get("done")}
         listed = {i["platform"] for i in data.get("group_schedule", [])}
         new = [p for p in platforms if p in GROUPS and p not in listed and not _prior_blocks(data, p)]
@@ -361,7 +373,7 @@ def _schedule_groups(directory: Path, data: dict[str, Any], digest: str, groups:
     data["group_schedule"] = data.get("group_schedule", []) + schedule
     manifest.save(directory, data)
     return [{"platform": item["platform"], "status": "scheduled", "verified": False, "due": item["due"],
-             "reason": f"個人頁先發；{item['due']} 後由 publish-due 送出"} for item in schedule]
+             "reason": f"{item['due']} 後由 publish-due 送出"} for item in schedule]
 
 
 def run_due(directory: Path, *, now: datetime | None = None, sleep=time.sleep) -> list[dict[str, Any]]:
@@ -375,7 +387,7 @@ def run_due(directory: Path, *, now: datetime | None = None, sleep=time.sleep) -
         digest = review.get("digest")
         if review.get("status") not in {"published", "needs_attention", "publishing"} or not digest:
             raise manifest.ManifestError("排程社團沒有 Discord 核准紀錄：不會發出。")
-        built = plan(directory)  # 和按 ✅ 時同一組平台（個人頁、X、核准當下排進去的社團），指紋必須一樣
+        built = plan(directory)  # 和按 ✅ 時同一組平台（X、需要時的個人頁、核准當下排進去的社團），指紋必須一樣
         if built["digest"] != digest:
             raise manifest.ManifestError(f"內容在核准後被改過（{digest} → {built['digest']}）：排程社團不會發出。")
         now = now or datetime.now(timezone.utc)

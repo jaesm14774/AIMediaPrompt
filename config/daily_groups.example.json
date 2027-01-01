@@ -1,10 +1,11 @@
 {
-  "_comment": "複製成 daily_groups.json 後填入自己的社團（id 只能是數字）。daily_groups.json 已被 .gitignore 忽略，不會上傳。",
+  "_comment": "複製成 daily_groups.json 後填入自己的社團（id 只能是數字）。daily_groups.json 已被 .gitignore 忽略，不會上傳。版規要求貼文也要發在個人頁的社團加 \"requires_profile\": true；其餘社團不寫就是只發社團。",
   "groups": [
     {
       "id": "1000000000000001",
       "name": "Example Group A",
-      "short": "Group A"
+      "short": "Group A",
+      "requires_profile": true
     },
     {
       "id": "1000000000000002",

@@ -37,7 +37,7 @@ flowchart TD
     G -- 否 --> I["5. 組裝文案與 Prompt Card<br/>compose"]
     H --> I
     I --> J["6. 送進 Discord 人工審核<br/>discord ensure / discord send"]
-    J -- 人工按通過並發布 --> K["自動執行 publish --mode submit<br/>個人 FB / X / FB 社團"]
+    J -- 人工按通過並發布 --> K["自動執行 publish --mode submit<br/>FB 社團 / X（版規要求時加個人 FB）"]
     J -- 人工按退回並填原因 --> L["寫入 post.json 供下版修正"]
 ```
 
@@ -85,6 +85,8 @@ cp config/daily_groups.example.json config/daily_groups.json
 
 若 `config/daily_groups.json` 不存在，流程會略過社團，只發布到個人 Facebook 與 X。
 
+有設定社團時，貼文預設只發社團與 X。版規要求也要發在個人頁的社團，在那一列加 `"requires_profile": true`，輪到它的那一包才會同時發個人 Facebook。
+
 常用環境變數如下（未設定時使用預設值）：
 
 | 環境變數 | 說明 | 預設值 |
@@ -100,7 +102,7 @@ cp config/daily_groups.example.json config/daily_groups.json
 | `DAILY_GROUPS_PER_PACK` | 每包貼文輪替進幾個社團（0＝全部）；審核者在 Discord 按「🌟 通過＋全部社團發」可讓單一包進全部社團 | `2` |
 | `DAILY_GROUPS_FILE` | 自訂 FB 社團清單 JSON 路徑 | `config/daily_groups.json` |
 | `DAILY_GROUP_GAP_SECONDS` | 兩次社團發文之間的冷卻秒數 | `300` |
-| `DAILY_GROUP_STAGGER_HOURS` | 個人頁先發後，各社團錯開的小時數（`0` 表示不排程、當下依序發送） | `0` |
+| `DAILY_GROUP_STAGGER_HOURS` | X（與需要發的個人頁）先發後，各社團錯開的小時數（`0` 表示不排程、當下依序發送） | `0` |
 
 MySQL 紀錄（選用）：執行一次 `powershell -ExecutionPolicy Bypass -File ops\setup_db.ps1`，會建立資料庫並產生 `config/credentials/mysql.env`；沒有這個檔案時流程照常，只寫檔案。`DAILY_MYSQL_ENV` 可以指定別的設定檔。詳見 [docs/database.md](docs/database.md)。
 
@@ -210,7 +212,7 @@ python scripts/daily_post.py discord send --send <post>
 
 當允許名單內的使用者在 Discord 按下 **✅ 通過並發布**，常駐監聽程式會自動重新驗算內容指紋並執行發布，再將收據寫入 `post.json`、`Daily/ledger.jsonl` 與 MySQL。
 
-若啟用了 `DAILY_GROUP_STAGGER_HOURS > 0`（個人頁先發、社團隔數小時再發），需在系統排程器每 15 分鐘執行一次：
+若啟用了 `DAILY_GROUP_STAGGER_HOURS > 0`（社團隔數小時再發），需在系統排程器每 15 分鐘執行一次：
 
 ```bash
 python scripts/daily_post.py publish-due

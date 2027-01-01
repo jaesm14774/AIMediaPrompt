@@ -598,13 +598,13 @@ def test_each_group_has_its_own_filename_safe_key_and_is_part_of_the_digest(post
     assert publish.plan(post)["digest"] != before
 
 
-def test_a_post_composed_before_groups_existed_still_publishes_to_profile_and_x_only(post, tmp_path, monkeypatch):
+def test_a_post_composed_before_groups_existed_goes_to_x_only_until_groups_are_added(post, tmp_path, monkeypatch):
     _sent_pack(post, tmp_path, monkeypatch)
     data = manifest.load(post)
     for key in publish.GROUPS:
         del data["composed"][key]
     manifest.save(post, data)
-    assert set(publish.plan(post)["platforms"]) == {"facebook_profile", "twitter"}
+    assert set(publish.plan(post)["platforms"]) == {"twitter"}
     with pytest.raises(manifest.ManifestError, match="compose"):
         publish.plan(post, ("fbgroup_1000000000000001",))
     compose.compose_groups(post)  # 可以只補社團版
@@ -771,7 +771,7 @@ def test_after_a_post_is_out_only_the_groups_it_already_tried_can_be_retried(pos
     assert f"按 ✅ 會立刻發到：{publish.GROUPS[failed]['short']}；" in msg["content"]
 
 
-def test_a_group_rule_problem_never_breaks_profile_and_x_compose(post, tmp_path, monkeypatch):
+def test_a_group_rule_problem_never_breaks_the_x_post(post, tmp_path, monkeypatch):
     _sent_pack(post, tmp_path, monkeypatch)
     bad = _pack_copy()
     bad["cta"] = "詳見 https://example.com 喔"
@@ -780,8 +780,9 @@ def test_a_group_rule_problem_never_breaks_profile_and_x_compose(post, tmp_path,
     assert "連結" in result["group_warning"]
     data = manifest.load(post)
     assert not [k for k in data["composed"] if k.startswith("fbgroup_")] and not (post / "out" / "group.txt").exists()
-    assert (post / "out" / "x.txt").is_file() and set(publish.plan(post)["platforms"]) == {"facebook_profile", "twitter"}
+    assert (post / "out" / "x.txt").is_file() and set(publish.plan(post)["platforms"]) == {"twitter"}
     assert "連結" in dr.review_message(post)["content"] and "社團版沒有產生" in dr.review_message(post)["content"]
+    assert "不發個人 FB（這包沒有社團版）" in dr.review_message(post)["content"]
 
 
 def test_discord_review_message_shows_the_group_variant_and_attaches_group_text(post, tmp_path, monkeypatch):
@@ -1891,3 +1892,80 @@ def test_group_text_is_frozen_once_an_all_groups_approval_has_sent_something(pos
     manifest.save(post, data)
     with pytest.raises(manifest.ManifestError, match="定案"):
         compose.compose_groups(post)
+
+
+# ---- 個人頁只在社團版規要求時才發（使用者 2027-01-01） ----
+
+def _only_requires(monkeypatch, *keys):
+    monkeypatch.setattr(publish, "GROUPS", {k: {**g, "requires_profile": k in keys} for k, g in publish.GROUPS.items()})
+
+
+def test_a_pack_skips_the_profile_when_none_of_its_groups_requires_it(post, tmp_path, monkeypatch):
+    _only_requires(monkeypatch)
+    _sent_pack(post, tmp_path, monkeypatch)
+    built = publish.plan(post)["platforms"]
+    assert list(built) == ["twitter", *publish.GROUPS]
+    # 社團版照樣從個人頁全文產生：文案一字不差、4 張圖加圖解卡
+    profile_text = (post / "out" / "facebook.txt").read_text(encoding="utf-8")
+    for key in publish.GROUPS:
+        assert built[key]["caption"] == profile_text and len(built[key]["media"]) == 5
+    msg = dr.review_message(post)
+    assert "不發個人 FB" in msg["content"] and "FB 會發" not in msg["content"]
+    assert "個人 FB" not in msg["content"].split("按 ✅ 會立刻發到：")[1]
+    assert [p.name for p in msg["texts"]] == ["x.txt", "group.txt"]
+    assert len(msg["images"]) == 6  # 4 張圖、圖解卡、X 用的 Prompt 卡：要發的都看得到
+    assert "附圖第 5 張" in msg["content"] and msg["images"][4].name.endswith("group_card.png")
+
+
+def test_only_the_packs_that_go_to_a_requiring_group_post_to_the_profile(post, tmp_path, monkeypatch):
+    _rotating(monkeypatch)
+    first, *_, last = publish.GROUPS
+    _only_requires(monkeypatch, first)
+    _sent_pack(post, tmp_path, monkeypatch)
+    data = manifest.load(post)
+    assert first in data["group_rotation"] and "facebook_profile" in publish.default_platforms(data)
+    _only_requires(monkeypatch, last)  # 要求的社團這包沒輪到：不發個人頁；按 🌟 全發會進它，才發
+    assert last not in data["group_rotation"] and "facebook_profile" not in publish.default_platforms(data)
+    assert "facebook_profile" in publish.plan(post, all_groups=True)["platforms"]
+    msg = dr.review_message(post)
+    assert "不發個人 FB" in msg["content"] and "全發＝個人 FB、X" in msg["content"]
+    assert "facebook.txt" in [p.name for p in msg["texts"]]
+
+
+def test_group_text_is_still_checked_against_the_template_without_a_profile_post(post, tmp_path, monkeypatch):
+    _only_requires(monkeypatch)
+    _sent_pack(post, tmp_path, monkeypatch)
+    (post / "out" / "group.txt").write_text("沒有模板的社團文", encoding="utf-8")
+    with pytest.raises(manifest.ManifestError, match="模板"):
+        publish.plan(post)
+
+
+def test_a_staggered_pack_without_a_profile_post_sends_x_now_and_groups_when_due(post, tmp_path, monkeypatch):
+    _only_requires(monkeypatch)
+    digest, calls = _staggered(post, tmp_path, monkeypatch)
+    dr.decide(post, action=dr.ACCEPT, user_id="1", allowed={"1"}, button_digest=digest)
+    assert [c[0] for c in calls] == ["twitter"]
+    publish.run_due(post, now=datetime.now(timezone.utc) + timedelta(hours=13), sleep=lambda s: None)
+    assert [c[0] for c in calls] == ["twitter", *publish.GROUPS]
+
+
+def test_a_profile_post_already_sent_keeps_the_approved_digest_of_scheduled_groups(post, tmp_path, monkeypatch):
+    digest, calls = _staggered(post, tmp_path, monkeypatch)
+    dr.decide(post, action=dr.ACCEPT, user_id="1", allowed={"1"}, button_digest=digest)
+    _only_requires(monkeypatch)  # 核准後才改設定：已排程的社團照原本核准的內容送
+    assert publish.plan(post)["digest"] == digest
+
+
+def test_without_any_configured_group_the_profile_post_stays(post, tmp_path, monkeypatch):
+    monkeypatch.setattr(publish, "GROUPS", {})
+    _sent_pack(post, tmp_path, monkeypatch)
+    assert publish.default_platforms(manifest.load(post)) == publish.PLATFORMS
+
+
+def test_requires_profile_is_read_from_the_group_list_and_must_be_a_boolean(tmp_path):
+    path = tmp_path / "groups.json"
+    path.write_text(json.dumps({"groups": [{"id": "1", "requires_profile": True}, {"id": "2"}]}), encoding="utf-8")
+    assert [g["requires_profile"] for g in publish.load_groups(path).values()] == [True, False]
+    path.write_text(json.dumps({"groups": [{"id": "1", "requires_profile": "false"}]}), encoding="utf-8")
+    with pytest.raises(ValueError, match="requires_profile"):
+        publish.load_groups(path)

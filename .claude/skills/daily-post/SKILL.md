@@ -148,7 +148,8 @@ python scripts/daily_post.py discord send --send <post>      # 常駐程式 20 �
 - **社團**（範圍 3）：
   - `compose` 產出社團版（`out/group.txt`），每包進輪到的 `DAILY_GROUPS_PER_PACK` 個（預設 2；固定循環 12/34、13/24、14/23，每兩包四個各一次），清單在本機 `config/daily_groups.json`。
   - **全發**（使用者 2026-12-30）：終審訊息多一顆「🌟 通過＋全部社團發」，給特別有創意的作品；沒輪到的社團版存在 `composed_extra`，只有按它才會送。任何平台已發出後就不再提供；有寫 `group_hooks` 時要四個社團都寫才提供。按鈕由使用者本人按。
-  - 社團沿用個人頁 FB 長文，可換開頭；圖片包最後一張換成公式圖解卡；X 用短文。有 `group_hooks` 時全文在 `out/fbgroup_<id>.txt`，審核附檔 `groups_review.txt`。
+  - **個人頁**（使用者 2027-01-01）：只有這包要進的社團裡有 `requires_profile: true` 的才發個人 FB，其餘只發社團與 X。版規要求發個人頁的社團，在 `config/daily_groups.json` 那一列標記。
+  - 社團沿用 `out/facebook.txt` 長文（個人頁不發也會產生），可換開頭；圖片包最後一張換成公式圖解卡；X 用短文。有 `group_hooks` 時全文在 `out/fbgroup_<id>.txt`，審核附檔 `groups_review.txt`。
   - 社團是主要觀眾來源（2026-12-10 約九成瀏覽）。版規見 `Daily/groups.md`。新社團第一則送審前先 `publish <post> --mode check`。社團橋接在 mediaoverload，改了要重啟。
   - 選用延後發社團（預設關）：先把 `publish-due` 排進工作排程器（每 15 分鐘），再設 `DAILY_GROUP_STAGGER_HOURS=3`；超過 24 小時的排程自動放棄。
 - **影片貼文**：橋接 2026-12-26 修過、修完後還沒實際送過影片，下一支要看收據。送審前跑 `publish <post> --mode check`；失敗照常送審並在回報寫明預檢結果；發布維持這條流程，每個平台一次。
@@ -159,5 +160,5 @@ python scripts/daily_post.py discord send --send <post>      # 常駐程式 20 �
 
 ## 每日排程與節奏
 - 排程任務 `daily-prompt-pack`（每天約 10:04，本機，需 app 開著且電腦醒著；提示在 `~/.claude/scheduled-tasks/`）。每次隨機做 Reel 或圖片包（使用者 2026-12-17），做完送 Discord。
-- 個人 FB 與 X 每天 1 則；點數不夠就做圖片包；同日多篇間隔 ≥ 30 分鐘。
+- 每天 1 則（社團與 X；個人 FB 只在版規要求時）；點數不夠就做圖片包；同日多篇間隔 ≥ 30 分鐘。
 - Reel 維持現有頻率（2026-12-10：合格觀看只有 5、94% 觀看太短；Meta 觀看滿 5 秒才算合格、影片滿 10 秒才計收益）；第一幀就看得懂笑點。

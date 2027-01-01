@@ -9,7 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from daily import db, publish  # noqa: E402
 
 TEST_GROUPS = {
-    f"fbgroup_100000000000000{i}": {"id": f"100000000000000{i}", "name": f"Group {c}", "short": f"Group {c}"}
+    f"fbgroup_100000000000000{i}": {"id": f"100000000000000{i}", "name": f"Group {c}", "short": f"Group {c}",
+                                "requires_profile": True}  # 舊測試假設每包都發個人頁；不發的由專屬測試關掉
     for i, c in enumerate("ABCD", 1)
 }
 

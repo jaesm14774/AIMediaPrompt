@@ -278,7 +278,7 @@ def _publish(directory: Path, review: dict[str, Any], confirm: str,
         manifest.save(directory, data)
         return {"ok": False, "status": "failed", "message": str(exc)}
     receipts = result.get("receipts", [])
-    good = {"published", "skipped", "scheduled"}  # scheduled：個人頁先發，社團交給 publish-due
+    good = {"published", "skipped", "scheduled"}  # scheduled：社團交給 publish-due
     final = "published" if receipts and all(r.get("status") in good for r in receipts) else "needs_attention"
     review.update({"status": final, "at": _now(), "receipts": [
         {k: r.get(k) for k in ("platform", "status", "verified", "url", "error", "reason", "due")} for r in receipts]})
@@ -333,37 +333,41 @@ def review_message(directory: Path) -> dict[str, Any]:
     built = publish.plan(directory)
     digest = built["digest"]
     already = [p for p in built["platforms"] if p not in todo]
-    fb, x = built["platforms"]["facebook_profile"], built["platforms"]["twitter"]
-    order = [Path(p) for p in fb["media"]]
+    fb, x = built["platforms"].get("facebook_profile"), built["platforms"]["twitter"]  # fb 是 None＝這包不發個人頁
+    groups = {k: v for k, v in built["platforms"].items() if k in publish.GROUPS}
+    order: list[Path] = []  # 附圖：每張會發出的圖各一次，個人頁 → 社團 → X
+    shown: set[str] = set()
+    for key in [k for k in ("facebook_profile", *groups, "twitter") if k in built["platforms"]]:
+        for path in map(Path, built["platforms"][key]["media"]):
+            if (name := path.name.replace(f"{key}_", "", 1)) not in shown:
+                shown.add(name)
+                order.append(path)
     x_names = [Path(p).name.replace("twitter_", "", 1) for p in x["media"]]
     big = [p.name for p in order if p.stat().st_size > DISCORD_FILE_LIMIT]
     if big:
         raise ReviewError(f"附件超過 Discord 上限 {DISCORD_FILE_LIMIT} bytes：{big}")
     unit = "個檔案" if pack.is_video(data) else "張圖"
-    groups = {k: v for k, v in built["platforms"].items() if k in publish.GROUPS}
-    digest_all = publish.plan(directory, all_groups=True)["digest"] if publish.all_groups_offer(data) else ""
+    built_all = publish.plan(directory, all_groups=True) if publish.all_groups_offer(data) else {"digest": "", "platforms": {}}
+    digest_all, all_fb = built_all["digest"], "facebook_profile" in built_all["platforms"]
     group_lines = ""
     own = (directory / "out" / "groups_review.txt").is_file()
     if groups:
         sample = next(iter(groups.values()))
         names = "、".join(publish.GROUPS[k]["short"] for k in groups)
-        timing = (f"個人頁先發，社團每隔 {publish.GROUP_STAGGER_HOURS:g} 小時一個（publish-due 送出）"
+        timing = (f"{'個人頁與 X' if fb else 'X'} 先發，社團每隔 {publish.GROUP_STAGGER_HOURS:g} 小時一個（publish-due 送出）"
                   if publish.GROUP_STAGGER_HOURS > 0 else f"社團之間隔 {publish.GROUP_GAP_SECONDS // 60} 分鐘送出")
         if len(groups) < len(publish.GROUPS):  # 輪替：這一包只進部分社團，其餘社團這一包不發
             timing += f"；輪替：這包只進 {len(groups)}／{len(publish.GROUPS)} 個社團，{'其餘要按 🌟 才發' if digest_all else '其餘不發'}"
         if sample["media"][-1].endswith("group_card.png"):
-            timing += "；最後一張換成社團專用公式圖解卡（附圖最後一張）"
-            card_path = Path(sample["media"][-1])
-            if card_path.stat().st_size > DISCORD_FILE_LIMIT:
-                raise ReviewError(f"附件超過 Discord 上限 {DISCORD_FILE_LIMIT} bytes：{[card_path.name]}")
-            order = order + [card_path]
+            at = next(i for i, p in enumerate(order, 1) if p.name.endswith("group_card.png"))
+            timing += f"；最後一張換成社團專用公式圖解卡（附圖第 {at} 張）"
         if own:
             openings = "".join(f"　{publish.GROUPS[k]['short']}：{v['caption'].split(chr(10), 1)[0][:60]}\n"
                                for k, v in groups.items())
-            group_lines = (f"社團（{names}）：全文同個人 FB，但各自換開頭 + {len(sample['media'])} {unit}，{timing}；"
+            group_lines = (f"社團（{names}）：{'全文同個人 FB，但' if fb else '同一份全文，'}各自換開頭 + {len(sample['media'])} {unit}，{timing}；"
                            f"全文見 `groups_review.txt`。\n{openings}")
         else:
-            group_lines = (f"社團（{names}）：與個人 FB 相同的全文（含模板）+ {len(sample['media'])} {unit}，"
+            group_lines = (f"社團（{names}）：{'與個人 FB 相同的全文' if fb else '全文'}（含模板）+ {len(sample['media'])} {unit}，"
                            f"{timing}；全文見 `group.txt`。\n")
     names_of = {"facebook_profile": "個人 FB", "twitter": "X", **{k: v["short"] for k, v in publish.GROUPS.items()}}
     all_line = ""
@@ -371,7 +375,7 @@ def review_message(directory: Path) -> dict[str, Any]:
         every = [k for k in publish.GROUPS if k in data["composed"] or k in data["composed_extra"]]
         pace = (f"每隔 {publish.GROUP_STAGGER_HOURS:g} 小時一個" if publish.GROUP_STAGGER_HOURS > 0
                 else f"約需 {max(1, len(every) * publish.GROUP_GAP_SECONDS // 60)} 分鐘")
-        all_line = f"🌟 全發＝個人 FB、X＋全部 {len(every)} 個社團（{'、'.join(names_of[k] for k in every)}），{pace}。\n"
+        all_line = f"🌟 全發＝{'個人 FB、' if all_fb else ''}X＋全部 {len(every)} 個社團（{'、'.join(names_of[k] for k in every)}），{pace}。\n"
     targets = "、".join(names_of[p] for p in built["platforms"] if p in todo)
     warn_line = f"⚠️ {data['group_warning']}\n" if data.get("group_warning") else ""
     warn_line += f"💡 {data['repeat_warning'][:300]}\n" if data.get("repeat_warning") else ""
@@ -387,18 +391,19 @@ def review_message(directory: Path) -> dict[str, Any]:
     signature_line = (f"🎨 特色｜{sig['series']}：{sig['medium']}；{sig['palette']}；{sig['light']}；{sig['framing']}"[:400] + "\n"
                       if sig else "⚠️ 這包沒有特色卡（舊流程建立）\n" if data.get("pack") else "")
     skip_line = f"（已發過、會略過：{'、'.join(names_of[p] for p in already)}）\n" if already else ""
-    media_line = (f"FB 會發 1 支影片（{len(data['approved_clips'])} 段接成，請開聲音看過）；" if pack.is_video(data)
+    media_line = (f"不發個人 FB（{'這次要進的社團版規沒有要求' if groups else '這包沒有社團版'}）；" if not fb
+                  else f"FB 會發 1 支影片（{len(data['approved_clips'])} 段接成，請開聲音看過）；" if pack.is_video(data)
                   else f"FB 會發 {len(fb['media'])} 張圖（依附圖順序，最後一張是 Prompt Card）；")
     head = (
         f"**待審｜{data['title']}**　指紋 `{digest}`\n"
         f"{media_line}X 會發 {len(x['media'])} {unit}（{', '.join(x_names)}）。\n"
         f"{signature_line}{note_line}{group_lines}{all_line}{override_line}{warn_line}{skip_line}"
-        f"FB 全文與 X 全文見附檔 `facebook.txt`、`x.txt`（就是將要發出的原文）。\n\n")
+        f"{'FB 全文與 X 全文見附檔 `facebook.txt`、`x.txt`' if fb else 'X 全文見附檔 `x.txt`'}（就是將要發出的原文）。\n\n")
     tail = f"按 ✅ 會立刻發到：{targets}；按 ❌ 退回並填原因。內容若在這之後被改過，按鈕會自動失效。"
     preview = f"**X 文案預覽**\n```\n{x['caption'][:700]}\n```\n"
     room = 1990 - len(head) - len(tail)
     content = head + (preview if len(preview) <= room else "") + tail  # 超長就丟預覽，絕不截掉按鈕說明
-    texts = [directory / "out" / "facebook.txt", directory / "out" / "x.txt"]
+    texts = ([directory / "out" / "facebook.txt"] if fb or all_fb else []) + [directory / "out" / "x.txt"]
     if groups:
         texts.append(directory / "out" / ("groups_review.txt" if own else "group.txt"))
     return {"digest": digest, "digest_all": digest_all, "content": content[:1990], "images": order, "texts": texts}
@@ -505,7 +510,7 @@ def serve(send: Path | None = None, listen: bool = True, stage: str = "final") -
             if self.stage == "final":
                 try:
                     await interaction.channel.send(
-                        "⏳ 發布中：個人 FB → X → 各社團（社團之間會等幾分鐘，避免被當洗版），結果會回報在這裡。")
+                        "⏳ 發布中：X 與各社團，有需要時先發個人 FB（社團之間會等幾分鐘，避免被當洗版），結果會回報在這裡。")
                 except Exception:  # noqa: BLE001
                     pass
             loop = asyncio.get_running_loop()
